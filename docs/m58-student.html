@@ -1,0 +1,1822 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 58 · Introduction to Perfect Competition · AP Microeconomics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/course.css">
+<style>.page .bar{position:static;background:none;backdrop-filter:none}.page .bar-in{max-width:none;padding-inline:0}.page .wrap{max-width:none;padding-inline:0;padding-block:0 24px}.page .masthead{padding-block:10px 24px}</style></head>
+<body>
+<main class="page">
+<style>
+
+
+:root{
+  --paper:#f3f5f8;
+  --surface:#ffffff;
+  --surface-2:#eef1f6;
+  --ink:#15181f;
+  --ink-2:#4d5566;
+  --ink-3:#737c8e;
+  --rule:#d6dae2;
+  --rule-strong:#b3bac7;
+  --accent:#1d4e89;
+  --accent-soft:#e6edf7;
+  --down:#a3372a;
+  --down-soft:#fbeeeb;
+  --up:#1a6b55;
+  --up-soft:#e6f2ee;
+  --flag:#7a5310;
+  --flag-soft:#f8f0e0;
+  --shadow:0 1px 2px rgba(21,24,31,.06), 0 8px 24px rgba(21,24,31,.05);
+  --serif:"IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1218;
+    --surface:#171b23;
+    --surface-2:#1e232d;
+    --ink:#e8ebf1;
+    --ink-2:#a3adc0;
+    --ink-3:#7e8799;
+    --rule:#2c323d;
+    --rule-strong:#3c4351;
+    --accent:#7dabe2;
+    --accent-soft:#1a2634;
+    --down:#e5907f;
+    --down-soft:#2a1d1a;
+    --up:#6cc4a7;
+    --up-soft:#16291f;
+    --flag:#d8b169;
+    --flag-soft:#2a2418;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1218;
+  --surface:#171b23;
+  --surface-2:#1e232d;
+  --ink:#e8ebf1;
+  --ink-2:#a3adc0;
+  --ink-3:#7e8799;
+  --rule:#2c323d;
+  --rule-strong:#3c4351;
+  --accent:#7dabe2;
+  --accent-soft:#1a2634;
+  --down:#e5907f;
+  --down-soft:#2a1d1a;
+  --up:#6cc4a7;
+  --up-soft:#16291f;
+  --flag:#d8b169;
+  --flag-soft:#2a2418;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  margin:0;
+}
+.wrap{max-width:820px;margin:0 auto;padding-inline:18px;padding-block:0 72px}
+
+/* ---------- sticky bar ---------- */
+.bar{
+  position:sticky;
+  top:env(safe-area-inset-top, 0px);
+  z-index:40;
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.bar-in{
+  max-width:820px;margin:0 auto;padding-inline:18px;
+  display:flex;align-items:center;gap:14px;min-height:50px;flex-wrap:wrap;
+}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.progress{flex:1 1 140px;min-width:120px;display:flex;align-items:center;gap:9px}
+.progress-track{flex:1;height:5px;border-radius:3px;background:var(--rule);overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.progress-num{font-family:var(--mono);font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar button{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+  background:none;border:1px solid var(--rule-strong);color:var(--ink-2);
+  padding:5px 10px;border-radius:4px;cursor:pointer;
+}
+.bar button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- masthead ---------- */
+.masthead{padding-block:40px 28px;border-bottom:2px solid var(--ink)}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 12px;
+}
+h1{
+  font-family:var(--serif);font-weight:700;font-size:clamp(30px,6.4vw,44px);
+  line-height:1.1;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em;
+}
+.standfirst{font-size:17.5px;color:var(--ink-2);margin:0;max-width:62ch}
+.source-line{
+  font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin-top:18px;
+  display:flex;gap:6px 18px;flex-wrap:wrap;
+}
+
+h2{
+  font-family:var(--serif);font-weight:600;font-size:clamp(21px,3.8vw,26px);
+  line-height:1.25;margin:0 0 10px;text-wrap:balance;
+}
+h3{font-family:var(--sans);font-weight:600;font-size:16px;margin:26px 0 8px;letter-spacing:.01em}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+.section{padding-block:34px 4px}
+
+.kicker{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 8px;
+}
+
+/* ---------- entries ---------- */
+.entry{padding-block:34px 10px;border-top:1px solid var(--rule)}
+.entry-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.entry-num{
+  font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+.entry h2{margin:0;flex:1 1 auto;min-width:0}
+.mark{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 8px;border-radius:3px;white-space:nowrap;
+}
+.mark.exam{background:var(--accent-soft);color:var(--accent)}
+.mark.bg{background:var(--surface-2);color:var(--ink-3)}
+.defn{
+  background:var(--surface);border-left:3px solid var(--accent);
+  padding:14px 16px;border-radius:0 5px 5px 0;margin:14px 0 16px;box-shadow:var(--shadow);
+}
+.defn p{margin:0}
+.defn .lbl{
+  display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:5px;
+}
+.reading{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin:-6px 0 16px}
+
+.watch{
+  background:var(--down-soft);border:1px solid color-mix(in srgb, var(--down) 28%, transparent);
+  border-radius:5px;padding:13px 16px;margin:18px 0;
+}
+.watch p{margin:0;font-size:15.3px}
+.watch b{color:var(--down)}
+
+.notinbook{
+  background:var(--flag-soft);border:1px dashed color-mix(in srgb, var(--flag) 48%, transparent);
+  border-radius:5px;padding:13px 16px;margin:16px 0;
+}
+.notinbook p{margin:0;font-size:15.3px}
+.notinbook b{color:var(--flag)}
+
+.examples{margin:18px 0;display:flex;flex-direction:column;gap:12px}
+.ex{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.ex-n{
+  font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink-3);
+  border:1px solid var(--rule-strong);border-radius:3px;padding:1px 6px;margin-top:3px;white-space:nowrap;
+}
+.ex p{margin:0;font-size:15.3px}
+.ex .who{font-weight:600;color:var(--ink)}
+
+.connects{font-size:15.3px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px;margin-top:6px}
+.connects b{color:var(--ink)}
+
+/* ---------- check yourself ---------- */
+.check{margin:20px 0 6px;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:14px 16px}
+.check > .lbl{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);display:block;margin-bottom:10px;
+}
+.q{margin-bottom:12px}
+.q:last-child{margin-bottom:0}
+.q > p{margin:0 0 7px;font-size:15.3px}
+.q .qn{font-family:var(--mono);font-weight:600;color:var(--accent);font-size:13.5px;margin-right:4px}
+details.reveal{border-top:1px dashed var(--rule)}
+details.reveal > summary{
+  list-style:none;cursor:pointer;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);padding:7px 0 0;
+}
+details.reveal > summary::-webkit-details-marker{display:none}
+details.reveal > summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details.reveal[open] > summary::before{content:"▾ "}
+details.reveal > summary:hover{text-decoration:underline}
+details.reveal .ans{font-size:15.3px;color:var(--ink-2);padding:6px 0 4px}
+details.reveal .ans p{margin:0 0 8px}
+details.reveal .ans p:last-child{margin:0}
+
+.got{
+  display:flex;align-items:center;gap:8px;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);
+  cursor:pointer;user-select:none;
+}
+.got input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--rule);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:420px}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);background:var(--surface-2);font-weight:600;
+}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.tight td,.tight th{padding:8px 12px;font-size:14.5px}
+
+/* ---------- widgets ---------- */
+.widget{
+  background:var(--surface);border:1px solid var(--rule-strong);border-radius:8px;
+  padding:18px;margin:26px 0;box-shadow:var(--shadow);
+}
+.widget-title{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 4px;
+}
+.widget h3{margin-top:0}
+.widget-note{font-size:14.5px;color:var(--ink-2);margin:12px 0 0}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+  border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink-2);
+  border-radius:16px;padding:5px 13px;cursor:pointer;transition:all .15s;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"],
+:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#0f1218}
+
+.cyclefig{width:100%;height:auto;display:block;overflow:visible}
+.figcap{font-size:14.5px;color:var(--ink-2);margin:10px 0 0;min-height:3em}
+.figcap b{color:var(--ink)}
+
+.svg-dim{opacity:.22;transition:opacity .2s}
+.svg-lit{opacity:1;transition:opacity .2s}
+
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0}
+.field label{
+  display:block;font-family:var(--mono);font-size:11px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:5px;
+}
+.field input[type=number]{
+  width:100%;font-family:var(--mono);font-size:16px;padding:8px 10px;
+  border:1px solid var(--rule-strong);border-radius:5px;background:var(--paper);color:var(--ink);
+}
+.field input[type=range]{width:100%;accent-color:var(--accent)}
+.field input:focus-visible,.chip:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-top:6px}
+.ro{background:var(--surface-2);padding:12px 14px}
+.ro .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:3px}
+.ro .v{font-family:var(--mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ro .v.hl{color:var(--accent)}
+
+/* ---------- quiz ---------- */
+.mcq{border-top:1px solid var(--rule);padding-top:18px;margin-top:18px}
+.mcq:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.mcq .stem{font-size:15.6px;margin:0 0 12px}
+.mcq .stem .qn{font-family:var(--mono);font-weight:600;color:var(--accent);margin-right:6px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{
+  display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+  font-family:var(--sans);font-size:15.2px;line-height:1.5;color:var(--ink);
+  background:var(--surface);border:1px solid var(--rule);border-radius:6px;
+  padding:10px 13px;cursor:pointer;transition:border-color .15s,background .15s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt .ltr{font-family:var(--mono);font-weight:600;color:var(--ink-3);flex:0 0 auto}
+.opt .why{display:block;font-size:14.3px;color:var(--ink-2);margin-top:6px}
+.opt[data-state="right"]{border-color:var(--up);background:var(--up-soft)}
+.opt[data-state="right"] .ltr{color:var(--up)}
+.opt[data-state="wrong"]{border-color:var(--down);background:var(--down-soft)}
+.opt[data-state="wrong"] .ltr{color:var(--down)}
+.opt[disabled]{cursor:default}
+.score{
+  font-family:var(--mono);font-size:13px;color:var(--ink-2);
+  border:1px solid var(--rule-strong);border-radius:6px;padding:11px 14px;margin-top:20px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;
+}
+.score b{color:var(--ink);font-size:15px}
+
+.frq{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:15px 17px;margin:16px 0}
+.frq .stem{margin:0 0 6px;font-size:15.6px}
+.frq .pts{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.rubric{margin:8px 0 0;padding:0;list-style:none}
+.rubric li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:7px 0;border-top:1px dotted var(--rule);font-size:15.2px}
+.rubric li .pt{font-family:var(--mono);font-size:11.5px;color:var(--up);white-space:nowrap;padding-top:3px}
+
+.closing{background:var(--accent-soft);border-radius:8px;padding:20px 22px;margin-top:28px}
+.closing h2{margin-top:0}
+.closing ol{margin:0;padding-left:20px}
+.closing li{margin-bottom:10px;font-size:15.5px}
+.closing li:last-child{margin-bottom:0}
+
+.toc{columns:2 220px;column-gap:26px;margin:16px 0 0;padding:0;list-style:none}
+.toc li{break-inside:avoid;padding:3px 0;font-size:15px}
+.toc a{text-decoration:none;color:var(--ink)}
+.toc a:hover{color:var(--accent);text-decoration:underline}
+.toc .n{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin-right:7px;font-variant-numeric:tabular-nums}
+.toc .m{font-size:11px;color:var(--ink-3);margin-left:5px}
+
+.footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:12px;color:var(--ink-3);line-height:1.8}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  .bar,.got,.chips{display:none}
+  body{background:#fff}
+  details.reveal > *{display:block!important}
+  .entry{break-inside:avoid-page}
+}
+@media (max-width:520px){
+  .toc{columns:1}
+  .ro .v{font-size:19px}
+}
+
+/* ---------- Module 3 supplement ---------- */
+.mark.flag{background:var(--flag-soft);color:var(--flag)}
+.ppc-wrap{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:720px){.ppc-wrap{grid-template-columns:1fr 210px}}
+.ppc-svg{width:100%;height:auto;display:block;background:var(--surface);
+  border:1px solid var(--rule);border-radius:6px;cursor:crosshair;touch-action:none}
+.ppc-side{display:flex;flex-direction:column;gap:10px}
+.status{font-family:var(--mono);font-size:12.5px;padding:9px 11px;border-radius:5px;
+  border:1px solid var(--rule-strong);background:var(--surface-2);line-height:1.45}
+.status[data-s="on"]{border-color:color-mix(in srgb,var(--up) 45%,transparent);background:var(--up-soft);color:var(--up)}
+.status[data-s="in"]{border-color:var(--rule-strong);color:var(--ink-2)}
+.status[data-s="out"]{border-color:color-mix(in srgb,var(--down) 45%,transparent);background:var(--down-soft);color:var(--down)}
+.ppc-legend{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);line-height:1.6}
+.ppc-legend b{color:var(--ink-2);font-weight:600}
+.chips.tight{gap:6px}
+.tbl{overflow-x:auto;max-width:100%}
+.sumtable{width:100%;border-collapse:collapse;font-size:14.5px;margin:16px 0}
+.sumtable th,.sumtable td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.sumtable th{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.sumtable td.mk{font-family:var(--mono);font-size:12px;white-space:nowrap;color:var(--accent)}
+.sumtable td.mk.bgm{color:var(--ink-3)}
+.sumtable td.mk.flagm{color:var(--flag)}
+.final{background:var(--surface);border:1px solid var(--rule);border-radius:6px;
+  padding:18px 20px;margin:22px 0;box-shadow:var(--shadow)}
+.final ol{margin:0;padding-left:20px}
+.final li{margin:0 0 9px}
+.final li:last-child{margin-bottom:0}
+
+/* ---------- PPC explorer svg ---------- */
+.ppc-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.ppc-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.ppc-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.ppc-svg .al{font-family:var(--sans);font-size:12px;font-weight:600;fill:var(--ink-2)}
+.ppc-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ppc-svg .ghost{fill:none;stroke:var(--rule-strong);stroke-width:1.8;stroke-dasharray:6 5}
+.ppc-svg .cl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.ppc-svg .drop{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:3 3}
+.ppc-svg .pt{stroke:var(--surface);stroke-width:2}
+.ppc-svg .pt-on{fill:var(--up)}
+.ppc-svg .pt-in{fill:var(--ink-3)}
+.ppc-svg .pt-out{fill:var(--down)}
+
+
+/* ---------- Module 4 supplement ---------- */
+.two-panel{width:100%;height:auto;display:block;background:var(--surface);
+  border:1px solid var(--rule);border-radius:6px}
+.ca-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+@media (min-width:640px){.ca-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ca-grid .field{display:flex;flex-direction:column;gap:5px}
+.ca-grid .field span{font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-3)}
+.ca-grid .field b{color:var(--ink-2);font-weight:600;text-transform:none;letter-spacing:0}
+.ca-grid input{font-family:var(--mono);font-size:15px;padding:7px 9px;width:100%;
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);border-radius:5px}
+.ca-grid input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.catab{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 14px}
+.catab th,.catab td{border-bottom:1px solid var(--rule);padding:7px 9px;text-align:left}
+.catab th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600}
+.catab td.v{font-family:var(--mono);color:var(--ink)}
+.catab td.win{font-family:var(--mono);color:var(--up);font-weight:600}
+.dealrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:0 0 12px}
+.dealrow .field{display:flex;flex-direction:column;gap:5px;min-width:190px;flex:1}
+.dealrow .field span{font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-3)}
+.dealrow input{font-family:var(--mono);font-size:16px;padding:8px 10px;
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);border-radius:5px}
+.line-svg{width:100%;height:auto;display:block;margin:6px 0 2px}
+.line-svg g[hidden]{display:none}
+.line-svg .band{fill:var(--up-soft);stroke:none}
+.line-svg .axl{stroke:var(--ink);stroke-width:1.6}
+.line-svg .tk{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tlb{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg .edge{stroke:var(--up);stroke-width:2}
+.line-svg .edgel{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--up)}
+.line-svg .prop{stroke:var(--accent);stroke-width:2.4}
+.line-svg .propbad{stroke:var(--down);stroke-width:2.4}
+.line-svg .propl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.line-svg .propl.bad{fill:var(--down)}
+.two-panel .ax{stroke:var(--ink);stroke-width:1.6}
+.two-panel .tick{stroke:var(--ink-3);stroke-width:1.1}
+.two-panel .tl{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.two-panel .al{font-family:var(--sans);font-size:11.5px;font-weight:600;fill:var(--ink-2)}
+.two-panel .ph{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--ink-2)}
+.two-panel .curve{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round}
+.two-panel .slope{font-family:var(--mono);font-size:11px;fill:var(--accent)}
+.two-panel .drop{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:3 3}
+.two-panel .pt{stroke:var(--surface);stroke-width:2}
+.two-panel .pt-on{fill:var(--ink-2)}
+.two-panel .pt-out{fill:var(--up)}
+.two-panel .ptl{font-family:var(--mono);font-size:11px;fill:var(--ink-2)}
+.two-panel .ptl.good{fill:var(--up);font-weight:600}
+
+
+/* The inherited stylesheet styles .curve, .ax, .tick, .tl, .cl, .pt and .ptl only under .ppc-svg and
+   .two-panel, and its .line-svg .axl rule is for an axis LINE - so give the figure's own classes rules
+   under .line-svg. Without these the curves, axes and ticks have stroke:none and do not render. */
+.line-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.line-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg text.axl{stroke:none;font-family:var(--mono);font-size:12px;fill:var(--ink-2)}
+.line-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+.line-svg .cl{font-family:var(--mono);font-size:13px;font-weight:600;fill:var(--accent)}
+.line-svg .pt{stroke:var(--surface);stroke-width:2}
+.line-svg .pt-on{fill:var(--ink-2)}
+.line-svg .ptl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--ink-2)}
+/* Module 8 price-control figure */
+.pc-line{stroke:var(--down);stroke-width:2.2;stroke-dasharray:7 4}
+.pc-lab{font-family:var(--mono);font-size:12px;fill:var(--down)}
+.pc-gap{stroke:var(--ink-2);stroke-width:1.4}
+.pc-gl{font-family:var(--mono);font-size:11.5px;fill:var(--ink-2)}
+.pc-dwl{fill:var(--flag-soft);stroke:var(--flag);stroke-width:1}
+.pc-dl{font-family:var(--mono);font-size:11.5px;fill:var(--flag)}
+
+/* Module 9 quota figure */
+.qt-line{stroke:var(--down);stroke-width:2.2;stroke-dasharray:7 4}
+.qt-lab{font-family:var(--mono);font-size:12px;fill:var(--down)}
+.qt-rent{fill:var(--up-soft);stroke:var(--up);stroke-width:1}
+.qt-rl{font-family:var(--mono);font-size:11.5px;fill:var(--up)}
+
+/* Module 46: the base figure classes, the calculator and the sorter */
+.line-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.line-svg text.axl{stroke:none;font-family:var(--mono);font-size:12px;fill:var(--ink-2)}
+.line-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.line-svg .cl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.line-svg .pt{stroke:var(--surface);stroke-width:2}
+.line-svg .pt-on{fill:var(--ink-2)}
+.line-svg .ptl{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--ink-2)}
+.formula{font-family:var(--mono);font-size:13.5px;background:var(--surface-2);border-left:3px solid var(--accent);
+  padding:9px 12px;margin:10px 0;border-radius:0 6px 6px 0;line-height:1.5}
+.calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.calc-grid label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.calc-grid input{font-family:var(--mono);font-size:14px;padding:6px 8px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);color:var(--ink)}
+.two-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.way{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.way h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.way .big{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--accent)}
+.way .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+.way.mid .big{color:var(--up)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two-ways{grid-template-columns:1fr}}
+
+/* Module 47: the revenue bars and the elasticity zones */
+.line-svg .trbar{fill:var(--accent);opacity:.45}
+.line-svg .trbar.peak{fill:var(--up);opacity:.85}
+.line-svg .zone{font-family:var(--mono);font-size:11.5px;fill:var(--ink-3);text-anchor:middle}
+.line-svg .zone.unit{fill:var(--up);font-weight:600}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.case{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.case h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.case .big{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--accent)}
+.case .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+.case.up .big{color:var(--up)}
+.case.down .big{color:var(--down)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.cases{grid-template-columns:1fr}}
+
+/* Module 48: the two-panel supply figure and the identifier */
+.line-svg .curve.sup{stroke:var(--up)}
+.line-svg .cl.sup{fill:var(--up)}
+.line-svg .zone{font-family:var(--mono);font-size:11.5px;fill:var(--ink-3);text-anchor:middle}
+.ident-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.ident-grid label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.ident-grid input{font-family:var(--mono);font-size:14px;padding:6px 8px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);color:var(--ink)}
+.verdictbox{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;background:var(--surface-2);margin-top:12px}
+.verdictbox .big{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--accent);margin:0}
+.verdictbox .what{font-size:14px;margin:6px 0 0}
+.verdictbox .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:4px 0 0}
+.verdictbox.pos .big{color:var(--up)}
+.verdictbox.neg .big{color:var(--down)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.ident-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Module 49: the surplus blocks and the price line */
+.line-svg .cs-block{fill:var(--accent);opacity:.28;stroke:var(--accent);stroke-width:.8}
+.line-svg .ps-block{fill:var(--up);opacity:.28;stroke:var(--up);stroke-width:.8}
+.line-svg .pline{stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:6 4}
+.line-svg g[hidden]{display:none}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+
+/* Module 50: the surplus, revenue, cost and deadweight-loss areas */
+.line-svg .cs-area{fill:var(--accent);opacity:.26;stroke:var(--accent);stroke-width:.8}
+.line-svg .ps-area{fill:var(--up);opacity:.26;stroke:var(--up);stroke-width:.8}
+.line-svg .rev-area{fill:var(--ink-3);opacity:.30;stroke:var(--ink-2);stroke-width:.8}
+.line-svg .cost-area{fill:var(--amber-rule,#c98a1e);opacity:.30;stroke:var(--amber-rule,#c98a1e);stroke-width:.8}
+.line-svg .dwl-area{fill:var(--down);opacity:.42;stroke:var(--down);stroke-width:.8}
+.line-svg .qline{stroke:var(--ink-3);stroke-width:1.1;stroke-dasharray:4 3}
+.inc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.inc{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.inc h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.inc .big{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--accent);margin:0}
+.inc .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+@media (max-width:620px){.inc-grid{grid-template-columns:1fr}}
+
+/* Topic 2.9: the gain-from-trade triangle and the world-price line */
+.line-svg .gain-area{fill:var(--up);opacity:.38;stroke:var(--up);stroke-width:.8}
+.line-svg .wline{stroke:var(--accent);stroke-width:1.8;stroke-dasharray:7 4}
+
+/* Module 58: the price taker's graph, and the market and the firm side by side */
+.mark.bgm{background:var(--surface-2);color:var(--ink-3)}
+.line-svg .curve.mc{stroke:var(--accent)}
+.line-svg .curve.atc{stroke:var(--up)}
+.line-svg .curve.sup{stroke:var(--up)}
+.line-svg .curve.dem{stroke:var(--down)}
+.line-svg .cl.mc{fill:var(--accent)}
+.line-svg .cl.atc{fill:var(--up)}
+.line-svg .cl.sup{fill:var(--up)}
+.line-svg .cl.dem{fill:var(--down)}
+.line-svg .pline{stroke:var(--ink-2);stroke-width:2;stroke-dasharray:7 4}
+.line-svg .vq{stroke:var(--ink-3);stroke-width:1.3;stroke-dasharray:4 3}
+.line-svg .gap{stroke:var(--flag);stroke-width:4}
+.line-svg .pt-atc{fill:var(--up)}
+.line-svg .pt-eq{fill:var(--down)}
+.line-svg .dml{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--ink-2)}
+.line-svg .pnl{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--ink-3)}
+.tblscroll{overflow-x:auto;margin:10px 0}
+.tblscroll .tbl{margin:0}
+</style>
+<style id="entry-toggle-css">
+/* collapsible term entries: build/collapsible.py */
+:where(button.entry-toggle){padding:0;margin:0}
+button.entry-toggle{font:inherit;color:inherit;background:none;border:0;width:100%;text-align:left;cursor:pointer}
+button.entry-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;font-family:var(--mono);font-size:15px;color:var(--ink-3);padding-left:8px}
+.entry.closed button.entry-toggle::after{content:"\25B8"}
+.entry-sum{margin:2px 0 0;color:var(--ink-2);font-size:.97em}
+.entry-sum .entry-sum-l{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:8px}
+.entry-body[hidden],.entry-sum[hidden]{display:none!important}
+.entry.closed{padding-bottom:14px}
+.entry-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 18px}
+.entry-tools button{font:600 13px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--rule-strong);border-radius:999px;padding:6px 14px;cursor:pointer}
+.entry-tools button:hover{border-color:var(--accent);color:var(--accent)}
+.entry-tools .entry-count{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:4px}
+@media print{.entry-body[hidden]{display:block!important}.entry-sum,.entry-tools{display:none!important}button.entry-toggle::after{content:none}}
+</style>
+
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="bar-title">Micro &middot; Module 58</span>
+    <span class="progress">
+      <span class="progress-track"><span class="progress-fill" id="pfill"></span></span>
+      <span class="progress-num" id="pnum">0 / 16</span>
+    </span>
+    <button type="button" id="resetBtn">Reset progress</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<p class="eyebrow">AP Microeconomics &middot; Unit 3 &middot; Student guide</p>
+  <h1>Introduction to Perfect Competition</h1>
+  <p class="standfirst">Sixteen terms about a firm that cannot choose its price. The market sets the
+  price; the firm sells all it wants at that price, produces where price equals marginal cost, and
+  makes a profit, zero economic profit or a loss depending on where the price sits against its average
+  total cost.</p>
+  <div class="source-line">
+    <span>Krugman pp. 584&ndash;589</span><span>&middot;</span>
+    <span>16 terms</span><span>&middot;</span><span>Topics 3.5 and 3.7</span><span>&middot;</span><span>2 periods</span>
+  </div>
+<section class="section" id="howto">
+  <h2>How to use this guide</h2>
+  <p>Entries 1 to 6 describe the perfectly competitive firm and the price it takes; entries 7 to 10 are
+  how much it produces and why that matters; entries 11 to 16 are whether it makes a profit.</p>
+  <ul>
+    <li><b>&#9733; Exam</b> means the course framework can test it.</li>
+    <li><b>&#9733; &#9873;</b> means it is examinable <b>and Module 58 does not teach it</b>. Entries 3
+      and 9 carry the flag.</li>
+    <li>Every entry ends with two <b>Check yourself</b> questions. Answer them before opening the
+      answer, then tick <b>Got it</b>.</li>
+  </ul>
+  <div class="flag">
+    <p><b>The one picture.</b> Two graphs side by side. On the left the market: supply and demand set
+    the price. On the right one firm: a horizontal line at that price is its demand, marginal revenue and
+    average revenue. The firm produces where the line meets its rising marginal cost; the price against
+    average total cost at that output says whether it makes a profit.</p>
+  </div>
+  <div class="notinbook"><p><b>&#9873; One thing to translate.</b> Your textbook says a firm
+  <i>breaks even</i> and labels the price line <i>MR = P = D</i>. Your exam says <b>zero economic
+  profit</b> or <b>normal profit</b>, and labels the line <b>D = MR</b>.</p></div>
+</section>
+
+<!-- ============ THE PRICE TAKER ============ -->
+<section class="section" id="diagram1">
+  <h2>Jennifer and Jason's farm at three prices</h2>
+  <p>Your textbook's farm, from Tables 58.1 and 58.2. The blue curve is marginal cost, plotted halfway
+  between quantities as the textbook does; the green curve is average total cost. Choose a market price:
+  the farm produces where the price line meets rising marginal cost, and the orange bar is the gap between
+  the price and average total cost there.</p>
+  <div class="widget">
+    <div class="widget-title">Jennifer and Jason's farm: how much, and is it profitable?</div>
+    <div class="chips" id="fChips">
+      <button type="button" class="chip" aria-pressed="false" data-k="f14">$14</button>
+      <button type="button" class="chip" aria-pressed="true" data-k="f18">$18</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="f22">$22</button>
+    </div>
+    <svg class="line-svg" viewBox="0 0 680 400" role="img"
+         aria-label="Jennifer and Jason's farm: marginal cost falls and then rises, average total cost is lowest at 4 bushels and $14; a horizontal D = MR line at the market price; the farm produces where the price line crosses the rising marginal cost curve">
+      <line class="ax" x1="80" y1="25" x2="80" y2="350"></line>
+      <line class="ax" x1="80" y1="350" x2="640" y2="350"></line>
+      <text class="axl" x="16" y="18" text-anchor="start">Price, cost of a bushel</text>
+      <text class="axl" x="640" y="392" text-anchor="end">Bushels of tomatoes</text>
+      <line class="tick" x1="76" y1="271.2" x2="80" y2="271.2"></line>
+      <text class="tl" x="70" y="275.2" text-anchor="end">$8</text>
+      <line class="tick" x1="76" y1="212.2" x2="80" y2="212.2"></line>
+      <text class="tl" x="70" y="216.2" text-anchor="end">$14</text>
+      <line class="tick" x1="76" y1="172.8" x2="80" y2="172.8"></line>
+      <text class="tl" x="70" y="176.8" text-anchor="end">$18</text>
+      <line class="tick" x1="76" y1="133.4" x2="80" y2="133.4"></line>
+      <text class="tl" x="70" y="137.4" text-anchor="end">$22</text>
+      <line class="tick" x1="76" y1="54.7" x2="80" y2="54.7"></line>
+      <text class="tl" x="70" y="58.7" text-anchor="end">$30</text>
+      <line class="tick" x1="149.3" y1="350" x2="149.3" y2="354"></line>
+      <text class="tl" x="149.3" y="368" text-anchor="middle">1</text>
+      <line class="tick" x1="218.7" y1="350" x2="218.7" y2="354"></line>
+      <text class="tl" x="218.7" y="368" text-anchor="middle">2</text>
+      <line class="tick" x1="288" y1="350" x2="288" y2="354"></line>
+      <text class="tl" x="288" y="368" text-anchor="middle">3</text>
+      <line class="tick" x1="357.3" y1="350" x2="357.3" y2="354"></line>
+      <text class="tl" x="357.3" y="368" text-anchor="middle">4</text>
+      <line class="tick" x1="426.7" y1="350" x2="426.7" y2="354"></line>
+      <text class="tl" x="426.7" y="368" text-anchor="middle">5</text>
+      <line class="tick" x1="496" y1="350" x2="496" y2="354"></line>
+      <text class="tl" x="496" y="368" text-anchor="middle">6</text>
+      <line class="tick" x1="565.3" y1="350" x2="565.3" y2="354"></line>
+      <text class="tl" x="565.3" y="368" text-anchor="middle">7</text>
+      <polyline class="curve mc" points="114.7,192.5 184,290.9 253.3,271.2 322.7,231.9 392,192.5 461.3,153.1 530.7,113.8"></polyline>
+      <polyline class="curve atc" points="149.3,54.7 218.7,172.8 288,205.6 357.3,212.2 426.7,208.2 496,199.1 565.3,186.9"></polyline>
+      <text class="cl mc" x="536.7" y="107.8">MC</text>
+      <text class="cl atc" x="571.3" y="190.9">ATC</text>
+      <g id="g-f14" hidden="hidden">
+        <line class="pline" x1="80" y1="212.2" x2="600" y2="212.2"></line>
+        <text class="dml" x="604" y="216.2">D = MR</text>
+        <line class="vq" x1="357.3" y1="350" x2="357.3" y2="212.2"></line>
+        <circle class="pt pt-on" cx="357.3" cy="212.2" r="6"></circle>
+      </g>
+      <g id="g-f18">
+        <line class="pline" x1="80" y1="172.8" x2="600" y2="172.8"></line>
+        <text class="dml" x="604" y="176.8">D = MR</text>
+        <line class="vq" x1="426.7" y1="350" x2="426.7" y2="172.8"></line>
+        <line class="gap" x1="426.7" y1="172.8" x2="426.7" y2="208.2"></line>
+        <circle class="pt pt-atc" cx="426.7" cy="208.2" r="5"></circle>
+        <circle class="pt pt-on" cx="426.7" cy="172.8" r="6"></circle>
+      </g>
+      <g id="g-f22" hidden="hidden">
+        <line class="pline" x1="80" y1="133.4" x2="600" y2="133.4"></line>
+        <text class="dml" x="604" y="137.4">D = MR</text>
+        <line class="vq" x1="496" y1="350" x2="496" y2="133.4"></line>
+        <line class="gap" x1="496" y1="133.4" x2="496" y2="199.1"></line>
+        <circle class="pt pt-atc" cx="496" cy="199.1" r="5"></circle>
+        <circle class="pt pt-on" cx="496" cy="133.4" r="6"></circle>
+      </g>
+    </svg>
+    <div class="readouts">
+      <div class="ro"><span class="k">Price</span><span class="v" id="fp">$18</span></div>
+      <div class="ro"><span class="k">Bushels (P = MC)</span><span class="v" id="fq">5</span></div>
+      <div class="ro"><span class="k">TR &minus; TC</span><span class="v" id="ftt">$90 &minus; $72</span></div>
+      <div class="ro"><span class="k">ATC there</span><span class="v" id="fa">$14.40</span></div>
+      <div class="ro"><span class="k">Profit</span><span class="v hl" id="fpr">$18</span></div>
+    </div>
+    <p class="figcap" id="fcap"></p>
+  </div>
+  <p>Notice that at $14 the price line touches the very bottom of ATC: that price is the break-even
+  price, and the farm earns zero economic profit.</p>
+</section>
+
+<!-- ============ THE MARKET AND THE FIRM ============ -->
+<section class="section" id="diagram2">
+  <h2>The market and the firm, side by side</h2>
+  <p>Bramble Hill is one of 200 identical blueberry farms. On the left, market supply and demand set
+  the price; the dashed line carries that price across to the farm, whose demand and marginal revenue it
+  becomes. Choose the level of market demand.</p>
+  <div class="widget">
+    <div class="widget-title">Blueberries: the market sets the price, the farm takes it</div>
+    <div class="chips" id="bChips">
+      <button type="button" class="chip" aria-pressed="false" data-k="b15">low demand, $15</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="b21">demand at $21</button>
+      <button type="button" class="chip" aria-pressed="true" data-k="b27">demand at $27</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="b33">high demand, $33</button>
+    </div>
+    <svg class="line-svg" viewBox="0 0 680 400" role="img"
+         aria-label="Side by side: on the left the blueberry market, where supply and demand set the price; on the right Bramble Hill, whose D = MR line is horizontal at that price and which produces where the price meets its rising marginal cost; the gap between the price and average total cost at that output is the profit or loss per crate">
+      <line class="ax" x1="70" y1="25" x2="70" y2="350"></line>
+      <line class="ax" x1="70" y1="350" x2="300" y2="350"></line>
+      <line class="ax" x1="400" y1="25" x2="400" y2="350"></line>
+      <line class="ax" x1="400" y1="350" x2="640" y2="350"></line>
+      <text class="axl" x="16" y="18" text-anchor="start">Price</text>
+      <text class="axl" x="400" y="18" text-anchor="start">Price, cost</text>
+      <text class="axl" x="300" y="392" text-anchor="end">Crates a day, market</text>
+      <text class="axl" x="640" y="392" text-anchor="end">Crates a day, one farm</text>
+      <text class="pnl" x="296" y="40" text-anchor="end">Blueberry market</text>
+      <text class="pnl" x="636" y="40" text-anchor="end">Bramble Hill</text>
+      <line class="tick" x1="66" y1="271.2" x2="70" y2="271.2"></line>
+      <text class="tl" x="62" y="275.2" text-anchor="end">$15</text>
+      <line class="tick" x1="396" y1="271.2" x2="400" y2="271.2"></line>
+      <line class="tick" x1="66" y1="239.8" x2="70" y2="239.8"></line>
+      <text class="tl" x="62" y="243.8" text-anchor="end">$21</text>
+      <line class="tick" x1="396" y1="239.8" x2="400" y2="239.8"></line>
+      <line class="tick" x1="66" y1="208.2" x2="70" y2="208.2"></line>
+      <text class="tl" x="62" y="212.2" text-anchor="end">$27</text>
+      <line class="tick" x1="396" y1="208.2" x2="400" y2="208.2"></line>
+      <line class="tick" x1="66" y1="176.8" x2="70" y2="176.8"></line>
+      <text class="tl" x="62" y="180.8" text-anchor="end">$33</text>
+      <line class="tick" x1="396" y1="176.8" x2="400" y2="176.8"></line>
+      <line class="tick" x1="66" y1="113.8" x2="70" y2="113.8"></line>
+      <text class="tl" x="62" y="117.8" text-anchor="end">$45</text>
+      <line class="tick" x1="396" y1="113.8" x2="400" y2="113.8"></line>
+      <line class="tick" x1="125" y1="350" x2="125" y2="354"></line>
+      <text class="tl" x="125" y="368" text-anchor="middle">400</text>
+      <line class="tick" x1="180" y1="350" x2="180" y2="354"></line>
+      <text class="tl" x="180" y="368" text-anchor="middle">800</text>
+      <line class="tick" x1="235" y1="350" x2="235" y2="354"></line>
+      <text class="tl" x="235" y="368" text-anchor="middle">1,200</text>
+      <line class="tick" x1="290" y1="350" x2="290" y2="354"></line>
+      <text class="tl" x="290" y="368" text-anchor="middle">1,600</text>
+      <line class="tick" x1="427.5" y1="350" x2="427.5" y2="354"></line>
+      <text class="tl" x="427.5" y="368" text-anchor="middle">1</text>
+      <line class="tick" x1="455" y1="350" x2="455" y2="354"></line>
+      <text class="tl" x="455" y="368" text-anchor="middle">2</text>
+      <line class="tick" x1="482.5" y1="350" x2="482.5" y2="354"></line>
+      <text class="tl" x="482.5" y="368" text-anchor="middle">3</text>
+      <line class="tick" x1="510" y1="350" x2="510" y2="354"></line>
+      <text class="tl" x="510" y="368" text-anchor="middle">4</text>
+      <line class="tick" x1="537.5" y1="350" x2="537.5" y2="354"></line>
+      <text class="tl" x="537.5" y="368" text-anchor="middle">5</text>
+      <line class="tick" x1="565" y1="350" x2="565" y2="354"></line>
+      <text class="tl" x="565" y="368" text-anchor="middle">6</text>
+      <line class="tick" x1="592.5" y1="350" x2="592.5" y2="354"></line>
+      <text class="tl" x="592.5" y="368" text-anchor="middle">7</text>
+      <line class="tick" x1="620" y1="350" x2="620" y2="354"></line>
+      <text class="tl" x="620" y="368" text-anchor="middle">8</text>
+      <line class="curve sup" x1="83.8" y1="350" x2="290" y2="113.8"></line>
+      <text class="cl sup" x="276" y="105.8">S</text>
+      <polyline class="curve mc" points="413.8,266 441.2,318.5 468.8,287 496.2,255.5 523.8,224 551.2,192.5 578.8,161 606.2,129.5"></polyline>
+      <polyline class="curve atc" points="427.5,98 455,208.2 482.5,234.5 510,239.8 537.5,236.6 565,229.2 592.5,219.5 620,208.2"></polyline>
+      <text class="cl mc" x="580.2" y="123.5">MC</text>
+      <text class="cl atc" x="435.5" y="96">ATC</text>
+      <g id="g-b15" hidden="hidden">
+        <line class="curve dem" x1="70" y1="208.2" x2="255.6" y2="350"></line>
+        <text class="cl dem" x="259.6" y="346">D</text>
+        <line class="pline" x1="152.5" y1="271.2" x2="620" y2="271.2"></line>
+        <line class="vq" x1="152.5" y1="350" x2="152.5" y2="271.2"></line>
+        <circle class="pt pt-eq" cx="152.5" cy="271.2" r="6"></circle>
+        <text class="dml" x="394" y="266.2" text-anchor="end">D = MR</text>
+        <line class="vq" x1="482.5" y1="350" x2="482.5" y2="234.5"></line>
+        <line class="gap" x1="482.5" y1="271.2" x2="482.5" y2="234.5"></line>
+        <circle class="pt pt-atc" cx="482.5" cy="234.5" r="5"></circle>
+        <circle class="pt pt-on" cx="482.5" cy="271.2" r="6"></circle>
+      </g>
+      <g id="g-b21" hidden="hidden">
+        <line class="curve dem" x1="70" y1="155.8" x2="290" y2="323.8"></line>
+        <text class="cl dem" x="294" y="319.8">D</text>
+        <line class="pline" x1="180" y1="239.8" x2="620" y2="239.8"></line>
+        <line class="vq" x1="180" y1="350" x2="180" y2="239.8"></line>
+        <circle class="pt pt-eq" cx="180" cy="239.8" r="6"></circle>
+        <text class="dml" x="394" y="234.8" text-anchor="end">D = MR</text>
+        <line class="vq" x1="510" y1="350" x2="510" y2="239.8"></line>
+        <circle class="pt pt-on" cx="510" cy="239.8" r="6"></circle>
+      </g>
+      <g id="g-b27">
+        <line class="curve dem" x1="70" y1="103.2" x2="290" y2="271.2"></line>
+        <text class="cl dem" x="294" y="267.2">D</text>
+        <line class="pline" x1="207.5" y1="208.2" x2="620" y2="208.2"></line>
+        <line class="vq" x1="207.5" y1="350" x2="207.5" y2="208.2"></line>
+        <circle class="pt pt-eq" cx="207.5" cy="208.2" r="6"></circle>
+        <text class="dml" x="394" y="203.2" text-anchor="end">D = MR</text>
+        <line class="vq" x1="537.5" y1="350" x2="537.5" y2="208.2"></line>
+        <line class="gap" x1="537.5" y1="208.2" x2="537.5" y2="236.6"></line>
+        <circle class="pt pt-atc" cx="537.5" cy="236.6" r="5"></circle>
+        <circle class="pt pt-on" cx="537.5" cy="208.2" r="6"></circle>
+      </g>
+      <g id="g-b33" hidden="hidden">
+        <line class="curve dem" x1="70" y1="50.8" x2="290" y2="218.8"></line>
+        <text class="cl dem" x="294" y="214.8">D</text>
+        <line class="pline" x1="235" y1="176.8" x2="620" y2="176.8"></line>
+        <line class="vq" x1="235" y1="350" x2="235" y2="176.8"></line>
+        <circle class="pt pt-eq" cx="235" cy="176.8" r="6"></circle>
+        <text class="dml" x="394" y="171.8" text-anchor="end">D = MR</text>
+        <line class="vq" x1="565" y1="350" x2="565" y2="176.8"></line>
+        <line class="gap" x1="565" y1="176.8" x2="565" y2="229.2"></line>
+        <circle class="pt pt-atc" cx="565" cy="229.2" r="5"></circle>
+        <circle class="pt pt-on" cx="565" cy="176.8" r="6"></circle>
+      </g>
+    </svg>
+    <div class="readouts">
+      <div class="ro"><span class="k">Market price</span><span class="v" id="bp">$27</span></div>
+      <div class="ro"><span class="k">Market crates</span><span class="v" id="bmq">1,000</span></div>
+      <div class="ro"><span class="k">Farm crates</span><span class="v" id="bq">5</span></div>
+      <div class="ro"><span class="k">P &minus; ATC</span><span class="v" id="bpu">$5.40</span></div>
+      <div class="ro"><span class="k">Profit</span><span class="v hl" id="bpr">$27</span></div>
+    </div>
+    <p class="figcap" id="bcap"></p>
+  </div>
+  <p>Notice two things. The farm's line moves only when the market price moves. And at every price the
+  market's quantity is 200 times one farm's: the market supply curve adds up the farms' marginal
+  cost curves.</p>
+</section>
+
+<!-- ============ THE DRILL ============ -->
+<section class="section" id="sorter">
+  <h2>Profit, zero economic profit or loss?</h2>
+  <p>Fifteen firms, each at its profit-maximizing output. Decide how each is doing.</p>
+  <div class="widget sorter" id="sortWidget">
+    <div class="widget-title">How is the firm doing?</div>
+    <p class="stem" id="sortStem"></p>
+    <div class="opts3">
+      <button type="button" data-a="pro">Economic profit</button>
+      <button type="button" data-a="even">Zero economic profit</button>
+      <button type="button" data-a="loss">Economic loss</button>
+    </div>
+    <p class="verdict" id="sortVerdict"></p>
+    <div class="chips">
+      <button type="button" class="chip" id="sortNext">Next firm</button>
+      <span class="progress-num" id="sortScore">0 / 0</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE ENTRIES ============ -->
+<section class="section" id="entries">
+  <h2>The sixteen terms</h2>
+</section>
+
+<div class="entry-tools" id="entryTools"><button type="button" id="expandAll">Expand all</button><button type="button" id="collapseAll">Collapse all</button><span class="entry-count" id="entryCount"></span></div>
+
+<article class="entry" id="e1">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e1-body"><span class="entry-num">01</span><h2>Perfect competition</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A market with many firms, each too small to affect the price, all selling the same standardized product, with no barriers to entry and so no market power.</p>
+  <div class="entry-body" id="e1-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A market with <b>many firms</b>, each too small to affect the price, all selling the <b>same standardized product</b>, with <b>no barriers to entry</b> and so no market power.</p></div>
+  <p class="reading">Textbook page 584; barriers to entry are in Module 57.</p>
+
+  <p>Jennifer and Jason grow organic tomatoes. So do Yves, Zoe and many other farmers, and they all
+  sell to the same grocery chains. Shoppers do not care whose tomatoes they buy, and no farmer sells
+  enough to move the price. Those are your textbook's two conditions: <b>many producers, each with a small
+  market share</b>, and a <b>standardized product</b>.</p>
+  <p>Your exam adds a third characteristic: nothing stops new firms from entering the market or old ones
+  from leaving. With no barriers to entry, no firm can protect a high price from newcomers.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Many firms are not enough. If each firm's product is a little different &mdash; a brand, a recipe, a location &mdash; the market is not perfectly competitive, however many firms there are.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Wheat farmers.</span> Thousands of farms, one standardized grain: perfect competition.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Organic tomato growers.</span> Your textbook's example: many growers, identical tomatoes.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A city's 300 coffee shops.</span> Not perfect competition: each shop's coffee and location are different.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> Its firms are <a href="#e2">price takers</a> (entry 2); the price they all take is set by <a href="#e3">the market</a> (entry 3); and the price it produces is <a href="#e9">efficient</a> (entry 9).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">1.1</span> A city has 300 bakeries, and each bakes its own recipe. Is this perfect competition?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. The products are not standardized: each bakery's bread is different, so each has a little power over its price.</p></div></details></div>
+    <div class="q"><p><span class="qn">1.2</span> Which two conditions does your textbook call necessary for perfect competition, and what does your exam add?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Many producers, each with a small market share, and a standardized product. Your exam adds no barriers to entry, and so no market power.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got1"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e2">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e2-body"><span class="entry-num">02</span><h2>Price taker</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A firm whose actions cannot change the market price.</p>
+  <div class="entry-body" id="e2-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A firm whose actions <b>cannot change the market price</b>. It takes the price as given and can sell as much as it wants at that price.</p></div>
+  <p class="reading">Textbook pages 584&ndash;585.</p>
+
+  <p>The market price of organic tomatoes is $18 a bushel. If Jennifer and Jason asked $19, shoppers
+  would buy from Yves and Zoe instead, and the farm would sell nothing. If they asked $17, they would
+  throw away $1 a bushel: they can already sell every bushel they grow at $18.</p>
+  <p>So the farm does not choose a price at all. It chooses only <b>how much</b> to sell at the price the
+  market gives it.</p>
+
+  <div class="watch"><p><b>Watch out.</b> A price taker is not a firm that charges a low price. It is a firm that has no choice about its price.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Jennifer and Jason at $18.</span> At $19 they sell nothing: buyers go to other farms.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">A wheat farmer who doubles her harvest.</span> The market price does not move: she is one farmer among thousands.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Shoppers at a market of 200 identical egg stalls.</span> Buyers are price takers too: no one shopper can move the price.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> <a href="#e1">Perfect competition</a> (entry 1) makes firms price takers; <a href="#e3">the market</a> (entry 3) sets the price they take; so <a href="#e4">the firm's demand curve</a> (entry 4) is flat and <a href="#e5">marginal revenue equals price</a> (entry 5).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">2.1</span> A wheat farmer raises his price 5 cents above the market price. What happens to his sales?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>They fall to zero: buyers can buy the same wheat from other farmers at the market price.</p></div></details></div>
+    <div class="q"><p><span class="qn">2.2</span> Why would a price taker never cut its price below the market price?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>It can already sell as much as it wants at the market price, so a lower price only loses revenue.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got2"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e3">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e3-body"><span class="entry-num">03</span><h2>The market sets the price</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The price a perfectly competitive firm takes is set where market demand meets market supply.</p>
+  <div class="entry-body" id="e3-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The price a perfectly competitive firm takes is set where <b>market demand</b> meets <b>market supply</b>. Draw the market and the firm <b>side by side</b>: the firm's demand line is horizontal at the market's equilibrium price.</p></div>
+  <p class="reading">Not in Module 58. Your textbook draws the market beside the firm in Module 60, Figure 60.3.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 58 &mdash; learn it from here.</b> Your textbook's Module 58 never draws the market whose price the farm takes. Your exam asks for the market and the firm side by side, with the price carried across from one graph to the other.</p></div>
+
+  <p>Bramble Hill is one of 200 identical blueberry farms. In the market, demand and supply meet at
+  <b>$27</b> a crate and 1,000 crates a day. Bramble Hill takes that price: its demand line is a
+  horizontal line at $27, and it sells 5 crates. 200 farms &times; 5 crates = 1,000 crates.</p>
+  <p>If market demand rises, the market price rises to <b>$33</b>. Every farm's horizontal line moves up
+  to $33, and Bramble Hill grows 6 crates: 200 &times; 6 = 1,200, the market's new quantity.
+  The second diagram above shows all four prices.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The firm's horizontal line moves only when the <b>market</b> price changes. Nothing a single firm does can shift it.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Market demand for blueberries rises.</span> The market price rises from $27 to $33, and every farm's demand line moves up to $33.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">A frost destroys much of the crop in another state.</span> Market supply falls, the price rises, and every farm takes the higher price.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">One farm doubles its output.</span> Market supply barely moves, so the price stays where it was.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is why a firm is <a href="#e2">a price taker</a> (entry 2), it decides where <a href="#e4">the firm's demand curve</a> (entry 4) sits, and it is how <a href="#e1">perfect competition</a> (entry 1) sets one price for everyone.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">3.1</span> Market demand for a perfectly competitive good falls. What happens to each firm's demand curve?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>It shifts down: the market price falls, and each firm's horizontal demand line is drawn at the new, lower price.</p></div></details></div>
+    <div class="q"><p><span class="qn">3.2</span> Bramble Hill's market price is $21, and each of the 200 farms grows 4 crates a day. How many crates does the market sell?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>200 &times; 4 = 800 crates a day.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got3"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e4">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e4-body"><span class="entry-num">04</span><h2>The firm's demand curve</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Horizontal at the market price &mdash; perfectly elastic.</p>
+  <div class="entry-body" id="e4-body">
+  <div class="defn"><span class="lbl">Definition</span><p><b>Horizontal</b> at the market price &mdash; <b>perfectly elastic</b>. The market demand curve still slopes down; only the single firm's demand curve is flat.</p></div>
+  <p class="reading">Textbook page 585, Figure 58.1.</p>
+
+  <p>Jennifer and Jason can sell any quantity they like at $18 and nothing above it. Drawn as a demand
+  curve, that is a horizontal line at $18: the demand curve facing one farm is perfectly elastic.</p>
+  <p>The demand for organic tomatoes as a whole still slopes down: if the market price rose, shoppers
+  would buy fewer tomatoes. One farm's sales are too small a part of the market to notice that slope.
+  Label the firm's line <b>D = MR</b>; your textbook writes MR = P = D, which says the same.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Do not draw the <b>market</b> demand curve flat. Only the demand curve facing one firm is horizontal.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Jennifer and Jason.</span> Their demand curve is horizontal at $18.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The market for organic tomatoes.</span> Its demand curve slopes down, like any demand curve.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Bramble Hill when the market price is $27.</span> A horizontal line at $27, labeled D = MR.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is flat because the firm is <a href="#e2">a price taker</a> (entry 2) and <a href="#e3">the market sets the price</a> (entry 3); and the same line is <a href="#e5">marginal revenue</a> (entry 5) and <a href="#e6">average revenue</a> (entry 6).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">4.1</span> Which is horizontal: the demand curve for wheat, or the demand curve facing one wheat farmer?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The demand curve facing one wheat farmer. Market demand for wheat slopes down.</p></div></details></div>
+    <div class="q"><p><span class="qn">4.2</span> What is the price elasticity of the demand facing a perfectly competitive firm?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Perfectly elastic: at any price above the market price its sales fall to zero.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got4"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e5">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e5-body"><span class="entry-num">05</span><h2>Marginal revenue equals price</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>For a price taker each extra unit sells for the market price, so MR = P.</p>
+  <div class="entry-body" id="e5-body">
+  <div class="defn"><span class="lbl">Definition</span><p>For a price taker each extra unit sells for the market price, so <b>MR = P</b>. The marginal revenue curve is the same horizontal line as the firm's demand curve.</p></div>
+  <p class="reading">Textbook page 585, Table 58.1.</p>
+
+  <p>At $18 a bushel, Jennifer and Jason's total revenue climbs by the same $18 with every bushel:</p>
+  <div class="tblscroll"><table class="tbl">
+    <tbody>
+      <tr><th>Bushels</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+      <tr><td>Total revenue</td><td>$18</td><td>$36</td><td>$54</td><td>$72</td><td>$90</td></tr>
+      <tr><td>Marginal revenue</td><td>$18</td><td>$18</td><td>$18</td><td>$18</td><td>$18</td></tr>
+    </tbody>
+  </table></div>
+  <p>Marginal revenue is the change in total revenue, so it is $18 every time: the price.</p>
+
+  <div class="watch"><p><b>Watch out.</b> MR = P only for a price taker. A firm that has to cut its price to sell more, such as a monopoly, has marginal revenue below the price.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Jennifer and Jason's 5th bushel at $18.</span> Total revenue rises from $72 to $90: MR = $18.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Bramble Hill's 5th crate at $27.</span> Total revenue rises from $108 to $135: MR = $27.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A monopoly that must cut its price to sell one more unit.</span> Its MR is below the price: not a price taker.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It holds because the firm is <a href="#e2">a price taker</a> (entry 2) and <a href="#e4">its demand curve</a> (entry 4) is flat; it turns the general rule into <a href="#e8">price equals marginal cost</a> (entry 8); and <a href="#e6">average revenue</a> (entry 6) is the same line.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">5.1</span> A price taker's total revenue is $120 at 4 units and $150 at 5 units. What is the market price?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>$30: marginal revenue is $150 &minus; $120 = $30, and for a price taker MR = P.</p></div></details></div>
+    <div class="q"><p><span class="qn">5.2</span> Why is marginal revenue constant for a perfectly competitive firm?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Every unit sells at the same market price, which the firm's own output cannot change.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got5"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e6">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e6-body"><span class="entry-num">06</span><h2>Average revenue</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Total revenue divided by quantity, TR &divide; Q.</p>
+  <div class="entry-body" id="e6-body">
+  <div class="defn"><span class="lbl">Definition</span><p><b>Total revenue divided by quantity</b>, TR &divide; Q. When every unit sells at the same price, AR = P, so for a price taker <b>P = AR = MR = D</b>: one horizontal line.</p></div>
+  <p class="reading">Textbook pages 586 and 588.</p>
+
+  <p>Jennifer and Jason sell 5 bushels for $90: $90 &divide; 5 = <b>$18</b>, the price. Bramble Hill
+  sells 5 crates for $135: $135 &divide; 5 = <b>$27</b>, its price.</p>
+  <p>Average revenue matters because profit per unit is average revenue minus average total cost. For a
+  price taker that is simply P &minus; ATC (<a href="#e13">entry 13</a> (entry 13)).</p>
+
+  <div class="watch"><p><b>Watch out.</b> AR = P holds for any firm that sells every unit at one price. MR = P holds only for a price taker.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">$90 from 5 bushels.</span> AR = $18, the market price.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">$135 from 5 crates.</span> AR = $27, Bramble Hill's price.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A cinema takes $60,000 for 7,500 tickets.</span> AR = $8 a ticket.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the same line as <a href="#e4">the firm's demand curve</a> (entry 4) and <a href="#e5">marginal revenue</a> (entry 5), and it is the P in <a href="#e13">price against average total cost</a> (entry 13).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">6.1</span> A firm sells 40 units for a total of $600. What is its average revenue?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>$600 &divide; 40 = $15, which is also the price.</p></div></details></div>
+    <div class="q"><p><span class="qn">6.2</span> For a perfectly competitive firm, which curves are the same horizontal line?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Demand, marginal revenue and average revenue, all at the market price.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got6"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e7">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e7-body"><span class="entry-num">07</span><h2>MR = MC in every market structure</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Every profit-maximizing firm, price taker or not, produces the quantity at which marginal revenue equals marginal cost.</p>
+  <div class="entry-body" id="e7-body">
+  <div class="defn"><span class="lbl">Definition</span><p><b>Every</b> profit-maximizing firm, price taker or not, produces the quantity at which <b>marginal revenue equals marginal cost</b>. It is the profit-maximizing rule.</p></div>
+  <p class="reading">Textbook page 584.</p>
+
+  <p>Produce one more unit if it adds more to revenue than to cost; stop when it would add more to cost.
+  Your textbook says this is true &ldquo;for any profit-maximizing firm in any market structure&rdquo;.</p>
+  <p>In this module marginal revenue is the price. In the next unit you will meet firms whose marginal
+  revenue is below the price. Their rule is still MR = MC; only the way MR is found changes.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Learn the rule as MR = MC. P = MC is what it becomes when MR = P, and only then.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Jennifer and Jason's 5th bushel at $18.</span> MR $18, MC $16: produce it.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Their 6th bushel.</span> MR $18, MC $20: do not.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A monopoly.</span> It also produces where MR = MC, then charges a price above MC.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> For a price taker it becomes <a href="#e8">price equals marginal cost</a> (entry 8); it answers <a href="#e10">the how-much question</a> (entry 10).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">7.1</span> A firm's marginal revenue from its 10th unit is $12 and its marginal cost is $9. Should it produce the 10th unit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Yes: it adds $12 to revenue and $9 to cost, raising profit by $3.</p></div></details></div>
+    <div class="q"><p><span class="qn">7.2</span> Is MR = MC the rule only for perfectly competitive firms?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. Every profit-maximizing firm uses it; only for a price taker does it become P = MC.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got7"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e8">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e8-body"><span class="entry-num">08</span><h2>Price equals marginal cost</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A price taker's profit is greatest at the output where the market price equals marginal cost: P = MC.</p>
+  <div class="entry-body" id="e8-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A price taker's profit is greatest at the output where the <b>market price equals marginal cost</b>: P = MC. With whole units, produce every unit whose marginal cost is no more than the price.</p></div>
+  <p class="reading">Textbook pages 585&ndash;586, Figure 58.1.</p>
+
+  <p>Jennifer and Jason sell at $18. Compare each bushel's marginal cost with the price:</p>
+  <div class="tblscroll"><table class="tbl">
+    <tbody>
+      <tr><th>Bushel</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+      <tr><td>Marginal cost</td><td>$16</td><td>$6</td><td>$8</td><td>$12</td><td>$16</td><td>$20</td><td>$24</td></tr>
+      <tr><td>Price &minus; MC at $18</td><td>$2</td><td>$12</td><td>$10</td><td>$6</td><td>$2</td><td>&minus;$2</td><td>&minus;$6</td></tr>
+    </tbody>
+  </table></div>
+  <p>The first five bushels add more to revenue than to cost; the 6th adds $20 of cost for $18 of revenue.
+  So they produce <b>5 bushels</b>. In the first diagram the MC curve crosses the $18 line at 5 bushels,
+  your textbook's point E.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Use the <b>rising</b> part of the MC curve. At $14 the price line also cuts MC where it is still falling, below 1 bushel; that point is not the answer.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Price $18.</span> 5 bushels: the 5th costs $16, the 6th $20.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Price $22.</span> 6 bushels: the 6th costs $20, the 7th $24.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Bramble Hill at $33.</span> 6 crates: the 6th costs $30, the 7th $36.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is <a href="#e7">MR = MC</a> (entry 7) for a firm whose <a href="#e5">MR is the price</a> (entry 5); it is what makes the market <a href="#e9">efficient</a> (entry 9); and it answers <a href="#e10">how much to produce</a> (entry 10).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">8.1</span> Using Jennifer and Jason's marginal costs, how many bushels do they produce at a price of $14?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>4: the 4th bushel costs $12, less than $14; the 5th costs $16, more.</p></div></details></div>
+    <div class="q"><p><span class="qn">8.2</span> A price taker sells at $20, and the marginal cost of its 8th unit is $23. Should it produce the 8th unit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No: it adds $20 to revenue and $23 to cost, so profit falls by $3.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got8"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e9">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e9-body"><span class="entry-num">09</span><h2>P = MC and allocative efficiency</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The market price tells each firm what buyers value one more unit at: their marginal benefit.</p>
+  <div class="entry-body" id="e9-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The market price tells each firm what buyers value one more unit at: their <b>marginal benefit</b>. A firm that produces where P = MC makes the last unit's marginal cost equal to that marginal benefit, so the market produces the <b>allocatively efficient</b> quantity.</p></div>
+  <p class="reading">Not in Module 58. Your textbook explains why competitive markets are efficient in Module 60, page 604.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 58 &mdash; learn it from here.</b> Your textbook states P = MC as each firm's rule but does not say why it matters. Your exam asks how prices in perfect competition lead to efficient outcomes: the price measures marginal benefit, and P = MC makes marginal benefit equal marginal cost.</p></div>
+
+  <p>Buyers buy blueberries until the last crate is worth just the price to them. Farms grow blueberries
+  until the last crate costs just the price to grow. Both sides face the same price, so for the last
+  crate <b>marginal benefit = price = marginal cost</b>. No crate worth more than it costs is left
+  unproduced, and none is produced that costs more than it is worth.</p>
+  <p>The price also carries news. When buyers want more blueberries, the market price rises from $27 to
+  $33; every farm reads the higher price and grows more, from 5 crates to 6. When growing gets dearer,
+  supply falls, the price rises, and buyers cut back where the crates matter least to them.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Efficiency is about the <b>quantity</b> produced, not about anyone's profit. A farm making a profit and a farm making a loss both produce where P = MC.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Demand for blueberries rises.</span> The price rises from $27 to $33: a signal to grow more, and every farm does.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">A frost raises the cost of growing.</span> The price rises, and buyers who value the fruit least stop buying.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A monopoly that charges more than its marginal cost.</span> Some units worth more than they cost are never made: not efficient.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is <a href="#e8">price equals marginal cost</a> (entry 8) seen from society's side, and it is why <a href="#e1">perfect competition</a> (entry 1) is efficient.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">9.1</span> Why does P = MC mean that a perfectly competitive market produces the efficient quantity?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Because the price equals buyers' marginal benefit from the last unit, and each firm produces until its marginal cost equals the price, so marginal benefit equals marginal cost.</p></div></details></div>
+    <div class="q"><p><span class="qn">9.2</span> Market demand for wheat rises. How does the price tell farmers to grow more?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The market price rises; at the higher price each farmer's P = MC output is larger, so every farmer grows more.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got9"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e10">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e10-body"><span class="entry-num">10</span><h2>Whether to produce, then how much</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A firm makes two decisions: first an either-or decision &mdash; produce at all?</p>
+  <div class="entry-body" id="e10-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A firm makes two decisions: first an <b>either-or</b> decision &mdash; produce at all? &mdash; then a <b>how much</b> decision, answered by P = MC.</p></div>
+  <p class="reading">Textbook page 586.</p>
+
+  <p>P = MC finds the <b>best</b> output. It does not promise that the best output makes money. At
+  $18 Jennifer and Jason's best output, 5 bushels, earns a profit. At $14 their best output, 4 bushels,
+  just covers their costs. When Bramble Hill's price is $15, its best output, 3 crates, loses $21.</p>
+  <p>Whether a firm should keep producing at a loss in the short run, or leave the market in the long run,
+  is the subject of the next two modules.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The best output can still lose money. P = MC finds the output with the <b>largest profit or the smallest loss</b>.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Jennifer and Jason at $18.</span> Produce at all? Yes. How much? 5 bushels.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Bramble Hill at $15.</span> Its best output, 3 crates, still loses $21: the either-or question matters.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A new firm thinking of entering.</span> First: can it cover its costs at the market price? Only then: how much?</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> <a href="#e7">MR = MC</a> (entry 7) answers the second question, which <a href="#e8">price equals marginal cost</a> (entry 8) puts in price-taker form; the first turns on <a href="#e11">economic profit</a> (entry 11) and on <a href="#e15">the break-even price</a> (entry 15).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">10.1</span> A firm finds the output where MR = MC. Does that guarantee a profit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. It is the best output, but at a low enough price even the best output loses money.</p></div></details></div>
+    <div class="q"><p><span class="qn">10.2</span> Which question does P = MC answer: whether to produce, or how much?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>How much. Whether to produce depends on whether the price covers the firm's costs.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got10"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e11">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e11-body"><span class="entry-num">11</span><h2>Economic profit is the test</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Whether a firm is profitable is judged by economic profit: total revenue minus all costs, implicit as well as explicit.</p>
+  <div class="entry-body" id="e11-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Whether a firm is profitable is judged by <b>economic profit</b>: total revenue minus all costs, <b>implicit as well as explicit</b>. A firm can show an accounting profit and still earn zero or negative economic profit.</p></div>
+  <p class="reading">Textbook page 586.</p>
+
+  <p>Your textbook assumes that every cost in its tables includes implicit costs &mdash; the wages
+  Jennifer and Jason could earn elsewhere, the rent their land could earn. So when their total revenue
+  equals their total cost, they are earning exactly what their time and land would earn in the best
+  alternative.</p>
+  <p>Suppose a farm takes in $90, pays $60 in explicit costs, and its owners could earn $30 elsewhere.
+  Its accounting profit is $30; its economic profit is <b>$0</b>.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Accounting profit leaves out implicit costs, so it is always at least as large as economic profit. A firm decides with economic profit.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Revenue $90, explicit costs $60, implicit costs $30.</span> Accounting profit $30, economic profit $0.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Revenue $50,000, explicit costs $35,000, owner's forgone salary $20,000.</span> Accounting profit $15,000, economic loss $5,000.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Jennifer and Jason's total cost of $72 at 5 bushels.</span> It already includes their implicit costs.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It settles <a href="#e10">whether to produce</a> (entry 10); it is what <a href="#e12">total revenue against total cost</a> (entry 12) measures; and zero of it is <a href="#e16">normal profit</a> (entry 16).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">11.1</span> A farm earns $50,000 of revenue, pays $35,000 in explicit costs, and its owner could earn $20,000 elsewhere. What is its economic profit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>$50,000 &minus; $35,000 &minus; $20,000 = &minus;$5,000: an economic loss, despite an accounting profit of $15,000.</p></div></details></div>
+    <div class="q"><p><span class="qn">11.2</span> Why do the costs in your textbook's tables include implicit costs?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Because decisions are based on economic profit, which counts every opportunity cost.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got11"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e12">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e12-body"><span class="entry-num">12</span><h2>Total revenue against total cost</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>At the profit-maximizing output: if TR &gt; TC the firm makes a profit; if TR = TC it breaks even, with zero economic profit; if TR &lt; TC it makes a loss.</p>
+  <div class="entry-body" id="e12-body">
+  <div class="defn"><span class="lbl">Definition</span><p>At the profit-maximizing output: if <b>TR &gt; TC</b> the firm makes a profit; if <b>TR = TC</b> it breaks even, with zero economic profit; if <b>TR &lt; TC</b> it makes a loss.</p></div>
+  <p class="reading">Textbook page 588.</p>
+
+  <p>Jennifer and Jason at three market prices:</p>
+  <div class="tblscroll"><table class="tbl">
+    <tbody>
+      <tr><th>Price</th><th>$14</th><th>$18</th><th>$22</th></tr>
+      <tr><td>Bushels</td><td>4</td><td>5</td><td>6</td></tr>
+      <tr><td>Total revenue</td><td>$56</td><td>$90</td><td>$132</td></tr>
+      <tr><td>Total cost</td><td>$56</td><td>$72</td><td>$92</td></tr>
+      <tr><td>Profit</td><td>$0</td><td>$18</td><td>$40</td></tr>
+    </tbody>
+  </table></div>
+  <p>At $14 total revenue just covers total cost: the farm breaks even. Your exam says <b>zero economic
+  profit</b>.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Compare TR and TC <b>at the profit-maximizing output</b>. At some other output the comparison tells you nothing about how the firm is doing.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Price $18, 5 bushels.</span> TR $90 against TC $72: a profit of $18.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Price $14, 4 bushels.</span> TR $56 against TC $56: zero economic profit.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Bramble Hill at $15, 3 crates.</span> TR $45 against TC $66: a loss of $21.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is <a href="#e11">the economic-profit test</a> (entry 11) in totals; <a href="#e13">price against average total cost</a> (entry 13) is the same test per unit; and <a href="#e14">profit per unit</a> (entry 14) turns it into one number.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">12.1</span> A price taker sells 500 units at $5, and its total cost is $1,000. What is its profit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>$2,500 &minus; $1,000 = $1,500.</p></div></details></div>
+    <div class="q"><p><span class="qn">12.2</span> A firm's best output is 20 units at a price of $8, and its total cost there is $190. Profit or loss?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Total revenue is $160, less than $190: a loss of $30.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got12"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e13">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e13-body"><span class="entry-num">13</span><h2>Price against average total cost</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Divide profit by quantity: profit per unit = P &minus; ATC.</p>
+  <div class="entry-body" id="e13-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Divide profit by quantity: profit per unit = P &minus; ATC. So at the profit-maximizing output, <b>P &gt; ATC</b> means a profit, <b>P = ATC</b> zero economic profit, and <b>P &lt; ATC</b> a loss.</p></div>
+  <p class="reading">Textbook page 588, equation 58-1.</p>
+
+  <p>Profit &divide; Q = TR &divide; Q &minus; TC &divide; Q. The first part is average revenue, which is the
+  price; the second is average total cost. Bramble Hill at four prices:</p>
+  <div class="tblscroll"><table class="tbl">
+    <tbody>
+      <tr><th>Price</th><th>$15</th><th>$21</th><th>$27</th><th>$33</th></tr>
+      <tr><td>Crates (P = MC)</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+      <tr><td>ATC there</td><td>$22</td><td>$21</td><td>$21.60</td><td>$23</td></tr>
+      <tr><td>P &minus; ATC</td><td>&minus;$7</td><td>$0</td><td>$5.40</td><td>$10</td></tr>
+      <tr><td>Result</td><td>a loss</td><td>zero economic profit</td><td>a profit</td><td>a profit</td></tr>
+    </tbody>
+  </table></div>
+  <p>Read ATC at the output the farm actually produces &mdash; the output where P = MC.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Read ATC at the profit-maximizing output. The minimum of ATC gives the break-even price; it is not the firm's ATC at every price.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Jennifer and Jason at $18.</span> ATC at 5 bushels is $14.40: a profit.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Bramble Hill at $15.</span> ATC at 3 crates is $22: a loss.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Bramble Hill at $21.</span> ATC at 4 crates is $21: zero economic profit.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> Its P is <a href="#e6">average revenue</a> (entry 6); it gives the same answer as <a href="#e12">total revenue against total cost</a> (entry 12); it leads to <a href="#e14">profit per unit</a> (entry 14); and its dividing line is <a href="#e15">the break-even price</a> (entry 15).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">13.1</span> At its profit-maximizing output a firm's price is $9 and its ATC is $11. Profit, zero economic profit or loss?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>A loss: price is below average total cost, so each unit loses $2.</p></div></details></div>
+    <div class="q"><p><span class="qn">13.2</span> Why does comparing P with ATC give the same answer as comparing TR with TC?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Dividing TR and TC by the same quantity cannot change which is larger, and TR &divide; Q = P while TC &divide; Q = ATC.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got13"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e14">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e14-body"><span class="entry-num">14</span><h2>Profit per unit and total profit</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Profit per unit is P &minus; ATC; total profit is (P &minus; ATC) &times; Q, the same number as TR &minus; TC.</p>
+  <div class="entry-body" id="e14-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Profit per unit is <b>P &minus; ATC</b>; total profit is <b>(P &minus; ATC) &times; Q</b>, the same number as TR &minus; TC. A negative answer is a loss.</p></div>
+  <p class="reading">Textbook page 588, equation 58-1; the full formula is on page 590.</p>
+
+  <p>Bramble Hill at three prices, both ways:</p>
+  <ul>
+    <li>$33: ($33 &minus; $23) &times; 6 = <b>$60</b>, and $198 &minus; $138 = $60.</li>
+    <li>$27: ($27 &minus; $21.60) &times; 5 = <b>$27</b>, and $135 &minus; $108 = $27.</li>
+    <li>$15: ($15 &minus; $22) &times; 3 = <b>&minus;$21</b>, and $45 &minus; $66 = &minus;$21.</li>
+  </ul>
+  <p>On a graph, P &minus; ATC is the vertical gap between the price line and the ATC curve at the chosen
+  output; the next module turns that gap into a rectangle.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Multiply by the profit-maximizing quantity, and use ATC at that quantity. Using the minimum of ATC, or AVC, gives the wrong answer.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Jennifer and Jason at $18.</span> ($18 &minus; $14.40) &times; 5 = $18.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Bramble Hill at $33.</span> ($33 &minus; $23) &times; 6 = $60.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Bramble Hill at $15.</span> ($15 &minus; $22) &times; 3 = &minus;$21, a loss.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It puts <a href="#e12">the totals</a> (entry 12) and <a href="#e13">the per-unit test</a> (entry 13) into one number.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">14.1</span> A price taker produces 200 units at a price of $4; its ATC there is $3.50. What is its profit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>($4 &minus; $3.50) &times; 200 = $100.</p></div></details></div>
+    <div class="q"><p><span class="qn">14.2</span> At a price of $10 a firm produces 50 units with an ATC of $12. What is its profit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>($10 &minus; $12) &times; 50 = &minus;$100: a loss of $100.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got14"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e15">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e15-body"><span class="entry-num">15</span><h2>The break-even price</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The minimum of average total cost.</p>
+  <div class="entry-body" id="e15-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The <b>minimum of average total cost</b>. At that price the firm's best output is the output where ATC is lowest, P = ATC, and economic profit is zero. Above it the firm makes a profit; below it, a loss.</p></div>
+  <p class="reading">Textbook page 587, Table 58.2 and Figure 58.2.</p>
+
+  <p>Jennifer and Jason's ATC is lowest at <b>4 bushels, $14</b>. At a price of $14 they produce 4 bushels
+  (the 4th costs $12, the 5th $16), and total revenue, $56, equals total cost, $56. Bramble Hill's ATC is
+  lowest at 4 crates, $21: its break-even price is <b>$21</b>.</p>
+  <p>The marginal cost curve passes through the bottom of ATC, so at the break-even price P = MC = ATC
+  all at once.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The break-even price is the <b>lowest point</b> of ATC. It is not any point where the price line happens to meet the ATC curve.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Jennifer and Jason.</span> Minimum ATC $14 at 4 bushels: break-even price $14.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Bramble Hill.</span> Minimum ATC $21 at 4 crates: break-even price $21.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A firm whose total cost is $500 at 50 units, its lowest ATC.</span> $500 &divide; 50 = $10.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It answers part of <a href="#e10">whether to produce</a> (entry 10); it is where <a href="#e13">price against average total cost</a> (entry 13) changes from loss to profit; and at it the firm earns <a href="#e16">a normal profit</a> (entry 16).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">15.1</span> A firm's total cost is $600 at 40 units, the output at which its ATC is lowest. What is its break-even price?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>$600 &divide; 40 = $15.</p></div></details></div>
+    <div class="q"><p><span class="qn">15.2</span> At a price above the break-even price, does a price taker make a profit or a loss?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>A profit: at its best output the price is above average total cost.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got15"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e16">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e16-body"><span class="entry-num">16</span><h2>Normal profit</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Zero economic profit: total revenue just covers every cost, including the owners' opportunity costs.</p>
+  <div class="entry-body" id="e16-body">
+  <div class="defn"><span class="lbl">Definition</span><p><b>Zero economic profit</b>: total revenue just covers every cost, including the owners' opportunity costs. Breaking even and earning a normal profit are the <b>same thing</b>.</p></div>
+  <p class="reading">Textbook pages 588&ndash;589 (AP Review).</p>
+
+  <p>At $14 Jennifer and Jason's economic profit is zero. Their time, land and money earn exactly what
+  they would earn in the best alternative, so they have no reason to leave farming and no one else has a
+  reason to join them.</p>
+  <p>Your textbook says the farm &ldquo;breaks even&rdquo;. Your exam says <b>zero economic profit</b> or
+  <b>normal profit</b>. All three mean the same.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Zero economic profit is not zero income. The owners are paid their opportunity cost.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Jennifer and Jason at $14.</span> TR = TC = $56: a normal profit.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Bramble Hill at $21.</span> P = ATC = $21: zero economic profit.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A shop whose accounting profit equals its owner's forgone salary.</span> Economic profit is zero: a normal profit.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is zero of <a href="#e11">economic profit</a> (entry 11), and it is what a firm earns at <a href="#e15">the break-even price</a> (entry 15).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">16.1</span> A firm earns zero economic profit. Should its owner close it and do something else?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No: zero economic profit means the firm already earns as much as the owner's best alternative.</p></div></details></div>
+    <div class="q"><p><span class="qn">16.2</span> A firm's accounting profit is $40,000 and its implicit costs are $40,000. What kind of profit does it earn?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>A normal profit: its economic profit is $40,000 &minus; $40,000 = $0.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got16"> Got it</label>
+  </div>
+</div>
+</article>
+
+
+<!-- ============ PRACTICE ============ -->
+<section class="section" id="mcq">
+  <h2>Five questions to try</h2>
+  <p>Click an option to see why it is right or wrong.</p>
+  <div class="mcq" data-key="C">
+    <p class="stem"><span class="qn">1</span> Which of the following is true of the demand curve facing a single perfectly competitive firm?</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>It slopes downward, like the market demand curve<span class="why" hidden>&#10007; The market's demand slopes down; one firm's does not.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>It is vertical at the firm's output<span class="why" hidden>&#10007; A vertical demand would mean the firm could charge any price.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>It is horizontal at the market price, and it is also the firm's marginal revenue curve<span class="why" hidden>&#10003; The firm sells any quantity at the market price, so D = MR.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>It lies above the marginal revenue curve<span class="why" hidden>&#10007; True of a firm with market power, not of a price taker.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>It shifts whenever the firm changes its output<span class="why" hidden>&#10007; It shifts only when the market price changes.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="A">
+    <p class="stem"><span class="qn">2</span> A price taker's total revenue rises from $240 to $270 when it sells one more unit. Its marginal revenue and the market price are</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>$30 and $30<span class="why" hidden>&#10003; MR = $270 &minus; $240 = $30, and for a price taker MR = P.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>$30 and $270<span class="why" hidden>&#10007; $270 is total revenue, not the price.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>$270 and $30<span class="why" hidden>&#10007; The two are reversed: $270 is total revenue.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>$30 and $240<span class="why" hidden>&#10007; $240 is total revenue before the extra unit.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>It cannot be found without the quantity sold<span class="why" hidden>&#10007; The change in total revenue for one unit is enough.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="E">
+    <p class="stem"><span class="qn">3</span> At its profit-maximizing output of 8 units, a perfectly competitive firm's price is $12 and its average total cost is $10. Its economic profit is</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>$2<span class="why" hidden>&#10007; That is profit per unit; multiply by 8.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>$96<span class="why" hidden>&#10007; That is total revenue, $12 &times; 8.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>$80<span class="why" hidden>&#10007; That is total cost, $10 &times; 8.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>&minus;$16<span class="why" hidden>&#10007; Price is above ATC, so this is a profit, not a loss.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>$16<span class="why" hidden>&#10003; ($12 &minus; $10) &times; 8 = $16.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="B">
+    <p class="stem"><span class="qn">4</span> Market demand for a perfectly competitive good increases. In the short run, a typical firm in the market</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>keeps its output unchanged, because it is a price taker<span class="why" hidden>&#10007; It takes the new, higher price and moves along its MC curve.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>faces a higher price and produces more, where the new price equals its marginal cost<span class="why" hidden>&#10003; Its D = MR line moves up and P = MC at a larger output.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>raises its price above the market price<span class="why" hidden>&#10007; A price taker cannot; it would sell nothing.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>faces a downward-sloping demand curve<span class="why" hidden>&#10007; Its demand stays horizontal, at the new price.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>produces less, because its costs rise<span class="why" hidden>&#10007; Its cost curves have not moved.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="D">
+    <p class="stem"><span class="qn">5</span> A price taker's average total cost is lowest, at $7, when it produces 30 units. If the market price is $7, the firm</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>makes a loss of $7 a unit<span class="why" hidden>&#10007; Price equals ATC, so nothing is lost per unit.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>makes an economic profit of $210<span class="why" hidden>&#10007; $210 is total revenue; total cost is also $210.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>should produce more than 30 units to raise its profit<span class="why" hidden>&#10007; Beyond 30 units MC is above the price.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>earns zero economic profit: a normal profit<span class="why" hidden>&#10003; $7 is the break-even price.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>earns an accounting loss<span class="why" hidden>&#10007; Zero economic profit means accounting profit equals the implicit costs.</span></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FREE RESPONSE ============ -->
+<section class="section" id="frq">
+  <h2>A free-response question</h2>
+
+  <div class="frq">
+    <p class="stem"><b>1.</b> (6 points) A perfectly competitive firm's total cost is shown. The market
+    price is $15.</p>
+    <div class="tblscroll"><table class="tbl">
+    <tbody>
+      <tr><th>Output (units)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+      <tr><td>Total cost</td><td>$6</td><td>$14</td><td>$18</td><td>$24</td><td>$36</td><td>$50</td><td>$66</td></tr>
+    </tbody>
+  </table></div>
+    <p><b>(a)</b> Calculate the marginal cost of each unit. <b>(b)</b> How many units does the firm
+    produce? Explain. <b>(c)</b> Calculate the firm's economic profit. <b>(d)</b> What is the lowest
+    price at which the firm would earn zero economic profit? Explain. <b>(e)</b> Draw correctly labeled
+    side-by-side graphs for the market and for this firm, showing the market price and the firm's
+    profit-maximizing quantity.</p>
+    <details class="reveal"><summary>Show the mark scheme</summary><div class="ans">
+      <p><b>(a) 1 point</b> &mdash; $8, $4, $6, $12, $14, $16.</p>
+      <p><b>(b) 1 point</b> &mdash; <b>5 units</b>: the 5th unit's marginal cost, $14, is below
+      the price, and the next unit's, $16, is above it.</p>
+      <p><b>(c) 1 point</b> &mdash; $75 &minus; $50 = <b>$25</b>, or ($15 &minus;
+      $10) &times; 5.</p>
+      <p><b>(d) 1 point</b> &mdash; <b>$8</b>, the minimum of average total cost (at 3
+      units, $24 &divide; 3).</p>
+      <p><b>(e) 2 points</b> &mdash; a market graph with downward-sloping demand and upward-sloping supply
+      setting the price (1 point), and beside it a firm graph with a horizontal line labeled D = MR at that
+      price and the quantity where it meets marginal cost (1 point).</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ============ SUMMARY ============ -->
+<section class="section" id="summary">
+  <h2>One page to revise from</h2>
+  <table class="tbl">
+    <thead><tr><th>Term</th><th>In one line</th></tr></thead>
+    <tbody>
+      <tr><td>Perfect competition</td><td>Many small firms, one standardized product, no barriers to entry, no market power.</td></tr>
+      <tr><td>Price taker</td><td>Cannot change the market price; sells any amount at it.</td></tr>
+      <tr><td>The market sets the price</td><td>Market supply and demand set P; draw the market beside the firm.</td></tr>
+      <tr><td>The firm's demand curve</td><td>Horizontal at P, perfectly elastic. Market demand still slopes down.</td></tr>
+      <tr><td>MR equals price</td><td>Each unit adds the price to revenue: MR = P.</td></tr>
+      <tr><td>Average revenue</td><td>TR &divide; Q = P. So D = MR = AR = P: one line.</td></tr>
+      <tr><td>MR = MC everywhere</td><td>Every profit-maximizing firm produces where MR = MC.</td></tr>
+      <tr><td>Price equals marginal cost</td><td>The price taker's rule: produce where P = MC, on the rising part of MC.</td></tr>
+      <tr><td>P = MC and efficiency</td><td>P is buyers' marginal benefit, so P = MC makes MB = MC: allocative efficiency.</td></tr>
+      <tr><td>Whether, then how much</td><td>P = MC finds the best output; it may still be a loss.</td></tr>
+      <tr><td>Economic profit</td><td>Count implicit costs. Accounting profit can hide an economic loss.</td></tr>
+      <tr><td>TR against TC</td><td>TR &gt; TC profit; TR = TC zero economic profit; TR &lt; TC loss.</td></tr>
+      <tr><td>P against ATC</td><td>At the chosen output: P &gt; ATC profit; P = ATC zero; P &lt; ATC loss.</td></tr>
+      <tr><td>Profit per unit and total</td><td>(P &minus; ATC) &times; Q = TR &minus; TC.</td></tr>
+      <tr><td>Break-even price</td><td>The minimum of ATC.</td></tr>
+      <tr><td>Normal profit</td><td>Zero economic profit: breaking even, with every opportunity cost paid.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section" id="getright">
+  <h2>Things to get right</h2>
+  <ul>
+    <li><b>The market sets the price;</b> the firm takes it. Draw the two graphs side by side.</li>
+    <li><b>The firm's demand is horizontal;</b> the market's slopes down.</li>
+    <li><b>D = MR = AR = P</b> for a price taker: one horizontal line.</li>
+    <li><b>MR = MC for every firm;</b> P = MC only for a price taker.</li>
+    <li><b>Use the rising part of MC</b> to find the quantity.</li>
+    <li><b>Compare P with ATC at the chosen output:</b> above, a profit; equal, zero; below, a loss.</li>
+    <li><b>Profit = (P &minus; ATC) &times; Q</b> = TR &minus; TC.</li>
+    <li><b>Break even = zero economic profit = normal profit.</b></li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var N = 16;
+  function $(id){ return document.getElementById(id); }
+
+  /* progress */
+  var KEY = "m58-got";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+  function paint(){
+    var o = load(), n = 0, i;
+    for (i = 1; i <= N; i++){ var b = $("got" + i); if (b){ b.checked = !!o[i]; if (o[i]) n++; } }
+    $("pnum").textContent = n + " / " + N;
+    $("pfill").style.width = (100 * n / N) + "%";
+  }
+  var boxes = document.querySelectorAll(".gotbox"), bi;
+  for (bi = 0; bi < boxes.length; bi++){
+    boxes[bi].addEventListener("change", function(){
+      var o = load(); o[this.id.replace("got", "")] = this.checked; save(o); paint();
+    });
+  }
+  $("resetBtn").addEventListener("click", function(){ save({}); paint(); });
+  paint();
+
+  function pick(secId, chipsId, rows, apply){
+    function show(k){
+      var s = null, i;
+      for (i = 0; i < rows.length; i++){ if (rows[i].k === k) s = rows[i]; }
+      if (!s) return;
+      var gs = document.querySelectorAll("#" + secId + " svg g[id^='g-']");
+      for (i = 0; i < gs.length; i++){
+        if (gs[i].id === "g-" + k) gs[i].removeAttribute("hidden"); else gs[i].setAttribute("hidden", "hidden");
+      }
+      var chips = document.querySelectorAll("#" + chipsId + " .chip");
+      for (i = 0; i < chips.length; i++){
+        chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-k") === k ? "true" : "false");
+      }
+      apply(s);
+    }
+    var cs = document.querySelectorAll("#" + chipsId + " .chip"), ci;
+    for (ci = 0; ci < cs.length; ci++){
+      cs[ci].addEventListener("click", function(){ show(this.getAttribute("data-k")); });
+    }
+    return show;
+  }
+
+  /* Jennifer and Jason's farm */
+  var FROWS = [
+    { k: "f14", p: "$14", q: 4, tr: "$56", tc: "$56", atc: "$14", pr: "$0", v: "zero economic profit" },
+    { k: "f18", p: "$18", q: 5, tr: "$90", tc: "$72", atc: "$14.40", pr: "$18", v: "a profit" },
+    { k: "f22", p: "$22", q: 6, tr: "$132", tc: "$92", atc: "$15.33", pr: "$40", v: "a profit" }
+  ];
+  pick("diagram1", "fChips", FROWS, function(s){
+    $("fp").textContent = s.p;
+    $("fq").textContent = s.q;
+    $("ftt").textContent = s.tr + " \u2212 " + s.tc;
+    $("fa").textContent = s.atc;
+    $("fpr").textContent = s.pr;
+    $("fcap").textContent = "At " + s.p + " the farm produces " + s.q + " bushels, where the price meets rising marginal cost. "
+      + "Total revenue " + s.tr + " against total cost " + s.tc + "; the price against ATC of " + s.atc + ": " + s.v + ".";
+  })("f18");
+
+  /* the market and the firm */
+  var BROWS = [
+    { k: "b15", p: "$15", mq: "600", q: 3, atc: "$22", pu: "\u2212$7", pr: "\u2212$21", v: "a loss" },
+    { k: "b21", p: "$21", mq: "800", q: 4, atc: "$21", pu: "$0", pr: "$0", v: "zero economic profit" },
+    { k: "b27", p: "$27", mq: "1,000", q: 5, atc: "$21.60", pu: "$5.40", pr: "$27", v: "a profit" },
+    { k: "b33", p: "$33", mq: "1,200", q: 6, atc: "$23", pu: "$10", pr: "$60", v: "a profit" }
+  ];
+  pick("diagram2", "bChips", BROWS, function(s){
+    $("bp").textContent = s.p;
+    $("bmq").textContent = s.mq;
+    $("bq").textContent = s.q;
+    $("bpu").textContent = s.pu;
+    $("bpr").textContent = s.pr;
+    $("bcap").textContent = "The market clears at " + s.p + " and " + s.mq + " crates a day. Bramble Hill takes " + s.p
+      + ", produces " + s.q + " crates where the price meets its rising marginal cost, and earns " + s.pu
+      + " a crate over its ATC of " + s.atc + ": " + s.v + " of " + s.pr + ".";
+  })("b27");
+
+  /* profit, zero economic profit or loss? */
+  var SORT = [
+    { t: "Price $18; ATC at the chosen output $14.40.", a: "pro",
+      w: "Price above average total cost: a profit of $3.60 a unit." },
+    { t: "Total revenue $56; total cost $56.", a: "even",
+      w: "Revenue just covers every cost: zero economic profit." },
+    { t: "Price $15; ATC at the chosen output $22.", a: "loss",
+      w: "Price below average total cost: a loss of $7 a unit." },
+    { t: "Total revenue $132; total cost $92.", a: "pro",
+      w: "Revenue exceeds cost by $40: a profit." },
+    { t: "The market price equals the minimum of the firm's ATC.", a: "even",
+      w: "The break-even price: zero economic profit." },
+    { t: "The market price is below the lowest point of the firm's ATC.", a: "loss",
+      w: "At every output price is below ATC: a loss." },
+    { t: "Profit per unit is $5.40 at the chosen output.", a: "pro",
+      w: "P minus ATC is positive: a profit." },
+    { t: "Total revenue $45; total cost $66.", a: "loss",
+      w: "Cost exceeds revenue by $21: a loss." },
+    { t: "Accounting profit $30,000; implicit costs $30,000.", a: "even",
+      w: "Economic profit is zero: a normal profit, so the firm breaks even." },
+    { t: "Price $33; ATC at the chosen output $23.", a: "pro",
+      w: "Price is $10 above average total cost: a profit." },
+    { t: "Price $9; ATC at the chosen output $11.", a: "loss",
+      w: "Each unit loses $2: a loss." },
+    { t: "The firm earns a normal profit.", a: "even",
+      w: "Normal profit is zero economic profit: it breaks even." },
+    { t: "A price taker sells 500 units at $5 with a total cost of $1,000.", a: "pro",
+      w: "$2,500 of revenue against $1,000 of cost: a profit of $1,500." },
+    { t: "Revenue $50,000; explicit costs $35,000; the owner's forgone salary $20,000.", a: "loss",
+      w: "All costs are $55,000, more than revenue: an economic loss." },
+    { t: "Price $21; ATC at the chosen output $21.", a: "even",
+      w: "Price equals average total cost: zero economic profit." }
+  ];
+  var sAt = 0, score = 0, done = 0, answered = false;
+  function card(){
+    answered = false;
+    $("sortStem").innerHTML = SORT[sAt].t;
+    $("sortVerdict").textContent = "";
+    $("sortVerdict").className = "verdict";
+  }
+  var opts = document.querySelectorAll("#sortWidget .opts3 button"), oi;
+  for (oi = 0; oi < opts.length; oi++){
+    opts[oi].addEventListener("click", function(){
+      if (answered) return;
+      answered = true; done++;
+      var c = SORT[sAt], ok = (this.getAttribute("data-a") === c.a);
+      if (ok) score++;
+      $("sortVerdict").innerHTML = (ok ? "\u2713 " : "\u2717 ") + c.w;
+      $("sortVerdict").className = "verdict " + (ok ? "ok" : "no");
+      $("sortScore").textContent = score + " / " + done;
+    });
+  }
+  $("sortNext").addEventListener("click", function(){ sAt = (sAt + 1) % SORT.length; card(); });
+  card();
+
+  /* the practice questions */
+  var mcqs = document.querySelectorAll(".mcq"), mi;
+  for (mi = 0; mi < mcqs.length; mi++){
+    (function(box){
+      var os = box.querySelectorAll(".opt"), j;
+      for (j = 0; j < os.length; j++){
+        os[j].addEventListener("click", function(){
+          var w = this.querySelector(".why");
+          if (w) w.hidden = !w.hidden;
+          this.classList.toggle("open");
+        });
+      }
+    })(mcqs[mi]);
+  }
+})();
+</script>
+<script id="entry-toggle-js">
+(function(){
+  var OPENKEY = "m58-got-open";
+  var arts = [].slice.call(document.querySelectorAll("article.entry"));
+  function load(){ try { return JSON.parse(localStorage.getItem(OPENKEY) || "{}") || {}; } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem(OPENKEY, JSON.stringify(o)); } catch(e){} }
+  function parts(a){ return { btn: a.querySelector(".entry-toggle"), sum: a.querySelector(".entry-sum"),
+                              body: a.querySelector(".entry-body") }; }
+  function set(a, open){
+    var p = parts(a);
+    if (!p.btn || !p.body) return;
+    if (open){ p.body.removeAttribute("hidden"); p.sum.setAttribute("hidden", "hidden"); a.classList.remove("closed"); }
+    else { p.body.setAttribute("hidden", "hidden"); p.sum.removeAttribute("hidden"); a.classList.add("closed"); }
+    p.btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function count(){
+    var n = arts.filter(function(a){ return !a.classList.contains("closed"); }).length;
+    var c = document.getElementById("entryCount");
+    if (c) c.textContent = n + " of " + arts.length + " open";
+  }
+  function remember(){
+    var o = {};
+    arts.forEach(function(a){ if (a.classList.contains("closed")) o[a.id] = 1; });
+    save(o);
+  }
+  var closed = load();
+  arts.forEach(function(a){
+    if (closed[a.id]) set(a, false);
+    var p = parts(a);
+    if (p.btn) p.btn.addEventListener("click", function(){
+      set(a, a.classList.contains("closed")); remember(); count();
+    });
+  });
+  function all(open){ arts.forEach(function(a){ set(a, open); }); remember(); count(); }
+  var ea = document.getElementById("expandAll"), ca = document.getElementById("collapseAll");
+  if (ea) ea.addEventListener("click", function(){ all(true); });
+  if (ca) ca.addEventListener("click", function(){ all(false); });
+  function openTarget(hash){
+    var m = /^#(e\d+)$/.exec(hash || "");
+    if (!m) return;
+    var a = document.getElementById(m[1]);
+    if (a && a.classList.contains("closed")){ set(a, true); remember(); count(); }
+  }
+  document.addEventListener("click", function(ev){
+    var l = ev.target.closest ? ev.target.closest('a[href^="#e"]') : null;
+    if (l) openTarget(l.getAttribute("href"));
+  }, true);
+  window.addEventListener("hashchange", function(){ openTarget(location.hash); });
+  openTarget(location.hash);
+  var rb = document.getElementById("resetBtn");
+  if (rb) rb.addEventListener("click", function(){ save({}); arts.forEach(function(a){ set(a, true); }); count(); });
+  count();
+})();
+</script>
+</main>
+<script>window.COURSE_NAV={"kicker": "3.5 Profit maximization · 3.7 Perfect competition", "title": "Module 58 · Introduction to Perfect Competition", "map": [{"label": "Course", "items": [{"href": "index.html", "label": "Home", "current": false}, {"href": "spec.html", "label": "Course specification", "current": false}]}, {"label": "Unit 1 · Basic Economic Concepts", "items": [{"href": "m01-student.html", "label": "Module 1 · Student guide", "current": false}, {"href": "m01-notes.html", "label": "Module 1 · Teaching notes", "current": false}, {"href": "m01-test.html", "label": "Module 1 · Test", "current": false}, {"label": "Module 2 · Introduction to Macroeconomics", "planned": true}, {"href": "m03-student.html", "label": "Module 3 · Student guide", "current": false}, {"href": "m03-notes.html", "label": "Module 3 · Teaching notes", "current": false}, {"href": "m03-test.html", "label": "Module 3 · Test", "current": false}, {"href": "m04-student.html", "label": "Module 4 · Student guide", "current": false}, {"href": "m04-notes.html", "label": "Module 4 · Teaching notes", "current": false}, {"href": "m04-test.html", "label": "Module 4 · Test", "current": false}, {"href": "m51-student.html", "label": "Module 51 · Student guide", "current": false}, {"href": "m51-notes.html", "label": "Module 51 · Teaching notes", "current": false}, {"href": "m51-test.html", "label": "Module 51 · Test", "current": false}, {"label": "Unit 1 · Gap analysis", "planned": true}]}, {"label": "Unit 2 · Supply and Demand", "items": [{"href": "m05-student.html", "label": "Module 5 · Student guide", "current": false}, {"href": "m05-notes.html", "label": "Module 5 · Teaching notes", "current": false}, {"href": "m05-test.html", "label": "Module 5 · Test", "current": false}, {"href": "m06-student.html", "label": "Module 6 · Student guide", "current": false}, {"href": "m06-notes.html", "label": "Module 6 · Teaching notes", "current": false}, {"href": "m06-test.html", "label": "Module 6 · Test", "current": false}, {"href": "m07-student.html", "label": "Module 7 · Student guide", "current": false}, {"href": "m07-notes.html", "label": "Module 7 · Teaching notes", "current": false}, {"href": "m07-test.html", "label": "Module 7 · Test", "current": false}, {"href": "m08-student.html", "label": "Module 8 · Student guide", "current": false}, {"href": "m08-notes.html", "label": "Module 8 · Teaching notes", "current": false}, {"href": "m08-test.html", "label": "Module 8 · Test", "current": false}, {"href": "m09-student.html", "label": "Module 9 · Student guide", "current": false}, {"href": "m09-notes.html", "label": "Module 9 · Teaching notes", "current": false}, {"href": "m09-test.html", "label": "Module 9 · Test", "current": false}, {"href": "m46-student.html", "label": "Module 46 · Student guide", "current": false}, {"href": "m46-notes.html", "label": "Module 46 · Teaching notes", "current": false}, {"href": "m46-test.html", "label": "Module 46 · Test", "current": false}, {"href": "m47-student.html", "label": "Module 47 · Student guide", "current": false}, {"href": "m47-notes.html", "label": "Module 47 · Teaching notes", "current": false}, {"href": "m47-test.html", "label": "Module 47 · Test", "current": false}, {"href": "m48-student.html", "label": "Module 48 · Student guide", "current": false}, {"href": "m48-notes.html", "label": "Module 48 · Teaching notes", "current": false}, {"href": "m48-test.html", "label": "Module 48 · Test", "current": false}, {"href": "m49-student.html", "label": "Module 49 · Student guide", "current": false}, {"href": "m49-notes.html", "label": "Module 49 · Teaching notes", "current": false}, {"href": "m49-test.html", "label": "Module 49 · Test", "current": false}, {"href": "m50-student.html", "label": "Module 50 · Student guide", "current": false}, {"href": "m50-notes.html", "label": "Module 50 · Teaching notes", "current": false}, {"href": "m50-test.html", "label": "Module 50 · Test", "current": false}, {"href": "t29-student.html", "label": "Topic 2.9 · Student guide", "current": false}, {"href": "t29-notes.html", "label": "Topic 2.9 · Teaching notes", "current": false}, {"href": "t29-test.html", "label": "Topic 2.9 · Test", "current": false}, {"label": "Unit 2 · Gap analysis", "planned": true}]}, {"label": "Unit 3 · Production, Cost and Perfect Competition", "items": [{"href": "m52-student.html", "label": "Module 52 · Student guide", "current": false}, {"href": "m52-notes.html", "label": "Module 52 · Teaching notes", "current": false}, {"href": "m52-test.html", "label": "Module 52 · Test", "current": false}, {"href": "m52-lab.html", "label": "Module 52 · Lab", "current": false}, {"href": "m53-student.html", "label": "Module 53 · Student guide", "current": false}, {"href": "m53-notes.html", "label": "Module 53 · Teaching notes", "current": false}, {"href": "m53-test.html", "label": "Module 53 · Test", "current": false}, {"href": "m53-lab.html", "label": "Module 53 · Lab", "current": false}, {"href": "m54-student.html", "label": "Module 54 · Student guide", "current": false}, {"href": "m54-notes.html", "label": "Module 54 · Teaching notes", "current": false}, {"href": "m54-test.html", "label": "Module 54 · Test", "current": false}, {"href": "m54-lab.html", "label": "Module 54 · Lab", "current": false}, {"href": "m55-student.html", "label": "Module 55 · Student guide", "current": false}, {"href": "m55-notes.html", "label": "Module 55 · Teaching notes", "current": false}, {"href": "m55-test.html", "label": "Module 55 · Test", "current": false}, {"href": "m55-lab.html", "label": "Module 55 · Lab", "current": false}, {"href": "m56-student.html", "label": "Module 56 · Student guide", "current": false}, {"href": "m56-notes.html", "label": "Module 56 · Teaching notes", "current": false}, {"href": "m56-test.html", "label": "Module 56 · Test", "current": false}, {"href": "m56-lab.html", "label": "Module 56 · Lab", "current": false}, {"href": "m57-student.html", "label": "Module 57 · Student guide", "current": false}, {"href": "m57-notes.html", "label": "Module 57 · Teaching notes", "current": false}, {"href": "m57-test.html", "label": "Module 57 · Test", "current": false}, {"href": "m57-lab.html", "label": "Module 57 · Lab", "current": false}, {"href": "m58-student.html", "label": "Module 58 · Student guide", "current": true}, {"href": "m58-notes.html", "label": "Module 58 · Teaching notes", "current": false}, {"href": "m58-test.html", "label": "Module 58 · Test", "current": false}, {"href": "m58-lab.html", "label": "Module 58 · Lab", "current": false}, {"href": "m59-student.html", "label": "Module 59 · Student guide", "current": false}, {"href": "m59-notes.html", "label": "Module 59 · Teaching notes", "current": false}, {"href": "m59-test.html", "label": "Module 59 · Test", "current": false}, {"href": "m59-lab.html", "label": "Module 59 · Lab", "current": false}, {"label": "Module 60 · Long-Run Outcomes in Perfect Competition", "planned": true}, {"label": "Unit 3 · Gap analysis", "planned": true}]}, {"label": "Unit 4 · Imperfect Competition", "items": [{"label": "Topic 4.1 · Introduction to Imperfect Competition", "planned": true}, {"label": "Modules 61–63 · Monopoly", "planned": true}, {"label": "Modules 67–68 · Monopolistic Competition", "planned": true}, {"label": "Modules 64–66 · Oligopoly and Game Theory", "planned": true}, {"label": "Unit 4 · Gap analysis", "planned": true}]}, {"label": "Unit 5 · Factor Markets", "items": [{"label": "Module 69 · Introduction and Factor Demand", "planned": true}, {"label": "Module 70 · The Markets for Land and Capital", "planned": true}, {"label": "Module 71 · The Market for Labor", "planned": true}, {"label": "Module 72 · The Cost-Minimising Input Combination", "planned": true}, {"label": "Module 73 · Theories of Income Distribution", "planned": true}, {"label": "Unit 5 · Gap analysis", "planned": true}]}, {"label": "Unit 6 · Market Failure and the Role of Government", "items": [{"label": "Modules 74–75 · Externalities", "planned": true}, {"label": "Module 76 · Public Goods", "planned": true}, {"label": "Module 77 · Public Policy to Promote Competition", "planned": true}, {"label": "Module 78 · Income Inequality and Income Distribution", "planned": true}, {"label": "Unit 6 · Gap analysis", "planned": true}]}, {"label": "Practice exams", "items": [{"href": "pe-units-1-2.html", "label": "Practice exam · Units 1 and 2", "current": false}]}, {"label": "Interactive", "items": [{"label": "PPC explorer", "planned": true}, {"label": "Supply and demand explorer", "planned": true}, {"label": "Elasticity and total revenue", "planned": true}, {"label": "Cost curves", "planned": true}, {"label": "Market structure comparison", "planned": true}]}], "prev": {"href": "m57-lab.html", "label": "Module 57 · Lab"}, "next": {"href": "m58-notes.html", "label": "Module 58 · Teaching notes"}, "variants": [{"href": "m58-student.html", "label": "Student", "current": true}, {"href": "m58-notes.html", "label": "Notes", "current": false}, {"href": "m58-test.html", "label": "Test", "current": false}, {"href": "m58-lab.html", "label": "Lab", "current": false}]};</script>
+<script src="assets/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shut-Down Decision Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#f4f5f1; --panel:#ffffff; --panel2:#f8f9f5; --ink:#1a2029; --muted:#5a636c; --rule:#d9ddd3; --grid:#e7eae2;
+  --supply:#c0441f; --supply2:#e8876a; --demand:#2451c4; --good:#12795f; --bad:#b3261e; --hl:#6f3aa8; --hlbg:#efe6f8; --slbg:#e2efe9; --sl:#0d6b5c;
+  --tint:#eaf0fc; --focus:#2451c4; --shade:rgba(192,68,31,.14); --shadeb:rgba(36,81,196,.14);
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--sans);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:0 80px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ground);border-bottom:1px solid var(--rule)}
+.topin{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font:650 18px var(--serif);margin-right:auto}
+.brand span{font:600 12px var(--sans);color:var(--muted);margin-left:8px}
+nav.jump{display:flex;gap:2px;flex-wrap:wrap}
+nav.jump a{font:600 12.5px var(--sans);color:var(--muted);text-decoration:none;padding:6px 9px;border-radius:6px}
+nav.jump a:hover{background:var(--panel);color:var(--ink)}
+.lvl{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.lvl button{font:700 12px var(--sans);border:0;background:var(--panel);color:var(--muted);padding:6px 12px;cursor:pointer}
+.lvl button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:40px;line-height:1.1} h2{font-size:27px;line-height:1.2} h3{font-size:19px}
+p{margin:0} .muted{color:var(--muted)}
+.eyebrow{font:700 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--demand)}
+.badge{display:inline-block;font:700 10.5px var(--sans);letter-spacing:.06em;padding:2px 7px;border-radius:4px;vertical-align:3px}
+.b-hl{background:var(--hlbg);color:var(--hl)} .b-sl{background:var(--slbg);color:var(--sl)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+section.step{padding-top:56px;scroll-margin-top:70px}
+.shead{display:grid;gap:8px;max-width:72ch;margin-bottom:20px}
+.shead .num{font:600 13px var(--mono);color:var(--muted)}
+.hero{padding-top:44px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero p.lead{font-size:18px;margin-top:14px;max-width:56ch}
+.goals{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.goals ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.goals li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px}
+.goals input{width:18px;height:18px;accent-color:var(--good);margin-top:3px}
+.lab{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.lab2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+svg.g{width:100%;height:auto;display:block;border-radius:8px;background:var(--panel2);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+svg .axis{stroke:var(--ink);stroke-width:1.7;fill:none} svg .axl{fill:var(--ink);font:700 12.5px var(--sans)} svg .tick{fill:var(--muted);font:11.5px var(--mono)}
+svg .guide{stroke:var(--muted);stroke-dasharray:4 4;fill:none}
+svg .s{stroke:var(--supply);stroke-width:3;fill:none;stroke-linecap:round} svg .s2{stroke:var(--supply2);stroke-width:2.2;fill:none;stroke-dasharray:7 5}
+svg .sm{stroke:var(--ink);stroke-width:3;fill:none} svg .d{stroke:var(--demand);stroke-width:3;fill:none}
+svg .ghost{stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 4;fill:none}
+svg text.ls{fill:var(--supply);font:700 13px var(--sans)} svg text.ld{fill:var(--demand);font:700 13px var(--sans)} svg text.lm{fill:var(--ink);font:700 13px var(--sans)} svg text.lg{fill:var(--muted);font:700 12px var(--sans)}
+svg .dot{fill:var(--ink)} svg .dot2{fill:var(--panel);stroke:var(--ink);stroke-width:1.8}
+svg .arrow{stroke:var(--good);stroke-width:2.4;fill:none;marker-end:url(#ah)} svg .ahead{fill:var(--good)}
+svg .bar{fill:var(--demand);opacity:.7} svg .bar.dim{fill:var(--supply);opacity:.75}
+svg .note{fill:var(--muted);font:600 11.5px var(--sans)} svg .area{fill:var(--shade)}
+.ctl{display:grid;grid-template-columns:1fr 70px;gap:2px 10px;align-items:center;font-size:14px;margin-bottom:12px}
+.ctl span{grid-column:1/-1;font-weight:600;color:var(--muted)} .ctl input{width:100%;accent-color:var(--demand)} .ctl output{font:600 13px var(--mono);text-align:right}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14.5px;margin:6px 0 0}
+.read dt{color:var(--muted)} .read dd{margin:0;font:600 13.5px var(--mono);text-align:right}
+.explain{margin-top:14px;padding:12px 14px;border-left:3px solid var(--demand);background:var(--tint);border-radius:0 8px 8px 0;font-size:14.5px}
+.btn{font:600 14px var(--sans);border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:9px 13px;border-radius:8px;cursor:pointer;text-align:left}
+.btn:hover{border-color:var(--demand)} .btn.pri{background:var(--ink);color:var(--ground);border-color:var(--ink)} .btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.flip{perspective:900px;height:170px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;border:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:6px}
+.flip .f{background:var(--panel);justify-content:space-between} .flip .f b{font:650 19px var(--serif)}
+.flip .b{background:var(--tint);transform:rotateY(180deg);font-size:14.5px;overflow:auto}
+.flip .hint{font-size:12px;color:var(--muted)}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:14px 0}
+.ev{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start}
+.ev .l{font:700 14px var(--mono);color:var(--demand);background:var(--tint);border-radius:6px;text-align:center;padding:2px 0}
+.ev[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.predict{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.fb{font-weight:600} .fb.ok{color:var(--good)} .fb.no{color:var(--bad)}
+.sorter .card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;display:grid;gap:10px}
+.sorter .card p{font-size:16.5px;font-family:var(--serif)}
+.score{font:600 14px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums}
+th{font:700 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left} tr.cur td{background:var(--tint);font-weight:700} tr.dmr td:nth-child(3){color:var(--supply)}
+.tblwrap{overflow-x:auto}
+.case{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;display:grid;gap:10px}
+.case details{border-top:1px solid var(--grid);padding-top:10px}
+.case summary,.qa summary{cursor:pointer;font-weight:700;color:var(--demand)}
+.case ol{margin:8px 0 0;padding-left:20px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.mcq{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.mcq .opts{display:grid;gap:6px}
+.mcq .opt{font:500 14.5px var(--sans)} .mcq .opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--panel))} .mcq .opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.mcq .why{font-size:14px;color:var(--muted)}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.qa{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.qa details p{margin-top:6px;padding:8px 10px;background:var(--panel2);border-radius:6px}
+.mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.mist div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font-size:14.5px}
+.mist b{display:block;color:var(--bad);font-size:13px;letter-spacing:.03em;margin-bottom:4px} .mist i{display:block;color:var(--good);font-style:normal;font-weight:600;margin-top:6px}
+.stepper{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.dots{display:flex;gap:5px} .dots i{width:9px;height:9px;border-radius:50%;background:var(--rule)} .dots i.on{background:var(--demand)}
+.pill{font:600 12.5px var(--mono);padding:3px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--rule)}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.hlonly[hidden]{display:none!important}
+@media (max-width:860px){.hero,.lab2{grid-template-columns:1fr} h1{font-size:32px} nav.jump{display:none}}
+@media (max-width:520px){.wrap,.topin{padding-inline:16px} .lab{padding:14px} h1{font-size:28px} h2{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+svg .d2{stroke:var(--demand);stroke-width:2.2;fill:none;stroke-dasharray:7 5} svg text.ld2{fill:var(--demand);font:700 12px var(--sans)} svg .spend{fill:var(--shadeb)}
+svg .dwl{fill:rgba(214,151,0,.38)} svg .gap{stroke:var(--supply);stroke-width:5;opacity:.45}
+.sorter .btn[aria-pressed="true"],.lab .btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.flip .f span:not(.hint){font-size:14.5px;color:var(--muted)}
+.ctl input[type=number]{font:15px var(--mono);padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px} @media (max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<style id="cg-css">
+.cg-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.cg-tools input{flex:1;min-width:220px;max-width:420px;font:15px var(--sans);padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink)}
+.cg-group{margin-top:22px} .cg-group h3{margin-bottom:10px}
+.cg-item{background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.cg-item summary{cursor:pointer;list-style:none;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.cg-item summary::-webkit-details-marker{display:none}
+.cg-item summary b{font:650 18px var(--serif)} .cg-item summary .cg-def{grid-column:1/-1;color:var(--muted);font-size:14.5px}
+.cg-item[open] summary .cg-def{display:none}
+.cg-body{padding:0 18px 16px;display:grid;gap:10px}
+.cg-body .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.cg-body .defn{font-weight:600}
+.cg-ex{background:var(--tint);border-radius:8px;padding:10px 12px}
+.cg-tip{border-left:3px solid var(--good);padding:6px 12px;background:var(--panel2);border-radius:0 8px 8px 0}
+.cg-rel{display:flex;gap:6px;flex-wrap:wrap} .cg-rel button{font:600 12.5px var(--sans);border:1px solid var(--rule);background:var(--panel2);color:var(--ink);border-radius:99px;padding:3px 10px;cursor:pointer}
+.cg-empty{color:var(--muted)}
+</style>
+<style id="sb-css">
+aside.sb{position:fixed;top:0;left:0;bottom:0;width:250px;overflow:auto;background:var(--panel);border-right:1px solid var(--rule);padding:16px 12px 40px;z-index:15;font-size:13.5px}
+aside.sb .home{display:block;font:700 15px var(--serif);color:var(--ink);text-decoration:none}
+aside.sb .sub{color:var(--muted);font-size:12px;margin:2px 0 14px}
+aside.sb .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 4px 6px}
+aside.sb a.it{display:grid;grid-template-columns:30px 1fr;gap:2px;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.3}
+aside.sb a.it span:first-child{font:600 11.5px var(--mono);color:var(--muted);padding-top:1px}
+aside.sb a.it:hover{background:var(--panel2)} aside.sb a.it.act{background:var(--tint);font-weight:700}
+aside.sb .links a{display:block;padding:4px 8px;color:var(--demand);font-weight:600;text-decoration:none}
+.sbbtn{display:none}
+@media (min-width:1100px){header.top,.wrap{margin-left:250px} nav.jump{display:none!important}}
+@media (max-width:1099px){aside.sb{transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25);width:84%;max-width:300px}
+ aside.sb.open{transform:none} nav.jump{display:none!important}
+ .sbbtn{display:inline-block;font:700 13px var(--sans);padding:6px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;order:-1}}
+@media (prefers-reduced-motion:reduce){aside.sb{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand">Shut-Down Decision Lab <span>AP Microeconomics Topic 3.6 · Hoang Ch 14</span></div>
+  <nav class="jump" aria-label="Sections"><a href="#terms">Terms</a><a href="#guide">Guide</a><a href="#cases">Cases</a><a href="#quiz">Quiz</a><a href="#exam">Exam</a></nav>
+</div></header>
+
+<div class="wrap">
+<section class="hero">
+  <div><p class="eyebrow">Unit 3 · Production, Cost and the Perfect Competition Model · Module 59</p><h1>Produce at a loss, or shut down?</h1>
+  <p class="lead">Read a competitive firm's profit or loss straight off its graph, then find out why a firm losing money often keeps producing, when it should close for now, and when it should leave the industry for good.</p>
+  <p class="muted" style="margin-top:12px;font-size:14px">Textbook: Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), pp. 191–195, with Krugman, <i>Economics for AP</i>, Module 59, pp. 590–598. Ideas the AP course needs that Hoang does not teach are marked <span class="badge b-hl">Added for AP</span>.</p></div>
+  <div class="goals"><p class="eyebrow" style="color:var(--muted)">By the end I can…</p><ul id="goals"></ul></div>
+</section>
+
+<section class="step" id="terms"><div class="shead"><span class="num">01</span><h2>Key terms: flip the cards</h2><p class="muted">Say the definition out loud first, then click to check.</p></div><div class="cards" id="cards"></div></section>
+<section class="step" id="guide"><div class="shead"><span class="num">01b</span><h2>Concept guide: every term explained</h2><p>A fuller explanation of each term in this module, with a worked example and an exam tip. Open a term, read it, then close the page and explain it to a partner in your own words.</p></div>
+  <div class="cg-tools"><input id="cgq" type="search" placeholder="Search terms, examples…" aria-label="Search the concept guide"><button class="btn" id="cgopen">Open all</button><button class="btn" id="cgclose">Close all</button><span class="pill" id="cgcount"></span></div>
+  <div id="cgbox"></div></section>
+
+<!-- LAB SECTIONS -->
+<section class="step" id="pl"><div class="shead"><span class="num"></span><h2>Profit, loss or shut down: move the price</h2><p>A perfectly competitive firm with the cost curves of the AP exam's graph. Move the market price and watch three things: where the firm produces, the rectangle of profit or loss, and what it would lose by closing instead.</p></div>
+  <div class="lab lab2">
+    <div id="plg"></div>
+    <div>
+      <label class="ctl"><span>Market price ($)</span><input type="range" id="plp" min="8" max="40" step="0.5" value="30"><output id="plpo"></output></label>
+      <div class="row" role="group" aria-label="Jump to a price"><button class="btn" data-pj="avc">Minimum AVC</button><button class="btn" data-pj="atc">Minimum ATC</button><button class="btn" data-pj="mid">Between the two</button></div>
+      <dl class="read" id="plread"></dl>
+      <div class="explain" id="plx"></div>
+      <p class="muted" style="font-size:13px;margin-top:8px">Illustrative firm (the Module 53 lab's): fixed cost $30, MC = 24 − 9Q + 1.5Q². Every number is computed from these.</p>
+    </div>
+  </div></section>
+
+<section class="step" id="two"><div class="shead"><span class="num"></span><h2>Two losses side by side: Jennifer and Jason's farm</h2><p>Krugman's tomato farm (Table 58.2, used for Figures 59.1 and 59.2): fixed cost $14. Choose a price. The firm compares the loss from producing its best output with the loss from shutting down, which is always its fixed cost.</p></div>
+  <div class="lab">
+    <div class="row" role="group" aria-label="Price of a bushel" id="tbtns"></div>
+    <div class="two" style="margin-top:12px">
+      <div class="tblwrap"><table id="ttab"></table><p class="muted" style="font-size:13px;margin-top:6px">Bushels of tomatoes; money in dollars. The highlighted row is the best output if the farm produces.</p></div>
+      <div><div id="tg"></div><dl class="read" id="tread"></dl></div>
+    </div>
+    <div class="explain" id="tx"></div>
+  </div></section>
+
+<section class="step" id="sup"><div class="shead"><span class="num"></span><h2>Build the short-run supply curve</h2><p>At every price the firm produces where price equals marginal cost, unless price is below minimum average variable cost. Move the price and watch the point trace out the supply curve.</p></div>
+  <div class="lab lab2">
+    <div id="sg"></div>
+    <div>
+      <label class="ctl"><span>Market price ($)</span><input type="range" id="sp" min="4" max="40" step="0.5" value="24"><output id="spo"></output></label>
+      <dl class="read" id="sread"></dl>
+      <div class="explain" id="sx"></div>
+      <div class="tblwrap" style="margin-top:12px"><table id="stab"></table></div>
+    </div>
+  </div></section>
+
+<section class="step" id="sort"><div class="shead"><span class="num"></span><h2>What should the firm do?</h2><p>Each card describes a perfectly competitive firm. Decide what it should do. Watch for the long-run cards.</p></div>
+  <div class="sorter"><div class="card"><span class="pill" id="son"></span><p id="soq"></p>
+    <div class="row"><button class="btn" data-so="pro">Produce: profit or normal profit</button><button class="btn" data-so="los">Produce at a loss</button><button class="btn" data-so="shu">Shut down now</button><button class="btn" data-so="ext">Exit in the long run</button></div>
+    <p class="fb" id="sofb" aria-live="polite"></p><div class="row"><button class="btn pri" id="sonext" hidden>Next card</button><span class="score" id="sosc"></span></div></div></div></section>
+
+<section class="step" id="draw"><div class="shead"><span class="num"></span><h2>Draw it like an examiner wants: a firm producing at a loss</h2><p>Krugman's free-response question (p. 598) asks for exactly this graph, and the AP appendix's perfect-competition graph includes AVC. Build it one label at a time.</p></div>
+  <div class="lab lab2">
+    <div id="drg"></div>
+    <div><h3 id="drt"></h3><div id="drx" style="margin-top:8px"></div>
+      <div class="stepper"><button class="btn" id="drprev">← Back</button><button class="btn pri" id="drnext">Next →</button><div class="dots" id="drdots"></div></div></div>
+  </div></section>
+<!-- /LAB SECTIONS -->
+
+<section class="step" id="cases"><div class="shead"><span class="num"></span><h2>Real-world cases</h2><p>Answer in your notebook, sketch the diagram, then open the model answer.</p></div><div class="cases" id="casebox"></div></section>
+
+<section class="step" id="quiz"><div class="shead"><span class="num"></span><h2>Check yourself</h2><p>Auto-marked multiple choice in the AP format first, then quick-fire questions with model answers.</p><p class="score" id="mcqscore"></p></div><div class="quiz" id="mcqs"></div>
+  <h3 style="margin:30px 0 12px">Quick-fire checklist</h3><div class="quiz" id="qf"></div></section>
+
+<section class="step" id="mistakes"><div class="shead"><span class="num"></span><h2>Common mistakes to avoid</h2></div><div class="mist" id="mist"></div></section>
+
+<section class="step" id="exam"><div class="shead"><span class="num"></span><h2>Exam practice</h2><p>Plan each answer before opening the scoring guide.</p></div><div class="cases" id="exambox"></div></section>
+
+<footer>Shut-Down Decision Lab · based on the AP Microeconomics Course and Exam Description, Topic 3.6 Firms' Short-Run Decisions to Produce and Long-Run Decisions to Enter or Exit a Market (PRD-2.A.1, PRD-2.A.2, CED p. 67) and Topic 3.7 (PRD-3.A.6, CED p. 69), and Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), Chapter 14 pp. 191–195; the course's other text is Krugman, <i>Economics for AP</i>, Module 59, pp. 590–598. Figures used: Krugman Table 58.2 and Figures 59.1–59.2, Table 59.1, CYU 2 and the AP Review free-response questions; Hoang Figures 14.14–14.17 and the pandemic case study (p. 191). The graph firm, the cases marked illustrative and the exam firms are invented for practice; the airline and ski-resort cases should be checked against current reporting.
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">For the teacher: where Hoang and Krugman need correcting or adding to</summary>
+<ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:4px">
+<li><i>Shut down</i> (or <i>shut-down</i>) occurs <b>0 times</b> in Hoang; <i>shutting down</i> occurs once, on p. 437, about trade. Hoang never states the shut-down rule, never names the shut-down or break-even price, and has no short-run supply curve of the firm. Everything in sections 2 to 4 of this lab beyond the loss rectangle is added for AP.</li>
+<li>Hoang p. 191 says a loss-making firm can "remain operational in the short run" without saying when, and p. 194 says the loss-making firm "will still produce where MC = MR". Both hold only while price covers average variable cost; below minimum AVC the firm shuts down.</li>
+<li>Hoang's perfect-competition diagrams (Figures 14.14 and 14.15, pp. 193–194) have no AVC curve. The AP appendix's perfect-competition graph has MC, ATC, AVC and D = MR; have students add AVC every time.</li>
+<li>Krugman p. 592, of the $10 price in Figure 59.1(b): "Any other quantity would have increased the size of their loss." Not zero output: $10 is the farm's minimum AVC, and shutting down loses the same $14, its fixed cost. Krugman says the farm is indifferent on p. 594.</li>
+<li>Krugman p. 593 says Figure 59.2 is drawn "from the information in Table 59.1". The costs are Table 58.2; Table 59.1 is the summary on p. 596.</li>
+<li>Krugman states the rule with price and AVC. The CED also states it with totals, total revenue against total variable cost, and <i>total variable cost</i> occurs 0 times in Krugman's 927 pages against 11 times on the released papers. Krugman never computes the loss from shutting down beside the loss from producing, which the CED's sample question 9 asks for.</li>
+<li>Vocabulary: Krugman's <i>break-even price</i> and <i>shut-down price</i> occur 0 times in the CED and on the released papers, which say minimum ATC and minimum AVC. Hoang's <i>AC</i> is <i>ATC</i>, his <i>abnormal profit</i> is positive economic profit. In Hoang the chapter is HL only; in AP it is core content.</li>
+<li>Old layout for comparison: <a href="m59-student.html">Module 59 student guide</a>, <a href="m59-test.html">test</a> and <a href="m59-notes.html">teaching notes</a>.</li>
+</ul></details></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ============================ DATA ============================ */
+const NS='m59lab';
+/* The graph firm, as in the Module 53 lab: fixed cost $30, MC = 24 - 9Q + 1.5Q^2 */
+const GF=30,MCf=q=>24-9*q+1.5*q*q,AVCf=q=>24-4.5*q+.5*q*q,ATCf=q=>AVCf(q)+GF/q;
+function solve(f,a,b){for(let i=0;i<60;i++){const m=(a+b)/2;if(f(a)*f(m)<=0)b=m;else a=m}return(a+b)/2}
+const Q_AVC=4.5,MIN_AVC=AVCf(Q_AVC),Q_ATC=solve(q=>MCf(q)-ATCf(q),4.6,9),MIN_ATC=ATCf(Q_ATC);
+function gQ(P){return P<MIN_AVC?0:solve(q=>P-MCf(q),3,10)}
+/* Krugman's farm: Table 58.2 (p. 587), fixed cost $14 */
+const K_FC=14,K_VC=[0,16,22,30,42,58,78,102],K_P=[8,10,12,14,18,22];
+const kTC=q=>K_FC+K_VC[q];
+function kProd(P){let b=1;for(let q=1;q<K_VC.length;q++)if(P*q-kTC(q)>=P*b-kTC(b))b=q;return{q:b,tr:P*b,tvc:K_VC[b],pr:P*b-kTC(b)}}
+const K_MINAVC=Math.min(...K_VC.slice(1).map((v,i)=>v/(i+1))),K_MINATC=Math.min(...K_VC.slice(1).map((v,i)=>kTC(i+1)/(i+1)));
+/* exam and quiz firms */
+const S9={q:200,atc:8,avc:5,p:4};            /* the CED sample question 9's numbers, for discussion only */
+const EXF={P:16,Q:50,ATC:20,AVC:14,MINATC:19};
+const TVC1=[0,30,44,54,76,100];               /* exam question 3 */
+const tvcAvc=TVC1.slice(1).map((v,i)=>v/(i+1)),TVC1_MIN=Math.min(...tvcAvc),TVC1_Q=tvcAvc.indexOf(TVC1_MIN)+1;
+const $m=v=>(v<0?'−$':'$')+Math.abs(Math.round(v*100)/100).toLocaleString(undefined,{minimumFractionDigits:Math.round(v*100)%100?2:0,maximumFractionDigits:2});
+const kRow=kProd(12);
+const r1=v=>(Math.round(v*10)/10).toLocaleString(),r2=v=>(Math.round(v*100)/100).toLocaleString();   /* the core's f1/f2 are defined after CONFIG */
+
+/* ============================ CONFIG ============================
+   GOALS [text]   TERMS [term, definition, addedForAP]
+   CASES [title, context, [questions], [model answers]]
+   MCQ   [question, [5 options], correctIndex, explanation]
+   QF    [question, answer]   MI [mistake, correction]
+   EX    [label, question, [scoring guide points]]
+================================================================== */
+const GOALS=[
+ ['Show economic profit or loss as a rectangle on a perfectly competitive firm\'s graph and calculate it'],
+ ['Compare price with minimum ATC to say whether the firm makes a profit, breaks even or makes a loss'],
+ ['Apply the shut-down rule two ways: price against AVC, and total revenue against total variable cost'],
+ ['Calculate the loss from shutting down and compare it with the loss from producing'],
+ ['Derive the firm\'s short-run supply curve: MC above minimum AVC'],
+ ['Tell shutting down in the short run from exiting in the long run']];
+const TERMS=[
+ ['Price taker','A firm that sells at the market price, so its demand, MR and AR are a horizontal line: D = MR = P.'],
+ ['Profit per unit','P − ATC at the chosen output.'],
+ ['Profit rectangle','(P − ATC) × Q: height P − ATC, width Q.'],
+ ['Economic loss','Negative economic profit: ATC is above price at the chosen output; (ATC − P) × Q. Hoang: a loss.'],
+ ['Normal profit','Zero economic profit: price equals ATC.'],
+ ['Break-even price','Minimum ATC: the price at which the best the firm can do is zero economic profit.',1],
+ ['Average variable cost','Total variable cost ÷ Q: the cost per unit the firm avoids by not producing.'],
+ ['Shut-down price','Minimum AVC: below it the firm produces nothing in the short run.',1],
+ ['Shut-down rule','Short run: produce if P ≥ AVC (TR ≥ TVC); shut down if P is below minimum AVC (TR < TVC).',1],
+ ['Loss from shutting down','Equal to fixed cost: a firm that shuts down still pays it.',1],
+ ['Short-run supply curve','The MC curve above minimum AVC; zero output below it.',1],
+ ['Exit','Leaving the industry in the long run, when price stays below minimum ATC.'],
+ ['Entry','New firms coming in, in the long run, when price stays above minimum ATC.'],
+ ['Shutting down versus exiting','Shutting down is short run and still pays fixed cost; exiting is long run and pays nothing.',1]];
+const CASES=[
+ ['Airlines in the 2020 pandemic','Hoang\'s case study (p. 191) describes how the Covid-19 pandemic pushed firms in almost every industry into losses. Many airlines kept a reduced timetable flying through 2020 although the year as a whole lost money, and parked much of their fleet.',
+  ['Which of an airline\'s costs are fixed in the short run, and which variable?','Why fly a route that loses money, but park other planes?','What would make an airline leave a route altogether?'],
+  ['Fixed: aircraft leases and loans, head-office salaries, slot fees. Variable: fuel, crew time on the flight, landing fees, catering.','On the routes still flown, fares covered the variable cost of each flight and paid something toward fixed cost: P ≥ AVC, so flying lost less than parking. The parked planes would have earned fares below the variable cost of flying them: P < AVC, so they shut down.','A price expected to stay below minimum ATC on that route. Then, in the long run, giving up the slots and leases avoids the fixed cost too: exit.']],
+ ['Maine\'s lobster shacks','Krugman\'s CYU 2 (p. 597): roadside restaurants in Maine serve lobster dishes only in summer, when the local catch comes in. In winter lobster must be imported at a much higher cost. Demand for lobster dishes is about the same all year.',
+  ['What changes between summer and winter: the price, or the costs?','Use the shut-down rule to explain why the shacks close in winter.','Have they left the industry? How do you know?'],
+  ['The costs. Imported lobster raises the average variable cost of every dish, while the price customers will pay stays about the same.','In summer the price is above minimum AVC, so they produce. In winter AVC rises above the price, so each dish would lose more than the shack saves by staying open: they shut down.','No: they keep the shack and reopen in summer, still paying fixed costs such as the building in winter. That is a temporary shut-down, a short-run decision, not exit.']],
+ ['A ski resort in summer (illustrative numbers)','An alpine ski resort could run its lifts for summer hikers. A summer day would bring in about $4,000 in tickets; running the lifts costs $5,500 a day in staff and electricity. The resort\'s fixed costs, loans on the lifts and the hotel, are $9,000 a day all year.',
+  ['Compare total revenue with total variable cost on a summer day.','What does the resort lose each summer day if it opens the lifts, and if it keeps them closed?','Should it open the lifts in summer?'],
+  ['TR $4,000 is below TVC $5,500.','Open: $9,000 + $5,500 − $4,000 = $10,500. Closed: $9,000, its fixed cost.','No: TR < TVC, so opening adds $1,500 a day to the loss. Keep the lifts closed in summer; it is a temporary shut-down, since the winter season covers its costs.']],
+ ['Corn and cotton in Texas','Krugman\'s fyi (p. 596): after a 2005 law raised the demand for corn-based ethanol, the price of corn rose about 50 percent in a year. A Texas farmer, Ronnie Gerik, switched 40 percent more of his acres to corn, although fertilizer and diesel also became dearer.',
+  ['What did the higher price of corn do on Gerik\'s graph?','Why did his costs rise as he grew more corn?','In the long run, what happens to the number of corn farms if the high price lasts?'],
+  ['The price line moved up, so the point where price equals marginal cost moved up his marginal cost curve: he moved along his short-run supply curve to a larger output.','His supply curve is his MC curve: producing more means using more inputs on less suitable land, and the inputs themselves had become dearer, so the marginal cost of each extra bushel rose.','If the price stays above minimum ATC, farms earn an economic profit, and in the long run more growers switch into corn: entry, which pushes the price back down.']]];
+const MCQ=[
+ [`A perfectly competitive firm sells at $${EXF.P}. At its profit-maximizing output of ${EXF.Q} units, ATC is $${EXF.ATC} and AVC is $${EXF.AVC}. In the short run the firm`,
+  [`shuts down, losing $${(EXF.ATC-EXF.AVC)*EXF.Q}`,`produces, losing $${EXF.ATC*EXF.Q}`,`produces, earning $${(EXF.P-EXF.AVC)*EXF.Q}`,`shuts down, losing nothing`,`produces, losing $${(EXF.ATC-EXF.P)*EXF.Q}`],4,
+  `Price $${EXF.P} is above AVC $${EXF.AVC}, so it produces. Its loss is ($${EXF.ATC} − $${EXF.P}) × ${EXF.Q} = $${(EXF.ATC-EXF.P)*EXF.Q}, less than the fixed cost of ($${EXF.ATC} − $${EXF.AVC}) × ${EXF.Q} = $${(EXF.ATC-EXF.AVC)*EXF.Q} it would lose by shutting down. $${(EXF.P-EXF.AVC)*EXF.Q} is the amount producing contributes to fixed cost, not a profit.`],
+ ['In the short run a perfectly competitive firm should shut down when',
+  ['price is below average total cost','total revenue is below total cost','price is below minimum average variable cost','marginal cost is above average total cost','economic profit is zero'],2,
+  'Below minimum AVC no output covers its variable cost, so producing loses more than the fixed cost. A price below ATC, or TR below TC, means a loss, but the firm still produces if it covers AVC.'],
+ ['At its best output a firm\'s total revenue is $500, total variable cost $420 and total cost $640. By producing rather than shutting down, the firm',
+  ['loses $60 more','loses $140 less','earns a profit of $80','loses $80 less','loses $220 less'],3,
+  'Producing loses $640 − $500 = $140. Shutting down loses the fixed cost, $640 − $420 = $220. Producing saves $80, which is TR − TVC = $500 − $420.'],
+ ['Which is the short-run supply curve of a perfectly competitive firm?',
+  ['Its MC curve above minimum ATC','Its whole MC curve','Its AVC curve above minimum AVC','A horizontal line at the market price','Its MC curve above minimum AVC'],4,
+  'From minimum AVC up, the firm produces where P = MC, so MC is its supply curve. Below minimum AVC it produces nothing. Between minimum AVC and minimum ATC it still produces, at a loss, so supply starts at AVC, not ATC.'],
+ [`Krugman's farm (fixed cost $14) faces a price of $12. Producing 4 bushels brings in $${kRow.tr} against $${kRow.tvc} of variable cost. What does it lose by producing, and by shutting down?`,
+  [`$${-kRow.pr} and $${K_FC}`,`$${kRow.tvc-kRow.tr} and $0`,`$${K_FC} and $${-kRow.pr}`,`$${kRow.tr-kRow.tvc} and $${K_FC}`,`$${-kRow.pr} and $0`],0,
+  `Producing: total cost $${kTC(4)} − revenue $${kRow.tr} = $${-kRow.pr}. Shutting down: the fixed cost, $${K_FC}. Producing is better by $${kRow.tr-kRow.tvc}, the amount revenue exceeds variable cost.`],
+ ['The price in a perfectly competitive industry stays below minimum ATC but above minimum AVC for several years. In the long run, firms in the industry',
+  ['shut down but keep their plants','exit, so the price rises toward minimum ATC','keep producing, since price covers AVC','enter, since price is above AVC','raise their prices to cover ATC'],1,
+  'In the long run fixed cost can be avoided, so price must cover ATC. Firms exit, market supply falls and the price rises until the remaining firms earn zero economic profit.'],
+ ['A firm\'s rent rises, but its price and variable costs do not change. In the short run its profit-maximizing output',
+  ['falls, because costs have risen','rises, to spread the rent','falls to zero','does not change','falls until price equals ATC'],3,
+  'Rent is a fixed cost: it does not change marginal cost, so P = MC at the same output. Only the size of the profit or loss changes.'],
+ [`A firm's total variable cost for 1 to 5 units is $${TVC1.slice(1).join(', $')}. Below what price does it shut down?`,
+  [`$${TVC1_MIN}`,`$${TVC1[TVC1_Q]-TVC1[TVC1_Q-1]}`,`$${TVC1[TVC1_Q+1]-TVC1[TVC1_Q]}`,`$${tvcAvc[0]}`,`$${tvcAvc[4]}`],0,
+  `AVC is $${tvcAvc.map(v=>r2(v)).join(', $')}, lowest at $${TVC1_MIN} at ${TVC1_Q} units: the minimum of AVC is the shut-down price. $${TVC1[TVC1_Q]-TVC1[TVC1_Q-1]} and $${TVC1[TVC1_Q+1]-TVC1[TVC1_Q]} are marginal costs, not averages, and $${tvcAvc[0]} and $${tvcAvc[4]} are AVC at other outputs.`],
+ ['Which describes the loss area on a correctly drawn graph of a competitive firm making a loss?',
+  ['From the price line down to AVC, across Q*','From AVC up to ATC, across Q*','From the price line up to ATC at Q*, across Q*','From the price line up to the minimum of ATC, across Q*','From zero up to ATC, across Q*'],2,
+  'The loss is (ATC − P) × Q*, so the rectangle runs from the price line up to ATC directly above Q*. AVC to ATC measures fixed cost; zero to ATC is total cost.'],
+ ['At a price equal to its minimum average variable cost, a perfectly competitive firm',
+  ['earns zero economic profit','loses exactly its fixed cost whether it produces or not','must shut down','earns a profit equal to its fixed cost','produces where ATC is lowest'],1,
+  'At minimum AVC, total revenue just equals total variable cost, so producing loses the fixed cost, the same as shutting down: the firm is indifferent. Zero economic profit needs a price equal to minimum ATC.']];
+const QF=[
+ ['Write profit and loss as rectangles.','Profit = (P − ATC) × Q. Loss = (ATC − P) × Q, with ATC read at the chosen output.'],
+ ['Which minimum decides whether a firm makes a profit?','Minimum ATC: a profit is possible only if price is above it.'],
+ ['Which minimum decides whether a firm produces in the short run?','Minimum AVC: below it the firm shuts down.'],
+ ['State the shut-down rule in totals.','At the best output, produce if TR ≥ TVC; shut down if TR < TVC.'],
+ ['What does a firm lose if it shuts down?','Its fixed cost, which it still pays in the short run.'],
+ [`Krugman's farm at $12: how much of its $14 fixed cost does it cover by producing?`,`$${kRow.tr-kRow.tvc}: revenue $${kRow.tr} minus variable cost $${kRow.tvc}.`],
+ ['Why does fixed cost not change the decision to produce?','It is paid whether or not the firm produces, so it is the same on both sides of the comparison.'],
+ ['What is the firm\'s short-run supply curve?','Its MC curve above minimum AVC; zero output below it.'],
+ [`The lab's graph firm: what is its shut-down price?`,`About ${$m(MIN_AVC)}, the minimum of AVC, at ${Q_AVC} units.`],
+ [`And its break-even price?`,`About ${$m(MIN_ATC)}, the minimum of ATC, at about ${r1(Q_ATC)} units.`],
+ ['Shutting down or exiting: which compares price with AVC?','Shutting down, in the short run. Exiting compares price with minimum ATC, in the long run.'],
+ ['Why do lobster shacks close in winter?','Imported lobster raises their AVC above the price: a temporary shut-down, not exit.']];
+const MI=[
+ ['A firm making a loss should shut down.','Only if price is below AVC. Between minimum AVC and minimum ATC it loses less by producing, because shutting down loses the whole fixed cost.'],
+ ['Shut down when total revenue is less than total cost.','Compare total revenue with total variable cost. TR < TC only says there is a loss.'],
+ ['The loss from shutting down is zero.','A firm that shuts down still pays its fixed cost, so its loss is the fixed cost.'],
+ ['Read ATC at its lowest point.','Read ATC directly above the output the firm chose. The two coincide only when price equals minimum ATC.'],
+ ['The supply curve is the whole MC curve, or the MC curve above minimum ATC.','It is MC above minimum AVC. Below AVC the firm produces nothing; between AVC and ATC it still produces.'],
+ ['Shutting down and exiting are the same thing.','Shutting down is short run: output zero, plant kept, fixed cost still paid. Exiting is long run: the plant is sold and every cost avoided.']];
+const EX=[
+ ['Free response · graph · 5 points','Draw a correctly labeled graph of a perfectly competitive firm that is making an economic loss but continues to produce in the short run. Label the profit-maximizing quantity Q* and shade the loss.',
+  ['Axes labeled price (or price and cost) and quantity; a horizontal line labeled D = MR = P (1 point).','An upward-sloping MC curve crossing U-shaped ATC and AVC curves at their minimums (1 point).','Q* where MC = MR on the rising part of MC (1 point).','Price below ATC but above AVC at Q* (1 point).','The loss shaded as the rectangle from the price line up to ATC, across 0 to Q* (1 point).']],
+ ['Calculation set · 5 points',`A perfectly competitive firm sells at $${EXF.P}. At its profit-maximizing output of ${EXF.Q} units, average total cost is $${EXF.ATC} and average variable cost $${EXF.AVC}; its minimum ATC is $${EXF.MINATC}. (a) Calculate its economic profit or loss. (b) Calculate its fixed cost. (c) Should it produce or shut down in the short run? Explain with numbers. (d) What will it do in the long run if the price stays at $${EXF.P}?`,
+  [`(a) A loss of ($${EXF.ATC} − $${EXF.P}) × ${EXF.Q} = $${(EXF.ATC-EXF.P)*EXF.Q} (1 point).`,`(b) Fixed cost = (ATC − AVC) × Q = ($${EXF.ATC} − $${EXF.AVC}) × ${EXF.Q} = $${(EXF.ATC-EXF.AVC)*EXF.Q} (1 point).`,`(c) Produce (1 point): price $${EXF.P} is above AVC $${EXF.AVC}, so it loses $${(EXF.ATC-EXF.P)*EXF.Q} rather than the $${(EXF.ATC-EXF.AVC)*EXF.Q} it would lose by shutting down (1 point).`,`(d) Exit: $${EXF.P} is below minimum ATC, $${EXF.MINATC}, so in the long run, when it can avoid fixed cost, it leaves the industry (1 point).`]],
+ ['Free response · 4 points',`A perfectly competitive firm's total variable cost for 1 to 5 units is $${TVC1.slice(1).join(', $')}. (a) Calculate its average variable cost at each output. (b) Below what price will it shut down in the short run? (c) At a price of $${TVC1_MIN-2}, how much does it produce? (d) Explain why fixed cost does not appear in your answer to (b).`,
+  [`(a) $${tvcAvc.map(v=>r2(v)).join(', $')} (1 point).`,`(b) Below $${TVC1_MIN}, the minimum of AVC (1 point).`,`(c) Nothing: $${TVC1_MIN-2} is below minimum AVC, so it shuts down (1 point).`,'(d) Fixed cost is paid whether or not the firm produces, so it cannot change the short-run decision (1 point).']],
+ ['Short answer · 3 points','Explain the difference between a firm that shuts down and a firm that exits the industry. Identify the cost curve each decision compares the price with.',
+  ['Shutting down is a short-run decision: output falls to zero but the firm keeps its plant and still pays its fixed cost (1 point).','Exiting is a long-run decision: the firm sells its plant and leaves, so it no longer pays any cost (1 point).','Shutting down compares price with minimum AVC; exiting compares it with minimum ATC (1 point).']]];
+
+/* ============================ CORE (from the IB lab template) ============================ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const st={get(k,d){try{const v=localStorage.getItem(NS+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+'.'+k,JSON.stringify(v))}catch(e){}}};
+const f0=v=>Math.round(v).toLocaleString(), f1=v=>(Math.round(v*10)/10).toLocaleString(), f2=v=>(Math.round(v*100)/100).toLocaleString(), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString();
+const LC={s:'ls',s2:'ls',d:'ld',d2:'ld2',sm:'lm'};
+function Plot(o){const W=o.w||540,H=o.h||380,L=o.L||54,R=26,T=24,B=44;const sx=x=>L+x/o.xmax*(W-L-R),sy=y=>H-B-y/o.ymax*(H-T-B);const out=[];
+ return{sx,sy,
+  fn(f,cls,label,lx){let d='',pen=false;for(let i=0;i<=160;i++){const x=o.xmax*i/160,y=f(x);if(!isFinite(y)||y<0||y>o.ymax){pen=false;continue}d+=(pen?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1)+' ';pen=true}if(d)out.push(`<path class="${cls}" d="${d}"/>`);if(label){const x=lx!=null?lx:o.xmax*.86,y=f(x);if(isFinite(y)&&y>=0&&y<=o.ymax)out.push(`<text class="${LC[cls]||'lg'}" x="${sx(x)+6}" y="${sy(y)-6}">${label}</text>`)}},
+  poly(p,cls){out.push(`<polygon class="${cls}" points="${p.map(q=>sx(q[0]).toFixed(1)+','+sy(q[1]).toFixed(1)).join(' ')}"/>`)},
+  bar(x,w,h,cls,lab){out.push(`<rect class="bar ${cls||''}" x="${sx(x-w/2)}" y="${sy(h)}" width="${sx(w)-sx(0)}" height="${sy(0)-sy(h)}"/>`);if(lab!=null)out.push(`<text class="note" x="${sx(x)}" y="${sy(h)-6}" text-anchor="middle">${lab}</text>`)},
+  seg(x0,y0,x1,y1,cls){out.push(`<path class="${cls}" d="M${sx(x0)} ${sy(y0)} L${sx(x1)} ${sy(y1)}"/>`)},
+  dot(x,y,c){out.push(`<circle class="${c||'dot'}" cx="${sx(x)}" cy="${sy(y)}" r="5"/>`)},
+  guide(x,y,xl,yl){out.push(`<path class="guide" d="M${sx(0)} ${sy(y)} L${sx(x)} ${sy(y)} L${sx(x)} ${sy(0)}"/>`);if(yl)out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${yl}</text>`);if(xl)out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${xl}</text>`)},
+  xt(x,t){out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${t}</text>`)},
+  yt(y,t){out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${t}</text>`)},
+  text(x,y,t,c,a){out.push(`<text class="${c||'note'}" x="${sx(x)}" y="${sy(y)}" text-anchor="${a||'start'}">${t}</text>`)},
+  svg(aria){return `<svg class="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria||''}">${out.join('')}<path class="axis" d="M${sx(0)} ${sy(o.ymax)} L${sx(0)} ${sy(0)} L${sx(o.xmax)} ${sy(0)}"/><text class="axl" x="${sx(0)-8}" y="${T-8}">${o.yl}</text><text class="axl" x="${sx(o.xmax)}" y="${H-8}" text-anchor="end">${o.xl}</text><text class="tick" x="${sx(0)-6}" y="${sy(0)+17}" text-anchor="end">0</text></svg>`}}}
+function sorter(pre,cards,labels,attr){let i=st.get(pre+'i',0),sc=st.get(pre+'s',[0,0]);
+ const draw=()=>{i%=cards.length;$('#'+pre+'n').textContent=`Card ${i+1} of ${cards.length}`;$('#'+pre+'q').textContent=cards[i][0];$('#'+pre+'fb').textContent='';$('#'+pre+'next').hidden=true;$$(`[${attr}]`).forEach(b=>b.disabled=false);$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`};
+ $$(`[${attr}]`).forEach(b=>b.addEventListener('click',()=>{const c=cards[i],ok=b.getAttribute(attr)===c[1];sc[1]++;if(ok)sc[0]++;st.set(pre+'s',sc);const fb=$('#'+pre+'fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Correct. ':'✗ Answer: '+labels[c[1]]+'. ')+c[2];$$(`[${attr}]`).forEach(x=>x.disabled=true);$('#'+pre+'next').hidden=false;$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`}));
+ $('#'+pre+'next').addEventListener('click',()=>{i++;st.set(pre+'i',i);draw()});draw()}
+function stepper(pre,steps,draw){let k=0;const go=()=>{k=Math.max(0,Math.min(steps.length-1,k));draw(k);$('#'+pre+'t').textContent=`Step ${k+1}: ${steps[k][0]}`;$('#'+pre+'x').innerHTML=steps[k][1];$('#'+pre+'dots').innerHTML=steps.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('');$('#'+pre+'prev').disabled=k===0;$('#'+pre+'next').disabled=k===steps.length-1};
+ $('#'+pre+'next').addEventListener('click',()=>{k++;go()});$('#'+pre+'prev').addEventListener('click',()=>{k--;go()});go();return{reset(){k=0;go()}}}
+const ADDED='<span class="badge b-hl">Added for AP</span>';
+function renderGoals(){const d=st.get('goals',[]);$('#goals').innerHTML=GOALS.map((g,i)=>`<li><input type="checkbox" id="g${i}" ${d.includes(i)?'checked':''}><label for="g${i}">${g[0]}</label></li>`).join('');$$('#goals input').forEach(c=>c.addEventListener('change',()=>{const i=+c.id.slice(1);let v=st.get('goals',[]);v=c.checked?[...new Set([...v,i])]:v.filter(x=>x!==i);st.set('goals',v)}))}
+function renderCards(){$('#cards').innerHTML=TERMS.map(t=>`<button class="flip" aria-label="${t[0]}: show definition"><div class="in"><div class="f"><b>${t[0]}</b><span class="hint">${t[2]?ADDED+' ':''}Click to flip</span></div><div class="b">${t[1]}</div></div></button>`).join('');$$('#cards .flip').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')))}
+function renderMCQ(){const list=MCQ.map((q,i)=>[q,i]);
+ $('#mcqs').innerHTML=list.map(([q,i],k)=>`<div class="mcq" data-i="${i}"><p><b>${k+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="btn opt" data-j="${j}">(${String.fromCharCode(65+j)}) ${o}</button>`).join('')}</div><p class="why" hidden></p></div>`).join('');
+ const sc=()=>{const a=st.get('mcq',{});const done=list.filter(x=>a[x[1]]!=null);const ok=done.filter(x=>a[x[1]]===x[0][2]).length;$('#mcqscore').innerHTML=done.length?`Score: ${ok} / ${list.length} <button class="btn" id="mcqreset" style="margin-left:10px;padding:4px 10px">Try again</button>`:'';const r=$('#mcqreset');if(r)r.addEventListener('click',()=>{st.set('mcq',{});renderMCQ()})};
+ $$('.mcq').forEach(el=>{const i=+el.dataset.i,q=MCQ[i];const mark=j=>{el.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k===q[2])b.classList.add('ok');else if(k===j)b.classList.add('no')});const w=el.querySelector('.why');w.hidden=false;w.textContent=(j===q[2]?'✓ ':'✗ ')+q[3]};
+  const a=st.get('mcq',{});if(a[i]!=null)mark(a[i]);el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const a=st.get('mcq',{});a[i]=+b.dataset.j;st.set('mcq',a);mark(+b.dataset.j);sc()}))});sc()}
+function renderQF(){$('#qf').innerHTML=QF.map(q=>`<div class="qa"><p><b>${q[0]}</b></p><details><summary>Show answer</summary><p>${q[1]}</p></details></div>`).join('')}
+function renderStatic(){
+ $('#casebox').innerHTML=CASES.map(c=>`<article class="case"><h3>${c[0]}</h3><p>${c[1]}</p><ol>${c[2].map(q=>`<li>${q}</li>`).join('')}</ol><details><summary>Model answer</summary><ol>${c[3].map(a=>`<li>${a}</li>`).join('')}</ol></details></article>`).join('');
+ $('#mist').innerHTML=MI.map(m=>`<div><b>✗ ${m[0]}</b>${m[1]}</div>`).join('');
+ $('#exambox').innerHTML=EX.map(e=>`<article class="case"><span class="badge b-sl">${e[0]}</span><p style="font-family:var(--serif);font-size:17px">${e[1]}</p><details><summary>Scoring guide</summary><ol>${e[2].map(x=>`<li>${x}</li>`).join('')}</ol></details></article>`).join('')}
+
+/* ============================ LAB CODE ============================ */
+/* --- Profit, loss or shut down --- */
+const PL={P:st.get('plp',30)};
+function plPlot(P,k){ /* k = how many build steps to show (99 = all) */
+ const p=Plot({xmax:10,ymax:50,xl:'Quantity',yl:'Price and cost ($)'}),q=gQ(P),atc=q?ATCf(q):null;
+ [2,4,6,8,10].forEach(x=>p.xt(x,x));[10,20,30,40,50].forEach(y=>p.yt(y,y));if(k<1)return p;
+ if(k>=6&&q>0&&Math.abs(P-atc)>0.01)p.poly([[0,atc],[q,atc],[q,P],[0,P]],P>atc?'spend':'area');
+ if(k>=2)p.fn(MCf,'s','MC',8.2);
+ if(k>=3){p.fn(ATCf,'sm','ATC',1.05);p.fn(AVCf,'s2','AVC',9.75)}
+ if(k>=4)p.fn(x=>P,'d','D = MR = P',.15);
+ if(k>=5&&q>0){p.guide(q,MCf(q),'Q*','');p.dot(q,MCf(q))}
+ if(k>=6&&q>0){p.dot(q,atc,'dot2');p.dot(q,AVCf(q),'dot2');p.text(q/2,P>atc?(P+atc)/2-1:(P+atc)/2-1,P>atc?'Profit':'Loss','lm','middle')}
+ if(k>=5&&q===0){p.dot(Q_AVC,MIN_AVC,'dot2');p.text(Q_AVC,MIN_AVC-4,'shut down: P < min AVC','note','middle')}
+ return p}
+function plDraw(){
+ const P=PL.P,q=gQ(P);$('#plpo').textContent='$'+f1(P);$('#plp').value=P;
+ $('#plg').innerHTML=plPlot(P,99).svg('A perfectly competitive firm at a price of $'+f1(P));
+ const MIN_MC=MCf(3);let qp=q||(P>=MIN_MC?solve(x=>P-MCf(x),3,10):Q_AVC);
+ const lossProd=(ATCf(qp)-P)*qp, lossShut=GF;
+ $('#plread').innerHTML=`<dt>Output</dt><dd>${q?f2(q):'0 (shut down)'}</dd><dt>ATC at Q*</dt><dd>${q?$m(ATCf(q)):'–'}</dd><dt>AVC at Q*</dt><dd>${q?$m(AVCf(q)):'–'}</dd><dt>If it produces: profit</dt><dd>${$m(-lossProd)}</dd><dt>If it shuts down: profit</dt><dd>${$m(-lossShut)}</dd><dt>Minimum AVC · minimum ATC</dt><dd>${$m(MIN_AVC)} · ${$m(MIN_ATC)}</dd>`;
+ let x;
+ if(q&&Math.abs(P-MIN_AVC)<0.005)x=`Price equals minimum AVC (${$m(MIN_AVC)}): revenue just covers variable cost, so producing ${f2(q)} units loses ${$m(lossProd)}, the whole fixed cost, exactly what shutting down loses. The firm is <b>indifferent</b>; this is Krugman's shut-down price.`;
+ else if(!q)x=`Price is below minimum AVC (${$m(MIN_AVC)}). Producing ${f2(qp)} units${P>=MIN_MC?', where P = MC,':', where AVC is lowest,'} would not cover variable cost and would lose ${$m(lossProd)}, more than the fixed cost of ${$m(GF)} it loses by shutting down. <b>Shut down.</b>`;
+ else if(P<MIN_ATC-0.005)x=`Price is between minimum AVC (${$m(MIN_AVC)}) and minimum ATC (${$m(MIN_ATC)}). The firm makes a <b>loss</b> of ${$m(lossProd)}, the red rectangle, but that is less than the ${$m(GF)} it would lose by shutting down: revenue covers all variable cost and ${$m(GF-lossProd)} of fixed cost. <b>Produce at a loss</b> in the short run; exit in the long run if the price stays here.`;
+ else if(P<=MIN_ATC+0.005)x=`Price equals minimum ATC: the firm produces at the bottom of ATC and earns <b>zero economic profit</b>, a normal profit. This is Krugman's break-even price.`;
+ else x=`Price is above minimum ATC, so the firm earns an <b>economic profit</b> of ${$m(-lossProd)}, the shaded rectangle (P − ATC) × Q*. In the long run the profit attracts entry.`;
+ $('#plx').innerHTML=x}
+$('#plp').addEventListener('input',e=>{PL.P=+e.target.value;st.set('plp',PL.P);plDraw()});
+$$('[data-pj]').forEach(b=>b.addEventListener('click',()=>{const j=b.dataset.pj;PL.P=j==='avc'?MIN_AVC:j==='atc'?MIN_ATC:Math.round(MIN_AVC+MIN_ATC)/2;st.set('plp',PL.P);plDraw()}));
+
+/* --- Two losses side by side --- */
+const TW={P:st.get('twp',12)};
+function twDraw(){
+ const P=TW.P,r=kProd(P),lossP=-r.pr,lossS=K_FC;
+ $$('[data-tp]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tp===P));
+ $('#ttab').innerHTML='<tr><th>Q</th><th>TR</th><th>TVC</th><th>TC</th><th>Profit</th><th>AVC</th><th>ATC</th></tr>'+K_VC.map((v,q)=>`<tr class="${q===r.q?'cur':''}"><td>${q}</td><td>${money(P*q)}</td><td>${money(v)}</td><td>${money(kTC(q))}</td><td>${money(P*q-kTC(q))}</td><td>${q?f2(v/q):'–'}</td><td>${q?f2(kTC(q)/q):'–'}</td></tr>`).join('');
+ const g=Plot({xmax:3,ymax:24,xl:'',yl:'Loss ($)',h:260});
+ g.bar(.9,.8,Math.max(lossP,0),lossP>lossS?'dim':'',lossP<0?'profit '+money(-lossP):money(lossP));g.bar(2.1,.8,lossS,lossS>lossP?'dim':'',money(lossS));
+ g.xt(.9,'produce '+r.q);g.xt(2.1,'shut down');[6,12,18,24].forEach(y=>g.yt(y,y));
+ $('#tg').innerHTML=g.svg('Loss from producing against loss from shutting down');
+ $('#tread').innerHTML=`<dt>Best output if it produces</dt><dd>${r.q} bushels</dd><dt>TR − TVC</dt><dd>${money(r.tr-r.tvc)}</dd><dt>If it produces</dt><dd>${lossP>0?'a loss of '+money(lossP):lossP<0?'a profit of '+money(-lossP):'zero economic profit'}</dd><dt>If it shuts down</dt><dd>a loss of ${money(lossS)}</dd>`;
+ let x;
+ if(r.tr<r.tvc)x=`At $${P}, ${r.q} bushels bring in ${money(r.tr)} but use ${money(r.tvc)} of variable inputs: TR &lt; TVC. Producing loses ${money(lossP)}, shutting down ${money(lossS)}. <b>Shut down</b>: price is below minimum AVC, $${K_MINAVC}.`;
+ else if(r.tr===r.tvc)x=`At $${P}, revenue exactly equals variable cost (${money(r.tr)}), so both choices lose ${money(lossS)}: the farm is <b>indifferent</b>. $${P} is minimum AVC, Krugman's shut-down price. His panel (b) in Figure 59.1 is drawn at this price, and the loss he shades, $14, equals the fixed cost.`;
+ else if(lossP>0)x=`At $${P}, revenue ${money(r.tr)} covers variable cost ${money(r.tvc)} with ${money(r.tr-r.tvc)} to spare, which pays part of the fixed cost. Producing loses ${money(lossP)}, less than the ${money(lossS)} lost by shutting down. <b>Produce at a loss.</b>${P===12?' The 4th bushel costs exactly $12, so 3 bushels lose the same $8; Krugman\'s graph shows 3.5 (point B).':''}`;
+ else x=`At $${P} revenue covers all costs: ${lossP===0?'zero economic profit, a normal profit — $14 is minimum ATC':'an economic profit of '+money(-lossP)}. Shutting down would throw away the chance and still cost ${money(lossS)}. <b>Produce.</b>`;
+ $('#tx').innerHTML=x}
+$('#tbtns').innerHTML=K_P.map(p=>`<button class="btn" data-tp="${p}">$${p} a bushel</button>`).join('');
+$$('[data-tp]').forEach(b=>b.addEventListener('click',()=>{TW.P=+b.dataset.tp;st.set('twp',TW.P);twDraw()}));
+
+/* --- The supply curve --- */
+const SU={P:st.get('sp',24)};
+const S_PRICES=[10,14,16,20,24,30,36];
+function suDraw(){
+ const P=SU.P,q=gQ(P);$('#spo').textContent='$'+f1(P);$('#sp').value=P;
+ const p=Plot({xmax:10,ymax:50,xl:'Quantity supplied',yl:'Price ($)'});
+ [2,4,6,8,10].forEach(x=>p.xt(x,x));[10,20,30,40,50].forEach(y=>p.yt(y,y));
+ p.fn(MCf,'ghost','');p.fn(AVCf,'ghost','');
+ p.seg(0,0,0,MIN_AVC,'s');p.fn(x=>x>=Q_AVC-1e-9?MCf(x):NaN,'s','Short-run supply = MC',8);
+ p.seg(0,MIN_AVC,Q_AVC,MIN_AVC,'guide');p.text(Q_AVC+.2,MIN_AVC-3,'min AVC','note');
+ p.fn(x=>P,'d','P',.1);if(q){p.dot(q,P)}else{p.dot(0,P)}
+ $('#sg').innerHTML=p.svg('Short-run supply curve of the graph firm');
+ $('#sread').innerHTML=`<dt>Price</dt><dd>${$m(P)}</dd><dt>Quantity supplied</dt><dd>${q?f2(q):'0'}</dd><dt>Minimum AVC</dt><dd>${$m(MIN_AVC)}</dd>`;
+ $('#sx').innerHTML=q?`At ${$m(P)} the firm produces where P = MC: <b>${f2(q)} units</b>. The point sits on the MC curve, which is the supply curve from minimum AVC (${$m(MIN_AVC)}) upward.${P<MIN_ATC?' It makes a loss here, but it still supplies: the supply curve does not start at minimum ATC.':''}`:`At ${$m(P)} the price is below minimum AVC, so the firm supplies <b>nothing</b>: the point is on the vertical segment along the price axis.`;
+ $('#stab').innerHTML='<tr><th>Price</th>'+S_PRICES.map(v=>`<th>$${v}</th>`).join('')+'</tr><tr><td>Quantity</td>'+S_PRICES.map(v=>`<td>${gQ(v)?f1(gQ(v)):0}</td>`).join('')+'</tr>'}
+$('#sp').addEventListener('input',e=>{SU.P=+e.target.value;st.set('sp',SU.P);suDraw()});
+
+/* --- Sorter --- */
+const SORT=[
+ ['Price $25; at the output where P = MC, ATC is $20 and AVC is $15.','pro','Price is above ATC: a profit of $5 a unit.'],
+ ['Price equals minimum ATC.','pro','Zero economic profit, a normal profit: every cost is covered, so it keeps producing.'],
+ ['Price $9; at the best output ATC is $12 and AVC is $7.','los','Price covers AVC but not ATC: a loss of $3 a unit, less than the $5 a unit of fixed cost lost by shutting down.'],
+ ['At its best output TR is $600, TVC $500 and TC $750.','los','TR > TVC: producing loses $150, shutting down loses the $250 fixed cost.'],
+ ['A café\'s takings cover staff, milk and beans, but not its lease. The slump is expected to last a month.','los','It covers variable cost and part of fixed cost; the slump is temporary, so it keeps producing at a loss.'],
+ ['Price $6; minimum AVC is $8.','shu','Price is below minimum AVC: every unit adds more to cost than to revenue.'],
+ ['At its best output TR is $400, TVC $450 and TC $700.','shu','TR < TVC: producing loses $300, shutting down only the $250 fixed cost.'],
+ ['A ski resort\'s summer ticket sales would not pay for running the lifts.','shu','Price below AVC in summer: a temporary shut-down. It keeps the resort for winter.'],
+ ['Price is above AVC but has been below minimum ATC for years and is expected to stay there.','ext','In the long run fixed cost can be avoided, so price must cover ATC: leave the industry.'],
+ ['A farm has made an economic loss every year for five years, although it always covered its variable costs.','ext','Covering AVC keeps it producing in the short run; persistent losses mean it should exit in the long run.'],
+ ['Producing loses $900 a year; the firm\'s fixed cost is $600 a year; the situation is temporary.','shu','Shutting down loses only $600, less than $900.'],
+ ['Price $30; minimum ATC $28; the firm is free to stay or leave.','pro','A profit: price is above minimum ATC, so it stays and produces where P = MC.']];
+
+/* --- Diagram builder --- */
+const DR_P=17;
+const DR=[
+ ['Label the axes','Price and cost ($) on the vertical axis; <b>Quantity</b> on the horizontal. Every curve is measured in dollars per unit.'],
+ ['Draw marginal cost','MC falls at first and then rises: the rising part is what the firm uses.'],
+ ['Add ATC and AVC','Both U-shaped, ATC above AVC, the gap (average fixed cost) narrowing. <b>MC passes through the minimum of each.</b> The AP appendix\'s perfect-competition graph includes AVC.'],
+ ['Draw the price line','For a loss that the firm still accepts, put the price <b>between</b> minimum AVC and minimum ATC. Label it <b>D = MR = P</b>.'],
+ ['Find Q* where MR = MC','Where rising MC meets the price line; drop a dashed line and label <b>Q*</b>.'],
+ ['Shade the loss','From the price line <b>up</b> to ATC directly above Q*, across 0 to Q*: (ATC − P) × Q*. Check that AVC at Q* is <b>below</b> the price: that is why the firm keeps producing. Krugman\'s 10-point rubric (p. 598) awards a point for each of these features.']];
+function drDraw(k){$('#drg').innerHTML=plPlot(DR_P,k+1).svg('Diagram builder: a firm producing at a loss')}
+
+/* ============================ INIT ============================ */
+$$('section.step').forEach(sec=>{const n=sec.querySelector('.num');const list=[...$$('section.step')].filter(x=>x.id!=='guide');if(n&&sec.id!=='guide'&&!n.dataset.fixed)n.textContent=String(list.indexOf(sec)+1).padStart(2,'0')});
+renderStatic();renderGoals();renderCards();renderMCQ();renderQF();
+plDraw();twDraw();suDraw();
+sorter('so',SORT,{pro:'Produce: profit or normal profit',los:'Produce at a loss',shu:'Shut down now',ext:'Exit in the long run'},'data-so');
+stepper('dr',DR,drDraw);
+})();
+</script>
+<script id="cg-js">
+(function(){
+const CG={"title": "Module 59 · Graphing Perfect Competition", "intro": "Every term you need to read a competitive firm's graph and decide whether it produces, shuts down or leaves. Terms marked In Hoang are taught in Hoang, Wray and Chakraborty (Chapter 14, pp. 191–195). Terms marked Added for AP are not in Hoang's pages and are added here because the AP course examines them; most of them are in Krugman, Module 59.", "groups": [{"name": "Reading the firm's graph", "terms": [{"term": "Price taker", "level": "Hoang", "definition": "A firm that sells at the price set by the market, so its demand, marginal revenue and average revenue are one horizontal line: D = MR = AR = P.", "explanation": "A perfectly competitive firm is too small to change the market price. Every extra unit sells for the same price, so each adds exactly the price to total revenue. That is why its profit-maximizing rule, MR = MC, becomes P = MC.", "example": "Krugman's tomato farm sells every bushel at the market price, $18 in Figure 59.1(a); its MR is $18 at every output.", "exam_tip": "Label the horizontal line D = MR = P (or MR = P = D). Graders look for all three.", "related": ["Profit-maximizing output", "Short-run supply curve"]}, {"term": "Profit-maximizing output", "level": "Hoang", "definition": "The output where marginal revenue equals marginal cost; for a price taker, where price equals rising marginal cost.", "explanation": "Below that output each extra unit adds more to revenue than to cost; beyond it, less. Hoang draws it in Figures 14.14 and 14.15 (pp. 193–194). The same rule picks the best output whether the firm makes a profit or a loss.", "example": "At $18 a bushel the farm produces 5 bushels: the 5th costs $16, the 6th would cost $20.", "exam_tip": "Find Q* first, then read ATC and AVC directly above it. Never read ATC at its lowest point unless Q* is there.", "related": ["Price taker", "Profit per unit", "Short-run supply curve"]}, {"term": "Profit per unit", "level": "Hoang", "definition": "Price minus average total cost at the chosen output: P − ATC.", "explanation": "Price is revenue per unit and ATC is cost per unit, so the gap is profit per unit. On the graph it is the vertical distance between the price line and the ATC curve at Q*. If ATC is above price, it is a loss per unit.", "example": "At $18 the farm's ATC at 5 bushels is $14.40: $3.60 profit on each bushel (Krugman p. 591).", "exam_tip": "A question that asks for profit wants the total, not the per-unit figure. Multiply by Q.", "related": ["Profit rectangle", "Average total cost"]}, {"term": "Profit rectangle", "level": "Hoang", "definition": "Total economic profit shown on the graph as a rectangle: (P − ATC) × Q.", "explanation": "Its height is profit per unit and its width the quantity produced. Hoang shades it in Figure 14.14 (p. 193); Krugman derives it from Profit = TR − TC (p. 590).", "example": "$3.60 × 5 = $18, which matches TR $90 − TC $72.", "exam_tip": "Shade from the price line down to ATC at Q*, from zero to Q*. An unshaded rectangle or one drawn to minimum ATC loses the point.", "related": ["Profit per unit", "Loss rectangle", "Normal profit"]}, {"term": "Loss rectangle", "level": "Hoang", "definition": "When ATC at the chosen output is above price, the economic loss (ATC − P) × Q, shown from the price line up to ATC.", "explanation": "Hoang shades the loss in Figure 14.15 (p. 194). A loss rectangle tells you how much the firm loses by producing; it does not tell you whether it should produce. That needs AVC.", "example": "At $10 the farm produces 3 bushels at an ATC of $14.67: a loss of $4.67 × 3 = $14 (Krugman p. 592).", "exam_tip": "The loss rectangle sits above the price line. The area between AVC and ATC at Q* is fixed cost, not the loss.", "related": ["Profit rectangle", "Loss from shutting down", "Producing at a loss"]}, {"term": "Average total cost", "level": "Hoang", "definition": "Total cost per unit, TC ÷ Q. Hoang calls it average cost (AC).", "explanation": "ATC is U-shaped and its minimum is where MC crosses it. Comparing price with ATC at Q* measures the profit or loss; comparing price with minimum ATC says whether a profit is possible at all.", "example": "The farm's ATC is $30, $18, $14.67, $14, $14.40, $15.33 and $16.57 for 1 to 7 bushels.", "exam_tip": "Write ATC on the exam, not AC.", "related": ["Break-even price", "Profit per unit", "Average variable cost"]}]}, {"name": "Profit or loss", "terms": [{"term": "Normal profit", "level": "Hoang", "definition": "Zero economic profit: total revenue just covers every cost, implicit costs included.", "explanation": "A firm earning normal profit does as well as in its next best use, so it has no reason to leave. Hoang defines it on p. 190; in perfect competition it is the long-run outcome (p. 195).", "example": "At $14 the farm produces 4 bushels: TR $56, TC $56.", "exam_tip": "Zero economic profit is not a loss, and accounting profit is then positive.", "related": ["Break-even price", "Economic loss"]}, {"term": "Economic loss", "level": "Hoang", "definition": "Negative economic profit: total cost exceeds total revenue, so price is below average total cost.", "explanation": "Hoang defines a loss on p. 191 as a firm whose costs exceed its revenue. The AP course says economic loss, and asks what the firm does about it: in the short run that depends on AVC, in the long run on ATC.", "example": "At $12 the farm loses $8 whether it produces 3 or 4 bushels.", "exam_tip": "Say economic loss, not just loss, and give the amount as a positive number with the word loss.", "related": ["Loss rectangle", "Producing at a loss", "Exit"]}, {"term": "Break-even price", "level": "Added", "definition": "The price equal to minimum average total cost, at which the best the firm can do is zero economic profit.", "explanation": "Above it a profit is possible; below it the firm loses money at every output. Krugman names it on p. 592; Hoang has break even only as a glossary word, and the AP exam says minimum ATC.", "example": "The farm's ATC is lowest at $14, at 4 bushels: its break-even price is $14.", "exam_tip": "Write price equals minimum average total cost; the name break-even price is never used on the released papers.", "related": ["Average total cost", "Normal profit", "Shut-down price"]}]}, {"name": "The short-run decision", "terms": [{"term": "Fixed cost", "level": "Hoang", "definition": "A cost that does not change with output and must be paid in the short run whether or not the firm produces.", "explanation": "Because it is paid either way, fixed cost cannot change the decision to produce or the output chosen; it only changes the size of the profit or loss. Krugman compares it with a sunk cost (p. 594).", "example": "Jennifer and Jason's tractor rent, $14: paid whether they grow tomatoes or not.", "exam_tip": "A rise in fixed cost leaves the profit-maximizing output unchanged in the short run.", "related": ["Loss from shutting down", "Average variable cost"]}, {"term": "Average variable cost", "level": "Hoang", "definition": "Total variable cost per unit, TVC ÷ Q: the cost per unit the firm avoids by not producing.", "explanation": "Hoang defines it on p. 191 but never puts it on a perfect-competition diagram. It is the curve the short-run decision depends on: a firm that cannot cover AVC should not produce.", "example": "The farm's AVC is $16, $11, $10, $10.50, $11.60, $13 and $14.57 for 1 to 7 bushels.", "exam_tip": "Draw AVC on every perfect-competition firm graph, below ATC, with MC through its minimum.", "related": ["Shut-down price", "Shut-down rule", "Average total cost"]}, {"term": "Shut-down price", "level": "Added", "definition": "The price equal to minimum average variable cost; below it the firm produces nothing in the short run.", "explanation": "Krugman names it on p. 593. Hoang has shut down 0 times. The AP exam says minimum average variable cost.", "example": "The farm's AVC is lowest at $10, at 3 bushels: it shuts down at any price below $10.", "exam_tip": "The shut-down price is the bottom of AVC, not of ATC.", "related": ["Average variable cost", "Shut-down rule", "Break-even price"]}, {"term": "Shut-down rule", "level": "Added", "definition": "In the short run a firm produces where P = MC as long as price is at least AVC (total revenue at least total variable cost), and shuts down if price is below minimum AVC (TR below TVC).", "explanation": "Shutting down avoids variable cost only; fixed cost is still paid. So the firm compares the revenue it would earn with the variable cost it would avoid. The AP framework states the rule both ways, with price and AVC and with totals.", "example": "At $8 the farm's best output, 3 bushels, brings in $24 against $30 of variable cost: TR < TVC, so it shuts down.", "exam_tip": "If a question gives totals, compare TR with TVC, not with TC.", "related": ["Shut-down price", "Loss from shutting down", "Producing at a loss"]}, {"term": "Loss from shutting down", "level": "Added", "definition": "A firm that shuts down in the short run loses exactly its fixed cost; producing loses less whenever total revenue exceeds total variable cost.", "explanation": "The short-run choice is between two losses. The difference between them is TR − TVC, or (P − AVC) × Q. Neither Hoang nor Krugman computes the two side by side; the AP exam's sample question asks exactly this.", "example": "At $12 the farm loses $8 by producing and $14 by shutting down: producing saves $6 = $48 − $42.", "exam_tip": "Fixed cost = (ATC − AVC) × Q. Use it as the loss from shutting down.", "related": ["Fixed cost", "Shut-down rule", "Loss rectangle"]}, {"term": "Producing at a loss", "level": "Added", "definition": "When price is between minimum AVC and minimum ATC, the firm makes a loss but keeps producing, because revenue covers its variable cost and part of its fixed cost.", "explanation": "Hoang says the loss-making firm still produces where MC = MR (p. 194) without the AVC condition. The condition is the whole point: between the two minimums producing is the smaller loss.", "example": "At $12 the farm covers its $42 of variable cost and $6 of its $14 fixed cost.", "exam_tip": "Draw it with AVC below the price at Q* and ATC above it.", "related": ["Economic loss", "Shut-down rule", "Loss rectangle"]}, {"term": "Short-run supply curve", "level": "Added", "definition": "The firm's marginal cost curve above minimum average variable cost; at lower prices it supplies nothing.", "explanation": "From minimum AVC upward the firm produces where P = MC, so MC tells you the quantity at each price. Krugman draws it in Figure 59.2 (p. 593); Hoang has no supply curve of the firm.", "example": "The farm supplies 3 bushels at $10, 4 at $14, 5 at $18, and nothing below $10.", "exam_tip": "Not MC above minimum ATC: between AVC and ATC the firm still supplies.", "related": ["Price taker", "Profit-maximizing output", "Shut-down price"]}]}, {"name": "Short run and long run", "terms": [{"term": "Temporary shut-down", "level": "Added", "definition": "A firm closes for part of the year, while price is below its AVC, keeping its plant and reopening later.", "explanation": "Seasonal businesses do this routinely: amusement parks in winter, Maine's lobster shacks when local lobster runs out (Krugman pp. 594–597). It is still a short-run decision.", "example": "A lobster shack closes in winter because imported lobster pushes its AVC above the price.", "exam_tip": "A temporary shut-down is not exit: the firm still pays its fixed costs.", "related": ["Shut-down rule", "Shutting down versus exiting"]}, {"term": "Exit", "level": "Hoang", "definition": "Leaving the industry in the long run, when the price is expected to stay below minimum average total cost.", "explanation": "In the long run no cost is fixed, so a firm must cover ATC to stay. Hoang describes firms leaving when price falls below the lowest point of LRAC (p. 195).", "example": "If tomatoes stay below $14 for years, Jennifer and Jason sell the tractor and leave.", "exam_tip": "The long-run test is price against minimum ATC, not AVC.", "related": ["Entry", "Shutting down versus exiting", "Economic loss"]}, {"term": "Entry", "level": "Hoang", "definition": "New firms coming into the industry in the long run, when the price is expected to stay above minimum average total cost.", "explanation": "With no barriers to entry, an economic profit draws in firms with similar costs. Hoang shows entry shifting market supply right and pushing price down (p. 194).", "example": "If tomatoes stay above $14, other organic growers come in.", "exam_tip": "Entry and exit move the market toward the price where firms earn zero economic profit.", "related": ["Exit", "Normal profit"]}, {"term": "Shutting down versus exiting", "level": "Added", "definition": "Shutting down is a short-run decision: output zero, plant kept, fixed cost still paid. Exiting is a long-run decision: the plant is sold and no cost remains.", "explanation": "Krugman's Table 59.1 (p. 596) puts the two conditions side by side: price against minimum AVC for producing in the short run, price against minimum ATC for entry and exit in the long run. Hoang never separates them.", "example": "A farm at $12 for years produces at a loss now and exits later; a park in winter shuts down and reopens.", "exam_tip": "Short run: AVC. Long run: ATC. Say which run you are in.", "related": ["Exit", "Temporary shut-down", "Shut-down rule"]}]}]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const box=document.getElementById('cgbox'),q=document.getElementById('cgq'),cnt=document.getElementById('cgcount');
+const id=t=>'cg-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const badge=l=>l==='Added'?'<span class="badge b-hl">Added for AP</span>':'<span class="badge b-sl">In Hoang</span>';
+box.innerHTML='<p style="max-width:72ch">'+esc(CG.intro)+'</p>'+CG.groups.map(g=>`<div class="cg-group"><h3>${esc(g.name)}</h3>`+g.terms.map(t=>`<details class="cg-item" id="${id(t.term)}" data-s="${esc((t.term+' '+t.definition+' '+t.explanation+' '+t.example).toLowerCase())}"><summary><b>${esc(t.term)}</b>${badge(t.level)}<span class="cg-def">${esc(t.definition)}</span></summary><div class="cg-body"><div><span class="lbl">Definition</span><p class="defn">${esc(t.definition)}</p></div><div><span class="lbl">Explanation</span><p>${esc(t.explanation)}</p></div><div class="cg-ex"><span class="lbl">Example</span><p>${esc(t.example)}</p></div><div class="cg-tip"><span class="lbl">Exam tip</span><p>${esc(t.exam_tip)}</p></div>${(t.related||[]).length?`<div><span class="lbl">Related terms</span><div class="cg-rel">${t.related.map(r=>`<button type="button" data-go="${id(r)}">${esc(r)}</button>`).join('')}</div></div>`:''}</div></details>`).join('')+'</div>').join('')+'<p class="cg-empty" id="cgnone" hidden>No terms match your search.</p>';
+function apply(){const s=(q.value||'').trim().toLowerCase();let n=0;
+ box.querySelectorAll('.cg-item').forEach(d=>{const show=!s||d.dataset.s.includes(s);d.hidden=!show;if(show)n++;if(s&&show)d.open=true});
+ box.querySelectorAll('.cg-group').forEach(g=>{g.hidden=![...g.querySelectorAll('.cg-item')].some(d=>!d.hidden)});
+ cnt.textContent=n+' term'+(n===1?'':'s');document.getElementById('cgnone').hidden=n>0}
+q.addEventListener('input',apply);
+document.getElementById('cgopen').addEventListener('click',()=>box.querySelectorAll('.cg-item:not([hidden])').forEach(d=>d.open=true));
+document.getElementById('cgclose').addEventListener('click',()=>box.querySelectorAll('.cg-item').forEach(d=>d.open=false));
+box.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(t){q.value='';apply();t.open=true;t.scrollIntoView({block:'center'})}});
+apply();
+})();
+</script>
+<script id="sb-js">
+(function(){
+const secs=[...document.querySelectorAll('section.step[id]')];
+const sb=document.createElement('aside');sb.className='sb';sb.setAttribute('aria-label','Lesson contents');
+const title=document.querySelector('.brand').childNodes[0].textContent.trim(),sub=document.querySelector('.brand span').textContent;
+sb.innerHTML=`<a class="home" href="https://sevketgunduz.github.io/ap-microeconomics/">AP Microeconomics</a><div class="sub">${title} · ${sub}</div><p class="lbl">In this lab</p>`+
+ secs.map(s=>{const n=s.querySelector('.num'),h=s.querySelector('h2');const t=h?h.childNodes[0].textContent.replace(/[:·].*$/,'').trim():s.id;return `<a class="it" href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span><span>${t}</span></a>`}).join('')+
+ `<p class="lbl">Same module, old layout</p><div class="links"><a href="m59-student.html">Student guide</a><a href="m59-test.html">Test</a><a href="m59-notes.html">Teaching notes</a></div>`;
+document.body.appendChild(sb);
+const btn=document.createElement('button');btn.className='sbbtn';btn.type='button';btn.textContent='☰ Contents';btn.setAttribute('aria-expanded','false');
+const bar=document.querySelector('.topin');if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.addEventListener('click',()=>{sb.classList.toggle('open');btn.setAttribute('aria-expanded',sb.classList.contains('open'))});
+sb.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sb.classList.remove('open')));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sb.querySelectorAll('a.it').forEach(a=>a.classList.toggle('act',a.dataset.id===e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>io.observe(s))}
+})();
+</script>
+</body>
+</html>

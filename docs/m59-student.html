@@ -1,0 +1,1796 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 59 · Graphing Perfect Competition · AP Microeconomics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/course.css">
+<style>.page .bar{position:static;background:none;backdrop-filter:none}.page .bar-in{max-width:none;padding-inline:0}.page .wrap{max-width:none;padding-inline:0;padding-block:0 24px}.page .masthead{padding-block:10px 24px}</style></head>
+<body>
+<main class="page">
+<style>
+
+
+:root{
+  --paper:#f3f5f8;
+  --surface:#ffffff;
+  --surface-2:#eef1f6;
+  --ink:#15181f;
+  --ink-2:#4d5566;
+  --ink-3:#737c8e;
+  --rule:#d6dae2;
+  --rule-strong:#b3bac7;
+  --accent:#1d4e89;
+  --accent-soft:#e6edf7;
+  --down:#a3372a;
+  --down-soft:#fbeeeb;
+  --up:#1a6b55;
+  --up-soft:#e6f2ee;
+  --flag:#7a5310;
+  --flag-soft:#f8f0e0;
+  --shadow:0 1px 2px rgba(21,24,31,.06), 0 8px 24px rgba(21,24,31,.05);
+  --serif:"IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1218;
+    --surface:#171b23;
+    --surface-2:#1e232d;
+    --ink:#e8ebf1;
+    --ink-2:#a3adc0;
+    --ink-3:#7e8799;
+    --rule:#2c323d;
+    --rule-strong:#3c4351;
+    --accent:#7dabe2;
+    --accent-soft:#1a2634;
+    --down:#e5907f;
+    --down-soft:#2a1d1a;
+    --up:#6cc4a7;
+    --up-soft:#16291f;
+    --flag:#d8b169;
+    --flag-soft:#2a2418;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1218;
+  --surface:#171b23;
+  --surface-2:#1e232d;
+  --ink:#e8ebf1;
+  --ink-2:#a3adc0;
+  --ink-3:#7e8799;
+  --rule:#2c323d;
+  --rule-strong:#3c4351;
+  --accent:#7dabe2;
+  --accent-soft:#1a2634;
+  --down:#e5907f;
+  --down-soft:#2a1d1a;
+  --up:#6cc4a7;
+  --up-soft:#16291f;
+  --flag:#d8b169;
+  --flag-soft:#2a2418;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  margin:0;
+}
+.wrap{max-width:820px;margin:0 auto;padding-inline:18px;padding-block:0 72px}
+
+/* ---------- sticky bar ---------- */
+.bar{
+  position:sticky;
+  top:env(safe-area-inset-top, 0px);
+  z-index:40;
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.bar-in{
+  max-width:820px;margin:0 auto;padding-inline:18px;
+  display:flex;align-items:center;gap:14px;min-height:50px;flex-wrap:wrap;
+}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.progress{flex:1 1 140px;min-width:120px;display:flex;align-items:center;gap:9px}
+.progress-track{flex:1;height:5px;border-radius:3px;background:var(--rule);overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.progress-num{font-family:var(--mono);font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar button{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+  background:none;border:1px solid var(--rule-strong);color:var(--ink-2);
+  padding:5px 10px;border-radius:4px;cursor:pointer;
+}
+.bar button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- masthead ---------- */
+.masthead{padding-block:40px 28px;border-bottom:2px solid var(--ink)}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 12px;
+}
+h1{
+  font-family:var(--serif);font-weight:700;font-size:clamp(30px,6.4vw,44px);
+  line-height:1.1;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em;
+}
+.standfirst{font-size:17.5px;color:var(--ink-2);margin:0;max-width:62ch}
+.source-line{
+  font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin-top:18px;
+  display:flex;gap:6px 18px;flex-wrap:wrap;
+}
+
+h2{
+  font-family:var(--serif);font-weight:600;font-size:clamp(21px,3.8vw,26px);
+  line-height:1.25;margin:0 0 10px;text-wrap:balance;
+}
+h3{font-family:var(--sans);font-weight:600;font-size:16px;margin:26px 0 8px;letter-spacing:.01em}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+.section{padding-block:34px 4px}
+
+.kicker{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 8px;
+}
+
+/* ---------- entries ---------- */
+.entry{padding-block:34px 10px;border-top:1px solid var(--rule)}
+.entry-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.entry-num{
+  font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+.entry h2{margin:0;flex:1 1 auto;min-width:0}
+.mark{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 8px;border-radius:3px;white-space:nowrap;
+}
+.mark.exam{background:var(--accent-soft);color:var(--accent)}
+.mark.bg{background:var(--surface-2);color:var(--ink-3)}
+.defn{
+  background:var(--surface);border-left:3px solid var(--accent);
+  padding:14px 16px;border-radius:0 5px 5px 0;margin:14px 0 16px;box-shadow:var(--shadow);
+}
+.defn p{margin:0}
+.defn .lbl{
+  display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:5px;
+}
+.reading{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin:-6px 0 16px}
+
+.watch{
+  background:var(--down-soft);border:1px solid color-mix(in srgb, var(--down) 28%, transparent);
+  border-radius:5px;padding:13px 16px;margin:18px 0;
+}
+.watch p{margin:0;font-size:15.3px}
+.watch b{color:var(--down)}
+
+.notinbook{
+  background:var(--flag-soft);border:1px dashed color-mix(in srgb, var(--flag) 48%, transparent);
+  border-radius:5px;padding:13px 16px;margin:16px 0;
+}
+.notinbook p{margin:0;font-size:15.3px}
+.notinbook b{color:var(--flag)}
+
+.examples{margin:18px 0;display:flex;flex-direction:column;gap:12px}
+.ex{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.ex-n{
+  font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink-3);
+  border:1px solid var(--rule-strong);border-radius:3px;padding:1px 6px;margin-top:3px;white-space:nowrap;
+}
+.ex p{margin:0;font-size:15.3px}
+.ex .who{font-weight:600;color:var(--ink)}
+
+.connects{font-size:15.3px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px;margin-top:6px}
+.connects b{color:var(--ink)}
+
+/* ---------- check yourself ---------- */
+.check{margin:20px 0 6px;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:14px 16px}
+.check > .lbl{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);display:block;margin-bottom:10px;
+}
+.q{margin-bottom:12px}
+.q:last-child{margin-bottom:0}
+.q > p{margin:0 0 7px;font-size:15.3px}
+.q .qn{font-family:var(--mono);font-weight:600;color:var(--accent);font-size:13.5px;margin-right:4px}
+details.reveal{border-top:1px dashed var(--rule)}
+details.reveal > summary{
+  list-style:none;cursor:pointer;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);padding:7px 0 0;
+}
+details.reveal > summary::-webkit-details-marker{display:none}
+details.reveal > summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details.reveal[open] > summary::before{content:"▾ "}
+details.reveal > summary:hover{text-decoration:underline}
+details.reveal .ans{font-size:15.3px;color:var(--ink-2);padding:6px 0 4px}
+details.reveal .ans p{margin:0 0 8px}
+details.reveal .ans p:last-child{margin:0}
+
+.got{
+  display:flex;align-items:center;gap:8px;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);
+  cursor:pointer;user-select:none;
+}
+.got input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--rule);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:420px}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);background:var(--surface-2);font-weight:600;
+}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.tight td,.tight th{padding:8px 12px;font-size:14.5px}
+
+/* ---------- widgets ---------- */
+.widget{
+  background:var(--surface);border:1px solid var(--rule-strong);border-radius:8px;
+  padding:18px;margin:26px 0;box-shadow:var(--shadow);
+}
+.widget-title{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 4px;
+}
+.widget h3{margin-top:0}
+.widget-note{font-size:14.5px;color:var(--ink-2);margin:12px 0 0}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+  border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink-2);
+  border-radius:16px;padding:5px 13px;cursor:pointer;transition:all .15s;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"],
+:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#0f1218}
+
+.cyclefig{width:100%;height:auto;display:block;overflow:visible}
+.figcap{font-size:14.5px;color:var(--ink-2);margin:10px 0 0;min-height:3em}
+.figcap b{color:var(--ink)}
+
+.svg-dim{opacity:.22;transition:opacity .2s}
+.svg-lit{opacity:1;transition:opacity .2s}
+
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0}
+.field label{
+  display:block;font-family:var(--mono);font-size:11px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:5px;
+}
+.field input[type=number]{
+  width:100%;font-family:var(--mono);font-size:16px;padding:8px 10px;
+  border:1px solid var(--rule-strong);border-radius:5px;background:var(--paper);color:var(--ink);
+}
+.field input[type=range]{width:100%;accent-color:var(--accent)}
+.field input:focus-visible,.chip:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-top:6px}
+.ro{background:var(--surface-2);padding:12px 14px}
+.ro .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:3px}
+.ro .v{font-family:var(--mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ro .v.hl{color:var(--accent)}
+
+/* ---------- quiz ---------- */
+.mcq{border-top:1px solid var(--rule);padding-top:18px;margin-top:18px}
+.mcq:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.mcq .stem{font-size:15.6px;margin:0 0 12px}
+.mcq .stem .qn{font-family:var(--mono);font-weight:600;color:var(--accent);margin-right:6px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{
+  display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+  font-family:var(--sans);font-size:15.2px;line-height:1.5;color:var(--ink);
+  background:var(--surface);border:1px solid var(--rule);border-radius:6px;
+  padding:10px 13px;cursor:pointer;transition:border-color .15s,background .15s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt .ltr{font-family:var(--mono);font-weight:600;color:var(--ink-3);flex:0 0 auto}
+.opt .why{display:block;font-size:14.3px;color:var(--ink-2);margin-top:6px}
+.opt[data-state="right"]{border-color:var(--up);background:var(--up-soft)}
+.opt[data-state="right"] .ltr{color:var(--up)}
+.opt[data-state="wrong"]{border-color:var(--down);background:var(--down-soft)}
+.opt[data-state="wrong"] .ltr{color:var(--down)}
+.opt[disabled]{cursor:default}
+.score{
+  font-family:var(--mono);font-size:13px;color:var(--ink-2);
+  border:1px solid var(--rule-strong);border-radius:6px;padding:11px 14px;margin-top:20px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;
+}
+.score b{color:var(--ink);font-size:15px}
+
+.frq{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:15px 17px;margin:16px 0}
+.frq .stem{margin:0 0 6px;font-size:15.6px}
+.frq .pts{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.rubric{margin:8px 0 0;padding:0;list-style:none}
+.rubric li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:7px 0;border-top:1px dotted var(--rule);font-size:15.2px}
+.rubric li .pt{font-family:var(--mono);font-size:11.5px;color:var(--up);white-space:nowrap;padding-top:3px}
+
+.closing{background:var(--accent-soft);border-radius:8px;padding:20px 22px;margin-top:28px}
+.closing h2{margin-top:0}
+.closing ol{margin:0;padding-left:20px}
+.closing li{margin-bottom:10px;font-size:15.5px}
+.closing li:last-child{margin-bottom:0}
+
+.toc{columns:2 220px;column-gap:26px;margin:16px 0 0;padding:0;list-style:none}
+.toc li{break-inside:avoid;padding:3px 0;font-size:15px}
+.toc a{text-decoration:none;color:var(--ink)}
+.toc a:hover{color:var(--accent);text-decoration:underline}
+.toc .n{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin-right:7px;font-variant-numeric:tabular-nums}
+.toc .m{font-size:11px;color:var(--ink-3);margin-left:5px}
+
+.footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:12px;color:var(--ink-3);line-height:1.8}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  .bar,.got,.chips{display:none}
+  body{background:#fff}
+  details.reveal > *{display:block!important}
+  .entry{break-inside:avoid-page}
+}
+@media (max-width:520px){
+  .toc{columns:1}
+  .ro .v{font-size:19px}
+}
+
+/* ---------- Module 3 supplement ---------- */
+.mark.flag{background:var(--flag-soft);color:var(--flag)}
+.ppc-wrap{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:720px){.ppc-wrap{grid-template-columns:1fr 210px}}
+.ppc-svg{width:100%;height:auto;display:block;background:var(--surface);
+  border:1px solid var(--rule);border-radius:6px;cursor:crosshair;touch-action:none}
+.ppc-side{display:flex;flex-direction:column;gap:10px}
+.status{font-family:var(--mono);font-size:12.5px;padding:9px 11px;border-radius:5px;
+  border:1px solid var(--rule-strong);background:var(--surface-2);line-height:1.45}
+.status[data-s="on"]{border-color:color-mix(in srgb,var(--up) 45%,transparent);background:var(--up-soft);color:var(--up)}
+.status[data-s="in"]{border-color:var(--rule-strong);color:var(--ink-2)}
+.status[data-s="out"]{border-color:color-mix(in srgb,var(--down) 45%,transparent);background:var(--down-soft);color:var(--down)}
+.ppc-legend{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);line-height:1.6}
+.ppc-legend b{color:var(--ink-2);font-weight:600}
+.chips.tight{gap:6px}
+.tbl{overflow-x:auto;max-width:100%}
+.sumtable{width:100%;border-collapse:collapse;font-size:14.5px;margin:16px 0}
+.sumtable th,.sumtable td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.sumtable th{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.sumtable td.mk{font-family:var(--mono);font-size:12px;white-space:nowrap;color:var(--accent)}
+.sumtable td.mk.bgm{color:var(--ink-3)}
+.sumtable td.mk.flagm{color:var(--flag)}
+.final{background:var(--surface);border:1px solid var(--rule);border-radius:6px;
+  padding:18px 20px;margin:22px 0;box-shadow:var(--shadow)}
+.final ol{margin:0;padding-left:20px}
+.final li{margin:0 0 9px}
+.final li:last-child{margin-bottom:0}
+
+/* ---------- PPC explorer svg ---------- */
+.ppc-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.ppc-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.ppc-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.ppc-svg .al{font-family:var(--sans);font-size:12px;font-weight:600;fill:var(--ink-2)}
+.ppc-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ppc-svg .ghost{fill:none;stroke:var(--rule-strong);stroke-width:1.8;stroke-dasharray:6 5}
+.ppc-svg .cl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.ppc-svg .drop{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:3 3}
+.ppc-svg .pt{stroke:var(--surface);stroke-width:2}
+.ppc-svg .pt-on{fill:var(--up)}
+.ppc-svg .pt-in{fill:var(--ink-3)}
+.ppc-svg .pt-out{fill:var(--down)}
+
+
+/* ---------- Module 4 supplement ---------- */
+.two-panel{width:100%;height:auto;display:block;background:var(--surface);
+  border:1px solid var(--rule);border-radius:6px}
+.ca-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+@media (min-width:640px){.ca-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ca-grid .field{display:flex;flex-direction:column;gap:5px}
+.ca-grid .field span{font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-3)}
+.ca-grid .field b{color:var(--ink-2);font-weight:600;text-transform:none;letter-spacing:0}
+.ca-grid input{font-family:var(--mono);font-size:15px;padding:7px 9px;width:100%;
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);border-radius:5px}
+.ca-grid input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.catab{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 14px}
+.catab th,.catab td{border-bottom:1px solid var(--rule);padding:7px 9px;text-align:left}
+.catab th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600}
+.catab td.v{font-family:var(--mono);color:var(--ink)}
+.catab td.win{font-family:var(--mono);color:var(--up);font-weight:600}
+.dealrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:0 0 12px}
+.dealrow .field{display:flex;flex-direction:column;gap:5px;min-width:190px;flex:1}
+.dealrow .field span{font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-3)}
+.dealrow input{font-family:var(--mono);font-size:16px;padding:8px 10px;
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);border-radius:5px}
+.line-svg{width:100%;height:auto;display:block;margin:6px 0 2px}
+.line-svg g[hidden]{display:none}
+.line-svg .band{fill:var(--up-soft);stroke:none}
+.line-svg .axl{stroke:var(--ink);stroke-width:1.6}
+.line-svg .tk{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tlb{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg .edge{stroke:var(--up);stroke-width:2}
+.line-svg .edgel{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--up)}
+.line-svg .prop{stroke:var(--accent);stroke-width:2.4}
+.line-svg .propbad{stroke:var(--down);stroke-width:2.4}
+.line-svg .propl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.line-svg .propl.bad{fill:var(--down)}
+.two-panel .ax{stroke:var(--ink);stroke-width:1.6}
+.two-panel .tick{stroke:var(--ink-3);stroke-width:1.1}
+.two-panel .tl{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.two-panel .al{font-family:var(--sans);font-size:11.5px;font-weight:600;fill:var(--ink-2)}
+.two-panel .ph{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--ink-2)}
+.two-panel .curve{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round}
+.two-panel .slope{font-family:var(--mono);font-size:11px;fill:var(--accent)}
+.two-panel .drop{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:3 3}
+.two-panel .pt{stroke:var(--surface);stroke-width:2}
+.two-panel .pt-on{fill:var(--ink-2)}
+.two-panel .pt-out{fill:var(--up)}
+.two-panel .ptl{font-family:var(--mono);font-size:11px;fill:var(--ink-2)}
+.two-panel .ptl.good{fill:var(--up);font-weight:600}
+
+
+/* The inherited stylesheet styles .curve, .ax, .tick, .tl, .cl, .pt and .ptl only under .ppc-svg and
+   .two-panel, and its .line-svg .axl rule is for an axis LINE - so give the figure's own classes rules
+   under .line-svg. Without these the curves, axes and ticks have stroke:none and do not render. */
+.line-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.line-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg text.axl{stroke:none;font-family:var(--mono);font-size:12px;fill:var(--ink-2)}
+.line-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+.line-svg .cl{font-family:var(--mono);font-size:13px;font-weight:600;fill:var(--accent)}
+.line-svg .pt{stroke:var(--surface);stroke-width:2}
+.line-svg .pt-on{fill:var(--ink-2)}
+.line-svg .ptl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--ink-2)}
+/* Module 8 price-control figure */
+.pc-line{stroke:var(--down);stroke-width:2.2;stroke-dasharray:7 4}
+.pc-lab{font-family:var(--mono);font-size:12px;fill:var(--down)}
+.pc-gap{stroke:var(--ink-2);stroke-width:1.4}
+.pc-gl{font-family:var(--mono);font-size:11.5px;fill:var(--ink-2)}
+.pc-dwl{fill:var(--flag-soft);stroke:var(--flag);stroke-width:1}
+.pc-dl{font-family:var(--mono);font-size:11.5px;fill:var(--flag)}
+
+/* Module 9 quota figure */
+.qt-line{stroke:var(--down);stroke-width:2.2;stroke-dasharray:7 4}
+.qt-lab{font-family:var(--mono);font-size:12px;fill:var(--down)}
+.qt-rent{fill:var(--up-soft);stroke:var(--up);stroke-width:1}
+.qt-rl{font-family:var(--mono);font-size:11.5px;fill:var(--up)}
+
+/* Module 46: the base figure classes, the calculator and the sorter */
+.line-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.line-svg text.axl{stroke:none;font-family:var(--mono);font-size:12px;fill:var(--ink-2)}
+.line-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.line-svg .cl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.line-svg .pt{stroke:var(--surface);stroke-width:2}
+.line-svg .pt-on{fill:var(--ink-2)}
+.line-svg .ptl{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--ink-2)}
+.formula{font-family:var(--mono);font-size:13.5px;background:var(--surface-2);border-left:3px solid var(--accent);
+  padding:9px 12px;margin:10px 0;border-radius:0 6px 6px 0;line-height:1.5}
+.calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.calc-grid label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.calc-grid input{font-family:var(--mono);font-size:14px;padding:6px 8px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);color:var(--ink)}
+.two-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.way{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.way h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.way .big{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--accent)}
+.way .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+.way.mid .big{color:var(--up)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two-ways{grid-template-columns:1fr}}
+
+/* Module 47: the revenue bars and the elasticity zones */
+.line-svg .trbar{fill:var(--accent);opacity:.45}
+.line-svg .trbar.peak{fill:var(--up);opacity:.85}
+.line-svg .zone{font-family:var(--mono);font-size:11.5px;fill:var(--ink-3);text-anchor:middle}
+.line-svg .zone.unit{fill:var(--up);font-weight:600}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.case{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.case h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.case .big{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--accent)}
+.case .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+.case.up .big{color:var(--up)}
+.case.down .big{color:var(--down)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.cases{grid-template-columns:1fr}}
+
+/* Module 48: the two-panel supply figure and the identifier */
+.line-svg .curve.sup{stroke:var(--up)}
+.line-svg .cl.sup{fill:var(--up)}
+.line-svg .zone{font-family:var(--mono);font-size:11.5px;fill:var(--ink-3);text-anchor:middle}
+.ident-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.ident-grid label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.ident-grid input{font-family:var(--mono);font-size:14px;padding:6px 8px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);color:var(--ink)}
+.verdictbox{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;background:var(--surface-2);margin-top:12px}
+.verdictbox .big{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--accent);margin:0}
+.verdictbox .what{font-size:14px;margin:6px 0 0}
+.verdictbox .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:4px 0 0}
+.verdictbox.pos .big{color:var(--up)}
+.verdictbox.neg .big{color:var(--down)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.ident-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Module 49: the surplus blocks and the price line */
+.line-svg .cs-block{fill:var(--accent);opacity:.28;stroke:var(--accent);stroke-width:.8}
+.line-svg .ps-block{fill:var(--up);opacity:.28;stroke:var(--up);stroke-width:.8}
+.line-svg .pline{stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:6 4}
+.line-svg g[hidden]{display:none}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+
+/* Module 50: the surplus, revenue, cost and deadweight-loss areas */
+.line-svg .cs-area{fill:var(--accent);opacity:.26;stroke:var(--accent);stroke-width:.8}
+.line-svg .ps-area{fill:var(--up);opacity:.26;stroke:var(--up);stroke-width:.8}
+.line-svg .rev-area{fill:var(--ink-3);opacity:.30;stroke:var(--ink-2);stroke-width:.8}
+.line-svg .cost-area{fill:var(--amber-rule,#c98a1e);opacity:.30;stroke:var(--amber-rule,#c98a1e);stroke-width:.8}
+.line-svg .dwl-area{fill:var(--down);opacity:.42;stroke:var(--down);stroke-width:.8}
+.line-svg .qline{stroke:var(--ink-3);stroke-width:1.1;stroke-dasharray:4 3}
+.inc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.inc{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.inc h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.inc .big{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--accent);margin:0}
+.inc .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+@media (max-width:620px){.inc-grid{grid-template-columns:1fr}}
+
+/* Topic 2.9: the gain-from-trade triangle and the world-price line */
+.line-svg .gain-area{fill:var(--up);opacity:.38;stroke:var(--up);stroke-width:.8}
+.line-svg .wline{stroke:var(--accent);stroke-width:1.8;stroke-dasharray:7 4}
+
+/* Module 59: the firm's graph at six prices and the short-run supply curve */
+.mark.bgm{background:var(--surface-2);color:var(--ink-3)}
+.line-svg .curve.mc{stroke:var(--down)}
+.line-svg .curve.atc{stroke:var(--accent)}
+.line-svg .curve.avc{stroke:var(--flag);stroke-dasharray:7 4}
+.line-svg .curve.ghost{stroke:var(--ink-3);stroke-width:1.6;stroke-dasharray:5 4;opacity:.75}
+.line-svg .curve.mcf{stroke:var(--down);stroke-width:1.6;opacity:.45}
+.line-svg .curve.sup{stroke:var(--down);stroke-width:4}
+.line-svg .cl.mc{fill:var(--down)}
+.line-svg .cl.atc{fill:var(--accent)}
+.line-svg .cl.avc{fill:var(--flag)}
+.line-svg .cl.sup{fill:var(--down)}
+.line-svg .cl.gh{fill:var(--ink-3)}
+.line-svg .pline{stroke:var(--up);stroke-width:2.4}
+.line-svg .pll{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--up)}
+.line-svg .vq{stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:4 3}
+.line-svg .rprof{fill:var(--up-soft);stroke:var(--up);stroke-width:1;opacity:.9}
+.line-svg .rloss{fill:var(--down-soft);stroke:var(--down);stroke-width:1;opacity:.9}
+.line-svg .pt-e{fill:var(--ink)}
+.line-svg .pt-z{fill:var(--accent)}
+.line-svg .pt-x{fill:none;stroke:var(--down);stroke-width:2}
+.line-svg .ptl.warn{fill:var(--down)}
+.line-svg .supv{stroke:var(--down);stroke-width:6}
+.line-svg .jump{stroke:var(--down);stroke-width:1.4;stroke-dasharray:2 4}
+.tblscroll{overflow-x:auto;margin:10px 0}
+.tblscroll .tbl{margin:0}
+</style>
+<style id="entry-toggle-css">
+/* collapsible term entries: build/collapsible.py */
+:where(button.entry-toggle){padding:0;margin:0}
+button.entry-toggle{font:inherit;color:inherit;background:none;border:0;width:100%;text-align:left;cursor:pointer}
+button.entry-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;font-family:var(--mono);font-size:15px;color:var(--ink-3);padding-left:8px}
+.entry.closed button.entry-toggle::after{content:"\25B8"}
+.entry-sum{margin:2px 0 0;color:var(--ink-2);font-size:.97em}
+.entry-sum .entry-sum-l{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:8px}
+.entry-body[hidden],.entry-sum[hidden]{display:none!important}
+.entry.closed{padding-bottom:14px}
+.entry-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 18px}
+.entry-tools button{font:600 13px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--rule-strong);border-radius:999px;padding:6px 14px;cursor:pointer}
+.entry-tools button:hover{border-color:var(--accent);color:var(--accent)}
+.entry-tools .entry-count{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:4px}
+@media print{.entry-body[hidden]{display:block!important}.entry-sum,.entry-tools{display:none!important}button.entry-toggle::after{content:none}}
+</style>
+
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="bar-title">Micro &middot; Module 59</span>
+    <span class="progress">
+      <span class="progress-track"><span class="progress-fill" id="pfill"></span></span>
+      <span class="progress-num" id="pnum">0 / 16</span>
+    </span>
+    <button type="button" id="resetBtn">Reset progress</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<p class="eyebrow">AP Microeconomics &middot; Unit 3 &middot; Student guide</p>
+  <h1>Graphing Perfect Competition</h1>
+  <p class="standfirst">Sixteen terms for reading a competitive firm's graph and deciding what it
+  should do. Measure its profit or loss as a rectangle; compare the price with two minimums, of average
+  total cost and of average variable cost; and see why a firm keeps producing at a loss, when it shuts
+  down, and when it leaves the industry for good.</p>
+  <div class="source-line">
+    <span>Krugman pp. 590&ndash;598</span><span>&middot;</span>
+    <span>16 terms</span><span>&middot;</span><span>Topic 3.6</span><span>&middot;</span><span>2 periods</span>
+  </div>
+<section class="section" id="howto">
+  <h2>How to use this guide</h2>
+  <p>Entries 1 to 4 read profit and loss off the graph; entries 5 and 6 compare the price with minimum
+  ATC; entries 7 to 13 are the short-run decision to produce or shut down and the supply curve it gives;
+  entries 14 to 16 separate shutting down from leaving the industry.</p>
+  <ul>
+    <li><b>&#9733; Exam</b> means the framework can test it.</li>
+    <li><b>&#9733; &#9873;</b> means it is examinable <b>and Module 59 does not teach it</b>. Entries 10
+      and 11 carry the flag.</li>
+    <li><b>&#9675; Background</b> helps you explain, but is not named in the course framework.</li>
+    <li>Every entry ends with two <b>Check yourself</b> questions. Answer them before opening the
+      answer, then tick <b>Got it</b>.</li>
+  </ul>
+  <div class="flag">
+    <p><b>The one picture.</b> Two minimums decide everything. Price above minimum ATC: a profit.
+    Between minimum AVC and minimum ATC: a loss, but keep producing. Below minimum AVC: shut down. In
+    the long run only minimum ATC matters.</p>
+  </div>
+  <div class="notinbook"><p><b>&#9873; One thing to translate.</b> Your textbook calls minimum ATC the
+  <i>break-even price</i> and minimum AVC the <i>shut-down price</i>. Your exam does not use those names:
+  it says <b>minimum average total cost</b> and <b>minimum average variable cost</b>, and it calls a
+  negative profit an <b>economic loss</b>.</p></div>
+</section>
+
+<!-- ============ THE FARM AT SIX PRICES ============ -->
+<section class="section" id="diagram1">
+  <h2>Jennifer and Jason's farm at six prices</h2>
+  <p>The farm from your textbook, with its fixed cost of $14. Marginal cost is drawn between the
+  quantities, so the MC line passes through the bottom of AVC ($10 at 3 bushels) and the bottom of ATC
+  ($14 at 4 bushels).</p>
+  <div class="tblscroll"><table class="tbl">
+    <tbody>
+      <tr><th>Bushels</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+      <tr><td>Variable cost</td><td>$0</td><td>$16</td><td>$22</td><td>$30</td><td>$42</td><td>$58</td><td>$78</td><td>$102</td></tr>
+      <tr><td>Total cost</td><td>$14</td><td>$30</td><td>$36</td><td>$44</td><td>$56</td><td>$72</td><td>$92</td><td>$116</td></tr>
+      <tr><td>MC of the bushel</td><td>&mdash;</td><td>$16</td><td>$6</td><td>$8</td><td>$12</td><td>$16</td><td>$20</td><td>$24</td></tr>
+      <tr><td>AVC</td><td>&mdash;</td><td>$16.00</td><td>$11.00</td><td>$10.00</td><td>$10.50</td><td>$11.60</td><td>$13.00</td><td>$14.57</td></tr>
+      <tr><td>ATC</td><td>&mdash;</td><td>$30.00</td><td>$18.00</td><td>$14.67</td><td>$14.00</td><td>$14.40</td><td>$15.33</td><td>$16.57</td></tr>
+    </tbody>
+  </table></div>
+  <p>Choose a price. The green line is the price; the shaded rectangle is the profit (green) or the loss
+  (red) if the farm produces.</p>
+  <div class="widget">
+    <div class="widget-title">Profit, loss or shut down?</div>
+    <div class="chips" id="pChips">
+      <button type="button" class="chip" aria-pressed="false" data-k="p8">$8</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="p10">$10</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="p12">$12</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="p14">$14</button>
+      <button type="button" class="chip" aria-pressed="true" data-k="p18">$18</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="p22">$22</button>
+    </div>
+    <svg class="line-svg" viewBox="0 0 680 400" role="img"
+         aria-label="Jennifer and Jason's farm: marginal cost, average variable cost and average total cost of tomatoes, with the price line; average variable cost is lowest at $10 at 3 bushels and average total cost at $14 at 4 bushels">
+      <line class="ax" x1="80" y1="25" x2="80" y2="350"></line>
+      <line class="ax" x1="80" y1="350" x2="640" y2="350"></line>
+      <text class="axl" x="16" y="18" text-anchor="start">Price, cost of a bushel</text>
+      <text class="axl" x="640" y="392" text-anchor="end">Bushels of tomatoes</text>
+      <line class="tick" x1="76" y1="271.2" x2="80" y2="271.2"></line>
+      <text class="tl" x="70" y="275.2" text-anchor="end">$8</text>
+      <line class="tick" x1="76" y1="251.6" x2="80" y2="251.6"></line>
+      <text class="tl" x="70" y="255.6" text-anchor="end">$10</text>
+      <line class="tick" x1="76" y1="231.9" x2="80" y2="231.9"></line>
+      <text class="tl" x="70" y="235.9" text-anchor="end">$12</text>
+      <line class="tick" x1="76" y1="212.2" x2="80" y2="212.2"></line>
+      <text class="tl" x="70" y="216.2" text-anchor="end">$14</text>
+      <line class="tick" x1="76" y1="172.8" x2="80" y2="172.8"></line>
+      <text class="tl" x="70" y="176.8" text-anchor="end">$18</text>
+      <line class="tick" x1="76" y1="133.4" x2="80" y2="133.4"></line>
+      <text class="tl" x="70" y="137.4" text-anchor="end">$22</text>
+      <line class="tick" x1="76" y1="54.7" x2="80" y2="54.7"></line>
+      <text class="tl" x="70" y="58.7" text-anchor="end">$30</text>
+      <line class="tick" x1="149.3" y1="350" x2="149.3" y2="354"></line>
+      <text class="tl" x="149.3" y="368" text-anchor="middle">1</text>
+      <line class="tick" x1="218.7" y1="350" x2="218.7" y2="354"></line>
+      <text class="tl" x="218.7" y="368" text-anchor="middle">2</text>
+      <line class="tick" x1="288" y1="350" x2="288" y2="354"></line>
+      <text class="tl" x="288" y="368" text-anchor="middle">3</text>
+      <line class="tick" x1="357.3" y1="350" x2="357.3" y2="354"></line>
+      <text class="tl" x="357.3" y="368" text-anchor="middle">4</text>
+      <line class="tick" x1="426.7" y1="350" x2="426.7" y2="354"></line>
+      <text class="tl" x="426.7" y="368" text-anchor="middle">5</text>
+      <line class="tick" x1="496" y1="350" x2="496" y2="354"></line>
+      <text class="tl" x="496" y="368" text-anchor="middle">6</text>
+      <line class="tick" x1="565.3" y1="350" x2="565.3" y2="354"></line>
+      <text class="tl" x="565.3" y="368" text-anchor="middle">7</text>
+      <g id="g-p8" hidden="hidden">
+        <line class="pline" x1="80" y1="271.2" x2="600" y2="271.2"></line>
+        <text class="pll" x="604" y="275.2">MR = P = D</text>
+        <circle class="pt pt-x" cx="288" cy="251.6" r="8"></circle>
+        <text class="ptl warn" x="288" y="277.6" text-anchor="middle">shut down: P &lt; min AVC</text>
+      </g>
+      <g id="g-p10" hidden="hidden">
+        <rect class="rloss" x="80" y="205.6" width="208" height="45.9"></rect>
+        <line class="pline" x1="80" y1="251.6" x2="600" y2="251.6"></line>
+        <text class="pll" x="604" y="255.6">MR = P = D</text>
+        <line class="vq" x1="288" y1="350" x2="288" y2="205.6"></line>
+        <circle class="pt pt-e" cx="288" cy="251.6" r="5.5"></circle>
+        <circle class="pt pt-z" cx="288" cy="205.6" r="5"></circle>
+        <text class="ptl" x="297" y="267.6">A</text>
+        <text class="ptl" x="297" y="197.6">Y</text>
+      </g>
+      <g id="g-p12" hidden="hidden">
+        <line class="pline" x1="80" y1="231.9" x2="600" y2="231.9"></line>
+        <text class="pll" x="604" y="235.9">MR = P = D</text>
+        <line class="vq" x1="322.7" y1="350" x2="322.7" y2="231.9"></line>
+        <circle class="pt pt-e" cx="322.7" cy="231.9" r="5.5"></circle>
+        <text class="ptl" x="331.7" y="223.9">B</text>
+      </g>
+      <g id="g-p14" hidden="hidden">
+        <line class="pline" x1="80" y1="212.2" x2="600" y2="212.2"></line>
+        <text class="pll" x="604" y="216.2">MR = P = D</text>
+        <line class="vq" x1="357.3" y1="350" x2="357.3" y2="212.2"></line>
+        <circle class="pt pt-e" cx="357.3" cy="212.2" r="5.5"></circle>
+        <text class="ptl" x="366.3" y="204.2">C</text>
+      </g>
+      <g id="g-p18">
+        <rect class="rprof" x="80" y="172.8" width="346.7" height="35.4"></rect>
+        <line class="pline" x1="80" y1="172.8" x2="600" y2="172.8"></line>
+        <text class="pll" x="604" y="176.8">MR = P = D</text>
+        <line class="vq" x1="426.7" y1="350" x2="426.7" y2="172.8"></line>
+        <circle class="pt pt-e" cx="426.7" cy="172.8" r="5.5"></circle>
+        <circle class="pt pt-z" cx="426.7" cy="208.2" r="5"></circle>
+        <text class="ptl" x="435.7" y="164.8">E</text>
+        <text class="ptl" x="435.7" y="224.2">Z</text>
+      </g>
+      <g id="g-p22" hidden="hidden">
+        <rect class="rprof" x="80" y="133.4" width="416" height="65.6"></rect>
+        <line class="pline" x1="80" y1="133.4" x2="600" y2="133.4"></line>
+        <text class="pll" x="604" y="137.4">MR = P = D</text>
+        <line class="vq" x1="496" y1="350" x2="496" y2="133.4"></line>
+        <circle class="pt pt-e" cx="496" cy="133.4" r="5.5"></circle>
+        <circle class="pt pt-z" cx="496" cy="199.1" r="5"></circle>
+      </g>
+      <polyline class="curve atc" points="149.3,54.7 218.7,172.8 288,205.6 357.3,212.2 426.7,208.2 496,199.1 565.3,186.9"></polyline>
+      <polyline class="curve avc" points="149.3,192.5 218.7,241.7 288,251.6 357.3,246.6 426.7,235.8 496,222 565.3,206.6"></polyline>
+      <polyline class="curve mc" points="114.7,192.5 184,290.9 253.3,271.2 322.7,231.9 392,192.5 461.3,153.1 530.7,113.8"></polyline>
+      <text class="cl atc" x="573.3" y="184.9">ATC</text>
+      <text class="cl avc" x="573.3" y="218.6">AVC</text>
+      <text class="cl mc" x="538.7" y="117.8">MC</text>
+    </svg>
+    <div class="readouts">
+      <div class="ro"><span class="k">Bushels</span><span class="v" id="pq">5</span></div>
+      <div class="ro"><span class="k">If it produces</span><span class="v" id="ppr">$18</span></div>
+      <div class="ro"><span class="k">If it shuts down</span><span class="v" id="psh">&minus;$14</span></div>
+      <div class="ro"><span class="k">Decision</span><span class="v hl" id="pdec">Produce at a profit</span></div>
+    </div>
+    <p class="figcap" id="pcap"></p>
+  </div>
+  <p>Notice that the farm shuts down only below $10. At $10 and $12 it loses money and still produces,
+  because shutting down would lose the whole $14 of fixed cost.</p>
+</section>
+
+<!-- ============ THE SUPPLY CURVE ============ -->
+<section class="section" id="diagram2">
+  <h2>The farm's short-run supply curve</h2>
+  <p>Put the six answers together. From $10 up, the farm produces where price equals marginal cost, so its
+  supply curve is the MC curve from point A. Below $10 it produces nothing: the thick line on the price
+  axis.</p>
+  <div class="widget">
+    <div class="widget-title">Short-run individual supply: MC above minimum AVC</div>
+    <svg class="line-svg" viewBox="0 0 680 400" role="img"
+         aria-label="Jennifer and Jason's short-run individual supply curve: zero output below $10, then the marginal cost curve from point A at 3 bushels and $10 through B, C and E">
+      <line class="ax" x1="80" y1="25" x2="80" y2="350"></line>
+      <line class="ax" x1="80" y1="350" x2="640" y2="350"></line>
+      <text class="axl" x="16" y="18" text-anchor="start">Price, cost of a bushel</text>
+      <text class="axl" x="640" y="392" text-anchor="end">Bushels of tomatoes</text>
+      <line class="tick" x1="76" y1="228.8" x2="80" y2="228.8"></line>
+      <text class="tl" x="70" y="232.8" text-anchor="end">$10</text>
+      <line class="tick" x1="76" y1="204.6" x2="80" y2="204.6"></line>
+      <text class="tl" x="70" y="208.6" text-anchor="end">$12</text>
+      <line class="tick" x1="76" y1="180.4" x2="80" y2="180.4"></line>
+      <text class="tl" x="70" y="184.4" text-anchor="end">$14</text>
+      <line class="tick" x1="76" y1="131.9" x2="80" y2="131.9"></line>
+      <text class="tl" x="70" y="135.9" text-anchor="end">$18</text>
+      <line class="tick" x1="76" y1="83.5" x2="80" y2="83.5"></line>
+      <text class="tl" x="70" y="87.5" text-anchor="end">$22</text>
+      <line class="tick" x1="149.3" y1="350" x2="149.3" y2="354"></line>
+      <text class="tl" x="149.3" y="368" text-anchor="middle">1</text>
+      <line class="tick" x1="218.7" y1="350" x2="218.7" y2="354"></line>
+      <text class="tl" x="218.7" y="368" text-anchor="middle">2</text>
+      <line class="tick" x1="288" y1="350" x2="288" y2="354"></line>
+      <text class="tl" x="288" y="368" text-anchor="middle">3</text>
+      <line class="tick" x1="357.3" y1="350" x2="357.3" y2="354"></line>
+      <text class="tl" x="357.3" y="368" text-anchor="middle">4</text>
+      <line class="tick" x1="426.7" y1="350" x2="426.7" y2="354"></line>
+      <text class="tl" x="426.7" y="368" text-anchor="middle">5</text>
+      <line class="tick" x1="496" y1="350" x2="496" y2="354"></line>
+      <text class="tl" x="496" y="368" text-anchor="middle">6</text>
+      <line class="tick" x1="565.3" y1="350" x2="565.3" y2="354"></line>
+      <text class="tl" x="565.3" y="368" text-anchor="middle">7</text>
+      <polyline class="curve ghost" points="218.7,131.9 288,172.3 357.3,180.4 426.7,175.5 496,164.2 565.3,149.2"></polyline>
+      <polyline class="curve ghost" points="149.3,156.2 218.7,216.7 288,228.8 357.3,222.8 426.7,209.5 496,192.5 565.3,173.5"></polyline>
+      <polyline class="curve mcf" points="114.7,156.2 184,277.3 253.3,253.1 288,228.8"></polyline>
+      <line class="supv" x1="80" y1="350" x2="80" y2="228.8"></line>
+      <line class="jump" x1="80" y1="228.8" x2="288" y2="228.8"></line>
+      <polyline class="curve sup" points="288,228.8 322.7,204.6 392,156.2 461.3,107.7 530.7,59.2"></polyline>
+      <circle class="pt pt-e" cx="288" cy="228.8" r="5"></circle>
+      <text class="ptl" x="279" y="222.8" text-anchor="end">A</text>
+      <circle class="pt pt-e" cx="322.7" cy="204.6" r="5"></circle>
+      <text class="ptl" x="313.7" y="198.6" text-anchor="end">B</text>
+      <circle class="pt pt-e" cx="357.3" cy="180.4" r="5"></circle>
+      <text class="ptl" x="348.3" y="174.4" text-anchor="end">C</text>
+      <circle class="pt pt-e" cx="426.7" cy="131.9" r="5"></circle>
+      <text class="ptl" x="417.7" y="125.9" text-anchor="end">E</text>
+      <text class="cl gh" x="573.3" y="153.2">ATC</text>
+      <text class="cl gh" x="573.3" y="187.5">AVC</text>
+      <text class="cl sup" x="518.7" y="57.2" text-anchor="end">short-run supply = MC</text>
+      <text class="ptl" x="88.3" y="289.4">zero output below $10</text>
+    </svg>
+  </div>
+  <p>Notice that the supply curve jumps: at $10 the farm produces 3 bushels or nothing, and below $10
+  nothing at all.</p>
+</section>
+
+<!-- ============ THE DRILL ============ -->
+<section class="section" id="sorter">
+  <h2>Profit, loss or shut down?</h2>
+  <p>Fifteen firms in the short run. Decide what each should do.</p>
+  <div class="widget sorter" id="sortWidget">
+    <div class="widget-title">What should the firm do in the short run?</div>
+    <p class="stem" id="sortStem"></p>
+    <div class="opts3">
+      <button type="button" data-a="pro">Produce: profit or normal profit</button>
+      <button type="button" data-a="los">Produce at a loss</button>
+      <button type="button" data-a="shu">Shut down</button>
+    </div>
+    <p class="verdict" id="sortVerdict"></p>
+    <div class="chips">
+      <button type="button" class="chip" id="sortNext">Next firm</button>
+      <span class="progress-num" id="sortScore">0 / 0</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE ENTRIES ============ -->
+<section class="section" id="entries">
+  <h2>The sixteen terms</h2>
+</section>
+
+<div class="entry-tools" id="entryTools"><button type="button" id="expandAll">Expand all</button><button type="button" id="collapseAll">Collapse all</button><span class="entry-count" id="entryCount"></span></div>
+
+<article class="entry" id="e1">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e1-body"><span class="entry-num">01</span><h2>Reading the firm's graph</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A firm that takes the market price faces a horizontal price line, which is its demand, marginal revenue and average revenue curve: MR = P = D.</p>
+  <div class="entry-body" id="e1-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A firm that takes the market price faces a <b>horizontal price line</b>, which is its demand, marginal revenue and average revenue curve: <b>MR = P = D</b>. It produces where the price line meets the <b>rising MC curve</b>, and its average total cost is read on the ATC curve <b>directly above that output</b>.</p></div>
+  <p class="reading">Textbook pages 590&ndash;591, Figure 59.1.</p>
+
+  <p>At $18 a bushel the price line meets Jennifer and Jason's MC curve at <b>5 bushels</b> (point E
+  in your textbook). Go straight up or down from 5 bushels to the ATC curve: average total cost there is
+  <b>$14.40</b> (point Z).</p>
+  <p>That is not the lowest point of ATC, which is $14 at 4 bushels. The farm does not try to make ATC as
+  small as possible; it makes profit as large as possible, and that happens where price equals marginal
+  cost.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Read ATC at the output the firm chose, not at the bottom of the ATC curve. The two are the same only when price equals minimum ATC.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The farm at $18 a bushel.</span> 5 bushels; ATC at 5 bushels is $14.40.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The farm at $22 a bushel.</span> 6 bushels; ATC at 6 bushels is $15.33.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">The farm at $14 a bushel.</span> 4 bushels, exactly at the bottom of ATC: $14.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> The gap between the price line and ATC is <a href="#e2">profit per unit</a> (entry 2), and the MC curve above the shut-down price is <a href="#e13">the short-run supply curve</a> (entry 13).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">1.1</span> At $18, why does the farm not produce 4 bushels, where its ATC is lowest?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The 5th bushel costs $16 and sells for $18, so it adds $2 to profit. The farm maximizes profit, not the lowest ATC.</p></div></details></div>
+    <div class="q"><p><span class="qn">1.2</span> A firm sells at $20 and its MC equals $20 at 50 units. Where do you read its average total cost?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>On the ATC curve directly above 50 units, not at the lowest point of ATC.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got1"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e2">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e2-body"><span class="entry-num">02</span><h2>Profit per unit</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Price minus average total cost at the chosen output: P &minus; ATC.</p>
+  <div class="entry-body" id="e2-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Price minus average total cost <b>at the chosen output</b>: <b>P &minus; ATC</b>. On the graph it is the vertical distance between the price line and the ATC curve at that output.</p></div>
+  <p class="reading">Textbook pages 590&ndash;591.</p>
+
+  <p>Price is revenue per unit and ATC is cost per unit, so their difference is profit per unit. At
+  $18 the farm produces 5 bushels at an ATC of $14.40: it makes <b>$18 &minus; $14.40 = $3.60</b> on
+  each bushel.</p>
+  <p>If ATC is above the price, the difference is negative: a loss on each unit (<a href="#e4">entry 4</a> (entry 4)).</p>
+
+  <div class="watch"><p><b>Watch out.</b> Profit per unit is not total profit. Multiply it by the quantity to get total profit.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">$18, 5 bushels, ATC $14.40.</span> $3.60 a bushel.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">$22, 6 bushels, ATC $15.33.</span> $6.67 a bushel.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A price of $20 and an ATC of $15 at 50 bushels.</span> $5 a bushel.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the height between the lines on <a href="#e1">the firm's graph</a> (entry 1); times the quantity it gives <a href="#e3">the profit rectangle</a> (entry 3); and when it is negative it is the height of <a href="#e4">the loss rectangle</a> (entry 4).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">2.1</span> Price is $40 and ATC at the chosen output is $32. What is profit per unit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>$40 &minus; $32 = $8 a unit.</p></div></details></div>
+    <div class="q"><p><span class="qn">2.2</span> Why is profit per unit the vertical distance between the price line and ATC?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Both are measured per unit: price is revenue per unit and ATC is cost per unit, so the gap between them is profit per unit.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got2"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e3">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e3-body"><span class="entry-num">03</span><h2>The profit rectangle</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Total economic profit = (P &minus; ATC) &times; Q.</p>
+  <div class="entry-body" id="e3-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Total economic profit = <b>(P &minus; ATC) &times; Q</b>. On the graph it is a rectangle: its height is profit per unit, its width is the quantity produced.</p></div>
+  <p class="reading">Textbook pages 590&ndash;591, Figure 59.1(a).</p>
+
+  <p>Profit is total revenue minus total cost. Divide both by Q and multiply back by Q:</p>
+  <p class="formula">Profit = TR &minus; TC = (TR&divide;Q &minus; TC&divide;Q) &times; Q = (P &minus; ATC) &times; Q</p>
+  <p>At $18 the rectangle is $3.60 high and 5 bushels wide: <b>$3.60 &times; 5 = $18</b>. Check it with
+  the totals: TR = $18 &times; 5 = $90, TC = $72, profit <b>$90 &minus; $72 = $18</b>.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The rectangle runs from zero to the chosen quantity, and from the price line down to ATC <b>at that quantity</b>. It is not drawn down to the bottom of ATC.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The farm at $18.</span> ($18 &minus; $14.40) &times; 5 = $18.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The farm at $22.</span> TR $132 &minus; TC $92 = $40 of profit.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A price of $20 and an ATC of $15 at 50 bushels.</span> $5 &times; 50 = $250.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> Its height is <a href="#e2">profit per unit</a> (entry 2); when ATC is above the price it becomes <a href="#e4">the loss rectangle</a> (entry 4); and whether it can exist at all depends on <a href="#e6">price against minimum ATC</a> (entry 6).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">3.1</span> Price is $25, output 100 units, ATC $21. What is the firm's economic profit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>($25 &minus; $21) &times; 100 = $400.</p></div></details></div>
+    <div class="q"><p><span class="qn">3.2</span> A firm's total revenue is $1,000 and its total cost $750 at 50 units. What are its ATC and its profit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>ATC = $750 &divide; 50 = $15; profit = $1,000 &minus; $750 = $250.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got3"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e4">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e4-body"><span class="entry-num">04</span><h2>The loss rectangle</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>When ATC at the chosen output is above the price, the firm makes an economic loss: (ATC &minus; P) &times; Q, a rectangle between the price line and the ATC curve.</p>
+  <div class="entry-body" id="e4-body">
+  <div class="defn"><span class="lbl">Definition</span><p>When ATC at the chosen output is <b>above</b> the price, the firm makes an economic loss: <b>(ATC &minus; P) &times; Q</b>, a rectangle between the price line and the ATC curve.</p></div>
+  <p class="reading">Textbook pages 591&ndash;592, Figure 59.1(b).</p>
+
+  <p>At $10 a bushel the farm produces 3 bushels, where ATC is $14.67. It loses $14.67 &minus; $10 =
+  $4.67 on each bushel, and <b>$4.67 &times; 3 = $14</b> in all (the totals give it exactly: TC $44
+  &minus; TR $30 = $14).</p>
+  <p>At $12 it loses ($14 &minus; $12) &times; 4 = <b>$8</b>.</p>
+
+  <div class="watch"><p><b>Watch out.</b> A loss rectangle does not mean the firm should close. Whether to produce depends on price and average variable cost (<a href="#e9">entry 9</a> (entry 9)).</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The farm at $10.</span> A loss of $14.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The farm at $12.</span> 4 bushels at an ATC of $14: a loss of $8.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A price of $20 and an ATC of $29.50 at 6 bushels.</span> ($29.50 &minus; $20) &times; 6 = $57.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is <a href="#e3">the profit rectangle</a> (entry 3) turned upside down, its height <a href="#e2">profit per unit</a> (entry 2) below zero; whether producing it is wise depends on <a href="#e11">the loss from shutting down</a> (entry 11) and on <a href="#e12">producing at a loss</a> (entry 12).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">4.1</span> Price is $9, output 40 units, ATC $11. What is the firm's loss?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>($11 &minus; $9) &times; 40 = $80.</p></div></details></div>
+    <div class="q"><p><span class="qn">4.2</span> Where is the loss rectangle drawn: above or below the price line?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Above it: from the price line up to ATC at the chosen output.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got4"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e5">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e5-body"><span class="entry-num">05</span><h2>Break-even price</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The price equal to minimum average total cost.</p>
+  <div class="entry-body" id="e5-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The price equal to <b>minimum average total cost</b>. At this price the firm earns <b>zero economic profit</b>, a normal profit; above it, a profit; below it, a loss.</p></div>
+  <p class="reading">Textbook page 592.</p>
+
+  <p>Jennifer and Jason's ATC is lowest at <b>$14</b>, at 4 bushels (point C). At $14 they produce 4
+  bushels, take in $56 and pay $56 in total cost: zero economic profit.</p>
+  <p>Zero economic profit is not a disaster. Every cost is covered, including the owners' implicit costs:
+  they earn exactly what they could earn elsewhere. Below $14 the farm makes a loss, though it may still
+  be right to produce (<a href="#e12">entry 12</a> (entry 12)).</p>
+
+  <div class="watch"><p><b>Watch out.</b> Your exam rarely says <i>break-even price</i>. It says price equals <b>minimum average total cost</b>. Zero economic profit is a normal profit, not a loss.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The farm at $14.</span> TR $56, TC $56: zero economic profit.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">A firm whose ATC bottoms out at $50.</span> Its break-even price is $50.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Your textbook's practice graph: ATC lowest at $14 at 40 bushels.</span> At any price below $14 that firm makes a loss.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> Comparing the price with it tells you <a href="#e6">whether a profit is possible</a> (entry 6); it sits above <a href="#e8">the shut-down price</a> (entry 8); and in the long run it decides <a href="#e15">exit and entry</a> (entry 15).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">5.1</span> A firm's ATC is lowest at $8, at 300 units. The price is $8. What is its economic profit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Zero: price equals minimum ATC, so it earns a normal profit.</p></div></details></div>
+    <div class="q"><p><span class="qn">5.2</span> Why is the break-even price the lowest point of ATC rather than any point on it?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>At any price above minimum ATC there is some output where ATC is below the price, so a profit is possible; at minimum ATC the best the firm can do is zero.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got5"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e6">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e6-body"><span class="entry-num">06</span><h2>Profit, break-even or loss</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Compare the price with minimum ATC: price above it means a profit at the best output; equal to it, zero economic profit; below it, a loss at every output.</p>
+  <div class="entry-body" id="e6-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Compare the price with <b>minimum ATC</b>: price above it means a profit at the best output; equal to it, zero economic profit; below it, a loss at every output.</p></div>
+  <p class="reading">Textbook page 592.</p>
+
+  <p>For the farm, minimum ATC is $14:</p>
+  <div class="tblscroll"><table class="tbl">
+    <tbody>
+      <tr><th>Price</th><th>$10</th><th>$12</th><th>$14</th><th>$18</th><th>$22</th></tr>
+      <tr><td>Profit at the best output</td><td>&minus;$14</td><td>&minus;$8</td><td>$0</td><td>$18</td><td>$40</td></tr>
+      <tr><td>Result</td><td>loss</td><td>loss</td><td>zero</td><td>profit</td><td>profit</td></tr>
+    </tbody>
+  </table></div>
+  <p>To know <b>whether</b> a profit is possible, compare the price with minimum ATC. To know <b>how
+  much</b>, use ATC at the chosen output.</p>
+
+  <div class="watch"><p><b>Watch out.</b> A price above minimum ATC does not mean every output is profitable. The firm makes the most profit at the output where price equals marginal cost.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The farm at $18.</span> Above $14: a profit, $18.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The farm at $14.</span> Equal: zero economic profit.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">The farm at $12.</span> Below $14: a loss, $8.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> The dividing line is <a href="#e5">the break-even price</a> (entry 5); above it the firm earns <a href="#e3">the profit rectangle</a> (entry 3); and in the long run the same comparison decides <a href="#e15">exit and entry</a> (entry 15).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">6.1</span> A firm's minimum ATC is $30 and the price is $27. Can it make a profit at any output?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. ATC is at least $30 at every output, so it is above the price everywhere.</p></div></details></div>
+    <div class="q"><p><span class="qn">6.2</span> The price is above minimum ATC. Does the firm make a profit at every output?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. It makes a profit near its best output, and the most profit where price equals marginal cost.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got6"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e7">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e7-body"><span class="entry-num">07</span><h2>Fixed cost in the short-run decision</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>In the short run the firm pays its fixed cost whether or not it produces, so fixed cost cannot change the decision to produce or how much to produce.</p>
+  <div class="entry-body" id="e7-body">
+  <div class="defn"><span class="lbl">Definition</span><p>In the short run the firm pays its fixed cost <b>whether or not it produces</b>, so fixed cost <b>cannot change</b> the decision to produce or how much to produce. Only variable cost can be avoided.</p></div>
+  <p class="reading">Textbook pages 592 and 594.</p>
+
+  <p>If Jennifer and Jason have rented a tractor for the year, the rent is due whether they grow
+  tomatoes or not. Producing or not producing, it is the same $14. In the short run, fixed cost is like a
+  sunk cost.</p>
+  <p>Suppose the rent rose and fixed cost became $40. At $18 they would still produce 5 bushels &mdash;
+  every profit falls by the same $26, so the best output does not move &mdash; and they would now make a
+  loss of $8 instead of a profit of $18. Producing is still better: shutting down would lose $40.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Fixed cost changes the <b>size</b> of the profit or loss. It never changes the profit-maximizing output or the short-run decision to produce.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The tractor rented for the year.</span> A fixed cost: paid whatever the farm does.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Workers hired to plant and harvest.</span> A variable cost: avoided by not producing.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">The farm with fixed cost $40 at $18.</span> Still 5 bushels; a loss of $8, smaller than the $40 lost by shutting down.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> Because of it, the short-run comparison is with <a href="#e9">average variable cost</a> (entry 9), and <a href="#e11">the loss from shutting down</a> (entry 11) equals the fixed cost; in the long run the firm can avoid it by <a href="#e16">exiting</a> (entry 16).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">7.1</span> A firm's rent rises, but its price and other costs do not change. What happens to its output in the short run?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Nothing: rent is a fixed cost, so the output where price equals marginal cost is the same. Only its profit falls.</p></div></details></div>
+    <div class="q"><p><span class="qn">7.2</span> Why does variable cost matter for the decision to produce, but fixed cost does not?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Variable cost is avoided by not producing; fixed cost is paid either way.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got7"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e8">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e8-body"><span class="entry-num">08</span><h2>Shut-down price</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The price equal to minimum average variable cost.</p>
+  <div class="entry-body" id="e8-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The price equal to <b>minimum average variable cost</b>. Below it the firm produces <b>nothing</b> in the short run.</p></div>
+  <p class="reading">Textbook page 593, Figure 59.2.</p>
+
+  <p>Jennifer and Jason's AVC is lowest at <b>$10</b>, at 3 bushels (point A). At any price below $10
+  no output brings in enough to pay for the workers and other variable inputs it uses, so they produce
+  nothing.</p>
+  <p>The shut-down price is lower than the break-even price, $14. Between the two, the farm produces at a
+  loss (<a href="#e12">entry 12</a> (entry 12)).</p>
+
+  <div class="watch"><p><b>Watch out.</b> The shut-down price is the bottom of <b>AVC</b>, not of ATC. Your exam says <i>minimum average variable cost</i>, not shut-down price.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The farm.</span> Minimum AVC is $10, at 3 bushels: the shut-down price is $10.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">A firm whose total variable cost is $20, $30, $48, $72 for 1 to 4 units.</span> AVC is $20, $15, $16, $18: it shuts down below $15.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A firm whose AVC is lowest at $6.</span> Below $6 a unit it produces nothing.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the price in <a href="#e9">the shut-down rule</a> (entry 9); it is lower than <a href="#e5">the break-even price</a> (entry 5); and it is where <a href="#e13">the short-run supply curve</a> (entry 13) begins.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">8.1</span> A firm's total variable cost is $12, $16, $21 and $32 for 1 to 4 units. What is its shut-down price?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>AVC is $12, $8, $7 and $8, so minimum AVC is $7: it shuts down at any price below $7.</p></div></details></div>
+    <div class="q"><p><span class="qn">8.2</span> Why does a firm shut down below minimum AVC rather than below minimum ATC?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Below minimum AVC its revenue does not even cover its variable cost; between AVC and ATC it covers its variable cost and part of its fixed cost.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got8"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e9">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e9-body"><span class="entry-num">09</span><h2>The shut-down rule</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>In the short run a firm produces, where price equals marginal cost, as long as price is at least average variable cost.</p>
+  <div class="entry-body" id="e9-body">
+  <div class="defn"><span class="lbl">Definition</span><p>In the short run a firm <b>produces</b>, where price equals marginal cost, as long as price is <b>at least average variable cost</b>. If price falls <b>below minimum AVC</b>, it <b>shuts down</b> and produces nothing.</p></div>
+  <p class="reading">Textbook page 593.</p>
+
+  <p>At $8 a bushel the farm's best output would be 3 bushels: TR $24, total cost $44, a loss of
+  <b>$20</b>. Shutting down loses only the fixed cost, <b>$14</b>. Price is below minimum AVC, so it shuts
+  down.</p>
+  <p>At exactly $10, minimum AVC, producing 3 bushels loses $14 and shutting down loses $14: the farm is
+  indifferent. Your textbook assumes it produces.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Shutting down does not make the loss disappear. The firm still pays its fixed cost.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The farm at $8.</span> Below $10: shut down, and lose $14 rather than $20.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The farm at $10.</span> Indifferent: both choices lose $14.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A price of $6 and an AVC of $7 at the best output.</span> Shut down.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> The price it uses is <a href="#e8">the shut-down price</a> (entry 8); the same rule in totals is <a href="#e10">total revenue against total variable cost</a> (entry 10); it ignores <a href="#e7">fixed cost</a> (entry 7); and a firm that shuts down has not <a href="#e16">exited</a> (entry 16).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">9.1</span> Price is $15. At the output where P = MC, AVC is $13 and ATC $18. Produce or shut down?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Produce: price is above AVC. It makes a loss, but a smaller one than its fixed cost.</p></div></details></div>
+    <div class="q"><p><span class="qn">9.2</span> Price is $11 and minimum AVC is $12. What should the firm do in the short run?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Shut down: price is below minimum average variable cost.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got9"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e10">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e10-body"><span class="entry-num">10</span><h2>Shutting down in totals</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The same rule with totals: at its best output a firm produces if total revenue is at least total variable cost, and shuts down if total revenue is less than total variable cost.</p>
+  <div class="entry-body" id="e10-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The same rule with totals: at its best output a firm <b>produces</b> if <b>total revenue is at least total variable cost</b>, and <b>shuts down</b> if total revenue is <b>less than total variable cost</b>.</p></div>
+  <p class="reading">Not in Module 59 as a rule. Your textbook mentions it once, in passing, on page 593.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 59 &mdash; learn it from here.</b> Your textbook states the rule with price and average variable cost. Your exam also states it with totals, total revenue against total variable cost, and the words total variable cost are nowhere in your textbook.</p></div>
+
+  <p>Multiply both sides of &ldquo;price is at least AVC&rdquo; by the quantity: P &times; Q is total
+  revenue and AVC &times; Q is total variable cost. So the two rules always give the same answer.</p>
+  <div class="tblscroll"><table class="tbl">
+    <tbody>
+      <tr><th>Price</th><th>$8</th><th>$10</th><th>$12</th></tr>
+      <tr><td>Output</td><td>3</td><td>3</td><td>4</td></tr>
+      <tr><td>Total revenue</td><td>$24</td><td>$30</td><td>$48</td></tr>
+      <tr><td>Total variable cost</td><td>$30</td><td>$30</td><td>$42</td></tr>
+      <tr><td>Decision</td><td>shut down</td><td>indifferent</td><td>produce</td></tr>
+    </tbody>
+  </table></div>
+  <p>At $12 the farm's 4 bushels bring in $48 and use $42 of variable inputs: produce. At $8 its 3 bushels
+  bring in $24 and use $30: shut down.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Compare total revenue with total <b>variable</b> cost, not total cost. Total revenue below total cost only tells you there is a loss.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The farm at $12.</span> TR $48 &gt; TVC $42: produce.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The farm at $8.</span> TR $24 &lt; TVC $30: shut down.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">TR $900, total variable cost $950, total cost $1,200.</span> TR &lt; TVC: shut down.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is <a href="#e9">the shut-down rule</a> (entry 9) multiplied by the quantity, and the gap between the two totals is what <a href="#e11">producing rather than shutting down</a> (entry 11) saves. Fixed cost plays no part in it.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">10.1</span> At its best output a firm's total revenue is $2,000, total variable cost $1,800 and total cost $2,500. Produce or shut down?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Produce: TR is above TVC. It loses $500, less than the $700 of fixed cost it would lose by shutting down.</p></div></details></div>
+    <div class="q"><p><span class="qn">10.2</span> Why do the total rule and the price rule always agree?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Total revenue is P &times; Q and total variable cost is AVC &times; Q; multiplying both by the same Q cannot change which is larger.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got10"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e11">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e11-body"><span class="entry-num">11</span><h2>The loss from shutting down</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A firm that shuts down in the short run loses exactly its fixed cost.</p>
+  <div class="entry-body" id="e11-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A firm that shuts down in the short run loses exactly its <b>fixed cost</b>. Producing loses TC &minus; TR, which is <b>less</b> than the fixed cost whenever TR is above TVC; the difference is <b>TR &minus; TVC</b>.</p></div>
+  <p class="reading">Not in Module 59 as a calculation. Your textbook says only, on page 593, that a firm that shuts down still pays its fixed cost.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 59 &mdash; learn it from here.</b> Your textbook never puts the loss from producing beside the loss from shutting down. Your exam asks how much a firm saves, or loses, by shutting down.</p></div>
+
+  <p>Put the two losses side by side:</p>
+  <div class="tblscroll"><table class="tbl">
+    <tbody>
+      <tr><th>Price</th><th>$8</th><th>$10</th><th>$12</th></tr>
+      <tr><td>Loss if it produces</td><td>$20</td><td>$14</td><td>$8</td></tr>
+      <tr><td>Loss if it shuts down</td><td>$14</td><td>$14</td><td>$14</td></tr>
+      <tr><td>Better choice</td><td>shut down</td><td>either</td><td>produce</td></tr>
+    </tbody>
+  </table></div>
+  <p>At $12 producing saves <b>$6</b> = TR $48 &minus; TVC $42. At $8 shutting down saves <b>$6</b> = TVC
+  $30 &minus; TR $24. At $10 the two losses are equal. With per-unit numbers the saving is (P &minus; AVC)
+  &times; Q, and fixed cost is (ATC &minus; AVC) &times; Q.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The loss from shutting down is the fixed cost, <b>not zero</b>. A firm that compares its loss with zero will shut down when it should not.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The farm at $12.</span> Producing loses $8, shutting down $14: produce, and save $6.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The farm at $8.</span> Producing loses $20, shutting down $14: shut down, and save $6.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A price of $20 at 6 units, ATC $29.50, AVC $22.</span> Producing loses $57; fixed cost is ($29.50 &minus; $22) &times; 6 = $45. Shut down, and save $12.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the other side of <a href="#e4">the loss rectangle</a> (entry 4); it equals <a href="#e7">the fixed cost</a> (entry 7); the gap between the two losses is the gap in <a href="#e10">the totals</a> (entry 10); and it explains <a href="#e12">producing at a loss</a> (entry 12).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">11.1</span> Price is $6 at 100 units, where ATC is $9 and AVC is $5. Compare the two losses.</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Producing loses ($9 &minus; $6) &times; 100 = $300. Fixed cost is ($9 &minus; $5) &times; 100 = $400, the loss from shutting down. Produce, and lose $100 less.</p></div></details></div>
+    <div class="q"><p><span class="qn">11.2</span> Why can a loss of $300 be the best a firm can do?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Because shutting down would lose its whole fixed cost, $400 here. In the short run the choice is between two losses.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got11"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e12">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e12-body"><span class="entry-num">12</span><h2>Producing at a loss</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>When the price is between minimum AVC and minimum ATC, the firm makes a loss but keeps producing in the short run: its revenue covers all its variable cost and part of its fixed cost.</p>
+  <div class="entry-body" id="e12-body">
+  <div class="defn"><span class="lbl">Definition</span><p>When the price is <b>between minimum AVC and minimum ATC</b>, the firm makes a loss but keeps producing in the short run: its revenue covers all its variable cost and <b>part of its fixed cost</b>.</p></div>
+  <p class="reading">Textbook page 594, Figure 59.2.</p>
+
+  <p>At $12 the price is between the farm's shut-down price, $10, and its break-even price, $14. The
+  4th bushel costs exactly $12, so 3 bushels and 4 bushels lose the same <b>$8</b>; your textbook's graph,
+  drawn as a smooth curve, puts the output at 3.5 bushels (point B).</p>
+  <p>Revenue of $48 pays the $42 of variable cost and $6 of the $14 fixed cost. Shutting down would pay
+  none of it.</p>
+
+  <div class="watch"><p><b>Watch out.</b> A firm making a loss is not always better off closing. In the short run, compare the loss from producing with the fixed cost.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The farm at $12.</span> A loss of $8, against $14 if it shut down.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">An airline flying a half-empty route.</span> If fares cover the fuel and crew, flying loses less than grounding the plane.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A restaurant whose takings cover food and wages but not the rent.</span> It stays open in the short run.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It happens between <a href="#e8">the shut-down price</a> (entry 8) and <a href="#e5">the break-even price</a> (entry 5); its size is <a href="#e4">the loss rectangle</a> (entry 4); and it is the best choice because of <a href="#e11">the loss from shutting down</a> (entry 11).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">12.1</span> Minimum AVC is $10, minimum ATC $14, and the price is $13. What does the farm do in the short run?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>It produces, at a loss: price is above minimum AVC but below minimum ATC.</p></div></details></div>
+    <div class="q"><p><span class="qn">12.2</span> At $12, how much of its $14 fixed cost does the farm cover by producing?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>$6: total revenue $48 minus total variable cost $42.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got12"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e13">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e13-body"><span class="entry-num">13</span><h2>Short-run individual supply curve</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The firm's marginal cost curve above minimum AVC; below the shut-down price, output is zero, a vertical segment on the price axis.</p>
+  <div class="entry-body" id="e13-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The firm's <b>marginal cost curve above minimum AVC</b>; below the shut-down price, output is <b>zero</b>, a vertical segment on the price axis.</p></div>
+  <p class="reading">Textbook pages 593&ndash;594, Figure 59.2.</p>
+
+  <p>At any price from $10 up, the farm produces where price equals marginal cost, so the MC curve tells
+  you how much it supplies: 3 bushels at $10 (A), 3.5 at $12 (B), 4 at $14 (C), 5 at $18 (E). Below $10
+  it supplies nothing.</p>
+  <p>So the supply curve slopes upward because marginal cost rises: a higher price makes it worth
+  producing bushels that cost more.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The supply curve is the <b>MC</b> curve above minimum AVC: not the AVC or ATC curve, and not the part of MC below the shut-down price.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The farm at $10.</span> 3 bushels: point A, where supply begins.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The farm at $14.</span> 4 bushels: point C.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">The farm at $18.</span> 5 bushels: point E.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is MC from <a href="#e8">the shut-down price</a> (entry 8) upward, and along it the firm is <a href="#e1">reading its graph at each price</a> (entry 1).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">13.1</span> The price of tomatoes rises from $14 to $18. What happens to the farm's output?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>It rises from 4 to 5 bushels: the farm moves up its supply curve, which is its MC curve.</p></div></details></div>
+    <div class="q"><p><span class="qn">13.2</span> The price falls to $9. How much does the farm supply?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Nothing: $9 is below minimum AVC, $10, so it is on the vertical part of its supply curve.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got13"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e14">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e14-body"><span class="entry-num">14</span><h2>Temporary shut-downs</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Firms in seasonal businesses close for part of the year, while the price is below their average variable cost, and reopen when it rises above it.</p>
+  <div class="entry-body" id="e14-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Firms in seasonal businesses <b>close for part of the year</b>, while the price is below their average variable cost, and reopen when it rises above it.</p></div>
+  <p class="reading">Textbook pages 594&ndash;595.</p>
+
+  <p>An outdoor amusement park in a cold climate would have to charge very low prices to attract anyone
+  in winter, too low to pay its wages and electricity. So it closes until spring, still paying for its
+  rides and land.</p>
+  <p>Maine's lobster shacks close in winter for the opposite reason: their price stays the same, but local
+  lobster runs out and imported lobster raises their average variable cost above it.</p>
+
+  <div class="watch"><p><b>Watch out.</b> A temporary shut-down is a short-run decision. The firm keeps its plant and goes on paying its fixed cost.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">An amusement park in winter.</span> Price below AVC: it closes until the warm weather.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">A lobster shack in winter.</span> AVC rises above the price: it closes.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A ski resort in summer.</span> It shuts its lifts and keeps the resort.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the shut-down rule applied season by season, and it is not <a href="#e16">exiting</a> (entry 16).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">14.1</span> Demand for lobster dishes is the same all year. Why do Maine's lobster shacks close in winter?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Their average variable cost rises above the price, because lobster has to be imported at a much higher cost.</p></div></details></div>
+    <div class="q"><p><span class="qn">14.2</span> Does an amusement park that closes for the winter still pay fixed costs?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Yes: its rides, land and loans are still there. It avoids only its variable costs.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got14"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e15">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e15-body"><span class="entry-num">15</span><h2>Exit and entry in the long run</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>In the long run a firm can get rid of its fixed cost, so it exits if the price stays below minimum ATC, and new firms enter if it stays above minimum ATC.</p>
+  <div class="entry-body" id="e15-body">
+  <div class="defn"><span class="lbl">Definition</span><p>In the long run a firm can get rid of its fixed cost, so it <b>exits</b> if the price stays <b>below minimum ATC</b>, and new firms <b>enter</b> if it stays <b>above minimum ATC</b>.</p></div>
+  <p class="reading">Textbook page 595.</p>
+
+  <p>If the price of tomatoes stays below $14 for a long time, Jennifer and Jason never cover all their
+  costs. They can do better by selling the tractor and leaving: exit.</p>
+  <p>Entry in the long run works the other way. If the price stays above $14, the farm makes a profit, and
+  other growers with the same costs come into the industry. Entry and exit go on until the price returns
+  to minimum ATC, the subject of the next module.</p>
+
+  <div class="watch"><p><b>Watch out.</b> In the long run compare the price with <b>minimum ATC</b>, not AVC. Once nothing is fixed, every cost must be covered.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The price stays at $12 for years.</span> Below $14: the farm exits in the long run.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The price stays at $18 for years.</span> Above $14: new farms enter.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">The price stays at $14.</span> Zero economic profit: no entry and no exit.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> The price that decides it is <a href="#e5">the break-even price</a> (entry 5); it follows <a href="#e6">a profit or a loss</a> (entry 6) in the short run; and it differs from <a href="#e16">shutting down</a> (entry 16).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">15.1</span> Price is $13, minimum AVC $10 and minimum ATC $14, and the price is expected to last for years. What does the farm do?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>In the short run it produces at a loss; in the long run it exits.</p></div></details></div>
+    <div class="q"><p><span class="qn">15.2</span> Why do new farms enter when the price stays above $14?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Existing farms are earning an economic profit, more than the owners could earn elsewhere.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got15"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e16">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e16-body"><span class="entry-num">16</span><h2>Shutting down versus exiting</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Shutting down is a short-run decision: output falls to zero but the firm keeps its plant and still pays its fixed cost.</p>
+  <div class="entry-body" id="e16-body">
+  <div class="defn"><span class="lbl">Definition</span><p><b>Shutting down</b> is a short-run decision: output falls to zero but the firm keeps its plant and still pays its fixed cost. <b>Exiting</b> is a long-run decision: the firm sells its plant and leaves the industry, with no costs at all.</p></div>
+  <p class="reading">Textbook pages 595&ndash;596, Table 59.1.</p>
+
+  <p>Your textbook's summary table puts the two conditions side by side:</p>
+  <div class="tblscroll"><table class="tbl">
+    <tbody>
+      <tr><th>Compare price with</th><th>Minimum AVC</th><th>Minimum ATC</th></tr>
+      <tr><td>Period</td><td>short run</td><td>long run</td></tr>
+      <tr><td>If price is below it</td><td>shut down: zero output, still pay fixed cost</td><td>exit: sell the plant, no costs</td></tr>
+      <tr><td>The farm's figure</td><td>$10</td><td>$14</td></tr>
+    </tbody>
+  </table></div>
+  <p>A firm can shut down without exiting (the amusement park in winter), and it can make a loss without
+  doing either (the farm at $12).</p>
+
+  <div class="watch"><p><b>Watch out.</b> Do not use AVC for the long-run decision or ATC for the short-run one. Short run: price against AVC. Long run: price against ATC.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The farm at $8 for a week.</span> Shut down for the week; keep the farm.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The farm at $12 for years.</span> Produce at a loss for now; exit in the long run.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">An amusement park in winter.</span> Shut down, not exit: it reopens in spring.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> Shutting down follows <a href="#e9">the shut-down rule</a> (entry 9) and is about <a href="#e7">costs that can be avoided now</a> (entry 7); exiting is <a href="#e15">the long-run decision</a> (entry 15); and <a href="#e14">temporary shut-downs</a> (entry 14) are the everyday case of the first.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">16.1</span> Which decision compares price with AVC, and which with ATC?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Shutting down compares price with AVC, in the short run. Exiting compares it with ATC, in the long run.</p></div></details></div>
+    <div class="q"><p><span class="qn">16.2</span> Price is $11, minimum AVC $10 and minimum ATC $14. What does the firm do in the short run and in the long run?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Short run: produce at a loss, since price is above AVC. Long run: exit, if the price stays below minimum ATC.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got16"> Got it</label>
+  </div>
+</div>
+</article>
+
+
+<!-- ============ PRACTICE ============ -->
+<section class="section" id="mcq">
+  <h2>Five questions to try</h2>
+  <p>Click an option to see why it is right or wrong.</p>
+  <div class="mcq" data-key="A">
+    <p class="stem"><span class="qn">1</span> A perfectly competitive firm sells at $30. At its profit-maximizing output of 200 units, ATC is $24 and AVC is $18. Its economic profit is</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>$1,200<span class="why" hidden>&#10003; ($30 &minus; $24) &times; 200.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>$6<span class="why" hidden>&#10007; That is the profit on one unit.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>$2,400<span class="why" hidden>&#10007; Uses AVC instead of ATC, so it leaves out fixed cost.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>$6,000<span class="why" hidden>&#10007; That is total revenue.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>$4,800<span class="why" hidden>&#10007; That is total cost.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="B">
+    <p class="stem"><span class="qn">2</span> The market price falls below a firm's minimum average variable cost. In the short run the firm should</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>keep producing where price equals marginal cost<span class="why" hidden>&#10007; Every unit would add more to cost than to revenue.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>produce nothing<span class="why" hidden>&#10003; Price is below minimum AVC: shut down.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>produce where ATC is at its minimum<span class="why" hidden>&#10007; A price taker cannot change the price by producing there.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>raise its price to average total cost<span class="why" hidden>&#10007; A price taker sells at the market price.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>exit the industry at once<span class="why" hidden>&#10007; Exit is a long-run decision; in the short run it still has its plant.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="C">
+    <p class="stem"><span class="qn">3</span> At the output where P = MC, a firm's total revenue is $500, its total variable cost $420 and its total cost $640. The firm should</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>shut down, because it makes a loss<span class="why" hidden>&#10007; Shutting down would lose its fixed cost, $220, more than the $140 it loses by producing.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>shut down, because total revenue is less than total cost<span class="why" hidden>&#10007; The rule compares TR with total variable cost, not total cost.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>produce; its loss of $140 is $80 smaller than the $220 it would lose by shutting down<span class="why" hidden>&#10003; TR $500 is above TVC $420.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>produce; it earns a profit of $80<span class="why" hidden>&#10007; $80 is the amount it saves by producing; it still loses $140.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>produce, because total revenue is above fixed cost<span class="why" hidden>&#10007; Fixed cost is paid either way; the comparison is with variable cost.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="D">
+    <p class="stem"><span class="qn">4</span> A perfectly competitive firm's short-run supply curve is</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>its ATC curve above minimum ATC<span class="why" hidden>&#10007; The firm produces where price equals MC, not ATC.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>its AVC curve above minimum AVC<span class="why" hidden>&#10007; The firm reads its output off MC.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>its whole MC curve<span class="why" hidden>&#10007; Below minimum AVC it produces nothing.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>its MC curve above minimum AVC<span class="why" hidden>&#10003; At any price from minimum AVC up, it produces where P = MC.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>a horizontal line at the market price<span class="why" hidden>&#10007; That is the demand curve it faces.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="E">
+    <p class="stem"><span class="qn">5</span> A firm's price stays below its minimum ATC but above its minimum AVC for several years. In the long run the firm will</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>shut down but stay in the industry<span class="why" hidden>&#10007; Shutting down keeps the fixed cost; in the long run it can avoid it.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>keep producing, because price covers AVC<span class="why" hidden>&#10007; That is the short-run test.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>raise its price to minimum ATC<span class="why" hidden>&#10007; A price taker cannot set its price.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>keep its plant and produce at minimum ATC<span class="why" hidden>&#10007; Price is below minimum ATC, so that still loses money.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>exit the industry<span class="why" hidden>&#10003; In the long run price must cover ATC.</span></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FREE RESPONSE ============ -->
+<section class="section" id="frq">
+  <h2>A free-response question</h2>
+
+  <div class="frq">
+    <p class="stem"><b>1.</b> (7 points) A perfectly competitive firm sells its product at $16. At its
+    profit-maximizing output of 50 units, its average total cost is $20 and its average variable cost is
+    $14. Its minimum average total cost is $19.</p>
+    <p><b>(a)</b> Is the firm earning an economic profit or making a loss? Calculate it. <b>(b)</b> Should
+    the firm produce or shut down in the short run? Explain. <b>(c)</b> Calculate the firm's fixed cost,
+    and the loss it would make if it shut down. <b>(d)</b> The price falls to $12, and the firm's minimum
+    average variable cost is $13. What does the firm do in the short run, and what is its loss?
+    <b>(e)</b> If the price stays at $16, what will the firm do in the long run? Explain.</p>
+    <details class="reveal"><summary>Show the mark scheme</summary><div class="ans">
+      <p><b>(a) 2 points</b> &mdash; a <b>loss</b>, because price is below ATC (1 point); ($20
+      &minus; $16) &times; 50 = <b>$200</b> (1 point).</p>
+      <p><b>(b) 1 point</b> &mdash; <b>produce</b>: price, $16, is above average variable cost,
+      $14, so revenue covers variable cost and part of fixed cost.</p>
+      <p><b>(c) 2 points</b> &mdash; fixed cost = ($20 &minus; $14) &times; 50 =
+      <b>$300</b> (1 point); shutting down loses the fixed cost, <b>$300</b>, which is more than
+      $200 (1 point).</p>
+      <p><b>(d) 1 point</b> &mdash; <b>shut down</b>, because $12 is below minimum AVC; its loss is the
+      fixed cost, $300.</p>
+      <p><b>(e) 1 point</b> &mdash; <b>exit</b>: $16 is below minimum ATC, $19, so in the long run, when it
+      can avoid its fixed cost, it leaves the industry.</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ============ SUMMARY ============ -->
+<section class="section" id="summary">
+  <h2>One page to revise from</h2>
+  <table class="tbl">
+    <thead><tr><th>Term</th><th>In one line</th></tr></thead>
+    <tbody>
+      <tr><td>Reading the firm's graph</td><td>Price line MR = P = D; output where it meets rising MC; ATC read directly above that output.</td></tr>
+      <tr><td>Profit per unit</td><td>P &minus; ATC at the chosen output.</td></tr>
+      <tr><td>The profit rectangle</td><td>(P &minus; ATC) &times; Q = TR &minus; TC.</td></tr>
+      <tr><td>The loss rectangle</td><td>(ATC &minus; P) &times; Q when ATC is above the price.</td></tr>
+      <tr><td>Break-even price</td><td>Minimum ATC: zero economic profit, a normal profit.</td></tr>
+      <tr><td>Profit, break-even or loss</td><td>Price above minimum ATC: profit; equal: zero; below: loss.</td></tr>
+      <tr><td>Fixed cost</td><td>Paid either way in the short run: it changes the loss, never the decision.</td></tr>
+      <tr><td>Shut-down price</td><td>Minimum AVC.</td></tr>
+      <tr><td>The shut-down rule</td><td>Produce if P &ge; AVC; shut down if P is below minimum AVC.</td></tr>
+      <tr><td>Shutting down in totals</td><td>Produce if TR &ge; TVC; shut down if TR &lt; TVC.</td></tr>
+      <tr><td>The loss from shutting down</td><td>Equals fixed cost. Producing saves TR &minus; TVC when that is positive.</td></tr>
+      <tr><td>Producing at a loss</td><td>Between minimum AVC and minimum ATC: produce, and cover part of fixed cost.</td></tr>
+      <tr><td>Short-run supply curve</td><td>MC above minimum AVC; zero output below it.</td></tr>
+      <tr><td>Temporary shut-downs</td><td>Seasonal firms close while price is below AVC, keeping their plant.</td></tr>
+      <tr><td>Exit and entry</td><td>Long run: exit if price stays below minimum ATC, enter if above.</td></tr>
+      <tr><td>Shut down versus exit</td><td>Shut down: short run, against AVC, still pay fixed cost. Exit: long run, against ATC.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section" id="getright">
+  <h2>Things to get right</h2>
+  <ul>
+    <li><b>Read ATC at the chosen output,</b> not at its minimum.</li>
+    <li><b>Profit = (P &minus; ATC) &times; Q;</b> a loss is (ATC &minus; P) &times; Q.</li>
+    <li><b>Minimum ATC decides profit or loss;</b> minimum AVC decides whether to produce.</li>
+    <li><b>Shut down if P &lt; minimum AVC,</b> or, in totals, if TR &lt; TVC.</li>
+    <li><b>The loss from shutting down is the fixed cost,</b> not zero.</li>
+    <li><b>Fixed cost never changes the short-run decision</b> or the output chosen.</li>
+    <li><b>The short-run supply curve is MC above minimum AVC.</b></li>
+    <li><b>Shutting down is short run; exiting is long run</b>, and compares price with minimum ATC.</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var N = 16;
+  function $(id){ return document.getElementById(id); }
+
+  /* progress */
+  var KEY = "m59-got";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+  function paint(){
+    var o = load(), n = 0, i;
+    for (i = 1; i <= N; i++){ var b = $("got" + i); if (b){ b.checked = !!o[i]; if (o[i]) n++; } }
+    $("pnum").textContent = n + " / " + N;
+    $("pfill").style.width = (100 * n / N) + "%";
+  }
+  var boxes = document.querySelectorAll(".gotbox"), bi;
+  for (bi = 0; bi < boxes.length; bi++){
+    boxes[bi].addEventListener("change", function(){
+      var o = load(); o[this.id.replace("got", "")] = this.checked; save(o); paint();
+    });
+  }
+  $("resetBtn").addEventListener("click", function(){ save({}); paint(); });
+  paint();
+
+  function pick(secId, chipsId, rows, apply){
+    function show(k){
+      var s = null, i;
+      for (i = 0; i < rows.length; i++){ if (rows[i].k === k) s = rows[i]; }
+      if (!s) return;
+      var gs = document.querySelectorAll("#" + secId + " svg g[id^='g-']");
+      for (i = 0; i < gs.length; i++){
+        if (gs[i].id === "g-" + k) gs[i].removeAttribute("hidden"); else gs[i].setAttribute("hidden", "hidden");
+      }
+      var chips = document.querySelectorAll("#" + chipsId + " .chip");
+      for (i = 0; i < chips.length; i++){
+        chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-k") === k ? "true" : "false");
+      }
+      apply(s);
+    }
+    var cs = document.querySelectorAll("#" + chipsId + " .chip"), ci;
+    for (ci = 0; ci < cs.length; ci++){
+      cs[ci].addEventListener("click", function(){ show(this.getAttribute("data-k")); });
+    }
+    return show;
+  }
+
+  /* the farm at six prices */
+  var PROWS = [
+    { k: "p8", p: 8, q: "0", qp: 3, gq: "0", tr: "$24", tvc: "$30", prod: "−$20", shut: "−$14", dec: "Shut down", alt: "" },
+    { k: "p10", p: 10, q: "3 (or 0)", qp: 3, gq: "3", tr: "$30", tvc: "$30", prod: "−$14", shut: "−$14", dec: "Indifferent", alt: "" },
+    { k: "p12", p: 12, q: "3 or 4", qp: 4, gq: "3.5", tr: "$48", tvc: "$42", prod: "−$8", shut: "−$14", dec: "Produce at a loss", alt: " The 4th bushel's marginal cost is exactly $12, so 3 bushels lose the same $8." },
+    { k: "p14", p: 14, q: "4", qp: 4, gq: "4", tr: "$56", tvc: "$42", prod: "$0", shut: "−$14", dec: "Produce: normal profit", alt: "" },
+    { k: "p18", p: 18, q: "5", qp: 5, gq: "5", tr: "$90", tvc: "$58", prod: "$18", shut: "−$14", dec: "Produce at a profit", alt: "" },
+    { k: "p22", p: 22, q: "6", qp: 6, gq: "6", tr: "$132", tvc: "$78", prod: "$40", shut: "−$14", dec: "Produce at a profit", alt: "" }
+  ];
+  pick("diagram1", "pChips", PROWS, function(s){
+    $("pq").textContent = s.q;
+    $("ppr").textContent = s.prod;
+    $("psh").textContent = s.shut;
+    $("pdec").textContent = s.dec;
+    var c;
+    if (s.dec === "Shut down"){
+      c = "At $" + s.p + " the price is below minimum AVC, $10. Its best output would bring in " + s.tr
+        + " against " + s.tvc + " of variable cost, a total loss of " + s.prod.replace("\u2212", "")
+        + ". Shutting down loses only the fixed cost, $14.";
+    } else {
+      c = "At $" + s.p + " the price line meets MC at " + s.gq + (s.gq === "1" ? " bushel" : " bushels")
+        + " on the graph. Producing " + s.qp + (s.qp === 1 ? " bushel" : " bushels") + " brings in " + s.tr + " against " + s.tvc
+        + " of variable cost: " + (s.prod.charAt(0) === "\u2212" ? "a loss of " + s.prod.replace("\u2212", "")
+        : s.prod === "$0" ? "zero economic profit" : "a profit of " + s.prod)
+        + ", against a loss of $14 if it shuts down." + s.alt + " ";
+      c += s.dec === "Indifferent" ? "The two losses are equal: $10 is the shut-down price."
+        : s.dec === "Produce at a loss" ? "Revenue covers variable cost and part of fixed cost, so it produces."
+        : s.dec === "Produce: normal profit" ? "Price equals minimum ATC: zero economic profit, the break-even price."
+        : "Price is above minimum ATC: an economic profit.";
+    }
+    $("pcap").textContent = c;
+  })("p18");
+
+  /* profit, loss or shut down? */
+  var SORT = [
+    { t: "Price is $25. At the output where price equals marginal cost, ATC is $20 and AVC is $15.", a: "pro",
+      w: "Price is above ATC: a profit of $5 a unit. Keep producing." },
+    { t: "At its best output a firm's total revenue is $900, its total cost $800 and its total variable cost $500.", a: "pro",
+      w: "Total revenue covers total cost: a profit of $100." },
+    { t: "The price equals the firm's minimum average total cost, $12.", a: "pro",
+      w: "Zero economic profit, a normal profit: every cost is covered, so it keeps producing." },
+    { t: "A wheat farm sells at $7 a bushel; at its best output ATC is $6 a bushel.", a: "pro",
+      w: "Price is above ATC: a profit of $1 a bushel." },
+    { t: "Total revenue and total cost are both $5,000; total variable cost is $3,000.", a: "pro",
+      w: "Zero economic profit, a normal profit: produce." },
+    { t: "Price is $9. At the output where price equals marginal cost, ATC is $12 and AVC is $7.", a: "los",
+      w: "Price is below ATC but above AVC: a loss of $3 a unit, smaller than the fixed cost of $5 a unit lost by shutting down." },
+    { t: "At its best output a firm's total revenue is $600, total cost $750 and total variable cost $500.", a: "los",
+      w: "TR is above TVC: produce at a loss of $150, rather than lose the $250 fixed cost." },
+    { t: "Price is $14; minimum AVC is $10 and minimum ATC is $16.", a: "los",
+      w: "Between the two minimums: produce at a loss in the short run." },
+    { t: "A cafe's takings cover its staff, milk and beans, but not its lease.", a: "los",
+      w: "Revenue covers variable cost and part of the fixed cost: produce at a loss." },
+    { t: "At the output where P = MC, price is below average total cost but above average variable cost.", a: "los",
+      w: "Produce at a loss: shutting down would lose more, the whole fixed cost." },
+    { t: "Price is $6 and the firm's minimum AVC is $8.", a: "shu",
+      w: "Price is below minimum AVC: shut down. The loss is then the fixed cost." },
+    { t: "At its best output total revenue is $400, total variable cost $450 and total cost $700.", a: "shu",
+      w: "TR is below TVC: shut down, losing the $250 fixed cost rather than $300." },
+    { t: "An ice-cream kiosk in winter: the price no longer pays the wages and electricity of opening.", a: "shu",
+      w: "Price is below average variable cost: shut down until the weather turns." },
+    { t: "Price is $3. At the output where price equals marginal cost, ATC is $9 and AVC is $6.", a: "shu",
+      w: "Price is below AVC: shut down. Producing would lose $6 a unit, shutting down $3 a unit." },
+    { t: "Producing its best output would lose $900; its fixed cost is $600.", a: "shu",
+      w: "Shutting down loses only the $600 fixed cost: shut down." }
+  ];
+  var sAt = 0, score = 0, done = 0, answered = false;
+  function card(){
+    answered = false;
+    $("sortStem").innerHTML = SORT[sAt].t;
+    $("sortVerdict").textContent = "";
+    $("sortVerdict").className = "verdict";
+  }
+  var opts = document.querySelectorAll("#sortWidget .opts3 button"), oi;
+  for (oi = 0; oi < opts.length; oi++){
+    opts[oi].addEventListener("click", function(){
+      if (answered) return;
+      answered = true; done++;
+      var c = SORT[sAt], ok = (this.getAttribute("data-a") === c.a);
+      if (ok) score++;
+      $("sortVerdict").innerHTML = (ok ? "\u2713 " : "\u2717 ") + c.w;
+      $("sortVerdict").className = "verdict " + (ok ? "ok" : "no");
+      $("sortScore").textContent = score + " / " + done;
+    });
+  }
+  $("sortNext").addEventListener("click", function(){ sAt = (sAt + 1) % SORT.length; card(); });
+  card();
+
+  /* the practice questions */
+  var mcqs = document.querySelectorAll(".mcq"), mi;
+  for (mi = 0; mi < mcqs.length; mi++){
+    (function(box){
+      var os = box.querySelectorAll(".opt"), j;
+      for (j = 0; j < os.length; j++){
+        os[j].addEventListener("click", function(){
+          var w = this.querySelector(".why");
+          if (w) w.hidden = !w.hidden;
+          this.classList.toggle("open");
+        });
+      }
+    })(mcqs[mi]);
+  }
+})();
+</script>
+<script id="entry-toggle-js">
+(function(){
+  var OPENKEY = "m59-got-open";
+  var arts = [].slice.call(document.querySelectorAll("article.entry"));
+  function load(){ try { return JSON.parse(localStorage.getItem(OPENKEY) || "{}") || {}; } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem(OPENKEY, JSON.stringify(o)); } catch(e){} }
+  function parts(a){ return { btn: a.querySelector(".entry-toggle"), sum: a.querySelector(".entry-sum"),
+                              body: a.querySelector(".entry-body") }; }
+  function set(a, open){
+    var p = parts(a);
+    if (!p.btn || !p.body) return;
+    if (open){ p.body.removeAttribute("hidden"); p.sum.setAttribute("hidden", "hidden"); a.classList.remove("closed"); }
+    else { p.body.setAttribute("hidden", "hidden"); p.sum.removeAttribute("hidden"); a.classList.add("closed"); }
+    p.btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function count(){
+    var n = arts.filter(function(a){ return !a.classList.contains("closed"); }).length;
+    var c = document.getElementById("entryCount");
+    if (c) c.textContent = n + " of " + arts.length + " open";
+  }
+  function remember(){
+    var o = {};
+    arts.forEach(function(a){ if (a.classList.contains("closed")) o[a.id] = 1; });
+    save(o);
+  }
+  var closed = load();
+  arts.forEach(function(a){
+    if (closed[a.id]) set(a, false);
+    var p = parts(a);
+    if (p.btn) p.btn.addEventListener("click", function(){
+      set(a, a.classList.contains("closed")); remember(); count();
+    });
+  });
+  function all(open){ arts.forEach(function(a){ set(a, open); }); remember(); count(); }
+  var ea = document.getElementById("expandAll"), ca = document.getElementById("collapseAll");
+  if (ea) ea.addEventListener("click", function(){ all(true); });
+  if (ca) ca.addEventListener("click", function(){ all(false); });
+  function openTarget(hash){
+    var m = /^#(e\d+)$/.exec(hash || "");
+    if (!m) return;
+    var a = document.getElementById(m[1]);
+    if (a && a.classList.contains("closed")){ set(a, true); remember(); count(); }
+  }
+  document.addEventListener("click", function(ev){
+    var l = ev.target.closest ? ev.target.closest('a[href^="#e"]') : null;
+    if (l) openTarget(l.getAttribute("href"));
+  }, true);
+  window.addEventListener("hashchange", function(){ openTarget(location.hash); });
+  openTarget(location.hash);
+  var rb = document.getElementById("resetBtn");
+  if (rb) rb.addEventListener("click", function(){ save({}); arts.forEach(function(a){ set(a, true); }); count(); });
+  count();
+})();
+</script>
+</main>
+<script>window.COURSE_NAV={"kicker": "3.6 Short-run decisions to produce · 3.7 Perfect competition", "title": "Module 59 · Graphing Perfect Competition", "map": [{"label": "Course", "items": [{"href": "index.html", "label": "Home", "current": false}, {"href": "spec.html", "label": "Course specification", "current": false}]}, {"label": "Unit 1 · Basic Economic Concepts", "items": [{"href": "m01-student.html", "label": "Module 1 · Student guide", "current": false}, {"href": "m01-notes.html", "label": "Module 1 · Teaching notes", "current": false}, {"href": "m01-test.html", "label": "Module 1 · Test", "current": false}, {"label": "Module 2 · Introduction to Macroeconomics", "planned": true}, {"href": "m03-student.html", "label": "Module 3 · Student guide", "current": false}, {"href": "m03-notes.html", "label": "Module 3 · Teaching notes", "current": false}, {"href": "m03-test.html", "label": "Module 3 · Test", "current": false}, {"href": "m04-student.html", "label": "Module 4 · Student guide", "current": false}, {"href": "m04-notes.html", "label": "Module 4 · Teaching notes", "current": false}, {"href": "m04-test.html", "label": "Module 4 · Test", "current": false}, {"href": "m51-student.html", "label": "Module 51 · Student guide", "current": false}, {"href": "m51-notes.html", "label": "Module 51 · Teaching notes", "current": false}, {"href": "m51-test.html", "label": "Module 51 · Test", "current": false}, {"label": "Unit 1 · Gap analysis", "planned": true}]}, {"label": "Unit 2 · Supply and Demand", "items": [{"href": "m05-student.html", "label": "Module 5 · Student guide", "current": false}, {"href": "m05-notes.html", "label": "Module 5 · Teaching notes", "current": false}, {"href": "m05-test.html", "label": "Module 5 · Test", "current": false}, {"href": "m06-student.html", "label": "Module 6 · Student guide", "current": false}, {"href": "m06-notes.html", "label": "Module 6 · Teaching notes", "current": false}, {"href": "m06-test.html", "label": "Module 6 · Test", "current": false}, {"href": "m07-student.html", "label": "Module 7 · Student guide", "current": false}, {"href": "m07-notes.html", "label": "Module 7 · Teaching notes", "current": false}, {"href": "m07-test.html", "label": "Module 7 · Test", "current": false}, {"href": "m08-student.html", "label": "Module 8 · Student guide", "current": false}, {"href": "m08-notes.html", "label": "Module 8 · Teaching notes", "current": false}, {"href": "m08-test.html", "label": "Module 8 · Test", "current": false}, {"href": "m09-student.html", "label": "Module 9 · Student guide", "current": false}, {"href": "m09-notes.html", "label": "Module 9 · Teaching notes", "current": false}, {"href": "m09-test.html", "label": "Module 9 · Test", "current": false}, {"href": "m46-student.html", "label": "Module 46 · Student guide", "current": false}, {"href": "m46-notes.html", "label": "Module 46 · Teaching notes", "current": false}, {"href": "m46-test.html", "label": "Module 46 · Test", "current": false}, {"href": "m47-student.html", "label": "Module 47 · Student guide", "current": false}, {"href": "m47-notes.html", "label": "Module 47 · Teaching notes", "current": false}, {"href": "m47-test.html", "label": "Module 47 · Test", "current": false}, {"href": "m48-student.html", "label": "Module 48 · Student guide", "current": false}, {"href": "m48-notes.html", "label": "Module 48 · Teaching notes", "current": false}, {"href": "m48-test.html", "label": "Module 48 · Test", "current": false}, {"href": "m49-student.html", "label": "Module 49 · Student guide", "current": false}, {"href": "m49-notes.html", "label": "Module 49 · Teaching notes", "current": false}, {"href": "m49-test.html", "label": "Module 49 · Test", "current": false}, {"href": "m50-student.html", "label": "Module 50 · Student guide", "current": false}, {"href": "m50-notes.html", "label": "Module 50 · Teaching notes", "current": false}, {"href": "m50-test.html", "label": "Module 50 · Test", "current": false}, {"href": "t29-student.html", "label": "Topic 2.9 · Student guide", "current": false}, {"href": "t29-notes.html", "label": "Topic 2.9 · Teaching notes", "current": false}, {"href": "t29-test.html", "label": "Topic 2.9 · Test", "current": false}, {"label": "Unit 2 · Gap analysis", "planned": true}]}, {"label": "Unit 3 · Production, Cost and Perfect Competition", "items": [{"href": "m52-student.html", "label": "Module 52 · Student guide", "current": false}, {"href": "m52-notes.html", "label": "Module 52 · Teaching notes", "current": false}, {"href": "m52-test.html", "label": "Module 52 · Test", "current": false}, {"href": "m52-lab.html", "label": "Module 52 · Lab", "current": false}, {"href": "m53-student.html", "label": "Module 53 · Student guide", "current": false}, {"href": "m53-notes.html", "label": "Module 53 · Teaching notes", "current": false}, {"href": "m53-test.html", "label": "Module 53 · Test", "current": false}, {"href": "m53-lab.html", "label": "Module 53 · Lab", "current": false}, {"href": "m54-student.html", "label": "Module 54 · Student guide", "current": false}, {"href": "m54-notes.html", "label": "Module 54 · Teaching notes", "current": false}, {"href": "m54-test.html", "label": "Module 54 · Test", "current": false}, {"href": "m54-lab.html", "label": "Module 54 · Lab", "current": false}, {"href": "m55-student.html", "label": "Module 55 · Student guide", "current": false}, {"href": "m55-notes.html", "label": "Module 55 · Teaching notes", "current": false}, {"href": "m55-test.html", "label": "Module 55 · Test", "current": false}, {"href": "m55-lab.html", "label": "Module 55 · Lab", "current": false}, {"href": "m56-student.html", "label": "Module 56 · Student guide", "current": false}, {"href": "m56-notes.html", "label": "Module 56 · Teaching notes", "current": false}, {"href": "m56-test.html", "label": "Module 56 · Test", "current": false}, {"href": "m56-lab.html", "label": "Module 56 · Lab", "current": false}, {"href": "m57-student.html", "label": "Module 57 · Student guide", "current": false}, {"href": "m57-notes.html", "label": "Module 57 · Teaching notes", "current": false}, {"href": "m57-test.html", "label": "Module 57 · Test", "current": false}, {"href": "m57-lab.html", "label": "Module 57 · Lab", "current": false}, {"href": "m58-student.html", "label": "Module 58 · Student guide", "current": false}, {"href": "m58-notes.html", "label": "Module 58 · Teaching notes", "current": false}, {"href": "m58-test.html", "label": "Module 58 · Test", "current": false}, {"href": "m58-lab.html", "label": "Module 58 · Lab", "current": false}, {"href": "m59-student.html", "label": "Module 59 · Student guide", "current": true}, {"href": "m59-notes.html", "label": "Module 59 · Teaching notes", "current": false}, {"href": "m59-test.html", "label": "Module 59 · Test", "current": false}, {"href": "m59-lab.html", "label": "Module 59 · Lab", "current": false}, {"label": "Module 60 · Long-Run Outcomes in Perfect Competition", "planned": true}, {"label": "Unit 3 · Gap analysis", "planned": true}]}, {"label": "Unit 4 · Imperfect Competition", "items": [{"label": "Topic 4.1 · Introduction to Imperfect Competition", "planned": true}, {"label": "Modules 61–63 · Monopoly", "planned": true}, {"label": "Modules 67–68 · Monopolistic Competition", "planned": true}, {"label": "Modules 64–66 · Oligopoly and Game Theory", "planned": true}, {"label": "Unit 4 · Gap analysis", "planned": true}]}, {"label": "Unit 5 · Factor Markets", "items": [{"label": "Module 69 · Introduction and Factor Demand", "planned": true}, {"label": "Module 70 · The Markets for Land and Capital", "planned": true}, {"label": "Module 71 · The Market for Labor", "planned": true}, {"label": "Module 72 · The Cost-Minimising Input Combination", "planned": true}, {"label": "Module 73 · Theories of Income Distribution", "planned": true}, {"label": "Unit 5 · Gap analysis", "planned": true}]}, {"label": "Unit 6 · Market Failure and the Role of Government", "items": [{"label": "Modules 74–75 · Externalities", "planned": true}, {"label": "Module 76 · Public Goods", "planned": true}, {"label": "Module 77 · Public Policy to Promote Competition", "planned": true}, {"label": "Module 78 · Income Inequality and Income Distribution", "planned": true}, {"label": "Unit 6 · Gap analysis", "planned": true}]}, {"label": "Practice exams", "items": [{"href": "pe-units-1-2.html", "label": "Practice exam · Units 1 and 2", "current": false}]}, {"label": "Interactive", "items": [{"label": "PPC explorer", "planned": true}, {"label": "Supply and demand explorer", "planned": true}, {"label": "Elasticity and total revenue", "planned": true}, {"label": "Cost curves", "planned": true}, {"label": "Market structure comparison", "planned": true}]}], "prev": {"href": "m58-lab.html", "label": "Module 58 · Lab"}, "next": {"href": "m59-notes.html", "label": "Module 59 · Teaching notes"}, "variants": [{"href": "m59-student.html", "label": "Student", "current": true}, {"href": "m59-notes.html", "label": "Notes", "current": false}, {"href": "m59-test.html", "label": "Test", "current": false}, {"href": "m59-lab.html", "label": "Lab", "current": false}]};</script>
+<script src="assets/course.js"></script>
+</body>
+</html>

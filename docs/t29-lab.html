@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>International Trade Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#f4f5f1; --panel:#ffffff; --panel2:#f8f9f5; --ink:#1a2029; --muted:#5a636c; --rule:#d9ddd3; --grid:#e7eae2;
+  --supply:#c0441f; --supply2:#e8876a; --demand:#2451c4; --good:#12795f; --bad:#b3261e; --hl:#6f3aa8; --hlbg:#efe6f8; --slbg:#e2efe9; --sl:#0d6b5c;
+  --tint:#eaf0fc; --focus:#2451c4; --shade:rgba(192,68,31,.14); --shadeb:rgba(36,81,196,.14);
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--sans);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:0 80px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ground);border-bottom:1px solid var(--rule)}
+.topin{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font:650 18px var(--serif);margin-right:auto}
+.brand span{font:600 12px var(--sans);color:var(--muted);margin-left:8px}
+nav.jump{display:flex;gap:2px;flex-wrap:wrap}
+nav.jump a{font:600 12.5px var(--sans);color:var(--muted);text-decoration:none;padding:6px 9px;border-radius:6px}
+nav.jump a:hover{background:var(--panel);color:var(--ink)}
+.lvl{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.lvl button{font:700 12px var(--sans);border:0;background:var(--panel);color:var(--muted);padding:6px 12px;cursor:pointer}
+.lvl button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:40px;line-height:1.1} h2{font-size:27px;line-height:1.2} h3{font-size:19px}
+p{margin:0} .muted{color:var(--muted)}
+.eyebrow{font:700 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--demand)}
+.badge{display:inline-block;font:700 10.5px var(--sans);letter-spacing:.06em;padding:2px 7px;border-radius:4px;vertical-align:3px}
+.b-hl{background:var(--hlbg);color:var(--hl)} .b-sl{background:var(--slbg);color:var(--sl)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+section.step{padding-top:56px;scroll-margin-top:70px}
+.shead{display:grid;gap:8px;max-width:72ch;margin-bottom:20px}
+.shead .num{font:600 13px var(--mono);color:var(--muted)}
+.hero{padding-top:44px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero p.lead{font-size:18px;margin-top:14px;max-width:56ch}
+.goals{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.goals ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.goals li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px}
+.goals input{width:18px;height:18px;accent-color:var(--good);margin-top:3px}
+.lab{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.lab2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+svg.g{width:100%;height:auto;display:block;border-radius:8px;background:var(--panel2);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+svg .axis{stroke:var(--ink);stroke-width:1.7;fill:none} svg .axl{fill:var(--ink);font:700 12.5px var(--sans)} svg .tick{fill:var(--muted);font:11.5px var(--mono)}
+svg .guide{stroke:var(--muted);stroke-dasharray:4 4;fill:none}
+svg .s{stroke:var(--supply);stroke-width:3;fill:none;stroke-linecap:round} svg .s2{stroke:var(--supply2);stroke-width:2.2;fill:none;stroke-dasharray:7 5}
+svg .sm{stroke:var(--ink);stroke-width:3;fill:none} svg .d{stroke:var(--demand);stroke-width:3;fill:none}
+svg .ghost{stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 4;fill:none}
+svg text.ls{fill:var(--supply);font:700 13px var(--sans)} svg text.ld{fill:var(--demand);font:700 13px var(--sans)} svg text.lm{fill:var(--ink);font:700 13px var(--sans)} svg text.lg{fill:var(--muted);font:700 12px var(--sans)}
+svg .dot{fill:var(--ink)} svg .dot2{fill:var(--panel);stroke:var(--ink);stroke-width:1.8}
+svg .arrow{stroke:var(--good);stroke-width:2.4;fill:none;marker-end:url(#ah)} svg .ahead{fill:var(--good)}
+svg .bar{fill:var(--demand);opacity:.7} svg .bar.dim{fill:var(--supply);opacity:.75}
+svg .note{fill:var(--muted);font:600 11.5px var(--sans)} svg .area{fill:var(--shade)}
+.ctl{display:grid;grid-template-columns:1fr 70px;gap:2px 10px;align-items:center;font-size:14px;margin-bottom:12px}
+.ctl span{grid-column:1/-1;font-weight:600;color:var(--muted)} .ctl input{width:100%;accent-color:var(--demand)} .ctl output{font:600 13px var(--mono);text-align:right}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14.5px;margin:6px 0 0}
+.read dt{color:var(--muted)} .read dd{margin:0;font:600 13.5px var(--mono);text-align:right}
+.explain{margin-top:14px;padding:12px 14px;border-left:3px solid var(--demand);background:var(--tint);border-radius:0 8px 8px 0;font-size:14.5px}
+.btn{font:600 14px var(--sans);border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:9px 13px;border-radius:8px;cursor:pointer;text-align:left}
+.btn:hover{border-color:var(--demand)} .btn.pri{background:var(--ink);color:var(--ground);border-color:var(--ink)} .btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.flip{perspective:900px;height:170px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;border:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:6px}
+.flip .f{background:var(--panel);justify-content:space-between} .flip .f b{font:650 19px var(--serif)}
+.flip .b{background:var(--tint);transform:rotateY(180deg);font-size:14.5px;overflow:auto}
+.flip .hint{font-size:12px;color:var(--muted)}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:14px 0}
+.ev{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start}
+.ev .l{font:700 14px var(--mono);color:var(--demand);background:var(--tint);border-radius:6px;text-align:center;padding:2px 0}
+.ev[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.predict{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.fb{font-weight:600} .fb.ok{color:var(--good)} .fb.no{color:var(--bad)}
+.sorter .card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;display:grid;gap:10px}
+.sorter .card p{font-size:16.5px;font-family:var(--serif)}
+.score{font:600 14px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums}
+th{font:700 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left} tr.cur td{background:var(--tint);font-weight:700} tr.dmr td:nth-child(3){color:var(--supply)}
+.tblwrap{overflow-x:auto}
+.case{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;display:grid;gap:10px}
+.case details{border-top:1px solid var(--grid);padding-top:10px}
+.case summary,.qa summary{cursor:pointer;font-weight:700;color:var(--demand)}
+.case ol{margin:8px 0 0;padding-left:20px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.mcq{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.mcq .opts{display:grid;gap:6px}
+.mcq .opt{font:500 14.5px var(--sans)} .mcq .opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--panel))} .mcq .opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.mcq .why{font-size:14px;color:var(--muted)}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.qa{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.qa details p{margin-top:6px;padding:8px 10px;background:var(--panel2);border-radius:6px}
+.mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.mist div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font-size:14.5px}
+.mist b{display:block;color:var(--bad);font-size:13px;letter-spacing:.03em;margin-bottom:4px} .mist i{display:block;color:var(--good);font-style:normal;font-weight:600;margin-top:6px}
+.stepper{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.dots{display:flex;gap:5px} .dots i{width:9px;height:9px;border-radius:50%;background:var(--rule)} .dots i.on{background:var(--demand)}
+.pill{font:600 12.5px var(--mono);padding:3px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--rule)}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.hlonly[hidden]{display:none!important}
+@media (max-width:860px){.hero,.lab2{grid-template-columns:1fr} h1{font-size:32px} nav.jump{display:none}}
+@media (max-width:520px){.wrap,.topin{padding-inline:16px} .lab{padding:14px} h1{font-size:28px} h2{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+svg .d2{stroke:var(--demand);stroke-width:2.2;fill:none;stroke-dasharray:7 5} svg text.ld2{fill:var(--demand);font:700 12px var(--sans)} svg .spend{fill:var(--shadeb)}
+svg .dwl{fill:rgba(214,151,0,.38)} svg .gap{stroke:var(--supply);stroke-width:5;opacity:.45}
+.sorter .btn[aria-pressed="true"],.lab .btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.flip .f span:not(.hint){font-size:14.5px;color:var(--muted)}
+.ctl input[type=number]{font:15px var(--mono);padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px} @media (max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<style id="cg-css">
+.cg-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.cg-tools input{flex:1;min-width:220px;max-width:420px;font:15px var(--sans);padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink)}
+.cg-group{margin-top:22px} .cg-group h3{margin-bottom:10px}
+.cg-item{background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.cg-item summary{cursor:pointer;list-style:none;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.cg-item summary::-webkit-details-marker{display:none}
+.cg-item summary b{font:650 18px var(--serif)} .cg-item summary .cg-def{grid-column:1/-1;color:var(--muted);font-size:14.5px}
+.cg-item[open] summary .cg-def{display:none}
+.cg-body{padding:0 18px 16px;display:grid;gap:10px}
+.cg-body .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.cg-body .defn{font-weight:600}
+.cg-ex{background:var(--tint);border-radius:8px;padding:10px 12px}
+.cg-tip{border-left:3px solid var(--good);padding:6px 12px;background:var(--panel2);border-radius:0 8px 8px 0}
+.cg-rel{display:flex;gap:6px;flex-wrap:wrap} .cg-rel button{font:600 12.5px var(--sans);border:1px solid var(--rule);background:var(--panel2);color:var(--ink);border-radius:99px;padding:3px 10px;cursor:pointer}
+.cg-empty{color:var(--muted)}
+</style>
+<style id="sb-css">
+aside.sb{position:fixed;top:0;left:0;bottom:0;width:250px;overflow:auto;background:var(--panel);border-right:1px solid var(--rule);padding:16px 12px 40px;z-index:15;font-size:13.5px}
+aside.sb .home{display:block;font:700 15px var(--serif);color:var(--ink);text-decoration:none}
+aside.sb .sub{color:var(--muted);font-size:12px;margin:2px 0 14px}
+aside.sb .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 4px 6px}
+aside.sb a.it{display:grid;grid-template-columns:30px 1fr;gap:2px;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.3}
+aside.sb a.it span:first-child{font:600 11.5px var(--mono);color:var(--muted);padding-top:1px}
+aside.sb a.it:hover{background:var(--panel2)} aside.sb a.it.act{background:var(--tint);font-weight:700}
+aside.sb .links a{display:block;padding:4px 8px;color:var(--demand);font-weight:600;text-decoration:none}
+.sbbtn{display:none}
+@media (min-width:1100px){header.top,.wrap{margin-left:250px} nav.jump{display:none!important}}
+@media (max-width:1099px){aside.sb{transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25);width:84%;max-width:300px}
+ aside.sb.open{transform:none} nav.jump{display:none!important}
+ .sbbtn{display:inline-block;font:700 13px var(--sans);padding:6px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;order:-1}}
+@media (prefers-reduced-motion:reduce){aside.sb{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand">International Trade Lab <span>AP Microeconomics Topic 2.9 · Hoang Ch 27–28</span></div>
+  <nav class="jump" aria-label="Sections"><a href="#terms">Terms</a><a href="#guide">Guide</a><a href="#cases">Cases</a><a href="#quiz">Quiz</a><a href="#exam">Exam</a></nav>
+</div></header>
+<style>svg .rev{fill:rgba(46,160,110,.38)} .key{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}</style>
+
+<div class="wrap">
+<section class="hero">
+  <div><p class="eyebrow">Unit 2 · Supply and Demand · Topic 2.9</p><h1>Who wins and who loses when a country trades, or protects itself from trade?</h1>
+  <p class="lead">Open a market to the world and its price becomes the world price. Buyers and sellers do not gain equally, but the country as a whole gains. Then add a tariff or a quota and see what it gives domestic producers, what it costs domestic consumers, and what is lost altogether.</p>
+  <p class="muted" style="margin-top:12px;font-size:14px">Textbook: Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), Chapter 27, pp. 420–435, and Chapter 28, pp. 436–454. Krugman's <i>Economics for AP</i> has no module on this topic: <i>world price</i>, <i>autarky</i>, <i>free trade</i> and <i>protectionism</i> occur 0 times in all 927 pages. Ideas the AP course needs that Hoang does not teach are marked <span class="badge b-hl">Added for AP</span>.</p></div>
+  <div class="goals"><p class="eyebrow" style="color:var(--muted)">By the end I can…</p><ul id="goals"></ul></div>
+</section>
+
+<section class="step" id="terms"><div class="shead"><span class="num">01</span><h2>Key terms: flip the cards</h2><p class="muted">Say the definition out loud first, then click to check.</p></div><div class="cards" id="cards"></div></section>
+<section class="step" id="guide"><div class="shead"><span class="num">01b</span><h2>Concept guide: every term explained</h2><p>A fuller explanation of each term in this module, with a worked example and an exam tip. Open a term, read it, then close the page and explain it to a partner in your own words.</p></div>
+  <div class="cg-tools"><input id="cgq" type="search" placeholder="Search terms, examples…" aria-label="Search the concept guide"><button class="btn" id="cgopen">Open all</button><button class="btn" id="cgclose">Close all</button><span class="pill" id="cgcount"></span></div>
+  <div id="cgbox"></div></section>
+
+<!-- LAB SECTIONS -->
+<section class="step" id="open"><div class="shead"><span class="num"></span><h2>Open the olive market to trade</h2><p>A country's olive market, closed to trade, clears at $7 a kilogram. Hoang's Figures 27.5 and 27.6 (p. 425) show what happens when it opens: the domestic price becomes the world price, and trade fills the gap between domestic demand and domestic supply. Move the world price.</p></div>
+  <div class="lab lab2">
+    <div id="opg"></div>
+    <div>
+      <label class="ctl"><span>World price of olives ($ a kilogram)</span><input type="range" id="opw" min="2" max="12" step="0.5" value="4"><output id="opwo"></output></label>
+      <div class="row" role="group" aria-label="Preset world prices"><button class="btn" data-opw="4">$4: an importer</button><button class="btn" data-opw="7">$7: no trade</button><button class="btn" data-opw="9">$9: an exporter</button></div>
+      <p class="muted" style="font-size:13px;margin:8px 0 0"><span class="key" style="background:var(--shade)"></span>consumer surplus <span class="key" style="background:var(--shadeb)"></span>producer surplus <span class="key" style="background:rgba(46,160,110,.38)"></span>gain from trade</p>
+      <dl class="read" id="opread"></dl>
+      <div class="explain" id="opx"></div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:13px;margin-top:8px">Illustrative market, the same as the Topic 2.9 student guide's: domestic demand Q<sub>d</sub> = 120 − 10P and domestic supply Q<sub>s</sub> = 10P − 20, in thousands of kilograms. The country is small, so its trade does not move the world price.</p></section>
+
+<section class="step" id="prot"><div class="shead"><span class="num"></span><h2>Protect the producers: a tariff or a quota</h2><p>At a world price of $4 the country imports 60 thousand kilograms. Hoang's Figure 28.2 (p. 438) labels what a tariff does. Choose a tariff or a quota and set its size.</p></div>
+  <div class="lab lab2">
+    <div id="ptg"></div>
+    <div>
+      <div class="row" role="group" aria-label="Policy"><button class="btn" data-tq="t">Tariff</button><button class="btn" data-tq="q">Quota</button></div>
+      <label class="ctl" id="ptctl" style="margin-top:10px"><span id="ptl"></span><input type="range" id="ptv" min="0" max="3" step="0.25" value="1"><output id="ptvo"></output></label>
+      <p class="muted" style="font-size:13px;margin:0"><span class="key" style="background:var(--shade)"></span>consumer surplus <span class="key" style="background:var(--shadeb)"></span>producer surplus <span class="key" style="background:rgba(46,160,110,.38)"></span>tariff revenue or quota rent <span class="key" style="background:rgba(214,151,0,.38)"></span>deadweight loss</p>
+      <dl class="read" id="ptread"></dl>
+      <div class="explain" id="ptx"></div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:13px;margin-top:8px">The CED says the graphing of quotas is beyond the scope of the course; the quota view is here so you can see that a quota has the same price effect as some tariff, and who gets the difference.</p></section>
+
+<section class="step" id="sort"><div class="shead"><span class="num"></span><h2>Gain, lose or no change?</h2><p>Each card names a group and a change in trade policy, in the AP model of a small country. Does the group gain, lose, or neither?</p></div>
+  <div class="sorter"><div class="card"><span class="pill" id="son"></span><p id="soq"></p>
+    <div class="row"><button class="btn" data-so="gain">Gains</button><button class="btn" data-so="lose">Loses</button><button class="btn" data-so="none">No change</button></div>
+    <p class="fb" id="sofb" aria-live="polite"></p><div class="row"><button class="btn pri" id="sonext" hidden>Next card</button><span class="score" id="sosc"></span></div></div></div></section>
+
+<section class="step" id="draw"><div class="shead"><span class="num"></span><h2>Draw a tariff, step by step</h2><p>The CED's graphs appendix asks for the effects of a tariff in a market open to trade. Build it on the olive market with a $1 tariff.</p></div>
+  <div class="lab lab2">
+    <div id="drg"></div>
+    <div><h3 id="drt"></h3><div id="drx" style="margin-top:8px"></div>
+      <div class="stepper"><button class="btn" id="drprev">← Back</button><button class="btn pri" id="drnext">Next →</button><div class="dots" id="drdots"></div></div></div>
+  </div></section>
+<!-- /LAB SECTIONS -->
+
+<section class="step" id="cases"><div class="shead"><span class="num"></span><h2>Real-world cases</h2><p>Answer in your notebook, sketch the diagram, then open the model answer.</p></div><div class="cases" id="casebox"></div></section>
+
+<section class="step" id="quiz"><div class="shead"><span class="num"></span><h2>Check yourself</h2><p>Auto-marked multiple choice in the AP format first, then quick-fire questions with model answers.</p><p class="score" id="mcqscore"></p></div><div class="quiz" id="mcqs"></div>
+  <h3 style="margin:30px 0 12px">Quick-fire checklist</h3><div class="quiz" id="qf"></div></section>
+
+<section class="step" id="mistakes"><div class="shead"><span class="num"></span><h2>Common mistakes to avoid</h2></div><div class="mist" id="mist"></div></section>
+
+<section class="step" id="exam"><div class="shead"><span class="num"></span><h2>Exam practice</h2><p>Plan each answer before opening the scoring guide.</p></div><div class="cases" id="exambox"></div></section>
+
+<footer>International Trade Lab · based on the AP Microeconomics Course and Exam Description, Topic 2.9 International Trade and Public Policy (<code>POL-1.B.1</code>–<code>POL-1.B.3</code>, CED p. 56), and Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), Chapter 27, pp. 420–435, and Chapter 28, pp. 436–454. Figures used: Hoang Figures 27.5, 27.6, 28.2 and 28.7. Krugman's <i>Economics for AP</i> has no module on this topic. The olive market and the numbers marked illustrative are invented for practice; the real-world cases go beyond the book and should be checked against current reporting.
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">For the teacher: where Hoang needs correcting or adding to</summary>
+<ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:4px">
+<li><code>POL-1.B.1</code> ends: "Opening an economy to trade with other countries affects consumer surplus, producer surplus, and total economic surplus." Hoang's Chapter 27 draws the free-trade diagrams (Figures 27.5–27.6) but uses <i>consumer surplus</i> and <i>producer surplus</i> 0 times. Who gains and loses from trade itself is added here; OpenStax Figure 20.3 (p. 465) is the open-licence source for it.</li>
+<li>Hoang's tariff calculation (Figures 28.4–28.5, pp. 440–444) uses points that do not lie on straight lines, so the change in consumer surplus comes out at £140m by one method and £170m by the other. Use a linear example such as this lab's. p. 443 also says the price "increases to £8" where the calculation uses £10.</li>
+<li>Hoang p. 446: the government "will receive some revenue from the cheese quota" through import licences. In the AP model the gap between the domestic and world price on the quota's imports is <b>quota rent</b> to whoever holds the licences, not government revenue; the 2024 exam's MCQ 23 keys exactly that difference between a tariff and a quota.</li>
+<li>Vocabulary: Hoang writes <i>welfare loss</i> and <i>social</i> or <i>community surplus</i>; the exam writes <b>deadweight loss</b> (30 times on the released papers, <i>welfare loss</i> 0) and <b>total economic surplus</b> (0 times in the whole of Hoang).</li>
+<li>The CED excludes the quota graph ("the graphing of quotas is beyond the scope of the course"); the effects of a quota are examinable. Hoang draws it three times (Figures 28.7–28.9).</li>
+<li>Hoang treats production and export subsidies as trade protection (pp. 448–451). The AP framework names only tariffs and quotas in Topic 2.9; subsidies are Topic 2.8 (the Module 50 lab).</li>
+<li>Old layout for comparison: <a href="t29-student.html">Topic 2.9 student guide</a>, <a href="t29-test.html">test</a> and <a href="t29-notes.html">teaching notes</a>.</li>
+</ul></details></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ============================ DATA ============================ */
+const NS='t29lab';
+/* number formatters for the data and CONFIG blocks (the core's f0-f2 are defined after them) */
+const n0=v=>Math.round(v).toLocaleString(), n1=v=>(Math.round(v*10)/10).toLocaleString(), n2=v=>(Math.round(v*100)/100).toLocaleString();
+const $m=v=>(v<0?'−$':'$')+Math.abs(Math.round(v*100)/100).toLocaleString(undefined,{minimumFractionDigits:(Math.round(v*100)%100===0?0:2),maximumFractionDigits:2});
+/* The olive market of the Topic 2.9 student guide: Qd = 120 - 10P, Qs = 10P - 20 (thousand kg) */
+const OL={A:120,B:10,C:-20,D:10};
+const qd=P=>Math.max(0,OL.A-OL.B*P), qs=P=>Math.max(0,OL.C+OL.D*P);
+const PD0=OL.A/OL.B, PS0=-OL.C/OL.D;                    /* $12 and $2 */
+const PA=(OL.A-OL.C)/(OL.B+OL.D), QA=qd(PA);            /* autarky: $7, 50 */
+const cs=P=>qd(P)*(PD0-P)/2, ps=P=>qs(P)*(P-PS0)/2;
+const AUT={cs:cs(PA),ps:ps(PA),ts:cs(PA)+ps(PA)};
+function open(Pw){const ts=cs(Pw)+ps(Pw);return{P:Pw,Qd:qd(Pw),Qs:qs(Pw),cs:cs(Pw),ps:ps(Pw),ts,gain:ts-AUT.ts,trade:qd(Pw)-qs(Pw)}}
+const PW=4, FREE=open(PW);
+/* a tariff or a quota at world price PW */
+function prot(P,kind){/* P = domestic price after protection, between PW and PA */
+ const Qd=qd(P),Qs=qs(P),imp=Qd-Qs,wedge=P-PW;
+ const gov=wedge*imp, dwl=wedge*(Qs-FREE.Qs)/2+wedge*(FREE.Qd-Qd)/2;
+ return{kind,P,Qd,Qs,imp,wedge,cs:cs(P),ps:ps(P),gov,dwl,ts:cs(P)+ps(P)+gov}}
+const tariff=t=>prot(Math.min(PW+t,PA),'t');
+const quotaP=q=>Math.min(PA,(OL.A-OL.C-q)/(OL.B+OL.D)), quota=q=>prot(quotaP(Math.min(q,FREE.trade)),'q');
+const T1=tariff(1),T2=tariff(2),Q40=quota(40),EXP=open(9);
+/* exam calculation market (illustrative): Qd = 200 - 20P, Qs = 20P - 40, world price $3 */
+const X={A:200,B:20,C:-40,D:20,Pw:3,t:1};
+const xd=P=>X.A-X.B*P, xs=P=>X.C+X.D*P, XPA=(X.A-X.C)/(X.B+X.D);
+
+/* ============================ CONFIG ============================
+   GOALS [text]   TERMS [term, definition, addedForAP]
+   CASES [title, context, [questions], [model answers]]
+   MCQ   [question, [5 options], correctIndex, explanation]
+   QF    [question, answer]   MI [mistake, correction]
+   EX    [label, question, [scoring guide points]]
+================================================================== */
+const GOALS=[
+ ['Explain why the domestic price becomes the world price when a small country opens to trade, and identify imports or exports'],
+ ['Show and calculate how opening to trade changes consumer, producer and total economic surplus'],
+ ['Define a tariff and a quota'],
+ ['Show a tariff on a graph and calculate its effects on price, quantity, imports, revenue and deadweight loss'],
+ ['Explain the effects of a quota and how it differs from a tariff'],
+ ['Explain who gains and who loses from free trade and from protection']];
+const TERMS=[
+ ['Autarky','A country that does not trade: its price is set by domestic demand and supply alone.'],
+ ['World price','The price at which a good trades on world markets; a small country takes it as given.'],
+ ['Imports','When the world price is below the autarky price, the gap Q<sub>d</sub> − Q<sub>s</sub> is filled by imports.'],
+ ['Exports','When the world price is above the autarky price, the gap Q<sub>s</sub> − Q<sub>d</sub> is exported.'],
+ ['Gains from trade','The rise in total economic surplus when a country opens to trade.',1],
+ ['Tariff','A tax on imported goods.'],
+ ['Quota','A limit on the quantity of a good that may be imported.'],
+ ['Tariff revenue','The tariff per unit × the quantity still imported.'],
+ ['Quota rent','Under a quota, the gap between the domestic and world price on the imports allowed: it goes to licence holders, not the government.',1],
+ ['Deadweight loss of protection','Two triangles: production by costlier domestic firms, and purchases buyers no longer make.'],
+ ['Protectionism','Using tariffs, quotas or other barriers to shield domestic producers from foreign competition.'],
+ ['Total economic surplus','Consumer surplus plus producer surplus, plus any tariff revenue.',1],
+ ['Prohibitive tariff','A tariff high enough to stop all imports: the price returns to the autarky price.',1],
+ ['Small country','One whose purchases or sales are too small to change the world price.',1]];
+const CASES=[
+ ['US steel tariffs','In 2018 the United States imposed a 25% tariff on most imported steel. US steel prices rose, US steel producers expanded output, and industries that use steel, such as car and appliance makers, faced higher costs.',
+  ['Show the tariff on a graph of the US steel market.','Who gained and who lost from the tariff?','Why is total economic surplus lower, even after counting the tariff revenue?'],
+  ['Draw domestic D and S, a world price below the autarky price, and a line at the world price plus the tariff. Imports shrink from the gap at P<sub>w</sub> to the smaller gap at P<sub>w</sub> + tariff.','Steel producers and their workers gained producer surplus; the government gained revenue; steel buyers, including manufacturers, lost consumer surplus.','Two triangles are lost: steel now produced at home at a cost above the world price, and steel buyers no longer buy although they value it above the world price.']],
+ ['Sugar quotas','The United States limits sugar imports with a tariff-rate quota. US sugar prices have often been well above the world price.',
+  ['How does an import quota raise the domestic price?','Who receives the difference between the US price and the world price on the sugar that is imported?','Explain why a quota is worse for the country than a tariff that gives the same price.'],
+  ['It limits the supply of imports, so the domestic price rises until the gap between domestic demand and domestic supply equals the quota.','The holders of the right to import, often foreign exporters: it is quota rent, not government revenue.','Both create the same deadweight loss, but with a tariff the rectangle is revenue for the government; with a quota it goes to licence holders, often abroad.']],
+ ['A country starts exporting','A country with fertile land and low costs grows avocados. When trade opens, the world price is well above its autarky price.',
+  ['Does the country import or export avocados? What happens to the domestic price?','Who in the country gains and who loses?','Why does total economic surplus still rise?'],
+  ['It exports: the domestic price rises to the world price, domestic supply expands and domestic demand contracts.','Growers gain producer surplus; domestic buyers lose consumer surplus, because they now pay the world price.',`Producers gain more than consumers lose; the difference is the gain from trade. In the olive market at $9: consumers lose ${$m(AUT.cs-EXP.cs)}, producers gain ${$m(EXP.ps-AUT.ps)}, a net gain of ${$m(EXP.gain)}.`]],
+ ['Hoang\'s cheese quota','Hoang p. 446 says that "the British government will receive some revenue from the cheese quota" by selling import licences.',
+  ['In the AP model, who receives the area between the domestic price and the world price on the imports a quota allows?','When could a government collect it?','Why does the AP exam treat revenue as a difference between tariffs and quotas?'],
+  ['The licence holders: importers or foreign exporters. It is quota rent.','Only if it auctions the import licences, which turns the quota into something close to a tariff.','In the model a tariff raises revenue and a quota does not; the 2024 released exam keys exactly that difference.']]];
+const MCQ=[
+ ['A small country opens its market for a good to free trade. The world price is below its autarky price. Which of the following happens?',
+  ['The domestic price stays at the autarky price.','The country exports the good.','The domestic price falls to the world price and the country imports the good.','Domestic producers sell more.','Consumer surplus falls.'],2,
+  'At a world price below the autarky price buyers want more and domestic firms supply less than before; imports fill the gap.'],
+ [`In the olive market, Q<sub>d</sub> = 120 − 10P and Q<sub>s</sub> = 10P − 20. At a world price of $${PW}, the country`,
+  [`imports ${n0(FREE.trade)} thousand kilograms`,`exports ${n0(FREE.trade)} thousand kilograms`,`imports ${n0(FREE.Qd)} thousand kilograms`,`imports ${n0(QA)} thousand kilograms`,'neither imports nor exports'],0,
+  `Q<sub>d</sub> = ${n0(FREE.Qd)} and Q<sub>s</sub> = ${n0(FREE.Qs)}: imports are the gap, ${n0(FREE.trade)}.`],
+ ['When a country that imports a good opens to trade, compared with autarky,',
+  ['consumer surplus and producer surplus both rise','consumer surplus falls, producer surplus rises','total economic surplus falls','both fall','consumer surplus rises, producer surplus falls, and total economic surplus rises'],4,
+  'Buyers gain from the lower price; domestic producers lose; buyers gain more than producers lose, so the total rises.'],
+ ['A tariff on an imported good',
+  ['lowers the domestic price','raises the domestic price, increases domestic production and reduces imports','raises imports','raises consumer surplus','has no effect on total economic surplus'],1,
+  'The domestic price rises to the world price plus the tariff: domestic supply expands, demand contracts and imports shrink.'],
+ [`At the world price of $${PW}, a $1 tariff on olives raises government revenue of`,
+  [`$${n0(FREE.trade)} thousand`,`$${n0(T1.Qd)} thousand`,`$${n0(T1.dwl)} thousand`,`$${n0(T1.gov)} thousand`,`$${n0(T1.Qs)} thousand`],3,
+  `Imports fall to ${n0(T1.Qd)} − ${n0(T1.Qs)} = ${n0(T1.imp)}; revenue = $1 × ${n0(T1.imp)} = $${n0(T1.gov)} thousand.`],
+ [`The deadweight loss of that $1 tariff is`,
+  [`$${n0(T1.gov)} thousand`,'$0',`$${n0(FREE.trade)} thousand`,`$${n0(T1.dwl)} thousand`,`$${n0(T1.dwl/2)} thousand`],3,
+  `Two triangles: ½ × $1 × ${n0(T1.Qs-FREE.Qs)} for the extra domestic production plus ½ × $1 × ${n0(FREE.Qd-T1.Qd)} for the purchases lost, $${n0(T1.dwl)} thousand.`],
+ ['Which of the following is a difference between an import quota and a tariff that raise the domestic price by the same amount?',
+  ['Only the tariff raises the domestic price.','Only the tariff raises government revenue.','Only the quota creates a deadweight loss.','Only the quota helps domestic producers.','Only the tariff reduces imports.'],1,
+  'Both raise the price, help domestic producers, cut imports and create the same deadweight loss. Under a quota the rectangle is quota rent to licence holders.'],
+ ['A country exports a good after opening to trade. Compared with autarky,',
+  ['domestic producers gain and domestic consumers lose','domestic consumers gain and producers lose','both gain','both lose','total economic surplus falls'],0,
+  'The domestic price rises to the world price: producers sell more at a higher price; buyers pay more and buy less. Producers gain more than consumers lose.'],
+ ['Which group gains from an import tariff in a small country?',
+  ['Domestic consumers of the good','Foreign producers of the good','Firms that use the good as an input','The country as a whole','Domestic producers of the good'],4,
+  'Domestic producers sell more at a higher price. The government also gains revenue, but consumers lose more than producers and the government gain together.'],
+ [`What is the smallest tariff that stops all olive imports at a world price of $${PW}?`,
+  [`$${PW}`,`$${n0(PA)}`,`$${n0(PA-PW)}`,'$1','$12'],2,
+  `A tariff that raises the price to the autarky price, $${n0(PA)}, ends imports: $${n0(PA)} − $${PW} = $${n0(PA-PW)}. Any larger tariff has no further effect.`]];
+const QF=[
+ ['What is autarky?','A country that does not trade (Hoang p. 428). Its price is set by domestic demand and supply.'],
+ ['When does a country import a good after opening to trade?','When the world price is below its autarky price.'],
+ [`Olive market: autarky price and quantity?`,`$${n0(PA)} and ${n0(QA)} thousand kilograms.`],
+ [`At a world price of $${PW}, find consumer, producer and total surplus.`,`CS ${$m(FREE.cs)}, PS ${$m(FREE.ps)}, total ${$m(FREE.ts)} thousand, against ${$m(AUT.ts)} thousand in autarky.`],
+ ['Who loses when an importing country opens to trade?','Domestic producers of the good: they sell less at a lower price.'],
+ ['Who loses when an exporting country opens to trade?','Domestic consumers of the good: they pay the higher world price.'],
+ ['Define a tariff and a quota.','A tariff is a tax on imports; a quota is a limit on the quantity imported.'],
+ [`Olives with a $2 tariff: price, imports, revenue, deadweight loss?`,`$${n0(T2.P)}; ${n0(T2.imp)} thousand kg; $${n0(T2.gov)} thousand; $${n0(T2.dwl)} thousand.`],
+ ['Why does a tariff create two deadweight-loss triangles?','Domestic firms produce units that cost more than the world price, and buyers give up units they value above the world price.'],
+ ['Who gets the rectangle under a quota?','Licence holders, as quota rent; under a tariff it is government revenue.'],
+ ['Why must the world price sit below the autarky price for a country to import?','At a lower world price, foreign sellers are cheaper than the domestic ones at the margin, often because of comparative advantage (Topic 1.4).'],
+ ['Which part of a quota does the CED exclude?','Graphing it. Its effects on price, quantity, imports and surplus are examinable.']];
+const MI=[
+ ['Free trade makes everyone better off.','The country gains overall, but one side loses: producers in an importing country, consumers in an exporting one.'],
+ ['After opening to trade, the domestic price is between the world price and the autarky price.','In a small country the domestic price becomes the world price itself.'],
+ ['A tariff\'s revenue is the tariff times the imports before the tariff.','Use the smaller quantity imported after the tariff.'],
+ ['A quota raises revenue for the government (Hoang p. 446).','In the AP model the rectangle is quota rent, kept by whoever holds the right to import.'],
+ ['A tariff shifts the domestic demand or supply curve.','Neither domestic curve shifts. The price buyers face rises from P<sub>w</sub> to P<sub>w</sub> + tariff, and you read the new quantities off the same curves.'],
+ ['Showing only one deadweight-loss triangle for a tariff.','There are two: one on the supply side (extra costly production) and one on the demand side (lost purchases).']];
+const EX=[
+ ['Free response · 6 points',`A small country's market for a good has domestic demand Q<sub>d</sub> = ${X.A} − ${X.B}P and domestic supply Q<sub>s</sub> = ${X.D}P − ${-X.C}. (a) Find the autarky price and quantity. (b) The country opens to trade at a world price of $${X.Pw}. Find the quantity demanded, the quantity supplied domestically and the imports. (c) Calculate consumer surplus with free trade. (d) A $${X.t} tariff is imposed. Find the new imports. (e) Calculate the tariff revenue. (f) Calculate the deadweight loss.`,
+  [`(a) ${X.A} − ${X.B}P = ${X.D}P − ${-X.C}, so P = $${n0(XPA)} and Q = ${n0(xd(XPA))} (1 point).`,`(b) Q<sub>d</sub> = ${n0(xd(X.Pw))}, Q<sub>s</sub> = ${n0(xs(X.Pw))}, imports ${n0(xd(X.Pw)-xs(X.Pw))} (1 point).`,`(c) ½ × ${n0(xd(X.Pw))} × ($${n0(X.A/X.B)} − $${X.Pw}) = ${$m(xd(X.Pw)*(X.A/X.B-X.Pw)/2)} (1 point).`,`(d) At $${X.Pw+X.t}: Q<sub>d</sub> = ${n0(xd(X.Pw+X.t))}, Q<sub>s</sub> = ${n0(xs(X.Pw+X.t))}, imports ${n0(xd(X.Pw+X.t)-xs(X.Pw+X.t))} (1 point).`,`(e) $${X.t} × ${n0(xd(X.Pw+X.t)-xs(X.Pw+X.t))} = ${$m(X.t*(xd(X.Pw+X.t)-xs(X.Pw+X.t)))} (1 point).`,`(f) ½ × $${X.t} × ${n0(xs(X.Pw+X.t)-xs(X.Pw))} + ½ × $${X.t} × ${n0(xd(X.Pw)-xd(X.Pw+X.t))} = ${$m(X.t*(xs(X.Pw+X.t)-xs(X.Pw))/2+X.t*(xd(X.Pw)-xd(X.Pw+X.t))/2)} (1 point).`]],
+ ['Free response · graph · 5 points','A small country imports wheat at the world price P<sub>w</sub>, below its autarky price. (a) Draw a correctly labeled graph of its domestic wheat market showing P<sub>w</sub>, domestic quantity supplied, quantity demanded and imports. (b) Shade consumer surplus under free trade. (c) The government imposes a tariff. Show the new domestic price and the new imports. (d) Shade the tariff revenue. (e) Shade the deadweight loss.',
+  ['(a) Domestic D and S; a horizontal line at P<sub>w</sub> below their intersection; Q<sub>s</sub> and Q<sub>d</sub> marked, imports the gap (1 point).','(b) The area below D and above P<sub>w</sub> out to Q<sub>d</sub> (1 point).','(c) A line at P<sub>w</sub> + tariff; Q<sub>s</sub> rises and Q<sub>d</sub> falls; imports the smaller gap (1 point).','(d) The rectangle between P<sub>w</sub> and P<sub>w</sub> + tariff over the new imports (1 point).','(e) The two triangles either side of the revenue rectangle (1 point).']],
+ ['Free response · 3 points','Instead of a tariff, the government sets an import quota equal to the imports under the tariff in the previous question. (a) What happens to the domestic price? (b) Compare the deadweight loss with the tariff\'s. (c) Identify one group that is worse off under the quota than under the tariff, and explain.',
+  ['(a) It rises to the same level as with the tariff: the price at which the gap between domestic demand and supply equals the quota (1 point).','(b) The same: the same quantities are produced and bought (1 point).','(c) The government: the rectangle that was tariff revenue becomes quota rent for licence holders (1 point).']],
+ ['Calculation set · 4 points',`In the olive market (Q<sub>d</sub> = 120 − 10P, Q<sub>s</sub> = 10P − 20, thousands of kilograms) the world price is $9. Calculate (a) the exports, (b) the change in consumer surplus compared with autarky, (c) the change in producer surplus, (d) the gain from trade.`,
+  [`(a) Q<sub>s</sub> ${n0(EXP.Qs)} − Q<sub>d</sub> ${n0(EXP.Qd)} = ${n0(-EXP.trade)} thousand kg.`,`(b) From ${$m(AUT.cs)} to ${$m(EXP.cs)} thousand: −${$m(AUT.cs-EXP.cs)} thousand.`,`(c) From ${$m(AUT.ps)} to ${$m(EXP.ps)} thousand: +${$m(EXP.ps-AUT.ps)} thousand.`,`(d) ${$m(EXP.gain)} thousand: total surplus rises from ${$m(AUT.ts)} to ${$m(EXP.ts)} thousand.`]]];
+
+/* ============================ CORE (from the IB lab template) ============================ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const st={get(k,d){try{const v=localStorage.getItem(NS+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+'.'+k,JSON.stringify(v))}catch(e){}}};
+const f0=v=>Math.round(v).toLocaleString(), f1=v=>(Math.round(v*10)/10).toLocaleString(), f2=v=>(Math.round(v*100)/100).toLocaleString(), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString();
+const LC={s:'ls',s2:'ls',d:'ld',d2:'ld2',sm:'lm'};
+function Plot(o){const W=o.w||540,H=o.h||380,L=o.L||54,R=26,T=24,B=44;const sx=x=>L+x/o.xmax*(W-L-R),sy=y=>H-B-y/o.ymax*(H-T-B);const out=[];
+ return{sx,sy,
+  fn(f,cls,label,lx){let d='',pen=false;for(let i=0;i<=160;i++){const x=o.xmax*i/160,y=f(x);if(!isFinite(y)||y<0||y>o.ymax){pen=false;continue}d+=(pen?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1)+' ';pen=true}if(d)out.push(`<path class="${cls}" d="${d}"/>`);if(label){const x=lx!=null?lx:o.xmax*.86,y=f(x);if(isFinite(y)&&y>=0&&y<=o.ymax)out.push(`<text class="${LC[cls]||'lg'}" x="${sx(x)+6}" y="${sy(y)-6}">${label}</text>`)}},
+  poly(p,cls){out.push(`<polygon class="${cls}" points="${p.map(q=>sx(q[0]).toFixed(1)+','+sy(q[1]).toFixed(1)).join(' ')}"/>`)},
+  bar(x,w,h,cls,lab){out.push(`<rect class="bar ${cls||''}" x="${sx(x-w/2)}" y="${sy(h)}" width="${sx(w)-sx(0)}" height="${sy(0)-sy(h)}"/>`);if(lab!=null)out.push(`<text class="note" x="${sx(x)}" y="${sy(h)-6}" text-anchor="middle">${lab}</text>`)},
+  seg(x0,y0,x1,y1,cls){out.push(`<path class="${cls}" d="M${sx(x0)} ${sy(y0)} L${sx(x1)} ${sy(y1)}"/>`)},
+  dot(x,y,c){out.push(`<circle class="${c||'dot'}" cx="${sx(x)}" cy="${sy(y)}" r="5"/>`)},
+  guide(x,y,xl,yl){out.push(`<path class="guide" d="M${sx(0)} ${sy(y)} L${sx(x)} ${sy(y)} L${sx(x)} ${sy(0)}"/>`);if(yl)out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${yl}</text>`);if(xl)out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${xl}</text>`)},
+  xt(x,t){out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${t}</text>`)},
+  yt(y,t){out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${t}</text>`)},
+  text(x,y,t,c,a){out.push(`<text class="${c||'note'}" x="${sx(x)}" y="${sy(y)}" text-anchor="${a||'start'}">${t}</text>`)},
+  svg(aria){return `<svg class="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria||''}">${out.join('')}<path class="axis" d="M${sx(0)} ${sy(o.ymax)} L${sx(0)} ${sy(0)} L${sx(o.xmax)} ${sy(0)}"/><text class="axl" x="${sx(0)-8}" y="${T-8}">${o.yl}</text><text class="axl" x="${sx(o.xmax)}" y="${H-8}" text-anchor="end">${o.xl}</text><text class="tick" x="${sx(0)-6}" y="${sy(0)+17}" text-anchor="end">0</text></svg>`}}}
+function sorter(pre,cards,labels,attr){let i=st.get(pre+'i',0),sc=st.get(pre+'s',[0,0]);
+ const draw=()=>{i%=cards.length;$('#'+pre+'n').textContent=`Card ${i+1} of ${cards.length}`;$('#'+pre+'q').textContent=cards[i][0];$('#'+pre+'fb').textContent='';$('#'+pre+'next').hidden=true;$$(`[${attr}]`).forEach(b=>b.disabled=false);$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`};
+ $$(`[${attr}]`).forEach(b=>b.addEventListener('click',()=>{const c=cards[i],ok=b.getAttribute(attr)===c[1];sc[1]++;if(ok)sc[0]++;st.set(pre+'s',sc);const fb=$('#'+pre+'fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Correct. ':'✗ Answer: '+labels[c[1]]+'. ')+c[2];$$(`[${attr}]`).forEach(x=>x.disabled=true);$('#'+pre+'next').hidden=false;$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`}));
+ $('#'+pre+'next').addEventListener('click',()=>{i++;st.set(pre+'i',i);draw()});draw()}
+function stepper(pre,steps,draw){let k=0;const go=()=>{k=Math.max(0,Math.min(steps.length-1,k));draw(k);$('#'+pre+'t').textContent=`Step ${k+1}: ${steps[k][0]}`;$('#'+pre+'x').innerHTML=steps[k][1];$('#'+pre+'dots').innerHTML=steps.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('');$('#'+pre+'prev').disabled=k===0;$('#'+pre+'next').disabled=k===steps.length-1};
+ $('#'+pre+'next').addEventListener('click',()=>{k++;go()});$('#'+pre+'prev').addEventListener('click',()=>{k--;go()});go();return{reset(){k=0;go()}}}
+const ADDED='<span class="badge b-hl">Added for AP</span>';
+function renderGoals(){const d=st.get('goals',[]);$('#goals').innerHTML=GOALS.map((g,i)=>`<li><input type="checkbox" id="g${i}" ${d.includes(i)?'checked':''}><label for="g${i}">${g[0]}</label></li>`).join('');$$('#goals input').forEach(c=>c.addEventListener('change',()=>{const i=+c.id.slice(1);let v=st.get('goals',[]);v=c.checked?[...new Set([...v,i])]:v.filter(x=>x!==i);st.set('goals',v)}))}
+function renderCards(){$('#cards').innerHTML=TERMS.map(t=>`<button class="flip" aria-label="${t[0]}: show definition"><div class="in"><div class="f"><b>${t[0]}</b><span class="hint">${t[2]?ADDED+' ':''}Click to flip</span></div><div class="b">${t[1]}</div></div></button>`).join('');$$('#cards .flip').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')))}
+function renderMCQ(){const list=MCQ.map((q,i)=>[q,i]);
+ $('#mcqs').innerHTML=list.map(([q,i],k)=>`<div class="mcq" data-i="${i}"><p><b>${k+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="btn opt" data-j="${j}">(${String.fromCharCode(65+j)}) ${o}</button>`).join('')}</div><p class="why" hidden></p></div>`).join('');
+ const sc=()=>{const a=st.get('mcq',{});const done=list.filter(x=>a[x[1]]!=null);const ok=done.filter(x=>a[x[1]]===x[0][2]).length;$('#mcqscore').innerHTML=done.length?`Score: ${ok} / ${list.length} <button class="btn" id="mcqreset" style="margin-left:10px;padding:4px 10px">Try again</button>`:'';const r=$('#mcqreset');if(r)r.addEventListener('click',()=>{st.set('mcq',{});renderMCQ()})};
+ $$('.mcq').forEach(el=>{const i=+el.dataset.i,q=MCQ[i];const mark=j=>{el.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k===q[2])b.classList.add('ok');else if(k===j)b.classList.add('no')});const w=el.querySelector('.why');w.hidden=false;w.textContent=(j===q[2]?'✓ ':'✗ ')+q[3]};
+  const a=st.get('mcq',{});if(a[i]!=null)mark(a[i]);el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const a=st.get('mcq',{});a[i]=+b.dataset.j;st.set('mcq',a);mark(+b.dataset.j);sc()}))});sc()}
+function renderQF(){$('#qf').innerHTML=QF.map(q=>`<div class="qa"><p><b>${q[0]}</b></p><details><summary>Show answer</summary><p>${q[1]}</p></details></div>`).join('')}
+function renderStatic(){
+ $('#casebox').innerHTML=CASES.map(c=>`<article class="case"><h3>${c[0]}</h3><p>${c[1]}</p><ol>${c[2].map(q=>`<li>${q}</li>`).join('')}</ol><details><summary>Model answer</summary><ol>${c[3].map(a=>`<li>${a}</li>`).join('')}</ol></details></article>`).join('');
+ $('#mist').innerHTML=MI.map(m=>`<div><b>✗ ${m[0]}</b>${m[1]}</div>`).join('');
+ $('#exambox').innerHTML=EX.map(e=>`<article class="case"><span class="badge b-sl">${e[0]}</span><p style="font-family:var(--serif);font-size:17px">${e[1]}</p><details><summary>Scoring guide</summary><ol>${e[2].map(x=>`<li>${x}</li>`).join('')}</ol></details></article>`).join('')}
+
+/* ============================ LAB CODE ============================ */
+function olPlot(){const g=Plot({xmax:110,ymax:13,xl:'Olives (thousand kg)',yl:'Price ($ a kg)',h:380});[20,40,60,80,100].forEach(x=>g.xt(x,x));return g}
+function curves(g){g.fn(x=>(OL.A-x)/OL.B,'d','D',98);g.fn(x=>(x-OL.C)/OL.D,'s','S',100)}
+/* --- opening to trade --- */
+const OP={w:st.get('opw',4)};
+function opDraw(){
+ const w=OP.w,r=open(w),g=olPlot();$('#opwo').textContent='$'+f1(w);$('#opw').value=w;
+ g.poly([[0,w],[0,PD0],[r.Qd,w]],'area');
+ if(r.Qs>0)g.poly([[0,PS0],[0,w],[r.Qs,w]],'spend');
+ if(Math.abs(r.gain)>1e-9)g.poly([[Math.min(r.Qd,r.Qs),w],[QA,PA],[Math.max(r.Qd,r.Qs),w]],'rev');
+ curves(g);g.seg(0,w,110,w,'s2');g.text(104,w+0.35,'P<tspan dy="3" font-size="9">w</tspan>','lm');
+ g.dot(QA,PA,'dot2');
+ if(w!==PA){g.dot(r.Qs,w);g.dot(r.Qd,w);g.seg(r.Qs,0,r.Qs,w,'guide');g.seg(r.Qd,0,r.Qd,w,'guide');g.text((r.Qs+r.Qd)/2,w+(w<PA?-0.55:0.35),w<PA?'imports':'exports','note','middle')}
+ const ys=[w];if(Math.abs(PA-w)>0.6)ys.push(PA);ys.forEach(y=>g.yt(y,$m(y)));
+ $('#opg').innerHTML=g.svg('The olive market open to trade at the chosen world price');
+ $('#opread').innerHTML=`<dt>Domestic price</dt><dd>${$m(w)}</dd><dt>Quantity demanded</dt><dd>${f1(r.Qd)}</dd><dt>Domestic quantity supplied</dt><dd>${f1(r.Qs)}</dd><dt>${r.trade>=0?'Imports':'Exports'}</dt><dd>${f1(Math.abs(r.trade))}</dd><dt>Consumer surplus</dt><dd>${$m(r.cs)}k (${r.cs>=AUT.cs?'+':'−'}${$m(Math.abs(r.cs-AUT.cs))}k)</dd><dt>Producer surplus</dt><dd>${$m(r.ps)}k (${r.ps>=AUT.ps?'+':'−'}${$m(Math.abs(r.ps-AUT.ps))}k)</dd><dt>Total economic surplus</dt><dd>${$m(r.ts)}k</dd><dt>Gain from trade</dt><dd>${$m(r.gain)}k</dd>`;
+ let x;
+ if(w===PA)x=`The world price equals the autarky price, $${n0(PA)}: the country neither imports nor exports, and nothing changes. Total economic surplus is ${$m(AUT.ts)} thousand.`;
+ else if(w<PA)x=`The world price, ${$m(w)}, is below the autarky price of $${n0(PA)}. Buyers pay ${$m(w)} and want ${f1(r.Qd)}; domestic growers supply only ${f1(r.Qs)}; <b>imports</b> fill the gap of ${f1(r.trade)}. Consumers gain ${$m(r.cs-AUT.cs)} thousand, producers lose ${$m(AUT.ps-r.ps)} thousand, and the country gains ${$m(r.gain)} thousand: the green triangle.`;
+ else x=`The world price, ${$m(w)}, is above the autarky price of $${n0(PA)}. Growers sell ${f1(r.Qs)} at ${$m(w)}, domestic buyers take only ${f1(r.Qd)}, and the rest, ${f1(-r.trade)}, is <b>exported</b>. Producers gain ${$m(r.ps-AUT.ps)} thousand, consumers lose ${$m(AUT.cs-r.cs)} thousand, and the country gains ${$m(r.gain)} thousand: the green triangle.`;
+ $('#opx').innerHTML=x}
+$('#opw').addEventListener('input',e=>{OP.w=+e.target.value;st.set('opw',OP.w);opDraw()});
+$$('[data-opw]').forEach(b=>b.addEventListener('click',()=>{OP.w=+b.dataset.opw;st.set('opw',OP.w);opDraw()}));
+
+/* --- tariff or quota --- */
+const PT={k:st.get('ptk','t'),t:st.get('ptt',1),q:st.get('ptq',40)};
+function ptDraw(){
+ const tq=PT.k==='t',sl=$('#ptv');
+ if(tq){sl.min=0;sl.max=3.5;sl.step=0.25;sl.value=PT.t;$('#ptl').textContent='Tariff per kilogram ($)';$('#ptvo').textContent='$'+f2(PT.t)}
+ else{sl.min=0;sl.max=60;sl.step=5;sl.value=PT.q;$('#ptl').textContent='Import quota (thousand kg)';$('#ptvo').textContent=PT.q}
+ $$('[data-tq]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tq===PT.k));
+ const r=tq?tariff(PT.t):quota(PT.q),P=r.P,g=olPlot();
+ g.poly([[0,P],[0,PD0],[r.Qd,P]],'area');
+ g.poly([[0,PS0],[0,P],[r.Qs,P]],'spend');
+ if(r.wedge>1e-9){if(r.imp>1e-9)g.poly([[r.Qs,PW],[r.Qs,P],[r.Qd,P],[r.Qd,PW]],'rev');
+  g.poly([[FREE.Qs,PW],[r.Qs,P],[r.Qs,PW]],'dwl');g.poly([[r.Qd,PW],[r.Qd,P],[FREE.Qd,PW]],'dwl')}
+ curves(g);g.seg(0,PW,110,PW,'s2');g.text(104,PW+0.35,'P<tspan dy="3" font-size="9">w</tspan>','lm');
+ if(r.wedge>1e-9){g.seg(0,P,110,P,'guide');g.text(102,P+0.35,tq?'P<tspan dy="3" font-size="9">w</tspan> + t':'quota','note');g.dot(r.Qs,P);g.dot(r.Qd,P)}
+ g.dot(FREE.Qs,PW,'dot2');g.dot(FREE.Qd,PW,'dot2');
+ [PW,P].filter((y,i,a)=>i===0||Math.abs(y-a[0])>0.6).forEach(y=>g.yt(y,$m(y)));
+ $('#ptg').innerHTML=g.svg('The olive market with a tariff or a quota');
+ $('#ptread').innerHTML=`<dt>Domestic price</dt><dd>${$m(P)}</dd><dt>Quantity demanded</dt><dd>${f1(r.Qd)}</dd><dt>Domestic quantity supplied</dt><dd>${f1(r.Qs)}</dd><dt>Imports</dt><dd>${f1(r.imp)}</dd><dt>Consumer surplus</dt><dd>${$m(r.cs)}k</dd><dt>Producer surplus</dt><dd>${$m(r.ps)}k</dd><dt>${tq?'Tariff revenue':'Quota rent (to licence holders)'}</dt><dd>${$m(r.gov)}k</dd><dt>Deadweight loss</dt><dd>${$m(r.dwl)}k</dd><dt>${tq?'Total economic surplus':'Consumer + producer surplus'}</dt><dd>${$m(tq?r.ts:r.cs+r.ps)}k</dd>`;
+ let x;
+ if(r.wedge<1e-9)x=`No protection: olives sell at the world price of $${PW}, with ${f0(FREE.trade)} thousand kg imported.`;
+ else if(tq)x=`A $${f2(PT.t)} tariff raises the domestic price to ${$m(P)}${P>=PA?', the autarky price: it is <b>prohibitive</b> and imports stop':''}. Domestic supply rises to ${f1(r.Qs)}, demand falls to ${f1(r.Qd)}, and imports fall from ${f0(FREE.trade)} to ${f1(r.imp)}. Consumers lose ${$m(FREE.cs-r.cs)}k; producers gain ${$m(r.ps-FREE.ps)}k; the government collects ${$m(r.gov)}k; the two triangles, <b>${$m(r.dwl)}k, are deadweight loss</b>.`;
+ else x=`A quota of ${PT.q} thousand kg raises the domestic price to ${$m(P)}, where domestic demand minus domestic supply equals the quota${P>=PA?' (a quota of 0 bans imports and returns the market to autarky)':''}. The price effect is the same as a $${f2(P-PW)} tariff's, and so is the deadweight loss, ${$m(r.dwl)}k. The difference: the ${$m(r.gov)}k rectangle is <b>quota rent</b> for whoever holds the right to import, not government revenue.`;
+ $('#ptx').innerHTML=x}
+$$('[data-tq]').forEach(b=>b.addEventListener('click',()=>{PT.k=b.dataset.tq;st.set('ptk',PT.k);ptDraw()}));
+$('#ptv').addEventListener('input',e=>{const v=+e.target.value;if(PT.k==='t'){PT.t=v;st.set('ptt',v)}else{PT.q=v;st.set('ptq',v)}ptDraw()});
+
+/* --- sorter --- */
+const SORT=[
+ ['Domestic consumers, when a country that imports the good opens to trade.','gain','They pay the lower world price and buy more.'],
+ ['Domestic producers, when a country that imports the good opens to trade.','lose','They sell less, at the lower world price.'],
+ ['Domestic producers, when a country that exports the good opens to trade.','gain','They sell more, at the higher world price.'],
+ ['Domestic consumers, when a country that exports the good opens to trade.','lose','They pay the higher world price.'],
+ ['Total economic surplus, when a country opens to trade.','gain','The winners gain more than the losers lose.'],
+ ['Domestic producers, when an import tariff is imposed.','gain','A higher domestic price and more sales.'],
+ ['Domestic consumers, when an import tariff is imposed.','lose','A higher price and fewer purchases.'],
+ ['The government, when an import tariff is imposed.','gain','It collects the tariff on the remaining imports.'],
+ ['The government, when an import quota is imposed (AP model).','none','The rectangle is quota rent for licence holders.'],
+ ['Total economic surplus, when an import quota is imposed.','lose','Same deadweight loss as the equivalent tariff, and no revenue.'],
+ ['Holders of import licences, when an import quota is imposed.','gain','They buy at the world price and sell at the higher domestic price.']];
+
+/* --- builder --- */
+const DR=[
+ ['The closed market',`Draw domestic D and S. In autarky they meet at <b>$${n0(PA)}</b> and ${n0(QA)} thousand kg.`],
+ ['The world price',`Draw a horizontal line at <b>P<sub>w</sub> = $${PW}</b>, below the autarky price. Mark domestic supply Q<sub>s</sub> = ${n0(FREE.Qs)} and demand Q<sub>d</sub> = ${n0(FREE.Qd)}: imports are the gap, ${n0(FREE.trade)}.`],
+ ['Add the tariff',`Draw a second horizontal line at <b>P<sub>w</sub> + t = $${n0(T1.P)}</b>. This is the price domestic buyers now pay. Neither curve shifts.`],
+ ['New quantities',`Read off the same curves: Q<sub>s</sub> rises to ${n0(T1.Qs)}, Q<sub>d</sub> falls to ${n0(T1.Qd)}, and imports shrink to <b>${n0(T1.imp)}</b>.`],
+ ['Tariff revenue',`Shade the rectangle between the two price lines over the new imports: $1 × ${n0(T1.imp)} = <b>$${n0(T1.gov)} thousand</b>.`],
+ ['Deadweight loss',`Shade the two triangles beside it: ½ × $1 × ${n0(T1.Qs-FREE.Qs)} + ½ × $1 × ${n0(FREE.Qd-T1.Qd)} = <b>$${n0(T1.dwl)} thousand</b>. Check: consumer surplus falls ${$m(FREE.cs-T1.cs)}k = producer gain ${$m(T1.ps-FREE.ps)}k + revenue $${n0(T1.gov)}k + deadweight loss $${n0(T1.dwl)}k. Checklist: D and S · P<sub>w</sub> below autarky · imports · P<sub>w</sub> + t · new imports · revenue · two triangles.`]];
+function drDraw(k){
+ const g=olPlot(),r=T1;
+ if(k>=4)g.poly([[r.Qs,PW],[r.Qs,r.P],[r.Qd,r.P],[r.Qd,PW]],'rev');
+ if(k>=5){g.poly([[FREE.Qs,PW],[r.Qs,r.P],[r.Qs,PW]],'dwl');g.poly([[r.Qd,PW],[r.Qd,r.P],[FREE.Qd,PW]],'dwl')}
+ curves(g);g.dot(QA,PA,k>=1?'dot2':'dot');const ys=[PA];
+ if(k>=1){g.seg(0,PW,110,PW,'s2');g.text(104,PW+0.35,'P<tspan dy="3" font-size="9">w</tspan>','lm');g.dot(FREE.Qs,PW);g.dot(FREE.Qd,PW);ys.push(PW);if(k<3)g.text((FREE.Qs+FREE.Qd)/2,PW-0.55,'imports','note','middle')}
+ if(k>=2){g.seg(0,r.P,110,r.P,'guide');g.text(100,r.P+0.35,'P<tspan dy="3" font-size="9">w</tspan> + t','note');ys.push(r.P)}
+ if(k>=3){g.dot(r.Qs,r.P);g.dot(r.Qd,r.P);g.seg(r.Qs,0,r.Qs,r.P,'guide');g.seg(r.Qd,0,r.Qd,r.P,'guide')}
+ ys.forEach(y=>g.yt(y,'$'+f0(y)));
+ $('#drg').innerHTML=g.svg('Builder: a tariff on olives')}
+
+/* ============================ INIT ============================ */
+$$('section.step').forEach(sec=>{const n=sec.querySelector('.num');const list=[...$$('section.step')].filter(x=>x.id!=='guide');if(n&&sec.id!=='guide'&&!n.dataset.fixed)n.textContent=String(list.indexOf(sec)+1).padStart(2,'0')});
+renderStatic();renderGoals();renderCards();renderMCQ();renderQF();
+opDraw();ptDraw();
+sorter('so',SORT,{gain:'Gains',lose:'Loses',none:'No change'},'data-so');
+stepper('dr',DR,drDraw);
+})();
+</script>
+<script id="cg-js">
+(function(){
+const CG={"title": "Topic 2.9 · International Trade and Public Policy", "intro": "Every term you need to explain how opening to trade changes a market and who gains and loses from tariffs and quotas. Terms marked In Hoang are taught in Hoang, Wray and Chakraborty, Chapters 27 and 28, pp. 420–454. Terms marked Added for AP are not in Hoang: Chapter 27 uses consumer surplus and producer surplus 0 times, total economic surplus is 0 times in the whole book, and Hoang treats quota revenue as the government's.", "groups": [{"name": "Opening to trade", "terms": [{"term": "Autarky", "level": "Hoang", "definition": "A country that does not trade internationally; its price and quantity are set by domestic demand and supply alone.", "explanation": "Hoang p. 428: 'Autarky refers to self-sufficiency, that is a country that does not engage in international trade.' The CED uses the word in POL-1.B.1; the released papers say 'no trade'.", "example": "The olive market closed to trade clears at $7 and 50 thousand kilograms.", "exam_tip": "Every trade question compares the world price with the autarky price first.", "related": ["World price", "Imports", "Exports"]}, {"term": "World price", "level": "Hoang", "definition": "The price at which a good trades on world markets. When a small country opens to trade, its domestic price becomes the world price.", "explanation": "Hoang's Figures 27.5 and 27.6 (p. 425) draw it as a horizontal line. The CED's graphs appendix uses the term (p. 167).", "example": "Olives at a world price of $4: the domestic price falls from $7 to $4.", "exam_tip": "Draw it as a horizontal line and label it Pw. Do not add transport costs or margins.", "related": ["Autarky", "Small country"]}, {"term": "Small country", "level": "Added", "definition": "A country whose purchases or sales are too small a part of the world market to change the world price.", "explanation": "The AP model always assumes it, which is why the world price line is horizontal and does not move when the country's trade changes. Hoang assumes it without naming it.", "example": "One country's olive imports do not change the world price of olives.", "exam_tip": "It is why a tariff raises the domestic price by the full tariff in AP questions.", "related": ["World price", "Tariff"]}, {"term": "Imports", "level": "Hoang", "definition": "When the world price is below the autarky price, domestic demand exceeds domestic supply at that price, and the gap is filled by imports.", "explanation": "POL-1.B.1: 'the gap between domestic supply and demand is filled by trade.' Hoang Figure 27.6.", "example": "At $4, olive buyers want 80 and domestic growers supply 20: 60 thousand kilograms are imported.", "exam_tip": "Imports = Qd − Qs at the world price; mark both quantities on the axis.", "related": ["Exports", "World price", "Winners and losers from trade"]}, {"term": "Exports", "level": "Hoang", "definition": "When the world price is above the autarky price, domestic supply exceeds domestic demand at that price, and the surplus is exported.", "explanation": "Hoang Figure 27.5 (p. 425). The domestic price rises to the world price.", "example": "At $9, olive growers supply 70 and domestic buyers want 30: 40 thousand kilograms are exported.", "exam_tip": "Exports = Qs − Qd at the world price.", "related": ["Imports", "Winners and losers from trade"]}, {"term": "Gains from trade", "level": "Added", "definition": "The rise in total economic surplus when a country opens to trade: the winners gain more than the losers lose.", "explanation": "POL-1.B.1 says opening to trade affects consumer, producer and total economic surplus. Hoang's Chapter 27 explains the benefits of trade in words but never measures them as surplus. On the graph, the gain is the triangle between the curves and the world price line.", "example": "Olives at $4: total surplus rises from $250 thousand to $340 thousand, a gain of $90 thousand.", "exam_tip": "Whether the country imports or exports, total economic surplus rises.", "related": ["Total economic surplus", "Winners and losers from trade"]}, {"term": "Winners and losers from trade", "level": "Added", "definition": "In an importing country, consumers gain and domestic producers lose; in an exporting country, producers gain and domestic consumers lose.", "explanation": "The half of POL-1.B.1 that Hoang's Chapter 27 leaves out (consumer surplus and producer surplus 0 times). OpenStax Figure 20.3 (p. 465) shows it for both countries.", "example": "Olives at $9: consumers lose $80 thousand, producers gain $120 thousand.", "exam_tip": "Name the losing group in every answer about free trade; that is why protection is politically popular.", "related": ["Gains from trade", "Imports", "Exports"]}]}, {"name": "Tariffs", "terms": [{"term": "Tariff", "level": "Hoang", "definition": "A tax on imported goods. In a small country it raises the domestic price by the full tariff, above the world price.", "explanation": "Hoang p. 437: 'Tariffs are a specific tax on imported goods and services.' POL-1.B.2: tariffs affect domestic price, quantity, government revenue, consumer surplus, producer surplus and total economic surplus.", "example": "A $1 tariff on olives raises the domestic price from $4 to $5.", "exam_tip": "Draw a second horizontal line at Pw + t; neither domestic curve shifts.", "related": ["Tariff revenue", "Deadweight loss of protection", "Prohibitive tariff"]}, {"term": "Tariff revenue", "level": "Hoang", "definition": "The tariff per unit times the quantity still imported after the tariff: a rectangle between the two price lines.", "explanation": "Hoang's area e in Figure 28.2 (p. 438). It comes out of what consumers lose.", "example": "$1 × 40 thousand kilograms = $40 thousand.", "exam_tip": "Use the imports after the tariff, which are smaller.", "related": ["Tariff", "Quota rent"]}, {"term": "Deadweight loss of protection", "level": "Hoang", "definition": "The fall in total economic surplus caused by a tariff or quota: two triangles, one for production by costlier domestic firms and one for purchases buyers no longer make.", "explanation": "Hoang's areas d and f in Figure 28.2, which he calls welfare loss. The exam's term is deadweight loss (30 times on the released papers; welfare loss 0).", "example": "A $1 olive tariff: ½ × $1 × 10 + ½ × $1 × 10 = $10 thousand.", "exam_tip": "Shade both triangles. Missing one is the most common error.", "related": ["Tariff", "Total economic surplus"]}, {"term": "Prohibitive tariff", "level": "Added", "definition": "A tariff high enough to raise the domestic price to the autarky price, so imports stop entirely.", "explanation": "Any larger tariff has no further effect. It raises no revenue, and the whole gain from trade is lost.", "example": "At a world price of $4 and an autarky price of $7, any olive tariff of $3 or more is prohibitive.", "exam_tip": "A prohibitive tariff returns the market to autarky; its revenue is zero.", "related": ["Tariff", "Autarky"]}]}, {"name": "Quotas", "terms": [{"term": "Quota", "level": "Hoang", "definition": "A limit on the quantity of a good that may be imported. It raises the domestic price until domestic demand minus domestic supply equals the quota.", "explanation": "Hoang p. 445: 'Quotas are quantitative limits on the importation of a good into a country.' POL-1.B.3; the CED excludes graphing quotas but tests their effects.", "example": "A quota of 40 thousand kilograms raises the olive price from $4 to $5, the same as a $1 tariff.", "exam_tip": "Explain a quota's effects in words: higher price, more domestic production, fewer imports, lower consumer and total surplus.", "related": ["Quota rent", "Quota versus tariff"]}, {"term": "Quota rent", "level": "Added", "definition": "Under a quota, the gap between the domestic price and the world price on each unit imported, kept by whoever holds the right to import.", "explanation": "Hoang p. 446 says the government receives revenue from the quota through licences; in the AP model it does not, unless licences are auctioned. AMSCO (p. 152) gives the AP version.", "example": "A 40-unit olive quota at $5: $1 × 40 = $40 thousand to licence holders.", "exam_tip": "Tariff: revenue to the government. Quota: rent to licence holders.", "related": ["Quota", "Tariff revenue", "Quota versus tariff"]}, {"term": "Quota versus tariff", "level": "Added", "definition": "A quota and a tariff that give the same domestic price have the same effects on quantities, consumer surplus, producer surplus and deadweight loss; only the tariff raises government revenue.", "explanation": "The 2024 released exam's MCQ 23 keys this difference. It makes a quota worse for the country than the equivalent tariff when the rent goes abroad.", "example": "The olive market: a $1 tariff and a 40-unit quota both give $5, 30 domestic, 70 demanded and a $10 thousand deadweight loss.", "exam_tip": "Asked for a difference between them, answer government revenue.", "related": ["Quota", "Quota rent", "Tariff"]}]}, {"name": "Surplus and policy", "terms": [{"term": "Total economic surplus", "level": "Added", "definition": "Consumer surplus plus producer surplus, plus any tariff revenue: the total net gain from the market.", "explanation": "The CED's term in POL-1.B.1–B.3, 0 times in Hoang, who writes social or community surplus (p. 439).", "example": "Olives: $250 thousand in autarky, $340 thousand at a $4 world price, $330 thousand with a $1 tariff.", "exam_tip": "Free trade raises it; protection lowers it, but not below autarky.", "related": ["Gains from trade", "Deadweight loss of protection"]}, {"term": "Protectionism", "level": "Hoang", "definition": "Using tariffs, quotas or other barriers to shield domestic producers from foreign competition.", "explanation": "Hoang Chapter 28 covers tariffs, quotas, subsidies and administrative barriers. The AP framework names only tariffs and quotas in Topic 2.9.", "example": "The 2018 US tariff on imported steel.", "exam_tip": "Protection helps domestic producers at a larger cost to domestic consumers.", "related": ["Tariff", "Quota", "Comparative advantage"]}, {"term": "Comparative advantage", "level": "Hoang", "definition": "The ability to produce a good at a lower opportunity cost than another producer; it is why a world price can sit below a country's autarky price.", "explanation": "Topic 1.4 (Module 4). Hoang opens Chapter 28 with it (p. 436). Countries import goods in which others have a comparative advantage.", "example": "A country with a short growing season imports olives from one with a long one.", "exam_tip": "Link the two topics: comparative advantage explains the world price, Topic 2.9 measures who gains from it.", "related": ["World price", "Protectionism"]}]}]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const box=document.getElementById('cgbox'),q=document.getElementById('cgq'),cnt=document.getElementById('cgcount');
+const id=t=>'cg-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const badge=l=>l==='Added'?'<span class="badge b-hl">Added for AP</span>':'<span class="badge b-sl">In Hoang</span>';
+box.innerHTML='<p style="max-width:72ch">'+esc(CG.intro)+'</p>'+CG.groups.map(g=>`<div class="cg-group"><h3>${esc(g.name)}</h3>`+g.terms.map(t=>`<details class="cg-item" id="${id(t.term)}" data-s="${esc((t.term+' '+t.definition+' '+t.explanation+' '+t.example).toLowerCase())}"><summary><b>${esc(t.term)}</b>${badge(t.level)}<span class="cg-def">${esc(t.definition)}</span></summary><div class="cg-body"><div><span class="lbl">Definition</span><p class="defn">${esc(t.definition)}</p></div><div><span class="lbl">Explanation</span><p>${esc(t.explanation)}</p></div><div class="cg-ex"><span class="lbl">Example</span><p>${esc(t.example)}</p></div><div class="cg-tip"><span class="lbl">Exam tip</span><p>${esc(t.exam_tip)}</p></div>${(t.related||[]).length?`<div><span class="lbl">Related terms</span><div class="cg-rel">${t.related.map(r=>`<button type="button" data-go="${id(r)}">${esc(r)}</button>`).join('')}</div></div>`:''}</div></details>`).join('')+'</div>').join('')+'<p class="cg-empty" id="cgnone" hidden>No terms match your search.</p>';
+function apply(){const s=(q.value||'').trim().toLowerCase();let n=0;
+ box.querySelectorAll('.cg-item').forEach(d=>{const show=!s||d.dataset.s.includes(s);d.hidden=!show;if(show)n++;if(s&&show)d.open=true});
+ box.querySelectorAll('.cg-group').forEach(g=>{g.hidden=![...g.querySelectorAll('.cg-item')].some(d=>!d.hidden)});
+ cnt.textContent=n+' term'+(n===1?'':'s');document.getElementById('cgnone').hidden=n>0}
+q.addEventListener('input',apply);
+document.getElementById('cgopen').addEventListener('click',()=>box.querySelectorAll('.cg-item:not([hidden])').forEach(d=>d.open=true));
+document.getElementById('cgclose').addEventListener('click',()=>box.querySelectorAll('.cg-item').forEach(d=>d.open=false));
+box.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(t){q.value='';apply();t.open=true;t.scrollIntoView({block:'center'})}});
+apply();
+})();
+</script>
+<script id="sb-js">
+(function(){
+const secs=[...document.querySelectorAll('section.step[id]')];
+const sb=document.createElement('aside');sb.className='sb';sb.setAttribute('aria-label','Lesson contents');
+const title=document.querySelector('.brand').childNodes[0].textContent.trim(),sub=document.querySelector('.brand span').textContent;
+sb.innerHTML=`<a class="home" href="https://sevketgunduz.github.io/ap-microeconomics/">AP Microeconomics</a><div class="sub">${title} · ${sub}</div><p class="lbl">In this lab</p>`+
+ secs.map(s=>{const n=s.querySelector('.num'),h=s.querySelector('h2');const t=h?h.childNodes[0].textContent.replace(/[:·].*$/,'').trim():s.id;return `<a class="it" href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span><span>${t}</span></a>`}).join('')+
+ `<p class="lbl">Same topic, old layout</p><div class="links"><a href="t29-student.html">Student guide</a><a href="t29-test.html">Test</a><a href="t29-notes.html">Teaching notes</a></div>`;
+document.body.appendChild(sb);
+const btn=document.createElement('button');btn.className='sbbtn';btn.type='button';btn.textContent='☰ Contents';btn.setAttribute('aria-expanded','false');
+const bar=document.querySelector('.topin');if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.addEventListener('click',()=>{sb.classList.toggle('open');btn.setAttribute('aria-expanded',sb.classList.contains('open'))});
+sb.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sb.classList.remove('open')));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sb.querySelectorAll('a.it').forEach(a=>a.classList.toggle('act',a.dataset.id===e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>io.observe(s))}
+})();
+</script>
+</body>
+</html>

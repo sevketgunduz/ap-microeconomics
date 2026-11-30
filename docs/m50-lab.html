@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taxes, Subsidies and Deadweight Loss Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#f4f5f1; --panel:#ffffff; --panel2:#f8f9f5; --ink:#1a2029; --muted:#5a636c; --rule:#d9ddd3; --grid:#e7eae2;
+  --supply:#c0441f; --supply2:#e8876a; --demand:#2451c4; --good:#12795f; --bad:#b3261e; --hl:#6f3aa8; --hlbg:#efe6f8; --slbg:#e2efe9; --sl:#0d6b5c;
+  --tint:#eaf0fc; --focus:#2451c4; --shade:rgba(192,68,31,.14); --shadeb:rgba(36,81,196,.14);
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--sans);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:0 80px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ground);border-bottom:1px solid var(--rule)}
+.topin{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font:650 18px var(--serif);margin-right:auto}
+.brand span{font:600 12px var(--sans);color:var(--muted);margin-left:8px}
+nav.jump{display:flex;gap:2px;flex-wrap:wrap}
+nav.jump a{font:600 12.5px var(--sans);color:var(--muted);text-decoration:none;padding:6px 9px;border-radius:6px}
+nav.jump a:hover{background:var(--panel);color:var(--ink)}
+.lvl{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.lvl button{font:700 12px var(--sans);border:0;background:var(--panel);color:var(--muted);padding:6px 12px;cursor:pointer}
+.lvl button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:40px;line-height:1.1} h2{font-size:27px;line-height:1.2} h3{font-size:19px}
+p{margin:0} .muted{color:var(--muted)}
+.eyebrow{font:700 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--demand)}
+.badge{display:inline-block;font:700 10.5px var(--sans);letter-spacing:.06em;padding:2px 7px;border-radius:4px;vertical-align:3px}
+.b-hl{background:var(--hlbg);color:var(--hl)} .b-sl{background:var(--slbg);color:var(--sl)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+section.step{padding-top:56px;scroll-margin-top:70px}
+.shead{display:grid;gap:8px;max-width:72ch;margin-bottom:20px}
+.shead .num{font:600 13px var(--mono);color:var(--muted)}
+.hero{padding-top:44px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero p.lead{font-size:18px;margin-top:14px;max-width:56ch}
+.goals{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.goals ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.goals li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px}
+.goals input{width:18px;height:18px;accent-color:var(--good);margin-top:3px}
+.lab{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.lab2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+svg.g{width:100%;height:auto;display:block;border-radius:8px;background:var(--panel2);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+svg .axis{stroke:var(--ink);stroke-width:1.7;fill:none} svg .axl{fill:var(--ink);font:700 12.5px var(--sans)} svg .tick{fill:var(--muted);font:11.5px var(--mono)}
+svg .guide{stroke:var(--muted);stroke-dasharray:4 4;fill:none}
+svg .s{stroke:var(--supply);stroke-width:3;fill:none;stroke-linecap:round} svg .s2{stroke:var(--supply2);stroke-width:2.2;fill:none;stroke-dasharray:7 5}
+svg .sm{stroke:var(--ink);stroke-width:3;fill:none} svg .d{stroke:var(--demand);stroke-width:3;fill:none}
+svg .ghost{stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 4;fill:none}
+svg text.ls{fill:var(--supply);font:700 13px var(--sans)} svg text.ld{fill:var(--demand);font:700 13px var(--sans)} svg text.lm{fill:var(--ink);font:700 13px var(--sans)} svg text.lg{fill:var(--muted);font:700 12px var(--sans)}
+svg .dot{fill:var(--ink)} svg .dot2{fill:var(--panel);stroke:var(--ink);stroke-width:1.8}
+svg .arrow{stroke:var(--good);stroke-width:2.4;fill:none;marker-end:url(#ah)} svg .ahead{fill:var(--good)}
+svg .bar{fill:var(--demand);opacity:.7} svg .bar.dim{fill:var(--supply);opacity:.75}
+svg .note{fill:var(--muted);font:600 11.5px var(--sans)} svg .area{fill:var(--shade)}
+.ctl{display:grid;grid-template-columns:1fr 70px;gap:2px 10px;align-items:center;font-size:14px;margin-bottom:12px}
+.ctl span{grid-column:1/-1;font-weight:600;color:var(--muted)} .ctl input{width:100%;accent-color:var(--demand)} .ctl output{font:600 13px var(--mono);text-align:right}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14.5px;margin:6px 0 0}
+.read dt{color:var(--muted)} .read dd{margin:0;font:600 13.5px var(--mono);text-align:right}
+.explain{margin-top:14px;padding:12px 14px;border-left:3px solid var(--demand);background:var(--tint);border-radius:0 8px 8px 0;font-size:14.5px}
+.btn{font:600 14px var(--sans);border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:9px 13px;border-radius:8px;cursor:pointer;text-align:left}
+.btn:hover{border-color:var(--demand)} .btn.pri{background:var(--ink);color:var(--ground);border-color:var(--ink)} .btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.flip{perspective:900px;height:170px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;border:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:6px}
+.flip .f{background:var(--panel);justify-content:space-between} .flip .f b{font:650 19px var(--serif)}
+.flip .b{background:var(--tint);transform:rotateY(180deg);font-size:14.5px;overflow:auto}
+.flip .hint{font-size:12px;color:var(--muted)}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:14px 0}
+.ev{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start}
+.ev .l{font:700 14px var(--mono);color:var(--demand);background:var(--tint);border-radius:6px;text-align:center;padding:2px 0}
+.ev[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.predict{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.fb{font-weight:600} .fb.ok{color:var(--good)} .fb.no{color:var(--bad)}
+.sorter .card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;display:grid;gap:10px}
+.sorter .card p{font-size:16.5px;font-family:var(--serif)}
+.score{font:600 14px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums}
+th{font:700 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left} tr.cur td{background:var(--tint);font-weight:700} tr.dmr td:nth-child(3){color:var(--supply)}
+.tblwrap{overflow-x:auto}
+.case{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;display:grid;gap:10px}
+.case details{border-top:1px solid var(--grid);padding-top:10px}
+.case summary,.qa summary{cursor:pointer;font-weight:700;color:var(--demand)}
+.case ol{margin:8px 0 0;padding-left:20px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.mcq{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.mcq .opts{display:grid;gap:6px}
+.mcq .opt{font:500 14.5px var(--sans)} .mcq .opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--panel))} .mcq .opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.mcq .why{font-size:14px;color:var(--muted)}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.qa{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.qa details p{margin-top:6px;padding:8px 10px;background:var(--panel2);border-radius:6px}
+.mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.mist div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font-size:14.5px}
+.mist b{display:block;color:var(--bad);font-size:13px;letter-spacing:.03em;margin-bottom:4px} .mist i{display:block;color:var(--good);font-style:normal;font-weight:600;margin-top:6px}
+.stepper{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.dots{display:flex;gap:5px} .dots i{width:9px;height:9px;border-radius:50%;background:var(--rule)} .dots i.on{background:var(--demand)}
+.pill{font:600 12.5px var(--mono);padding:3px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--rule)}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.hlonly[hidden]{display:none!important}
+@media (max-width:860px){.hero,.lab2{grid-template-columns:1fr} h1{font-size:32px} nav.jump{display:none}}
+@media (max-width:520px){.wrap,.topin{padding-inline:16px} .lab{padding:14px} h1{font-size:28px} h2{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+svg .d2{stroke:var(--demand);stroke-width:2.2;fill:none;stroke-dasharray:7 5} svg text.ld2{fill:var(--demand);font:700 12px var(--sans)} svg .spend{fill:var(--shadeb)}
+svg .dwl{fill:rgba(214,151,0,.38)} svg .gap{stroke:var(--supply);stroke-width:5;opacity:.45}
+.sorter .btn[aria-pressed="true"],.lab .btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.flip .f span:not(.hint){font-size:14.5px;color:var(--muted)}
+.ctl input[type=number]{font:15px var(--mono);padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px} @media (max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<style id="cg-css">
+.cg-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.cg-tools input{flex:1;min-width:220px;max-width:420px;font:15px var(--sans);padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink)}
+.cg-group{margin-top:22px} .cg-group h3{margin-bottom:10px}
+.cg-item{background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.cg-item summary{cursor:pointer;list-style:none;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.cg-item summary::-webkit-details-marker{display:none}
+.cg-item summary b{font:650 18px var(--serif)} .cg-item summary .cg-def{grid-column:1/-1;color:var(--muted);font-size:14.5px}
+.cg-item[open] summary .cg-def{display:none}
+.cg-body{padding:0 18px 16px;display:grid;gap:10px}
+.cg-body .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.cg-body .defn{font-weight:600}
+.cg-ex{background:var(--tint);border-radius:8px;padding:10px 12px}
+.cg-tip{border-left:3px solid var(--good);padding:6px 12px;background:var(--panel2);border-radius:0 8px 8px 0}
+.cg-rel{display:flex;gap:6px;flex-wrap:wrap} .cg-rel button{font:600 12.5px var(--sans);border:1px solid var(--rule);background:var(--panel2);color:var(--ink);border-radius:99px;padding:3px 10px;cursor:pointer}
+.cg-empty{color:var(--muted)}
+</style>
+<style id="sb-css">
+aside.sb{position:fixed;top:0;left:0;bottom:0;width:250px;overflow:auto;background:var(--panel);border-right:1px solid var(--rule);padding:16px 12px 40px;z-index:15;font-size:13.5px}
+aside.sb .home{display:block;font:700 15px var(--serif);color:var(--ink);text-decoration:none}
+aside.sb .sub{color:var(--muted);font-size:12px;margin:2px 0 14px}
+aside.sb .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 4px 6px}
+aside.sb a.it{display:grid;grid-template-columns:30px 1fr;gap:2px;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.3}
+aside.sb a.it span:first-child{font:600 11.5px var(--mono);color:var(--muted);padding-top:1px}
+aside.sb a.it:hover{background:var(--panel2)} aside.sb a.it.act{background:var(--tint);font-weight:700}
+aside.sb .links a{display:block;padding:4px 8px;color:var(--demand);font-weight:600;text-decoration:none}
+.sbbtn{display:none}
+@media (min-width:1100px){header.top,.wrap{margin-left:250px} nav.jump{display:none!important}}
+@media (max-width:1099px){aside.sb{transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25);width:84%;max-width:300px}
+ aside.sb.open{transform:none} nav.jump{display:none!important}
+ .sbbtn{display:inline-block;font:700 13px var(--sans);padding:6px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;order:-1}}
+@media (prefers-reduced-motion:reduce){aside.sb{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand">Taxes, Subsidies and Deadweight Loss Lab <span>AP Microeconomics Topics 2.6 and 2.8 · Hoang Ch 10</span></div>
+  <nav class="jump" aria-label="Sections"><a href="#terms">Terms</a><a href="#guide">Guide</a><a href="#cases">Cases</a><a href="#quiz">Quiz</a><a href="#exam">Exam</a></nav>
+</div></header>
+<style>svg .rev{fill:rgba(46,160,110,.38)} .key{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}</style>
+
+<div class="wrap">
+<section class="hero">
+  <div><p class="eyebrow">Unit 2 · Supply and Demand · Module 50</p><h1>What does a tax or a subsidy do to a market, and who pays for it?</h1>
+  <p class="lead">A competitive market at equilibrium makes total economic surplus as large as it can be. Put a per-unit tax or a per-unit subsidy into it and see where the money goes: to buyers, to sellers, to or from the government, and how much simply disappears as deadweight loss.</p>
+  <p class="muted" style="margin-top:12px;font-size:14px">Textbooks: Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), Chapter 5, pp. 75–76, and Chapter 10, pp. 129–134, with Krugman, <i>Economics for AP</i>, Module 50, pp. 495–510. Ideas the AP course needs that Hoang does not teach are marked <span class="badge b-hl">Added for AP</span>.</p></div>
+  <div class="goals"><p class="eyebrow" style="color:var(--muted)">By the end I can…</p><ul id="goals"></ul></div>
+</section>
+
+<section class="step" id="terms"><div class="shead"><span class="num">01</span><h2>Key terms: flip the cards</h2><p class="muted">Say the definition out loud first, then click to check.</p></div><div class="cards" id="cards"></div></section>
+<section class="step" id="guide"><div class="shead"><span class="num">01b</span><h2>Concept guide: every term explained</h2><p>A fuller explanation of each term in this module, with a worked example and an exam tip. Open a term, read it, then close the page and explain it to a partner in your own words.</p></div>
+  <div class="cg-tools"><input id="cgq" type="search" placeholder="Search terms, examples…" aria-label="Search the concept guide"><button class="btn" id="cgopen">Open all</button><button class="btn" id="cgclose">Close all</button><span class="pill" id="cgcount"></span></div>
+  <div id="cgbox"></div></section>
+
+<!-- LAB SECTIONS -->
+<section class="step" id="tax"><div class="shead"><span class="num"></span><h2>Tax or subsidy the Potterville hotels</h2><p>Krugman's hotel market (Figure 50.5, p. 500): 10,000 rooms a night at $80. Move the slider right for a per-unit tax, left for a per-unit subsidy. Then choose who the government collects from or pays: the result is the same either way.</p></div>
+  <div class="lab lab2">
+    <div id="txg"></div>
+    <div>
+      <label class="ctl"><span>Per-unit tax (+) or subsidy (−) per room ($)</span><input type="range" id="txt" min="-60" max="60" step="5" value="40"><output id="txto"></output></label>
+      <div class="row" role="group" aria-label="Who the government deals with"><button class="btn" data-tw="s">Levied on hotels</button><button class="btn" data-tw="b">Levied on guests</button></div>
+      <p class="muted" style="font-size:13px;margin:8px 0 0"><span class="key" style="background:var(--shade)"></span>consumer surplus <span class="key" style="background:var(--shadeb)"></span>producer surplus <span class="key" style="background:rgba(46,160,110,.38)"></span>tax revenue or subsidy cost <span class="key" style="background:rgba(214,151,0,.38)"></span>deadweight loss</p>
+      <dl class="read" id="txread"></dl>
+      <div class="explain" id="txx"></div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:13px;margin-top:8px">Demand P = 120 − Q ÷ 250 and supply P = 40 + Q ÷ 250 reproduce Krugman's numbers: $80 and 10,000 rooms, and with a $40 tax $100 for guests, $60 for hotels, 5,000 rooms. Every number is computed from these.</p></section>
+
+<section class="step" id="inc"><div class="shead"><span class="num"></span><h2>Who really pays? Incidence and elasticity</h2><p>Whoever the tax is collected from, it is shared according to the elasticities. Krugman's Figures 50.8 and 50.9 (pp. 504–505): a tax on gasoline falls mainly on drivers; a tax on parking spaces falls mainly on their owners. Change the elasticities at the starting point and watch the split.</p></div>
+  <div class="lab lab2">
+    <div id="ing"></div>
+    <div>
+      <label class="ctl"><span>Price elasticity of demand at the starting point</span><input type="range" id="ied" min="0.2" max="4" step="0.1" value="0.5"><output id="iedo"></output></label>
+      <label class="ctl"><span>Price elasticity of supply at the starting point</span><input type="range" id="ies" min="0.2" max="4" step="0.1" value="2"><output id="ieso"></output></label>
+      <label class="ctl"><span>Per-unit tax ($)</span><input type="range" id="iet" min="1" max="6" step="0.5" value="4"><output id="ieto"></output></label>
+      <div class="row" role="group" aria-label="Preset markets"><button class="btn" data-ip="gas">Gasoline</button><button class="btn" data-ip="park">Parking spaces</button><button class="btn" data-ip="even">Equal elasticities</button></div>
+      <dl class="read" id="inread"></dl>
+      <div class="explain" id="inx"></div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:13px;margin-top:8px">Illustrative linear market through 100 units at $10. The buyers' share of the tax is E<sub>s</sub> ÷ (E<sub>s</sub> + E<sub>d</sub>).</p></section>
+
+<section class="step" id="sort"><div class="shead"><span class="num"></span><h2>Who bears more of the tax?</h2><p>Each card describes a market facing a per-unit tax. Who bears the larger share: buyers or sellers?</p></div>
+  <div class="sorter"><div class="card"><span class="pill" id="son"></span><p id="soq"></p>
+    <div class="row"><button class="btn" data-so="buy">Buyers</button><button class="btn" data-so="sell">Sellers</button><button class="btn" data-so="even">Shared equally</button></div>
+    <p class="fb" id="sofb" aria-live="polite"></p><div class="row"><button class="btn pri" id="sonext" hidden>Next card</button><span class="score" id="sosc"></span></div></div></div></section>
+
+<section class="step" id="draw"><div class="shead"><span class="num"></span><h2>Draw a per-unit tax, step by step</h2><p>Free-response questions ask for the new quantity, the price buyers pay, the price sellers receive, the tax revenue and the deadweight loss on one graph. Build it on Potterville's $40 tax.</p></div>
+  <div class="lab lab2">
+    <div id="drg"></div>
+    <div><h3 id="drt"></h3><div id="drx" style="margin-top:8px"></div>
+      <div class="stepper"><button class="btn" id="drprev">← Back</button><button class="btn pri" id="drnext">Next →</button><div class="dots" id="drdots"></div></div></div>
+  </div></section>
+<!-- /LAB SECTIONS -->
+
+<section class="step" id="cases"><div class="shead"><span class="num"></span><h2>Real-world cases</h2><p>Answer in your notebook, sketch the diagram, then open the model answer.</p></div><div class="cases" id="casebox"></div></section>
+
+<section class="step" id="quiz"><div class="shead"><span class="num"></span><h2>Check yourself</h2><p>Auto-marked multiple choice in the AP format first, then quick-fire questions with model answers.</p><p class="score" id="mcqscore"></p></div><div class="quiz" id="mcqs"></div>
+  <h3 style="margin:30px 0 12px">Quick-fire checklist</h3><div class="quiz" id="qf"></div></section>
+
+<section class="step" id="mistakes"><div class="shead"><span class="num"></span><h2>Common mistakes to avoid</h2></div><div class="mist" id="mist"></div></section>
+
+<section class="step" id="exam"><div class="shead"><span class="num"></span><h2>Exam practice</h2><p>Plan each answer before opening the scoring guide.</p></div><div class="cases" id="exambox"></div></section>
+
+<footer>Taxes, Subsidies and Deadweight Loss Lab · based on the AP Microeconomics Course and Exam Description, Topic 2.6 (<code>MKT-4.A.5</code>, CED p. 53) and Topic 2.8 The Effects of Government Intervention in Markets (<code>POL-1.A.1</code>–<code>POL-1.A.6</code>, CED p. 55), and Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), Chapter 5, pp. 75–76, and Chapter 10, pp. 129–134; the course's other text is Krugman, <i>Economics for AP</i>, Module 50, pp. 495–510. Figures used: Hoang Figures 10.15, 10.17–10.19, 10.21–10.22 and Exam practice question 10.6; Krugman Figures 50.1 and 50.5–50.12. Numbers marked illustrative are invented for practice; the real-world cases go beyond both books and should be checked against current reporting.
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">For the teacher: where Hoang and Krugman need correcting or adding to</summary>
+<ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:4px">
+<li><b>Krugman's Module 50 has no subsidies.</b> <i>Subsid</i> occurs 0 times in pp. 495–510, against 59 times on the nine released College Board papers; <code>POL-1.A.2</code> and <code>POL-1.A.3</code> name taxes <b>and</b> subsidies and government revenues <b>or costs</b>. Hoang teaches subsidies well (pp. 132–134), so the subsidy half of this lab follows Hoang.</li>
+<li>Hoang p. 129 says indirect taxes "are imposed on producers", and the Common mistake box on p. 131 says such a tax cannot shift demand. A per-unit tax collected from buyers shifts demand down by the tax and gives exactly the same outcome (Krugman Figure 50.7, p. 502). Who the law names does not decide who pays.</li>
+<li>Hoang p. 130 calls the deadweight loss of a tax "the combined loss of consumer and producer surplus". Most of that combined loss is tax revenue, which goes to the government; the deadweight loss is only the part nobody receives. At Potterville buyers and sellers lose $300,000 between them, of which $200,000 is revenue and $100,000 deadweight loss.</li>
+<li>Hoang p. 133 links a subsidy's deadweight loss to protecting inefficient firms. The loss arises because the subsidy pushes output past the efficient quantity, where marginal cost exceeds marginal benefit; the cost to the government exceeds the gains to buyers and sellers by that triangle.</li>
+<li>Vocabulary: Krugman's <i>excise tax</i> (66 times in the module) occurs 0 times in the CED and twice on the released papers, which say <b>per-unit tax</b> (21 times). Hoang says <i>specific tax</i> or <i>per unit tax</i> and <i>welfare loss</i>. Krugman's <i>wedge</i> is 0 times in Hoang.</li>
+<li>Hoang marks the tax and subsidy calculations (Q 10.4, 10.6) Higher Level only. In AP every student calculates revenue, subsidy cost, incidence and deadweight loss.</li>
+<li><i>Allocative</i> occurs 0 times in all 927 pages of Krugman (<code>POL-1.A.4</code>); Hoang defines allocative efficiency on pp. 75–76.</li>
+<li>Old layout for comparison: <a href="m50-student.html">Module 50 student guide</a>, <a href="m50-test.html">test</a> and <a href="m50-notes.html">teaching notes</a>.</li>
+</ul></details></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ============================ DATA ============================ */
+const NS='m50lab';
+/* number formatters for the data and CONFIG blocks (the core's f0-f2 are defined after them) */
+const n0=v=>Math.round(v).toLocaleString(), n1=v=>(Math.round(v*10)/10).toLocaleString(), n2=v=>(Math.round(v*100)/100).toLocaleString();
+const $m=v=>(v<0?'−$':'$')+Math.abs(Math.round(v*100)/100).toLocaleString(undefined,{minimumFractionDigits:(Math.round(v*100)%100===0?0:2),maximumFractionDigits:2});
+/* Krugman's Potterville: demand P = 120 - Q/250, supply P = 40 + Q/250 (Figure 50.5: $80, 10,000 rooms) */
+const PV={a:120,c:40,k:1/250};
+const pvD=Q=>PV.a-PV.k*Q, pvS=Q=>PV.c+PV.k*Q;
+const EQ={Q:(PV.a-PV.c)/(2*PV.k)}; EQ.P=pvD(EQ.Q);
+function pv(t){/* t > 0 per-unit tax, t < 0 per-unit subsidy */
+ const Q=(PV.a-PV.c-t)/(2*PV.k),Pc=pvD(Q),Pp=Pc-t;
+ const cs=Q*(PV.a-Pc)/2, ps=Q*(Pp-PV.c)/2, gov=t*Q, dwl=Math.abs(t)*Math.abs(EQ.Q-Q)/2;
+ return{t,Q,Pc,Pp,cs,ps,gov,dwl,ts:cs+ps+gov}}
+const P0=pv(0),T40=pv(40),T60=pv(60),S40=pv(-40);
+/* Hoang Exam practice question 10.6 (p. 134): Product Z, Qd = 180,000 - 20,000P, Qs = 20,000P - 60,000 */
+const HZ={qa:180000,qb:20000,sa:-60000,sb:20000,s:1};
+const hzP=s=>(HZ.qa-HZ.sa-HZ.sb*s)/(HZ.qb+HZ.sb), hzQ=P=>HZ.qa-HZ.qb*P;
+const HZ0={P:hzP(0),Q:hzQ(hzP(0))}, HZ1={P:hzP(HZ.s),Q:hzQ(hzP(HZ.s))};
+/* Krugman CYU 2: a $0.30 tax on butter; consumers pay $1.20, producers receive $0.90 */
+const BUT={t:0.3,Pc:1.2,Pp:0.9,P0:1.0};
+/* Illustrative market for the incidence section: 100 units at $10 */
+const IN={Q:100,P:10};
+function inc(Ed,Es,t){const b=IN.P/(Ed*IN.Q),d=IN.P/(Es*IN.Q);const dQ=t/(b+d);return{b,d,Q:IN.Q-dQ,Pc:IN.P+b*dQ,Pp:IN.P-d*dQ,buy:b/(b+d)}}
+const IPRE={gas:[0.3,2.5],park:[2.5,0.3],even:[1,1]};
+const E5={P:12,Q:3000,t:2,Pc:13.5,Q1:2600};   /* exam calculation set */
+
+/* ============================ CONFIG ============================
+   GOALS [text]   TERMS [term, definition, addedForAP]
+   CASES [title, context, [questions], [model answers]]
+   MCQ   [question, [5 options], correctIndex, explanation]
+   QF    [question, answer]   MI [mistake, correction]
+   EX    [label, question, [scoring guide points]]
+================================================================== */
+const GOALS=[
+ ['Explain why a competitive market at equilibrium maximizes total economic surplus and is allocatively efficient'],
+ ['Show a per-unit tax on a graph and find the price buyers pay, the price sellers receive and the new quantity'],
+ ['Calculate tax revenue, the changes in consumer and producer surplus, and the deadweight loss'],
+ ['Show a per-unit subsidy, calculate its cost to the government and explain its deadweight loss'],
+ ['Explain how the elasticities of demand and supply decide who bears a tax or gains from a subsidy'],
+ ['Explain why it does not matter whether a tax is collected from buyers or from sellers']];
+const TERMS=[
+ ['Per-unit tax','A fixed amount of tax on each unit sold. Krugman: excise tax; Hoang: specific tax.'],
+ ['Tax wedge','The gap between the price buyers pay and the price sellers receive: the tax per unit.',1],
+ ['Tax revenue','Tax per unit × the quantity traded after the tax: a rectangle.'],
+ ['Tax incidence','Who actually bears a tax: the share of it paid by buyers and by sellers.'],
+ ['Per-unit subsidy','A payment from the government on each unit sold.'],
+ ['Cost of a subsidy','Subsidy per unit × the quantity traded after the subsidy: a rectangle the government pays.',1],
+ ['Deadweight loss','The fall in total economic surplus because the quantity traded is not the efficient quantity.'],
+ ['Total economic surplus','Consumer surplus plus producer surplus (plus any tax revenue, minus any subsidy cost).',1],
+ ['Allocative efficiency','The quantity at which marginal benefit equals marginal cost: the competitive equilibrium.'],
+ ['Price buyers pay','After a tax: higher than before, but by less than the tax unless supply is perfectly elastic.'],
+ ['Price sellers receive','After a tax: the price buyers pay minus the tax.'],
+ ['Elasticity and incidence','The less elastic side of the market bears more of a tax.'],
+ ['Elasticity and deadweight loss','The more elastic demand or supply, the more the quantity falls and the larger the deadweight loss.',1],
+ ['Ad valorem tax','A tax set as a percentage of the price, such as a sales tax.']];
+const CASES=[
+ ['Hoang\'s Product Z subsidy',`Hoang Exam practice question 10.6 (p. 134): the demand and supply schedules for Product Z give an equilibrium of $${n2(HZ0.P)} and ${n0(HZ0.Q)} units. The government gives producers a subsidy of $${HZ.s} per unit.`,
+  ['Find the new equilibrium price and quantity.','Calculate the cost to the government.','How much of the subsidy is passed on to consumers, per unit and in total?'],
+  [`Supply shifts down by $1. The new equilibrium is $${n2(HZ1.P)} and ${n0(HZ1.Q)} units; producers receive $${n2(HZ1.P+HZ.s)} including the subsidy.`,`$${HZ.s} × ${n0(HZ1.Q)} = ${$m(HZ.s*HZ1.Q)}.`,`The price falls by $${n2(HZ0.P-HZ1.P)} a unit, ${$m((HZ0.P-HZ1.P)*HZ1.Q)} in total; producers keep $${n2(HZ1.P+HZ.s-HZ0.P)} a unit.`]],
+ ['Taxes on sugary drinks','Several US cities and many countries tax sugar-sweetened drinks by a fixed amount per ounce or per litre. Studies found that prices rose by most of the tax in some cities, and that buyers in some cities crossed the city limit to shop.',
+  ['Who bears most of the tax if prices rise by nearly the full tax? What does that suggest about the elasticities?','Why would the option of shopping across the city limit make demand inside the city more elastic?','Explain why a more elastic demand means less revenue and a larger deadweight loss for the same tax.'],
+  ['Buyers: demand in the city is less elastic than supply, so sellers pass most of the tax on.','Shoppers have a close substitute: the same drink a short drive away.','The quantity falls more, so the revenue rectangle is narrower and the deadweight-loss triangle, whose base is the fall in quantity, is wider.']],
+ ['Electric-vehicle subsidies','Many governments pay buyers of electric cars a fixed amount per car.',
+  ['Show the subsidy on a graph. Does it matter whether it is paid to buyers or to car makers?','Who gains from it: buyers, sellers or both? What decides the split?','Why does the subsidy cost the government more than the gains to buyers and sellers, unless there is a market failure?'],
+  ['Paid to buyers, demand shifts up by the subsidy; paid to makers, supply shifts down. The outcome is the same: buyers pay less, sellers receive more, more cars are sold.','Both. The less elastic side gains more of the subsidy.','The cost is the subsidy times the larger quantity. The extra cars cost more to make than buyers value them, so part of the spending is a deadweight loss. A positive externality from cleaner air can change that conclusion (Unit 6).']],
+ ['Potterville\'s choice of tax rate',`Krugman's Potterville: a $40 tax on hotel rooms raises ${$m(T40.gov)}. The council considers raising it to $60.`,
+  ['Calculate the revenue at $60.','Calculate the deadweight loss at $40 and at $60.','Why does revenue fall although the rate rises?'],
+  [`$60 × ${n0(T60.Q)} = ${$m(T60.gov)}.`,`${$m(T40.dwl)} at $40 and ${$m(T60.dwl)} at $60.`,'Each rise in the rate shrinks the quantity traded, the width of the revenue rectangle. Here the quantity falls faster than the rate rises, so revenue falls while the deadweight loss keeps growing.']]];
+const MCQ=[
+ ['In a perfectly competitive market with no market failures, total economic surplus is maximized',
+  ['when the price is as low as possible','at the equilibrium quantity','when the government taxes the good','at any quantity above equilibrium','when consumer surplus is zero'],1,
+  'At equilibrium every unit whose marginal benefit is at least its marginal cost is traded, and no other: allocative efficiency.'],
+ [`A $40 per-unit tax on Potterville's hotels cuts the quantity from ${n0(EQ.Q)} to ${n0(T40.Q)} rooms. Guests now pay $${n0(T40.Pc)}. The tax revenue is`,
+  [$m(40*EQ.Q),$m(T40.Pc*T40.Q),$m(T40.dwl),$m(T40.gov),$m(40)],3,
+  `Revenue is the tax times the quantity after the tax: $40 × ${n0(T40.Q)} = ${$m(T40.gov)}. Multiplying by the old quantity overstates it.`],
+ ['A per-unit tax is imposed in a market where demand is perfectly inelastic. The tax is borne',
+  ['entirely by buyers','entirely by sellers','equally by buyers and sellers','mostly by sellers','by neither, because quantity does not change'],0,
+  'Buyers buy the same quantity whatever the price, so the price rises by the full tax. There is also no deadweight loss, because the quantity does not change.'],
+ ['Which area on a supply and demand graph shows the deadweight loss of a per-unit tax?',
+  ['The rectangle between the two prices over the new quantity','The area under demand above the price','The triangle between demand and supply from the new quantity to the old one','The area under the original supply curve','The rectangle between the old price and the price sellers receive'],2,
+  'The lost units are worth more to buyers than they cost sellers; their lost surplus is the triangle between the curves from the new quantity to the efficient quantity. The rectangle is revenue.'],
+ ['A government gives sellers a per-unit subsidy. Compared with the free-market equilibrium,',
+  ['buyers pay more and quantity falls','the government receives revenue','there is no change in quantity','total economic surplus rises','buyers pay less, sellers receive more and quantity rises'],4,
+  'Supply shifts down by the subsidy. The price buyers pay falls, sellers receive that price plus the subsidy, and more is traded.'],
+ [`Potterville's hotels receive a $40 per-room subsidy instead of a tax. The cost to the government is`,
+  [$m(-S40.gov),$m(40*EQ.Q),$m(40*T40.Q),$m(S40.dwl),$m(S40.Pc*S40.Q)],0,
+  `The quantity rises to ${n0(S40.Q)}, so the cost is $40 × ${n0(S40.Q)} = ${$m(-S40.gov)}: wider than the tax's revenue rectangle.`],
+ ['A per-unit tax is collected from buyers instead of from sellers. Compared with a tax of the same size on sellers,',
+  ['buyers bear all of the tax','sellers bear all of the tax','the quantity traded falls by more','tax revenue doubles','the prices paid and received and the quantity are the same'],4,
+  'A tax on buyers shifts demand down by the tax; a tax on sellers shifts supply up by it. Both open the same wedge at the same quantity (Krugman Figures 50.6–50.7).'],
+ [`Krugman's butter: a $${BUT.t.toFixed(2)} tax raises the price buyers pay from $${BUT.P0.toFixed(2)} to $${BUT.Pc.toFixed(2)}. Sellers now receive`,
+  [`$${BUT.Pc.toFixed(2)}`,`$${BUT.Pp.toFixed(2)}`,`$${BUT.P0.toFixed(2)}`,`$${(BUT.Pc+BUT.t).toFixed(2)}`,`$${BUT.t.toFixed(2)}`],1,
+  `$${BUT.Pc.toFixed(2)} − $${BUT.t.toFixed(2)} = $${BUT.Pp.toFixed(2)}. Buyers bear $${(BUT.Pc-BUT.P0).toFixed(2)} of the tax and sellers $${(BUT.P0-BUT.Pp).toFixed(2)}.`],
+ ['Supply is very elastic and demand is very inelastic. A per-unit tax will',
+  ['fall mostly on sellers and create a large deadweight loss','fall mostly on sellers and create a small deadweight loss','fall equally on both sides','fall mostly on buyers and create a small deadweight loss','fall mostly on buyers and create a large deadweight loss'],3,
+  'The less elastic side, buyers, bears most of it; and because inelastic demand means the quantity hardly falls, the deadweight loss is small.'],
+ ['Why does a per-unit subsidy create a deadweight loss?',
+  ['It raises the price buyers pay.','It reduces the quantity traded.','It pushes output past the point where marginal benefit equals marginal cost.','It lowers consumer surplus.','It lowers producer surplus.'],2,
+  'The extra units cost more to produce than buyers value them. The subsidy costs the government more than buyers and sellers gain, and the difference is the deadweight loss.']];
+const QF=[
+ ['Why is the competitive equilibrium efficient?','It maximizes total economic surplus: MB = MC for the last unit traded.'],
+ ['A per-unit tax shifts which curve, and by how much?','Supply up by the tax (if collected from sellers), or demand down by the tax (if from buyers): vertically by the full tax.'],
+ [`Potterville with a $40 tax: price to guests, price to hotels, rooms?`,`$${n0(T40.Pc)}, $${n0(T40.Pp)} and ${n0(T40.Q)} rooms.`],
+ ['How is tax revenue calculated?','Tax per unit × the quantity traded after the tax.'],
+ [`Potterville: total surplus before the tax, after the $40 tax, and revenue?`,`${$m(P0.ts)}; consumer plus producer surplus ${$m(T40.cs+T40.ps)}; revenue ${$m(T40.gov)}.`],
+ [`So what is the deadweight loss of Potterville's $40 tax?`,`${$m(P0.ts)} − ${$m(T40.cs+T40.ps)} − ${$m(T40.gov)} = ${$m(T40.dwl)}: ½ × $40 × ${n0(EQ.Q-T40.Q)}.`],
+ ['Who bears more of a tax?','The side of the market that is less elastic.'],
+ ['When is there no deadweight loss from a tax?','When demand or supply is perfectly inelastic, so the quantity does not change.'],
+ ['How is the cost of a subsidy calculated?','Subsidy per unit × the quantity traded after the subsidy, which is larger than before.'],
+ ['A subsidy raises consumer and producer surplus. Why is it still inefficient?','The government pays more than the two surpluses rise: the extra units cost more than they are worth to buyers.'],
+ ['Give Krugman\'s and the exam\'s names for a tax of so much per unit.','Krugman: excise tax. The exam: per-unit tax. Hoang: specific tax.'],
+ ['Name two of the CED\'s reasons governments use taxes and subsidies.','To change incentives (POL-1.A.2) and to raise revenue, or at a cost (POL-1.A.3).']];
+const MI=[
+ ['The price buyers pay rises by the whole tax.','Only if demand is perfectly inelastic or supply perfectly elastic. Normally buyers pay part and sellers part.'],
+ ['A tax collected from sellers is paid by sellers.','Who the law collects from does not decide who bears it; the elasticities do. A tax on buyers gives the same outcome.'],
+ ['Revenue = tax × the original quantity.','Use the quantity after the tax. The tax itself reduces the quantity.'],
+ ['The deadweight loss is everything buyers and sellers lose (Hoang p. 130).','Most of what they lose becomes tax revenue. The deadweight loss is only the triangle that nobody receives.'],
+ ['A subsidy makes everyone better off, so it has no deadweight loss.','Buyers and sellers gain, but the government pays more than they gain. The difference is the deadweight loss of overproduction.'],
+ ['Drawing the new supply curve shifted right for a tax.','A tax raises sellers\' costs: supply shifts up (left) by the tax. A subsidy shifts it down (right).']];
+const EX=[
+ ['Free response · 6 points',`Krugman's Potterville: demand P = 120 − Q ÷ 250 and supply P = 40 + Q ÷ 250, in dollars and rooms a night. (a) Find the equilibrium. (b) A $40 per-unit tax is imposed on hotels. Find the new quantity, the price guests pay and the price hotels keep. (c) Calculate the tax revenue. (d) Calculate the change in consumer surplus. (e) Calculate the deadweight loss. (f) Who bears more of the tax?`,
+  [`(a) $${n0(EQ.P)} and ${n0(EQ.Q)} rooms (1 point).`,`(b) ${n0(T40.Q)} rooms; guests pay $${n0(T40.Pc)}; hotels keep $${n0(T40.Pp)} (1 point).`,`(c) $40 × ${n0(T40.Q)} = ${$m(T40.gov)} (1 point).`,`(d) From ${$m(P0.cs)} to ${$m(T40.cs)}, a fall of ${$m(P0.cs-T40.cs)} (1 point).`,`(e) ½ × $40 × ${n0(EQ.Q-T40.Q)} = ${$m(T40.dwl)} (1 point).`,`(f) Neither: guests pay $${n0(T40.Pc-EQ.P)} more and hotels keep $${n0(EQ.P-T40.Pp)} less, because the two curves are equally steep here (1 point).`]],
+ ['Free response · graph · 5 points','The market for cigarettes is perfectly competitive, and demand is relatively inelastic. (a) Draw a correctly labeled graph of the market before any tax. (b) A per-unit tax is imposed on sellers. Show the new supply curve, the price buyers pay P<sub>B</sub>, the price sellers receive P<sub>S</sub> and the new quantity. (c) Shade the tax revenue. (d) Shade the deadweight loss. (e) Explain why buyers bear most of the tax.',
+  ['(a) Axes Price and Quantity; a steep D and an upward-sloping S; P<sub>1</sub>, Q<sub>1</sub> (1 point).','(b) S shifts up by the tax to S + tax; P<sub>B</sub> where it meets D, P<sub>S</sub> = P<sub>B</sub> − tax on the original S, new quantity Q<sub>2</sub> (1 point).','(c) The rectangle between P<sub>B</sub> and P<sub>S</sub> from 0 to Q<sub>2</sub> (1 point).','(d) The triangle between D and S from Q<sub>2</sub> to Q<sub>1</sub> (1 point).','(e) Demand is less elastic than supply: smokers have few substitutes, so sellers can pass most of the tax on as a higher price (1 point).']],
+ ['Calculation set · 4 points',`A market is in equilibrium at $${E5.P} and ${n0(E5.Q)} units. A $${E5.t} per-unit tax raises the price buyers pay to $${E5.Pc.toFixed(2)} and cuts the quantity to ${n0(E5.Q1)}. Calculate (a) the price sellers receive, (b) the tax revenue, (c) the share of the tax borne by buyers, (d) the deadweight loss, assuming straight-line curves.`,
+  [`(a) $${E5.Pc.toFixed(2)} − $${E5.t} = $${(E5.Pc-E5.t).toFixed(2)}.`,`(b) $${E5.t} × ${n0(E5.Q1)} = ${$m(E5.t*E5.Q1)}.`,`(c) $${(E5.Pc-E5.P).toFixed(2)} of $${E5.t}: ${n0((E5.Pc-E5.P)/E5.t*100)}%.`,`(d) ½ × $${E5.t} × ${n0(E5.Q-E5.Q1)} = ${$m(E5.t*(E5.Q-E5.Q1)/2)}.`]],
+ ['Free response · 4 points',`Potterville instead gives hotels a subsidy of $40 per room. (a) Find the price guests pay, the amount hotels receive and the quantity. (b) Calculate the cost to the government. (c) Calculate the gain in consumer surplus plus producer surplus. (d) Use (b) and (c) to find the deadweight loss and explain it.`,
+  [`(a) Guests pay $${n0(S40.Pc)}; hotels receive $${n0(S40.Pp)}; ${n0(S40.Q)} rooms (1 point).`,`(b) $40 × ${n0(S40.Q)} = ${$m(-S40.gov)} (1 point).`,`(c) From ${$m(P0.cs+P0.ps)} to ${$m(S40.cs+S40.ps)}, a gain of ${$m(S40.cs+S40.ps-P0.cs-P0.ps)} (1 point).`,`(d) ${$m(-S40.gov)} − ${$m(S40.cs+S40.ps-P0.cs-P0.ps)} = ${$m(S40.dwl)}: the extra ${n0(S40.Q-EQ.Q)} rooms cost more to provide than guests value them (1 point).`]]];
+
+/* ============================ CORE (from the IB lab template) ============================ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const st={get(k,d){try{const v=localStorage.getItem(NS+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+'.'+k,JSON.stringify(v))}catch(e){}}};
+const f0=v=>Math.round(v).toLocaleString(), f1=v=>(Math.round(v*10)/10).toLocaleString(), f2=v=>(Math.round(v*100)/100).toLocaleString(), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString();
+const LC={s:'ls',s2:'ls',d:'ld',d2:'ld2',sm:'lm'};
+function Plot(o){const W=o.w||540,H=o.h||380,L=o.L||54,R=26,T=24,B=44;const sx=x=>L+x/o.xmax*(W-L-R),sy=y=>H-B-y/o.ymax*(H-T-B);const out=[];
+ return{sx,sy,
+  fn(f,cls,label,lx){let d='',pen=false;for(let i=0;i<=160;i++){const x=o.xmax*i/160,y=f(x);if(!isFinite(y)||y<0||y>o.ymax){pen=false;continue}d+=(pen?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1)+' ';pen=true}if(d)out.push(`<path class="${cls}" d="${d}"/>`);if(label){const x=lx!=null?lx:o.xmax*.86,y=f(x);if(isFinite(y)&&y>=0&&y<=o.ymax)out.push(`<text class="${LC[cls]||'lg'}" x="${sx(x)+6}" y="${sy(y)-6}">${label}</text>`)}},
+  poly(p,cls){out.push(`<polygon class="${cls}" points="${p.map(q=>sx(q[0]).toFixed(1)+','+sy(q[1]).toFixed(1)).join(' ')}"/>`)},
+  bar(x,w,h,cls,lab){out.push(`<rect class="bar ${cls||''}" x="${sx(x-w/2)}" y="${sy(h)}" width="${sx(w)-sx(0)}" height="${sy(0)-sy(h)}"/>`);if(lab!=null)out.push(`<text class="note" x="${sx(x)}" y="${sy(h)-6}" text-anchor="middle">${lab}</text>`)},
+  seg(x0,y0,x1,y1,cls){out.push(`<path class="${cls}" d="M${sx(x0)} ${sy(y0)} L${sx(x1)} ${sy(y1)}"/>`)},
+  dot(x,y,c){out.push(`<circle class="${c||'dot'}" cx="${sx(x)}" cy="${sy(y)}" r="5"/>`)},
+  guide(x,y,xl,yl){out.push(`<path class="guide" d="M${sx(0)} ${sy(y)} L${sx(x)} ${sy(y)} L${sx(x)} ${sy(0)}"/>`);if(yl)out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${yl}</text>`);if(xl)out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${xl}</text>`)},
+  xt(x,t){out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${t}</text>`)},
+  yt(y,t){out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${t}</text>`)},
+  text(x,y,t,c,a){out.push(`<text class="${c||'note'}" x="${sx(x)}" y="${sy(y)}" text-anchor="${a||'start'}">${t}</text>`)},
+  svg(aria){return `<svg class="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria||''}">${out.join('')}<path class="axis" d="M${sx(0)} ${sy(o.ymax)} L${sx(0)} ${sy(0)} L${sx(o.xmax)} ${sy(0)}"/><text class="axl" x="${sx(0)-8}" y="${T-8}">${o.yl}</text><text class="axl" x="${sx(o.xmax)}" y="${H-8}" text-anchor="end">${o.xl}</text><text class="tick" x="${sx(0)-6}" y="${sy(0)+17}" text-anchor="end">0</text></svg>`}}}
+function sorter(pre,cards,labels,attr){let i=st.get(pre+'i',0),sc=st.get(pre+'s',[0,0]);
+ const draw=()=>{i%=cards.length;$('#'+pre+'n').textContent=`Card ${i+1} of ${cards.length}`;$('#'+pre+'q').textContent=cards[i][0];$('#'+pre+'fb').textContent='';$('#'+pre+'next').hidden=true;$$(`[${attr}]`).forEach(b=>b.disabled=false);$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`};
+ $$(`[${attr}]`).forEach(b=>b.addEventListener('click',()=>{const c=cards[i],ok=b.getAttribute(attr)===c[1];sc[1]++;if(ok)sc[0]++;st.set(pre+'s',sc);const fb=$('#'+pre+'fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Correct. ':'✗ Answer: '+labels[c[1]]+'. ')+c[2];$$(`[${attr}]`).forEach(x=>x.disabled=true);$('#'+pre+'next').hidden=false;$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`}));
+ $('#'+pre+'next').addEventListener('click',()=>{i++;st.set(pre+'i',i);draw()});draw()}
+function stepper(pre,steps,draw){let k=0;const go=()=>{k=Math.max(0,Math.min(steps.length-1,k));draw(k);$('#'+pre+'t').textContent=`Step ${k+1}: ${steps[k][0]}`;$('#'+pre+'x').innerHTML=steps[k][1];$('#'+pre+'dots').innerHTML=steps.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('');$('#'+pre+'prev').disabled=k===0;$('#'+pre+'next').disabled=k===steps.length-1};
+ $('#'+pre+'next').addEventListener('click',()=>{k++;go()});$('#'+pre+'prev').addEventListener('click',()=>{k--;go()});go();return{reset(){k=0;go()}}}
+const ADDED='<span class="badge b-hl">Added for AP</span>';
+function renderGoals(){const d=st.get('goals',[]);$('#goals').innerHTML=GOALS.map((g,i)=>`<li><input type="checkbox" id="g${i}" ${d.includes(i)?'checked':''}><label for="g${i}">${g[0]}</label></li>`).join('');$$('#goals input').forEach(c=>c.addEventListener('change',()=>{const i=+c.id.slice(1);let v=st.get('goals',[]);v=c.checked?[...new Set([...v,i])]:v.filter(x=>x!==i);st.set('goals',v)}))}
+function renderCards(){$('#cards').innerHTML=TERMS.map(t=>`<button class="flip" aria-label="${t[0]}: show definition"><div class="in"><div class="f"><b>${t[0]}</b><span class="hint">${t[2]?ADDED+' ':''}Click to flip</span></div><div class="b">${t[1]}</div></div></button>`).join('');$$('#cards .flip').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')))}
+function renderMCQ(){const list=MCQ.map((q,i)=>[q,i]);
+ $('#mcqs').innerHTML=list.map(([q,i],k)=>`<div class="mcq" data-i="${i}"><p><b>${k+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="btn opt" data-j="${j}">(${String.fromCharCode(65+j)}) ${o}</button>`).join('')}</div><p class="why" hidden></p></div>`).join('');
+ const sc=()=>{const a=st.get('mcq',{});const done=list.filter(x=>a[x[1]]!=null);const ok=done.filter(x=>a[x[1]]===x[0][2]).length;$('#mcqscore').innerHTML=done.length?`Score: ${ok} / ${list.length} <button class="btn" id="mcqreset" style="margin-left:10px;padding:4px 10px">Try again</button>`:'';const r=$('#mcqreset');if(r)r.addEventListener('click',()=>{st.set('mcq',{});renderMCQ()})};
+ $$('.mcq').forEach(el=>{const i=+el.dataset.i,q=MCQ[i];const mark=j=>{el.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k===q[2])b.classList.add('ok');else if(k===j)b.classList.add('no')});const w=el.querySelector('.why');w.hidden=false;w.textContent=(j===q[2]?'✓ ':'✗ ')+q[3]};
+  const a=st.get('mcq',{});if(a[i]!=null)mark(a[i]);el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const a=st.get('mcq',{});a[i]=+b.dataset.j;st.set('mcq',a);mark(+b.dataset.j);sc()}))});sc()}
+function renderQF(){$('#qf').innerHTML=QF.map(q=>`<div class="qa"><p><b>${q[0]}</b></p><details><summary>Show answer</summary><p>${q[1]}</p></details></div>`).join('')}
+function renderStatic(){
+ $('#casebox').innerHTML=CASES.map(c=>`<article class="case"><h3>${c[0]}</h3><p>${c[1]}</p><ol>${c[2].map(q=>`<li>${q}</li>`).join('')}</ol><details><summary>Model answer</summary><ol>${c[3].map(a=>`<li>${a}</li>`).join('')}</ol></details></article>`).join('');
+ $('#mist').innerHTML=MI.map(m=>`<div><b>✗ ${m[0]}</b>${m[1]}</div>`).join('');
+ $('#exambox').innerHTML=EX.map(e=>`<article class="case"><span class="badge b-sl">${e[0]}</span><p style="font-family:var(--serif);font-size:17px">${e[1]}</p><details><summary>Scoring guide</summary><ol>${e[2].map(x=>`<li>${x}</li>`).join('')}</ol></details></article>`).join('')}
+
+/* ============================ LAB CODE ============================ */
+/* --- Potterville: tax or subsidy --- */
+const TX={t:st.get('txt',40),w:st.get('txw','s')};
+function pvPlot(){const g=Plot({xmax:20000,ymax:130,xl:'Rooms a night',yl:'Price ($)',h:380});[5000,10000,15000,20000].forEach(x=>g.xt(x,f0(x)));return g}
+function txDraw(){
+ const r=pv(TX.t),t=TX.t,Q=r.Q,g=pvPlot();
+ $('#txto').textContent=(t>0?'tax $':t<0?'subsidy $':'$')+Math.abs(t);$('#txt').value=t;
+ $$('[data-tw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tw===TX.w));
+ const hi=Math.max(r.Pc,r.Pp),lo=Math.min(r.Pc,r.Pp);
+ g.poly([[0,r.Pc],[0,PV.a],[Q,r.Pc]],'area');
+ g.poly([[0,PV.c],[0,r.Pp],[Q,r.Pp]],'spend');
+ if(t!==0){g.poly([[0,lo],[0,hi],[Q,hi],[Q,lo]],'rev');
+  g.poly(t>0?[[Q,r.Pc],[EQ.Q,EQ.P],[Q,r.Pp]]:[[EQ.Q,EQ.P],[Q,r.Pp],[Q,r.Pc]],'dwl')}
+ g.fn(pvD,'d','D',18500);g.fn(pvS,'s','S',18500);
+ if(t!==0){if(TX.w==='s')g.fn(q=>pvS(q)+t,'s2',t>0?'S + tax':'S − subsidy',t>0?Math.min(18500,(122-PV.c-t)/PV.k):15000);else g.fn(q=>pvD(q)-t,'d2',t>0?'D − tax':'D + subsidy',t>0?12500:15000)}
+ g.dot(EQ.Q,EQ.P,'dot2');
+ if(t!==0){g.seg(Q,0,Q,hi,'guide');g.dot(Q,r.Pc);g.dot(Q,r.Pp);g.seg(0,r.Pc,Q,r.Pc,'guide');g.seg(0,r.Pp,Q,r.Pp,'guide')}
+ const ys=[...new Set([EQ.P,r.Pc,r.Pp].map(v=>Math.round(v)))].sort((a,b)=>a-b),shown=[];
+ ys.forEach(y=>{if(shown.every(s=>Math.abs(s-y)>=7)){g.yt(y,'$'+y);shown.push(y)}});
+ $('#txg').innerHTML=g.svg('Potterville hotel market with a per-unit tax or subsidy');
+ const gl=t>=0?'Tax revenue':'Subsidy cost';
+ $('#txread').innerHTML=`<dt>Rooms a night</dt><dd>${f0(Q)}</dd><dt>Price guests pay</dt><dd>${$m(r.Pc)}</dd><dt>Amount hotels keep</dt><dd>${$m(r.Pp)}</dd><dt>Consumer surplus</dt><dd>${$m(r.cs)}</dd><dt>Producer surplus</dt><dd>${$m(r.ps)}</dd><dt>${gl}</dt><dd>${$m(Math.abs(r.gov))}</dd><dt>Total economic surplus</dt><dd>${$m(r.ts)}</dd><dt>Deadweight loss</dt><dd>${$m(r.dwl)}</dd>`;
+ let x;
+ if(t===0)x=`No intervention: ${f0(EQ.Q)} rooms at $${f0(EQ.P)}. Consumer surplus ${$m(P0.cs)} plus producer surplus ${$m(P0.ps)} gives total economic surplus of ${$m(P0.ts)}, the largest possible: the market is <b>allocatively efficient</b>.`;
+ else if(t>0)x=`A $${t} tax ${TX.w==='s'?'collected from hotels shifts supply up':'collected from guests shifts demand down'} by $${t}. Guests pay ${$m(r.Pc)}, hotels keep ${$m(r.Pp)}: the wedge between them is the tax. Rooms fall to ${f0(Q)}. Buyers bear $${f0(r.Pc-EQ.P)} of each $${t}, sellers $${f0(EQ.P-r.Pp)}. Of the ${$m(P0.ts-r.cs-r.ps)} that guests and hotels lose, ${$m(r.gov)} is revenue; the other <b>${$m(r.dwl)} is deadweight loss</b>, the value of the rooms no longer let.`;
+ else x=`A $${-t} subsidy ${TX.w==='s'?'paid to hotels shifts supply down':'paid to guests shifts demand up'} by $${-t}. Guests pay ${$m(r.Pc)}, hotels receive ${$m(r.Pp)}, and rooms rise to ${f0(Q)}. Guests and hotels gain ${$m(r.cs+r.ps-P0.ts)}, but the government pays ${$m(-r.gov)}. The difference, <b>${$m(r.dwl)}, is deadweight loss</b>: the extra rooms cost more to provide than guests value them.`;
+ x+=' Switch between hotels and guests: the prices, quantity and areas do not change.';
+ $('#txx').innerHTML=x}
+$('#txt').addEventListener('input',e=>{TX.t=+e.target.value;st.set('txt',TX.t);txDraw()});
+$$('[data-tw]').forEach(b=>b.addEventListener('click',()=>{TX.w=b.dataset.tw;st.set('txw',TX.w);txDraw()}));
+
+/* --- incidence and elasticity --- */
+const IE={d:st.get('ied',0.5),s:st.get('ies',2),t:st.get('iet',4)};
+function ieDraw(){
+ const r=inc(IE.d,IE.s,IE.t),g=Plot({xmax:200,ymax:20,xl:'Quantity',yl:'Price ($)',h:360});
+ $('#iedo').textContent=f1(IE.d);$('#ied').value=IE.d;$('#ieso').textContent=f1(IE.s);$('#ies').value=IE.s;$('#ieto').textContent='$'+f1(IE.t);$('#iet').value=IE.t;
+ const D=q=>IN.P-r.b*(q-IN.Q),S=q=>IN.P+r.d*(q-IN.Q);
+ g.poly([[0,IN.P],[0,r.Pc],[r.Q,r.Pc],[r.Q,IN.P]],'area');
+ g.poly([[0,r.Pp],[0,IN.P],[r.Q,IN.P],[r.Q,r.Pp]],'spend');
+ g.poly([[r.Q,r.Pc],[IN.Q,IN.P],[r.Q,r.Pp]],'dwl');
+ g.fn(D,'d','D',Math.min(190,IN.Q+IN.P/r.b*0.85));g.fn(S,'s','S',Math.min(190,IN.Q+(19-IN.P)/r.d));g.fn(q=>S(q)+IE.t,'s2','S + tax',Math.min(170,Math.max(20,IN.Q+(17-IN.P-IE.t)/r.d)));
+ g.dot(IN.Q,IN.P,'dot2');g.dot(r.Q,r.Pc);g.dot(r.Q,r.Pp);
+ g.text(4,(IN.P+r.Pc)/2-0.3,'buyers','lm');g.text(4,(IN.P+r.Pp)/2-0.3,'sellers','lm');
+ [50,100,150].forEach(x=>g.xt(x,x));[5,10,15].forEach(y=>g.yt(y,'$'+y));
+ $('#ing').innerHTML=g.svg('Tax incidence with the chosen elasticities');
+ const bs=r.buy;
+ $('#inread').innerHTML=`<dt>Price buyers pay</dt><dd>${$m(r.Pc)} (+${$m(r.Pc-IN.P)})</dd><dt>Price sellers receive</dt><dd>${$m(r.Pp)} (−${$m(IN.P-r.Pp)})</dd><dt>Buyers' share of the tax</dt><dd>${f0(bs*100)}%</dd><dt>New quantity</dt><dd>${f1(r.Q)}</dd><dt>Tax revenue</dt><dd>${$m(IE.t*r.Q)}</dd><dt>Deadweight loss</dt><dd>${$m(IE.t*(IN.Q-r.Q)/2)}</dd>`;
+ $('#inx').innerHTML=(Math.abs(bs-0.5)<0.005?'Demand and supply are equally elastic, so buyers and sellers share the tax equally.':bs>0.5?`Demand (${f1(IE.d)}) is less elastic than supply (${f1(IE.s)}), so <b>buyers</b> bear ${f0(bs*100)}% of the tax: sellers can pass it on, because buyers do not cut back much.`:`Supply (${f1(IE.s)}) is less elastic than demand (${f1(IE.d)}), so <b>sellers</b> bear ${f0((1-bs)*100)}% of the tax: buyers would walk away from a higher price, and sellers cannot easily cut output.`)+` The more elastic either side, the more the quantity falls and the larger the deadweight loss.`}
+[['#ied','d'],['#ies','s'],['#iet','t']].forEach(([s,k])=>$(s).addEventListener('input',e=>{IE[k]=+e.target.value;st.set(s.slice(1),IE[k]);ieDraw()}));
+$$('[data-ip]').forEach(b=>b.addEventListener('click',()=>{const p=IPRE[b.dataset.ip];IE.d=p[0];IE.s=p[1];st.set('ied',IE.d);st.set('ies',IE.s);ieDraw()}));
+
+/* --- sorter --- */
+const SORT=[
+ ['A tax on gasoline: drivers have few alternatives in the short run, while refiners can easily redirect supply.','buy','Demand is less elastic than supply (Krugman Figure 50.8).'],
+ ['A tax on parking spaces in a city: the number of spaces is fixed, and drivers can park elsewhere or take the bus.','sell','Supply is perfectly or nearly inelastic (Krugman Figure 50.9).'],
+ ['A tax on one brand of soda among many close substitutes.','sell','Demand for one brand is very elastic, so its sellers cannot pass the tax on.'],
+ ['A tax on cigarettes.','buy','Smokers\' demand is inelastic: addiction and few substitutes.'],
+ ['Elasticity of demand 0.4, elasticity of supply 2.','buy','Buyers\' share = 2 ÷ (2 + 0.4) ≈ 83%.'],
+ ['Elasticity of demand 3, elasticity of supply 0.5.','sell','Buyers\' share = 0.5 ÷ 3.5 ≈ 14%.'],
+ ['Demand and supply have the same elasticity at equilibrium.','even','Each side bears half.'],
+ ['A tax on land rents: the amount of land is fixed.','sell','Perfectly inelastic supply: landowners bear all of it.'],
+ ['A tax on a life-saving drug with no substitute.','buy','Close to perfectly inelastic demand.'],
+ ['Krugman CYU 2: a $0.30 tax raises the price of butter from $1.00 to $1.20.','buy','Buyers pay $0.20 of it, sellers $0.10.']];
+
+/* --- builder --- */
+const DR=[
+ ['The market before the tax',`Draw D and S and mark the equilibrium: $${f0(EQ.P)} and ${f0(EQ.Q)} rooms. Total economic surplus is ${$m(P0.ts)}, the most this market can produce.`],
+ ['Shift supply up by the tax','A $40 tax on hotels raises the price they need for each room by $40. Draw <b>S + tax</b> exactly $40 above S, parallel to it.'],
+ ['The new quantity and the price buyers pay',`S + tax meets D at ${f0(T40.Q)} rooms. Read across to the price guests pay, <b>P<sub>B</sub> = $${f0(T40.Pc)}</b>.`],
+ ['The price sellers receive',`Drop straight down from that point to the <b>original</b> S: <b>P<sub>S</sub> = $${f0(T40.Pp)}</b>. The gap P<sub>B</sub> − P<sub>S</sub> is the $40 tax, the wedge.`],
+ ['Tax revenue',`Shade the rectangle between P<sub>B</sub> and P<sub>S</sub> from 0 to ${f0(T40.Q)}: $40 × ${f0(T40.Q)} = <b>${$m(T40.gov)}</b>.`],
+ ['Deadweight loss',`Shade the triangle between D and S from ${f0(T40.Q)} to ${f0(EQ.Q)}: ½ × $40 × ${f0(EQ.Q-T40.Q)} = <b>${$m(T40.dwl)}</b>. Check: CS ${$m(T40.cs)} + PS ${$m(T40.ps)} + revenue ${$m(T40.gov)} + DWL ${$m(T40.dwl)} = ${$m(P0.ts)}. Checklist: S + tax parallel · Q<sub>2</sub> · P<sub>B</sub> on D · P<sub>S</sub> on the original S · revenue rectangle · DWL triangle.`]];
+function drDraw(k){
+ const g=pvPlot(),r=T40;
+ if(k>=4)g.poly([[0,r.Pp],[0,r.Pc],[r.Q,r.Pc],[r.Q,r.Pp]],'rev');
+ if(k>=5)g.poly([[r.Q,r.Pc],[EQ.Q,EQ.P],[r.Q,r.Pp]],'dwl');
+ g.fn(pvD,'d','D',18500);g.fn(pvS,'s','S',18500);
+ if(k>=1)g.fn(q=>pvS(q)+40,'s2','S + tax',(122-PV.c-40)/PV.k);
+ g.dot(EQ.Q,EQ.P,k>=2?'dot2':'dot');
+ const ys=[EQ.P];
+ if(k>=2){g.seg(0,r.Pc,r.Q,r.Pc,'guide');g.seg(r.Q,0,r.Q,r.Pc,'guide');g.dot(r.Q,r.Pc);ys.push(r.Pc);g.xt(r.Q,f0(r.Q))}
+ if(k>=3){g.seg(0,r.Pp,r.Q,r.Pp,'guide');g.dot(r.Q,r.Pp);ys.push(r.Pp)}
+ ys.forEach(y=>g.yt(y,'$'+f0(y)));
+ if(k===0)[5000,15000].forEach(x=>g.xt(x,f0(x)));
+ $('#drg').innerHTML=g.svg('Builder: a per-unit tax')}
+
+/* ============================ INIT ============================ */
+$$('section.step').forEach(sec=>{const n=sec.querySelector('.num');const list=[...$$('section.step')].filter(x=>x.id!=='guide');if(n&&sec.id!=='guide'&&!n.dataset.fixed)n.textContent=String(list.indexOf(sec)+1).padStart(2,'0')});
+renderStatic();renderGoals();renderCards();renderMCQ();renderQF();
+txDraw();ieDraw();
+sorter('so',SORT,{buy:'Buyers',sell:'Sellers',even:'Shared equally'},'data-so');
+stepper('dr',DR,drDraw);
+})();
+</script>
+<script id="cg-js">
+(function(){
+const CG={"title": "Module 50 · Efficiency and Deadweight Loss", "intro": "Every term you need to explain why a competitive equilibrium is efficient and what a per-unit tax or subsidy does to it. Terms marked In Hoang are taught in Hoang, Wray and Chakraborty, Chapter 5, pp. 75–76, and Chapter 10, pp. 129–134. Terms marked Added for AP are not in Hoang: total economic surplus and wedge occur 0 times in the book, and Hoang says an indirect tax can only shift supply.", "groups": [{"name": "Efficiency and deadweight loss", "terms": [{"term": "Total economic surplus", "level": "Added", "definition": "Consumer surplus plus producer surplus, plus any tax revenue and minus any subsidy cost: the total net gain the market creates.", "explanation": "The CED's term (MKT-4.A.5), 0 times in Hoang, who writes community or social surplus. With a tax, revenue is counted because it is not lost: the government spends it.", "example": "Potterville with no tax: $200,000 + $200,000 = $400,000.", "exam_tip": "When asked what happens to total surplus after a tax, the answer is that it falls by the deadweight loss, not by the tax revenue.", "related": ["Allocative efficiency", "Deadweight loss"]}, {"term": "Allocative efficiency", "level": "Hoang", "definition": "Producing the quantity at which marginal benefit equals marginal cost, so total economic surplus is as large as it can be.", "explanation": "Hoang p. 76: community surplus is maximized where P = MC. The competitive equilibrium achieves it in the absence of market failures (MKT-4.A.5). Allocative occurs 0 times in Krugman's book, though POL-1.A.4 turns on it.", "example": "At 10,000 rooms the last guest values a room at $80 and the last room costs $80 to provide.", "exam_tip": "A tax makes the quantity too small and a subsidy too large; both are allocatively inefficient.", "related": ["Total economic surplus", "Reallocation lowers surplus"]}, {"term": "Reallocation lowers surplus", "level": "Added", "definition": "Any change from the competitive outcome, in who buys, who sells or how much is traded, lowers total economic surplus.", "explanation": "Krugman's Figures 50.2–50.4 (pp. 496–498) test three reallocations: moving the good to a buyer who values it less, moving production to a higher-cost seller, and changing the quantity. Each one lowers the total.", "example": "Giving a hotel room to a guest who values it at $50 instead of one who values it at $90 lowers surplus by $40.", "exam_tip": "Use it to explain why the equilibrium is efficient: no rearrangement can raise the total.", "related": ["Allocative efficiency", "Deadweight loss"]}, {"term": "Deadweight loss", "level": "Hoang", "definition": "The fall in total economic surplus when the quantity traded differs from the efficient quantity: value that no one receives.", "explanation": "On a graph it is the triangle between demand and supply from the new quantity to the efficient one. Hoang calls it welfare loss or deadweight loss (p. 130), but wrongly equates it with the whole loss of consumer and producer surplus.", "example": "Potterville's $40 tax: ½ × $40 × 5,000 = $100,000.", "exam_tip": "Base: the tax or subsidy per unit. Height: the change in quantity. Then halve.", "related": ["Total economic surplus", "Elasticity and deadweight loss", "Tax revenue"]}, {"term": "Elasticity and deadweight loss", "level": "Added", "definition": "The more elastic demand or supply is, the more a tax reduces the quantity and the larger its deadweight loss.", "explanation": "Krugman pp. 507–508. If either curve is perfectly inelastic the quantity does not change and there is no deadweight loss. Hoang links elasticity to incidence but not to the size of the loss.", "example": "A tax on a drug with no substitute creates almost no deadweight loss; the same tax on one brand of soda creates a large one.", "exam_tip": "Elasticity decides two things: who bears the tax, and how big the deadweight loss is.", "related": ["Deadweight loss", "Elasticity and incidence"]}]}, {"name": "Per-unit taxes", "terms": [{"term": "Per-unit tax", "level": "Hoang", "definition": "A tax of a fixed amount on each unit sold. Hoang calls it a specific tax, Krugman an excise tax; the exam says per-unit tax.", "explanation": "Hoang p. 129. It shifts supply up by the tax if collected from sellers, or demand down by the tax if collected from buyers. The exam uses per-unit tax 21 times on the released papers and excise tax twice.", "example": "A tax of $40 on every hotel room let in Potterville.", "exam_tip": "Shift the curve vertically by exactly the tax, keeping it parallel.", "related": ["Tax wedge", "Ad valorem tax", "Tax revenue"]}, {"term": "Tax wedge", "level": "Added", "definition": "The gap between the price buyers pay and the price sellers receive after a per-unit tax; it equals the tax.", "explanation": "Krugman's word (12 times in the module); 0 times in Hoang. The new quantity is where the wedge fits exactly between the demand and supply curves.", "example": "Guests pay $100, hotels keep $60: a $40 wedge.", "exam_tip": "Find the new quantity where the vertical distance between D and S equals the tax.", "related": ["Price buyers pay", "Price sellers receive", "Per-unit tax"]}, {"term": "Price buyers pay", "level": "Hoang", "definition": "After a per-unit tax, the price on the demand curve at the new quantity: higher than before, but normally by less than the tax.", "explanation": "Hoang Figure 10.15 labels it P2. It rises by the full tax only if demand is perfectly inelastic or supply perfectly elastic.", "example": "Potterville: $80 → $100.", "exam_tip": "Read it off the demand curve, never off the shifted supply curve's intercept.", "related": ["Price sellers receive", "Tax incidence"]}, {"term": "Price sellers receive", "level": "Hoang", "definition": "After a per-unit tax, the price buyers pay minus the tax: the point on the original supply curve at the new quantity.", "explanation": "Hoang Figure 10.15 labels it P0. Sellers keep this amount per unit after paying the tax over.", "example": "Potterville: $100 − $40 = $60.", "exam_tip": "Drop straight down from the new point on D to the original S.", "related": ["Price buyers pay", "Tax wedge"]}, {"term": "Tax revenue", "level": "Hoang", "definition": "The tax per unit times the quantity traded after the tax: a rectangle between the two prices.", "explanation": "Hoang Figure 10.15 shades it. Part of it comes out of consumer surplus and part out of producer surplus.", "example": "$40 × 5,000 rooms = $200,000.", "exam_tip": "Use the new quantity. A higher tax rate can raise less revenue if the quantity falls enough: at $60 Potterville raises only $150,000.", "related": ["Per-unit tax", "Deadweight loss"]}, {"term": "Ad valorem tax", "level": "Hoang", "definition": "A tax set as a percentage of the price, such as a sales tax or value added tax. It pivots the supply curve rather than shifting it in parallel.", "explanation": "Hoang p. 130, Figure 10.16. The AP exam works almost entirely with per-unit taxes, so treat this as background.", "example": "A 10% sales tax adds $1 to a $10 item and $10 to a $100 item.", "exam_tip": "If a question gives a tax in dollars per unit, it is a per-unit tax: shift the curve in parallel.", "related": ["Per-unit tax"]}]}, {"name": "Who pays", "terms": [{"term": "Tax incidence", "level": "Hoang", "definition": "Who actually bears the burden of a tax: how much of it falls on buyers through a higher price and how much on sellers through a lower price received.", "explanation": "Hoang pp. 131–133; POL-1.A.6 says incidence depends on the elasticities of demand and supply.", "example": "Krugman CYU 2: a $0.30 butter tax; buyers bear $0.20 and sellers $0.10.", "exam_tip": "Buyers' share = rise in the price paid ÷ tax; sellers' share = fall in the price received ÷ tax.", "related": ["Elasticity and incidence", "Collecting from buyers or sellers"]}, {"term": "Elasticity and incidence", "level": "Hoang", "definition": "The less elastic side of the market bears more of a tax (and gains more of a subsidy).", "explanation": "Hoang's Top tip, p. 133. Inelastic demand lets sellers pass the tax on; inelastic supply leaves sellers stuck with it. With linear curves, buyers' share is Es ÷ (Es + Ed).", "example": "Gasoline taxes fall mainly on drivers; taxes on parking spaces mainly on owners (Krugman Figures 50.8–50.9).", "exam_tip": "Name the less elastic side and explain why it cannot escape the tax.", "related": ["Tax incidence", "Elasticity and deadweight loss"]}, {"term": "Collecting from buyers or sellers", "level": "Added", "definition": "Whether a per-unit tax is collected from buyers or from sellers makes no difference to the prices, the quantity or who bears it.", "explanation": "Krugman Figures 50.6 and 50.7 (pp. 501–502): a tax on sellers shifts supply up by the tax, a tax on guests shifts demand down by it, and both give $100, $60 and 5,000 rooms. Hoang says indirect taxes are imposed on producers and cannot shift demand (pp. 129, 131).", "example": "A $40 charge collected from guests at checkout has the same effect as $40 collected from hotels.", "exam_tip": "If a question says the tax is imposed on consumers, shift demand down by the tax; the answer is unchanged.", "related": ["Tax incidence", "Per-unit tax"]}]}, {"name": "Subsidies", "terms": [{"term": "Per-unit subsidy", "level": "Hoang", "definition": "A payment from the government of a fixed amount on each unit sold. It shifts supply down (or demand up) by the subsidy.", "explanation": "Hoang pp. 132–133, Figures 10.21–10.22. Buyers pay less, sellers receive more, and the quantity rises above the efficient level. Krugman's Module 50 has no subsidies at all.", "example": "Potterville with a $40 subsidy: guests pay $60, hotels receive $100, 15,000 rooms.", "exam_tip": "The exam tests subsidies far more than Krugman suggests: 59 times on the released papers.", "related": ["Cost of a subsidy", "Deadweight loss of a subsidy"]}, {"term": "Cost of a subsidy", "level": "Hoang", "definition": "The subsidy per unit times the quantity traded after the subsidy: a rectangle between the two prices that the government pays.", "explanation": "POL-1.A.3: taxes and subsidies affect government revenues or costs. Hoang asks for it in Exam practice question 10.6 (p. 134) and notes that subsidies are expensive.", "example": "Hoang's Product Z: $1 × 70,000 units = $70,000. Potterville: $40 × 15,000 = $600,000.", "exam_tip": "Use the larger, post-subsidy quantity; that is why the bill is bigger than a tax's revenue at the same rate.", "related": ["Per-unit subsidy", "Deadweight loss of a subsidy"]}, {"term": "Deadweight loss of a subsidy", "level": "Hoang", "definition": "The amount by which a subsidy's cost exceeds the gain in consumer and producer surplus: the extra units cost more to make than buyers value them.", "explanation": "Hoang's area E in Figure 10.22 (p. 133). It sits to the right of the efficient quantity, between the curves.", "example": "Potterville: cost $600,000, gain $500,000, deadweight loss $100,000.", "exam_tip": "Draw it beyond the equilibrium quantity, pointing back toward the original equilibrium.", "related": ["Cost of a subsidy", "Deadweight loss"]}]}]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const box=document.getElementById('cgbox'),q=document.getElementById('cgq'),cnt=document.getElementById('cgcount');
+const id=t=>'cg-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const badge=l=>l==='Added'?'<span class="badge b-hl">Added for AP</span>':'<span class="badge b-sl">In Hoang</span>';
+box.innerHTML='<p style="max-width:72ch">'+esc(CG.intro)+'</p>'+CG.groups.map(g=>`<div class="cg-group"><h3>${esc(g.name)}</h3>`+g.terms.map(t=>`<details class="cg-item" id="${id(t.term)}" data-s="${esc((t.term+' '+t.definition+' '+t.explanation+' '+t.example).toLowerCase())}"><summary><b>${esc(t.term)}</b>${badge(t.level)}<span class="cg-def">${esc(t.definition)}</span></summary><div class="cg-body"><div><span class="lbl">Definition</span><p class="defn">${esc(t.definition)}</p></div><div><span class="lbl">Explanation</span><p>${esc(t.explanation)}</p></div><div class="cg-ex"><span class="lbl">Example</span><p>${esc(t.example)}</p></div><div class="cg-tip"><span class="lbl">Exam tip</span><p>${esc(t.exam_tip)}</p></div>${(t.related||[]).length?`<div><span class="lbl">Related terms</span><div class="cg-rel">${t.related.map(r=>`<button type="button" data-go="${id(r)}">${esc(r)}</button>`).join('')}</div></div>`:''}</div></details>`).join('')+'</div>').join('')+'<p class="cg-empty" id="cgnone" hidden>No terms match your search.</p>';
+function apply(){const s=(q.value||'').trim().toLowerCase();let n=0;
+ box.querySelectorAll('.cg-item').forEach(d=>{const show=!s||d.dataset.s.includes(s);d.hidden=!show;if(show)n++;if(s&&show)d.open=true});
+ box.querySelectorAll('.cg-group').forEach(g=>{g.hidden=![...g.querySelectorAll('.cg-item')].some(d=>!d.hidden)});
+ cnt.textContent=n+' term'+(n===1?'':'s');document.getElementById('cgnone').hidden=n>0}
+q.addEventListener('input',apply);
+document.getElementById('cgopen').addEventListener('click',()=>box.querySelectorAll('.cg-item:not([hidden])').forEach(d=>d.open=true));
+document.getElementById('cgclose').addEventListener('click',()=>box.querySelectorAll('.cg-item').forEach(d=>d.open=false));
+box.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(t){q.value='';apply();t.open=true;t.scrollIntoView({block:'center'})}});
+apply();
+})();
+</script>
+<script id="sb-js">
+(function(){
+const secs=[...document.querySelectorAll('section.step[id]')];
+const sb=document.createElement('aside');sb.className='sb';sb.setAttribute('aria-label','Lesson contents');
+const title=document.querySelector('.brand').childNodes[0].textContent.trim(),sub=document.querySelector('.brand span').textContent;
+sb.innerHTML=`<a class="home" href="https://sevketgunduz.github.io/ap-microeconomics/">AP Microeconomics</a><div class="sub">${title} · ${sub}</div><p class="lbl">In this lab</p>`+
+ secs.map(s=>{const n=s.querySelector('.num'),h=s.querySelector('h2');const t=h?h.childNodes[0].textContent.replace(/[:·].*$/,'').trim():s.id;return `<a class="it" href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span><span>${t}</span></a>`}).join('')+
+ `<p class="lbl">Same module, old layout</p><div class="links"><a href="m50-student.html">Student guide</a><a href="m50-test.html">Test</a><a href="m50-notes.html">Teaching notes</a></div>`;
+document.body.appendChild(sb);
+const btn=document.createElement('button');btn.className='sbbtn';btn.type='button';btn.textContent='☰ Contents';btn.setAttribute('aria-expanded','false');
+const bar=document.querySelector('.topin');if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.addEventListener('click',()=>{sb.classList.toggle('open');btn.setAttribute('aria-expanded',sb.classList.contains('open'))});
+sb.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sb.classList.remove('open')));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sb.querySelectorAll('a.it').forEach(a=>a.classList.toggle('act',a.dataset.id===e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>io.observe(s))}
+})();
+</script>
+</body>
+</html>

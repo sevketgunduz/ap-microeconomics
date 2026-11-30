@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elasticity and Revenue Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#f4f5f1; --panel:#ffffff; --panel2:#f8f9f5; --ink:#1a2029; --muted:#5a636c; --rule:#d9ddd3; --grid:#e7eae2;
+  --supply:#c0441f; --supply2:#e8876a; --demand:#2451c4; --good:#12795f; --bad:#b3261e; --hl:#6f3aa8; --hlbg:#efe6f8; --slbg:#e2efe9; --sl:#0d6b5c;
+  --tint:#eaf0fc; --focus:#2451c4; --shade:rgba(192,68,31,.14); --shadeb:rgba(36,81,196,.14);
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--sans);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:0 80px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ground);border-bottom:1px solid var(--rule)}
+.topin{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font:650 18px var(--serif);margin-right:auto}
+.brand span{font:600 12px var(--sans);color:var(--muted);margin-left:8px}
+nav.jump{display:flex;gap:2px;flex-wrap:wrap}
+nav.jump a{font:600 12.5px var(--sans);color:var(--muted);text-decoration:none;padding:6px 9px;border-radius:6px}
+nav.jump a:hover{background:var(--panel);color:var(--ink)}
+.lvl{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.lvl button{font:700 12px var(--sans);border:0;background:var(--panel);color:var(--muted);padding:6px 12px;cursor:pointer}
+.lvl button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:40px;line-height:1.1} h2{font-size:27px;line-height:1.2} h3{font-size:19px}
+p{margin:0} .muted{color:var(--muted)}
+.eyebrow{font:700 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--demand)}
+.badge{display:inline-block;font:700 10.5px var(--sans);letter-spacing:.06em;padding:2px 7px;border-radius:4px;vertical-align:3px}
+.b-hl{background:var(--hlbg);color:var(--hl)} .b-sl{background:var(--slbg);color:var(--sl)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+section.step{padding-top:56px;scroll-margin-top:70px}
+.shead{display:grid;gap:8px;max-width:72ch;margin-bottom:20px}
+.shead .num{font:600 13px var(--mono);color:var(--muted)}
+.hero{padding-top:44px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero p.lead{font-size:18px;margin-top:14px;max-width:56ch}
+.goals{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.goals ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.goals li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px}
+.goals input{width:18px;height:18px;accent-color:var(--good);margin-top:3px}
+.lab{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.lab2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+svg.g{width:100%;height:auto;display:block;border-radius:8px;background:var(--panel2);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+svg .axis{stroke:var(--ink);stroke-width:1.7;fill:none} svg .axl{fill:var(--ink);font:700 12.5px var(--sans)} svg .tick{fill:var(--muted);font:11.5px var(--mono)}
+svg .guide{stroke:var(--muted);stroke-dasharray:4 4;fill:none}
+svg .s{stroke:var(--supply);stroke-width:3;fill:none;stroke-linecap:round} svg .s2{stroke:var(--supply2);stroke-width:2.2;fill:none;stroke-dasharray:7 5}
+svg .sm{stroke:var(--ink);stroke-width:3;fill:none} svg .d{stroke:var(--demand);stroke-width:3;fill:none}
+svg .ghost{stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 4;fill:none}
+svg text.ls{fill:var(--supply);font:700 13px var(--sans)} svg text.ld{fill:var(--demand);font:700 13px var(--sans)} svg text.lm{fill:var(--ink);font:700 13px var(--sans)} svg text.lg{fill:var(--muted);font:700 12px var(--sans)}
+svg .dot{fill:var(--ink)} svg .dot2{fill:var(--panel);stroke:var(--ink);stroke-width:1.8}
+svg .arrow{stroke:var(--good);stroke-width:2.4;fill:none;marker-end:url(#ah)} svg .ahead{fill:var(--good)}
+svg .bar{fill:var(--demand);opacity:.7} svg .bar.dim{fill:var(--supply);opacity:.75}
+svg .note{fill:var(--muted);font:600 11.5px var(--sans)} svg .area{fill:var(--shade)}
+.ctl{display:grid;grid-template-columns:1fr 70px;gap:2px 10px;align-items:center;font-size:14px;margin-bottom:12px}
+.ctl span{grid-column:1/-1;font-weight:600;color:var(--muted)} .ctl input{width:100%;accent-color:var(--demand)} .ctl output{font:600 13px var(--mono);text-align:right}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14.5px;margin:6px 0 0}
+.read dt{color:var(--muted)} .read dd{margin:0;font:600 13.5px var(--mono);text-align:right}
+.explain{margin-top:14px;padding:12px 14px;border-left:3px solid var(--demand);background:var(--tint);border-radius:0 8px 8px 0;font-size:14.5px}
+.btn{font:600 14px var(--sans);border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:9px 13px;border-radius:8px;cursor:pointer;text-align:left}
+.btn:hover{border-color:var(--demand)} .btn.pri{background:var(--ink);color:var(--ground);border-color:var(--ink)} .btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.flip{perspective:900px;height:170px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;border:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:6px}
+.flip .f{background:var(--panel);justify-content:space-between} .flip .f b{font:650 19px var(--serif)}
+.flip .b{background:var(--tint);transform:rotateY(180deg);font-size:14.5px;overflow:auto}
+.flip .hint{font-size:12px;color:var(--muted)}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:14px 0}
+.ev{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start}
+.ev .l{font:700 14px var(--mono);color:var(--demand);background:var(--tint);border-radius:6px;text-align:center;padding:2px 0}
+.ev[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.predict{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.fb{font-weight:600} .fb.ok{color:var(--good)} .fb.no{color:var(--bad)}
+.sorter .card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;display:grid;gap:10px}
+.sorter .card p{font-size:16.5px;font-family:var(--serif)}
+.score{font:600 14px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums}
+th{font:700 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left} tr.cur td{background:var(--tint);font-weight:700} tr.dmr td:nth-child(3){color:var(--supply)}
+.tblwrap{overflow-x:auto}
+.case{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;display:grid;gap:10px}
+.case details{border-top:1px solid var(--grid);padding-top:10px}
+.case summary,.qa summary{cursor:pointer;font-weight:700;color:var(--demand)}
+.case ol{margin:8px 0 0;padding-left:20px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.mcq{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.mcq .opts{display:grid;gap:6px}
+.mcq .opt{font:500 14.5px var(--sans)} .mcq .opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--panel))} .mcq .opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.mcq .why{font-size:14px;color:var(--muted)}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.qa{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.qa details p{margin-top:6px;padding:8px 10px;background:var(--panel2);border-radius:6px}
+.mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.mist div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font-size:14.5px}
+.mist b{display:block;color:var(--bad);font-size:13px;letter-spacing:.03em;margin-bottom:4px} .mist i{display:block;color:var(--good);font-style:normal;font-weight:600;margin-top:6px}
+.stepper{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.dots{display:flex;gap:5px} .dots i{width:9px;height:9px;border-radius:50%;background:var(--rule)} .dots i.on{background:var(--demand)}
+.pill{font:600 12.5px var(--mono);padding:3px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--rule)}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.hlonly[hidden]{display:none!important}
+@media (max-width:860px){.hero,.lab2{grid-template-columns:1fr} h1{font-size:32px} nav.jump{display:none}}
+@media (max-width:520px){.wrap,.topin{padding-inline:16px} .lab{padding:14px} h1{font-size:28px} h2{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+svg .d2{stroke:var(--demand);stroke-width:2.2;fill:none;stroke-dasharray:7 5} svg text.ld2{fill:var(--demand);font:700 12px var(--sans)} svg .spend{fill:var(--shadeb)}
+svg .dwl{fill:rgba(214,151,0,.38)} svg .gap{stroke:var(--supply);stroke-width:5;opacity:.45}
+.sorter .btn[aria-pressed="true"],.lab .btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.flip .f span:not(.hint){font-size:14.5px;color:var(--muted)}
+.ctl input[type=number]{font:15px var(--mono);padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px} @media (max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<style id="cg-css">
+.cg-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.cg-tools input{flex:1;min-width:220px;max-width:420px;font:15px var(--sans);padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink)}
+.cg-group{margin-top:22px} .cg-group h3{margin-bottom:10px}
+.cg-item{background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.cg-item summary{cursor:pointer;list-style:none;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.cg-item summary::-webkit-details-marker{display:none}
+.cg-item summary b{font:650 18px var(--serif)} .cg-item summary .cg-def{grid-column:1/-1;color:var(--muted);font-size:14.5px}
+.cg-item[open] summary .cg-def{display:none}
+.cg-body{padding:0 18px 16px;display:grid;gap:10px}
+.cg-body .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.cg-body .defn{font-weight:600}
+.cg-ex{background:var(--tint);border-radius:8px;padding:10px 12px}
+.cg-tip{border-left:3px solid var(--good);padding:6px 12px;background:var(--panel2);border-radius:0 8px 8px 0}
+.cg-rel{display:flex;gap:6px;flex-wrap:wrap} .cg-rel button{font:600 12.5px var(--sans);border:1px solid var(--rule);background:var(--panel2);color:var(--ink);border-radius:99px;padding:3px 10px;cursor:pointer}
+.cg-empty{color:var(--muted)}
+</style>
+<style id="sb-css">
+aside.sb{position:fixed;top:0;left:0;bottom:0;width:250px;overflow:auto;background:var(--panel);border-right:1px solid var(--rule);padding:16px 12px 40px;z-index:15;font-size:13.5px}
+aside.sb .home{display:block;font:700 15px var(--serif);color:var(--ink);text-decoration:none}
+aside.sb .sub{color:var(--muted);font-size:12px;margin:2px 0 14px}
+aside.sb .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 4px 6px}
+aside.sb a.it{display:grid;grid-template-columns:30px 1fr;gap:2px;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.3}
+aside.sb a.it span:first-child{font:600 11.5px var(--mono);color:var(--muted);padding-top:1px}
+aside.sb a.it:hover{background:var(--panel2)} aside.sb a.it.act{background:var(--tint);font-weight:700}
+aside.sb .links a{display:block;padding:4px 8px;color:var(--demand);font-weight:600;text-decoration:none}
+.sbbtn{display:none}
+@media (min-width:1100px){header.top,.wrap{margin-left:250px} nav.jump{display:none!important}}
+@media (max-width:1099px){aside.sb{transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25);width:84%;max-width:300px}
+ aside.sb.open{transform:none} nav.jump{display:none!important}
+ .sbbtn{display:inline-block;font:700 13px var(--sans);padding:6px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;order:-1}}
+@media (prefers-reduced-motion:reduce){aside.sb{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand">Elasticity and Revenue Lab <span>AP Microeconomics Topic 2.3 · Hoang Ch 7</span></div>
+  <nav class="jump" aria-label="Sections"><a href="#terms">Terms</a><a href="#guide">Guide</a><a href="#cases">Cases</a><a href="#quiz">Quiz</a><a href="#exam">Exam</a></nav>
+</div></header>
+
+<div class="wrap">
+<section class="hero">
+  <div><p class="eyebrow">Unit 2 · Supply and Demand · Module 47</p><h1>If a seller raises its price, does it take in more money or less?</h1>
+  <p class="lead">It depends on how strongly buyers react. Use the price elasticity of demand to predict what a price change does to total revenue, see why elasticity changes along a straight demand curve, and learn what makes demand elastic or inelastic.</p>
+  <p class="muted" style="margin-top:12px;font-size:14px">Textbooks: Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), Chapter 7, pp. 92–103, with Krugman, <i>Economics for AP</i>, Module 47, pp. 466–474. Ideas the AP course needs that Hoang does not teach are marked <span class="badge b-hl">Added for AP</span>.</p></div>
+  <div class="goals"><p class="eyebrow" style="color:var(--muted)">By the end I can…</p><ul id="goals"></ul></div>
+</section>
+
+<section class="step" id="terms"><div class="shead"><span class="num">01</span><h2>Key terms: flip the cards</h2><p class="muted">Say the definition out loud first, then click to check.</p></div><div class="cards" id="cards"></div></section>
+<section class="step" id="guide"><div class="shead"><span class="num">01b</span><h2>Concept guide: every term explained</h2><p>A fuller explanation of each term in this module, with a worked example and an exam tip. Open a term, read it, then close the page and explain it to a partner in your own words.</p></div>
+  <div class="cg-tools"><input id="cgq" type="search" placeholder="Search terms, examples…" aria-label="Search the concept guide"><button class="btn" id="cgopen">Open all</button><button class="btn" id="cgclose">Close all</button><span class="pill" id="cgcount"></span></div>
+  <div id="cgbox"></div></section>
+
+<!-- LAB SECTIONS -->
+<section class="step" id="tr"><div class="shead"><span class="num"></span><h2>Total revenue along one demand curve</h2><p>Krugman's Figure 47.4 (p. 471) uses the demand schedule Q = 10 − P. Move the price. The shaded rectangle is total revenue, price × quantity; the right-hand graph plots it against quantity.</p></div>
+  <div class="lab">
+    <label class="ctl" style="max-width:420px"><span>Price ($)</span><input type="range" id="trp" min="0" max="10" step="0.5" value="7"><output id="trpo"></output></label>
+    <div class="two"><div id="trd"></div><div id="trg"></div></div>
+    <div class="two" style="margin-top:12px">
+      <div class="tblwrap"><table id="trtab"></table><p class="muted" style="font-size:13px;margin-top:6px">Krugman's schedule. Elasticity is measured by the midpoint method between each row and the one above it.</p></div>
+      <div><dl class="read" id="trread"></dl><div class="explain" id="trx"></div></div>
+    </div>
+  </div></section>
+
+<section class="step" id="toll"><div class="shead"><span class="num"></span><h2>The price effect and the quantity effect</h2><p>Krugman's toll bridge (Figures 47.2–47.3 and Table 47.1, pp. 468–470). The toll rises from $0.90 to $1.10, a 20% rise by the midpoint method. Pick how drivers respond, and compare the revenue gained on the cars that still cross with the revenue lost on the cars that stop crossing.</p></div>
+  <div class="lab lab2">
+    <div id="tlg"></div>
+    <div>
+      <div class="row" role="group" aria-label="How drivers respond"><button class="btn" data-tl="unit">Unit elastic</button><button class="btn" data-tl="inel">Inelastic</button><button class="btn" data-tl="el">Elastic</button></div>
+      <div class="row" role="group" aria-label="Direction of the price change" style="margin-top:8px"><button class="btn" data-tld="up">Raise the toll</button><button class="btn" data-tld="down">Cut the toll</button></div>
+      <dl class="read" id="tlread"></dl>
+      <div class="explain" id="tlx"></div>
+    </div>
+  </div></section>
+
+<section class="step" id="sort"><div class="shead"><span class="num"></span><h2>Does total revenue rise, fall or stay the same?</h2><p>Each card describes a price change and the demand it meets. Predict what happens to total revenue, which is the buyers' total expenditure.</p></div>
+  <div class="sorter"><div class="card"><span class="pill" id="son"></span><p id="soq"></p>
+    <div class="row"><button class="btn" data-so="up">Total revenue rises</button><button class="btn" data-so="down">Total revenue falls</button><button class="btn" data-so="same">No change</button></div>
+    <p class="fb" id="sofb" aria-live="polite"></p><div class="row"><button class="btn pri" id="sonext" hidden>Next card</button><span class="score" id="sosc"></span></div></div></div></section>
+
+<section class="step" id="det"><div class="shead"><span class="num"></span><h2>What makes demand more elastic?</h2><p>Hoang's four determinants (pp. 98–99): substitutes, necessity, the share of income and time. Each card compares two demands. Is the <b>first</b> more or less price elastic than the second?</p></div>
+  <div class="sorter"><div class="card"><span class="pill" id="den"></span><p id="deq"></p>
+    <div class="row"><button class="btn" data-de="more">First is more elastic</button><button class="btn" data-de="less">First is less elastic</button></div>
+    <p class="fb" id="defb" aria-live="polite"></p><div class="row"><button class="btn pri" id="denext" hidden>Next card</button><span class="score" id="desc"></span></div></div></div></section>
+
+<section class="step" id="draw"><div class="shead"><span class="num"></span><h2>Draw elasticity along a linear demand curve</h2><p>Free-response questions ask you to show where demand is elastic, unit elastic and inelastic, and what that means for total revenue. Build the two graphs a step at a time.</p></div>
+  <div class="lab lab2">
+    <div class="two"><div id="drd"></div><div id="drg"></div></div>
+    <div><h3 id="drt"></h3><div id="drx" style="margin-top:8px"></div>
+      <div class="stepper"><button class="btn" id="drprev">← Back</button><button class="btn pri" id="drnext">Next →</button><div class="dots" id="drdots"></div></div></div>
+  </div></section>
+<!-- /LAB SECTIONS -->
+
+<section class="step" id="cases"><div class="shead"><span class="num"></span><h2>Real-world cases</h2><p>Answer in your notebook, sketch the diagram, then open the model answer.</p></div><div class="cases" id="casebox"></div></section>
+
+<section class="step" id="quiz"><div class="shead"><span class="num"></span><h2>Check yourself</h2><p>Auto-marked multiple choice in the AP format first, then quick-fire questions with model answers.</p><p class="score" id="mcqscore"></p></div><div class="quiz" id="mcqs"></div>
+  <h3 style="margin:30px 0 12px">Quick-fire checklist</h3><div class="quiz" id="qf"></div></section>
+
+<section class="step" id="mistakes"><div class="shead"><span class="num"></span><h2>Common mistakes to avoid</h2></div><div class="mist" id="mist"></div></section>
+
+<section class="step" id="exam"><div class="shead"><span class="num"></span><h2>Exam practice</h2><p>Plan each answer before opening the scoring guide.</p></div><div class="cases" id="exambox"></div></section>
+
+<footer>Elasticity and Revenue Lab · based on the AP Microeconomics Course and Exam Description, Topic 2.3 Price Elasticity of Demand (<code>MKT-3.E.2</code>–<code>MKT-3.E.5</code>, CED pp. 49–50), and Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), Chapter 7, pp. 92–103; the course's other text is Krugman, <i>Economics for AP</i>, Module 47, pp. 466–474. Figures used: Hoang Tables 7.1–7.3 and Figures 7.7, 7.8, 7.11–7.13; Krugman Figures 47.1–47.4 and Table 47.1. Numbers marked illustrative are invented for practice; the real-world cases go beyond both books and should be checked against current reporting.
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">For the teacher: where Hoang and Krugman need correcting or adding to</summary>
+<ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:4px">
+<li>Hoang's Common mistake box on p. 100 prints %ΔQ<sub>D</sub> = (4,500 ÷ 5,000) ÷ 5,000 × 100%. The numerator should be the change, (4,500 − 5,000); the box's answer of −10% is right.</li>
+<li>Hoang computes every percentage change from the old value (p. 94 Top tip); Krugman uses the midpoint method (Module 46). The two give different numbers for the same data. The CED names neither: <i>midpoint</i> occurs 0 times in the CED and on the released papers, and 0 times in Hoang. Accept either method unless a question names one, and say which you used.</li>
+<li><code>MKT-3.E.5</code> says "total revenue <b>or total expenditure</b>". Hoang writes <i>total revenue</i> or <i>sales revenue</i> and has <i>total expenditure</i> 0 times in Chapter 7; Krugman has it 0 times in the module. The CED's own sample free-response question asks about consumer spending (Exam Information p. 133), so teach the buyer's name for the same number.</li>
+<li><code>MKT-3.E.2</code>: "slope is not elasticity". Neither book says so in words (Hoang has <i>slope</i> 0 times in Chapter 7). Hoang p. 97 explains the variation along the line by the share of income; the reason is arithmetic: the same $1 and the same 1 unit are different percentages at different points.</li>
+<li>Hoang puts elasticity along a linear demand curve in HL-only material (p. 97). In AP Microeconomics it is required of every student.</li>
+<li><i>Perfectly elastic</i> and <i>perfectly inelastic</i> occur 0 times in the CED but 33 times across the nine released papers. Both books teach them (Hoang pp. 95–96, Krugman Figure 47.1); keep them.</li>
+<li>Hoang drops the minus sign by convention (p. 94), as Krugman does. The CED speaks of the <i>magnitude</i> of the value (<code>MKT-3.E.3</code>), so either form is accepted when the classification is right.</li>
+<li>Old layout for comparison: <a href="m47-student.html">Module 47 student guide</a>, <a href="m47-test.html">test</a> and <a href="m47-notes.html">teaching notes</a>.</li>
+</ul></details></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ============================ DATA ============================ */
+const NS='m47lab';
+/* number formatters for the data and CONFIG blocks (the core's f0-f2 are defined after them) */
+const n0=v=>Math.round(v).toLocaleString(), n1=v=>(Math.round(v*10)/10).toLocaleString(), n2=v=>(Math.round(v*100)/100).toLocaleString();
+/* Krugman Figure 47.4: Q = 10 - P */
+const kQ=P=>10-P, kTR=P=>P*(10-P);
+const mid=(a0,a1,b0,b1)=>((a1-a0)/((a0+a1)/2))/((b1-b0)/((b0+b1)/2));   /* midpoint elasticity of a with respect to b */
+const ROWS=[0,1,2,3,4,5,6,7,8,9,10];
+const PEAK=(()=>{let b=0;ROWS.forEach(p=>{if(kTR(p)>kTR(b))b=p});return b})();
+/* Krugman Figures 47.2-47.3, Table 47.1: the toll rises from $0.90 to $1.10 */
+const TOLL={P0:0.9,P1:1.1,unit:[1100,900],inel:[1050,950],el:[1200,800]};
+const tollE=k=>Math.abs(mid(TOLL[k][0],TOLL[k][1],TOLL.P0,TOLL.P1));
+/* Hoang's worked figures */
+const THEATRE={P0:50,P1:60,Q0:5000,Q1:4500};        /* p. 100 Common mistake */
+const JUKE={P:4,Q:200,E:2,rise:0.2};                /* p. 101, Q 7.8 */
+const Q77={P:20,Q:200,E:3,P1:22};                   /* p. 100, Q 7.7 */
+const MATCH={dP:0.5,dQ:0.1};                         /* p. 99, Figure 7.11 */
+const pct=(o,n)=>(n-o)/o;
+const $m=v=>(v<0?'−$':'$')+Math.abs(Math.round(v*100)/100).toLocaleString(undefined,{minimumFractionDigits:(Math.round(v*100)%100===0?0:2),maximumFractionDigits:2});
+const pc=v=>(v>0?'+':v<0?'−':'')+n1(Math.abs(v*100))+'%';
+const kind=e=>Math.abs(e-1)<1e-6?'unit elastic':e>1?'elastic':'inelastic';
+const thE=Math.abs(pct(THEATRE.Q0,THEATRE.Q1)/pct(THEATRE.P0,THEATRE.P1));
+const jQ1=JUKE.Q*(1-JUKE.E*JUKE.rise), q77Q1=Q77.Q*(1-Q77.E*pct(Q77.P,Q77.P1));
+
+/* ============================ CONFIG ============================
+   GOALS [text]   TERMS [term, definition, addedForAP]
+   CASES [title, context, [questions], [model answers]]
+   MCQ   [question, [5 options], correctIndex, explanation]
+   QF    [question, answer]   MI [mistake, correction]
+   EX    [label, question, [scoring guide points]]
+================================================================== */
+const GOALS=[
+ ['Classify demand as elastic, inelastic or unit elastic using the benchmark of 1'],
+ ['Recognize perfectly elastic and perfectly inelastic demand and draw them'],
+ ['Predict the effect of a price change on total revenue (total expenditure) from the elasticity'],
+ ['Explain the price effect and the quantity effect with rectangles on a demand graph'],
+ ['Explain why elasticity changes along a linear demand curve although its slope does not'],
+ ['Explain the determinants of price elasticity of demand']];
+const TERMS=[
+ ['Price elasticity of demand','%Δ quantity demanded ÷ %Δ price: how strongly buyers respond to a price change.'],
+ ['Elastic demand','Magnitude greater than 1: quantity changes by a larger percentage than price.'],
+ ['Inelastic demand','Magnitude less than 1: quantity changes by a smaller percentage than price.'],
+ ['Unit-elastic demand','Magnitude exactly 1: price and quantity change by the same percentage.'],
+ ['Perfectly inelastic demand','Elasticity 0: a vertical demand curve. Quantity does not respond at all.'],
+ ['Perfectly elastic demand','Elasticity infinite: a horizontal demand curve. Any rise in price loses every buyer.'],
+ ['Total revenue','P × Q: what sellers receive. The rectangle under the demand curve.'],
+ ['Total expenditure','P × Q seen from the buyers\' side: the same number as total revenue.',1],
+ ['Price effect','After a price rise, each unit still sold brings in more revenue.',1],
+ ['Quantity effect','After a price rise, fewer units are sold, which lowers revenue.',1],
+ ['Total revenue test','Price and TR move the same way: inelastic. Opposite ways: elastic. TR unchanged: unit elastic.'],
+ ['Slope is not elasticity','A straight demand line has one slope but its elasticity changes at every point.',1],
+ ['Midpoint of a linear demand curve','Demand is unit elastic there and total revenue is at its maximum.'],
+ ['Availability of substitutes','The more close substitutes, the more elastic demand.'],
+ ['Time','Demand becomes more elastic the longer buyers have to adjust.']];
+const CASES=[
+ ['Hoang\'s theatre tickets',`Hoang's Common mistake box (p. 100): a theatre raises its ticket price from $${THEATRE.P0} to $${THEATRE.P1}, and the quantity demanded falls from ${n0(THEATRE.Q0)} to ${n0(THEATRE.Q1)} a week.`,
+  ['Calculate the price elasticity of demand, using percentage changes from the original values.','Is demand elastic or inelastic? What happens to total revenue?','A student wrote the answer as 2. What did the student do wrong?'],
+  [`%ΔQ = ${pc(pct(THEATRE.Q0,THEATRE.Q1))} and %ΔP = ${pc(pct(THEATRE.P0,THEATRE.P1))}, so the elasticity is ${pc(pct(THEATRE.Q0,THEATRE.Q1)).replace('%','')} ÷ ${pc(pct(THEATRE.P0,THEATRE.P1)).replace('%','')} = −${n2(thE)}, a magnitude of ${n2(thE)}.`,`Inelastic, because ${n2(thE)} < 1. Revenue rises from ${$m(THEATRE.P0*THEATRE.Q0)} to ${$m(THEATRE.P1*THEATRE.Q1)}: price and revenue move together.`,'The student divided the percentage change in price by the percentage change in quantity. Quantity goes on top: %ΔQ ÷ %ΔP.']],
+ ['Cigarette taxes','Many governments raise taxes on cigarettes partly to cut smoking and partly to raise revenue. Studies usually find the price elasticity of demand for cigarettes to be well below 1 in the short run, and larger for young smokers.',
+  ['Why is the demand for cigarettes price inelastic?','If a tax raises the price of a pack, what happens to the total amount smokers spend on cigarettes? Explain.','Why might the tax reduce smoking more among teenagers, and more after several years?'],
+  ['They are addictive and have few close substitutes, and for most smokers they take a small share of income (Hoang p. 99).','Spending rises: with inelastic demand the price rises by a larger percentage than quantity falls, so P × Q goes up. That is why such taxes raise revenue.','Teenagers spend a larger share of their income on cigarettes and are less addicted, so their demand is more elastic. Over time smokers find ways to quit or never start, so demand becomes more elastic in the long run.']],
+ ['A bumper harvest','Hoang notes that demand for primary commodities such as coffee beans is price inelastic (Q 7.4, p. 97). One year, excellent weather gives coffee farmers a much larger crop than usual.',
+  ['Sketch the market: what happens to the price?','Use elasticity to explain why farmers\' total revenue can fall after a good harvest.','Shade the price effect and the quantity effect on your sketch.'],
+  ['Supply shifts right along an inelastic demand curve, so the price falls a long way.','With inelastic demand the percentage fall in price is larger than the percentage rise in quantity sold, so P × Q falls: a good harvest can leave farmers poorer.','The quantity effect (the extra sacks sold, at the new price) is a narrow rectangle on the right; the price effect (the price cut on the sacks that would have sold anyway) is a wide rectangle on top. The loss is larger.']],
+ ['Streaming price rises','Video-streaming services have raised their monthly prices several times. Each rise loses some subscribers, but the services report higher revenue.',
+  ['What does rising revenue tell you about the elasticity of demand over that price range?','Name two reasons demand for one streaming service could become more elastic.','Use Krugman\'s Figure 47.4 to explain why the services cannot keep raising the price forever.'],
+  ['Price and revenue rose together, so demand was inelastic over that range of prices.','More rival services (more close substitutes), and more time for subscribers to compare and switch; a higher price also takes a larger share of income.','Moving up a linear demand curve, demand becomes more elastic. Above the midpoint it is elastic, and from there each further rise lowers revenue.']]];
+const MCQ=[
+ ['When the price of a good rises by 10%, the quantity demanded falls by 25%. Demand is',
+  ['inelastic, and total revenue rises','unit elastic, and total revenue is unchanged','elastic, and total revenue falls','elastic, and total revenue rises','perfectly elastic'],2,
+  'The magnitude is 25% ÷ 10% = 2.5, greater than 1, so demand is elastic. Price and revenue then move in opposite directions: revenue falls.'],
+ ['A firm cuts its price and its total revenue does not change. Over this range demand is',
+  ['unit elastic','elastic','inelastic','perfectly inelastic','perfectly elastic'],0,
+  'Revenue is unchanged when the percentage rise in quantity just matches the percentage fall in price: an elasticity of 1.'],
+ ['Which of the following goods is likely to have the most price-elastic demand?',
+  ['Salt','Insulin for a diabetic','Tap water','One particular brand of orange juice','Gasoline in the week after a price rise'],3,
+  'One brand of orange juice has many close substitutes (other brands). Salt, insulin and water are necessities with few substitutes, and buyers of gasoline have little time to adjust in one week.'],
+ [`Using Krugman's schedule Q = 10 − P, total revenue is greatest at a price of`,
+  ['$10',`$${PEAK}`,'$9','$1','$0'],1,
+  `TR = P × (10 − P) peaks at $${PEAK} × ${kQ(PEAK)} = $${kTR(PEAK)}, the midpoint of the line, where demand is unit elastic.`],
+ ['Along a downward-sloping linear demand curve,',
+  ['the slope and the elasticity are both constant','demand is elastic at low prices and inelastic at high prices','elasticity equals the slope','demand is unit elastic everywhere','demand is elastic at high prices and inelastic at low prices'],4,
+  'The slope is the same everywhere, but a given change is a small percentage of a high price and a large percentage of a low price. Demand is elastic above the midpoint and inelastic below it.'],
+ ['A demand curve that is vertical has a price elasticity of',
+  ['infinity','zero','one','minus one','the value of its slope'],1,
+  'A vertical demand curve means quantity does not respond to price: perfectly inelastic, elasticity 0.'],
+ [`Hoang's firm sells ${JUKE.Q} units at $${JUKE.P} with a price elasticity of demand of −${JUKE.E}. It raises its price by ${JUKE.rise*100}%. Its new total revenue is`,
+  [$m(JUKE.P*(1+JUKE.rise)*jQ1),$m(JUKE.P*JUKE.Q),$m(JUKE.P*(1+JUKE.rise)*JUKE.Q),$m(JUKE.P*JUKE.Q*(1-JUKE.rise)),$m(JUKE.P*(1+JUKE.rise)*JUKE.Q*(1-JUKE.rise))],0,
+  `Quantity falls by ${JUKE.E} × ${JUKE.rise*100}% = ${JUKE.E*JUKE.rise*100}%, to ${n0(jQ1)}. New revenue = $${n2(JUKE.P*(1+JUKE.rise))} × ${n0(jQ1)} = ${$m(JUKE.P*(1+JUKE.rise)*jQ1)}, down from ${$m(JUKE.P*JUKE.Q)}: demand is elastic.`],
+ ['When the price of a good rises, consumers\' total expenditure on it increases. This means demand is',
+  ['elastic','unit elastic','perfectly elastic','downward sloping only in the long run','inelastic'],4,
+  'Total expenditure is total revenue seen from the buyers\' side. Price and spending moving in the same direction is the sign of inelastic demand.'],
+ ['Which of the following would make the demand for a good more price elastic?',
+  ['It becomes a smaller share of consumers\' budgets.','Consumers become addicted to it.','More close substitutes become available.','The time considered becomes shorter.','It becomes more of a necessity.'],2,
+  'More close substitutes make it easier to switch when the price rises. Each of the other changes makes demand less elastic.'],
+ ['A price rise from $0.90 to $1.10 reduces the quantity demanded from 1,200 to 800. Which statement is correct?',
+  ['The price effect, $0.20 × 800, is larger than the quantity effect.','Revenue is unchanged.','Demand is inelastic.','The quantity effect, $0.90 × 400, is larger than the price effect, so revenue falls.','The elasticity equals the slope of the demand curve.'],3,
+  `Revenue falls from $1,080 to $880. The quantity effect loses $0.90 × 400 = $360; the price effect gains only $0.20 × 800 = $160. The midpoint elasticity is ${n1(tollE('el'))}: elastic.`]];
+const QF=[
+ ['State the benchmark that separates elastic from inelastic demand.','A magnitude of 1. Above 1 elastic, below 1 inelastic, exactly 1 unit elastic.'],
+ ['Draw perfectly inelastic and perfectly elastic demand.','Perfectly inelastic: vertical, elasticity 0. Perfectly elastic: horizontal, elasticity infinite.'],
+ ['Demand is inelastic and the price rises. What happens to total revenue?','It rises: price and total revenue move in the same direction.'],
+ ['Demand is elastic and the price falls. What happens to total revenue?','It rises: price and total revenue move in opposite directions.'],
+ ['What is total expenditure?','The buyers\' spending, P × Q: the same number as the sellers\' total revenue.'],
+ ['Name the two effects of a price rise on revenue.','The price effect (more revenue on each unit still sold) and the quantity effect (fewer units sold).'],
+ [`Krugman's toll rises from $0.90 to $1.10 and traffic falls from 1,100 to 900. What happens to revenue?`,`Nothing: $0.90 × 1,100 = $${n0(0.9*1100)} and $1.10 × 900 = $${n0(1.1*900)}. Demand is unit elastic.`],
+ ['Where on a linear demand curve is total revenue largest?','At the midpoint, where demand is unit elastic.'],
+ ['Why is slope not elasticity?','Slope uses absolute changes; elasticity uses percentage changes, which differ at every point of a straight line.'],
+ ['List Hoang\'s four determinants of price elasticity of demand.','The number and closeness of substitutes, the degree of necessity, the share of income spent on the good, and time.'],
+ [`Hoang's matches: a ${MATCH.dP*100}% price rise cuts quantity by ${MATCH.dQ*100}%. Find the elasticity.`,`${MATCH.dQ*100}% ÷ ${MATCH.dP*100}% = ${n1(MATCH.dQ/MATCH.dP)}: inelastic.`],
+ ['Is demand more elastic in the short run or the long run? Why?','In the long run: buyers have time to find substitutes and change habits.']];
+const MI=[
+ ['"Elastic" means quantity demanded falls when the price rises.','That is the law of demand, true of almost every good. Elastic means the percentage fall in quantity is larger than the percentage rise in price (Hoang p. 94).'],
+ ['A flatter demand curve is always more elastic.','Slope is not elasticity. A single straight line is elastic at high prices and inelastic at low prices. Compare slopes only for two curves through the same point.'],
+ ['A lower price always raises a firm\'s revenue, because it sells more.','Only if demand is elastic. With inelastic demand the price cut loses more on each unit than the extra units bring in (Hoang p. 100).'],
+ ['Elasticity = %Δ price ÷ %Δ quantity.','Quantity goes on top: %ΔQ ÷ %ΔP. Inverting it turns 0.5 into 2 and reverses the conclusion.'],
+ ['Total expenditure and total revenue are different things.','They are the same number, P × Q, seen from the buyers\' side and the sellers\' side.'],
+ ['Revenue is greatest where the quantity sold is greatest.','At a price of zero quantity is greatest and revenue is zero. On a linear demand curve revenue is greatest at the midpoint.']];
+const EX=[
+ ['Free response · 4 points','The table shows part of the demand schedule for a good: at $8 the quantity demanded is 2; at $6 it is 4; at $4 it is 6; at $2 it is 8. (a) Calculate total revenue at each price. (b) Using the total revenue test, is demand elastic or inelastic between $8 and $6? (c) Is it elastic or inelastic between $4 and $2? (d) Explain why the answers to (b) and (c) differ although the demand curve is a straight line.',
+  [`(a) $${8*2}, $${6*4}, $${4*6}, $${2*8} (1 point).`,`(b) Elastic: the price fell and revenue rose from $${8*2} to $${6*4} (1 point).`,`(c) Inelastic: the price fell and revenue fell from $${4*6} to $${2*8} (1 point).`,'(d) The slope is the same, but a $2 change is a small percentage of a high price and a large percentage of a low price, while the 2-unit change is a large percentage of a small quantity and a small percentage of a large one. Slope is not elasticity (1 point).']],
+ ['Free response · graph · 4 points','A city bus service is the only public transport in town. Its demand is price inelastic over the current range of fares. (a) Draw a correctly labeled demand curve and show total revenue at the current fare P<sub>1</sub>. (b) The fare rises to P<sub>2</sub>. Shade the area of revenue gained and the area of revenue lost. (c) Does total revenue rise or fall? Explain using the price effect and the quantity effect.',
+  ['(a) Axes labeled Price and Quantity, a downward-sloping demand curve, and the rectangle 0P<sub>1</sub> × Q<sub>1</sub> shown (1 point).','(b) Gained: the rectangle between P<sub>1</sub> and P<sub>2</sub> over the new quantity Q<sub>2</sub> (1 point). Lost: the rectangle between Q<sub>2</sub> and Q<sub>1</sub> below P<sub>1</sub> (1 point).','(c) Rises: demand is inelastic, so the price effect is larger than the quantity effect (1 point).']],
+ ['Calculation set · 3 points',`Hoang Q 7.7 (p. 100): a firm sells ${Q77.Q} units at $${Q77.P}, and its price elasticity of demand is −${Q77.E}. It raises the price to $${Q77.P1}. Calculate (a) the percentage change in price, (b) the new quantity, (c) the change in total revenue.`,
+  [`(a) ($${Q77.P1} − $${Q77.P}) ÷ $${Q77.P} = ${pc(pct(Q77.P,Q77.P1))}.`,`(b) Quantity falls by ${Q77.E} × ${n0(pct(Q77.P,Q77.P1)*100)}% = ${n0(Q77.E*pct(Q77.P,Q77.P1)*100)}%, to ${n0(q77Q1)} units.`,`(c) Revenue goes from ${$m(Q77.P*Q77.Q)} to ${$m(Q77.P1*q77Q1)}, a fall of ${$m(Q77.P*Q77.Q-Q77.P1*q77Q1)}: demand is elastic.`]],
+ ['Free response · 3 points','A government wants to raise as much revenue as possible from a tax on one good, and also wants to discourage a harmful good. (a) Which goods are best for raising revenue: those with elastic or inelastic demand? Explain. (b) Explain why a tax on a good with inelastic demand reduces its consumption by little. (c) Identify one determinant that would make demand for cigarettes more elastic over time.',
+  ['(a) Inelastic: quantity falls by a small percentage, so the tax base shrinks little and consumers\' spending rises (1 point).','(b) Buyers have few substitutes or need the good, so the percentage fall in quantity is smaller than the percentage rise in price (1 point).','(c) Time: smokers have longer to quit or switch, and fewer people start (1 point).']]];
+
+/* ============================ CORE (from the IB lab template) ============================ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const st={get(k,d){try{const v=localStorage.getItem(NS+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+'.'+k,JSON.stringify(v))}catch(e){}}};
+const f0=v=>Math.round(v).toLocaleString(), f1=v=>(Math.round(v*10)/10).toLocaleString(), f2=v=>(Math.round(v*100)/100).toLocaleString(), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString();
+const LC={s:'ls',s2:'ls',d:'ld',d2:'ld2',sm:'lm'};
+function Plot(o){const W=o.w||540,H=o.h||380,L=o.L||54,R=26,T=24,B=44;const sx=x=>L+x/o.xmax*(W-L-R),sy=y=>H-B-y/o.ymax*(H-T-B);const out=[];
+ return{sx,sy,
+  fn(f,cls,label,lx){let d='',pen=false;for(let i=0;i<=160;i++){const x=o.xmax*i/160,y=f(x);if(!isFinite(y)||y<0||y>o.ymax){pen=false;continue}d+=(pen?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1)+' ';pen=true}if(d)out.push(`<path class="${cls}" d="${d}"/>`);if(label){const x=lx!=null?lx:o.xmax*.86,y=f(x);if(isFinite(y)&&y>=0&&y<=o.ymax)out.push(`<text class="${LC[cls]||'lg'}" x="${sx(x)+6}" y="${sy(y)-6}">${label}</text>`)}},
+  poly(p,cls){out.push(`<polygon class="${cls}" points="${p.map(q=>sx(q[0]).toFixed(1)+','+sy(q[1]).toFixed(1)).join(' ')}"/>`)},
+  bar(x,w,h,cls,lab){out.push(`<rect class="bar ${cls||''}" x="${sx(x-w/2)}" y="${sy(h)}" width="${sx(w)-sx(0)}" height="${sy(0)-sy(h)}"/>`);if(lab!=null)out.push(`<text class="note" x="${sx(x)}" y="${sy(h)-6}" text-anchor="middle">${lab}</text>`)},
+  seg(x0,y0,x1,y1,cls){out.push(`<path class="${cls}" d="M${sx(x0)} ${sy(y0)} L${sx(x1)} ${sy(y1)}"/>`)},
+  dot(x,y,c){out.push(`<circle class="${c||'dot'}" cx="${sx(x)}" cy="${sy(y)}" r="5"/>`)},
+  guide(x,y,xl,yl){out.push(`<path class="guide" d="M${sx(0)} ${sy(y)} L${sx(x)} ${sy(y)} L${sx(x)} ${sy(0)}"/>`);if(yl)out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${yl}</text>`);if(xl)out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${xl}</text>`)},
+  xt(x,t){out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${t}</text>`)},
+  yt(y,t){out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${t}</text>`)},
+  text(x,y,t,c,a){out.push(`<text class="${c||'note'}" x="${sx(x)}" y="${sy(y)}" text-anchor="${a||'start'}">${t}</text>`)},
+  svg(aria){return `<svg class="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria||''}">${out.join('')}<path class="axis" d="M${sx(0)} ${sy(o.ymax)} L${sx(0)} ${sy(0)} L${sx(o.xmax)} ${sy(0)}"/><text class="axl" x="${sx(0)-8}" y="${T-8}">${o.yl}</text><text class="axl" x="${sx(o.xmax)}" y="${H-8}" text-anchor="end">${o.xl}</text><text class="tick" x="${sx(0)-6}" y="${sy(0)+17}" text-anchor="end">0</text></svg>`}}}
+function sorter(pre,cards,labels,attr){let i=st.get(pre+'i',0),sc=st.get(pre+'s',[0,0]);
+ const draw=()=>{i%=cards.length;$('#'+pre+'n').textContent=`Card ${i+1} of ${cards.length}`;$('#'+pre+'q').textContent=cards[i][0];$('#'+pre+'fb').textContent='';$('#'+pre+'next').hidden=true;$$(`[${attr}]`).forEach(b=>b.disabled=false);$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`};
+ $$(`[${attr}]`).forEach(b=>b.addEventListener('click',()=>{const c=cards[i],ok=b.getAttribute(attr)===c[1];sc[1]++;if(ok)sc[0]++;st.set(pre+'s',sc);const fb=$('#'+pre+'fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Correct. ':'✗ Answer: '+labels[c[1]]+'. ')+c[2];$$(`[${attr}]`).forEach(x=>x.disabled=true);$('#'+pre+'next').hidden=false;$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`}));
+ $('#'+pre+'next').addEventListener('click',()=>{i++;st.set(pre+'i',i);draw()});draw()}
+function stepper(pre,steps,draw){let k=0;const go=()=>{k=Math.max(0,Math.min(steps.length-1,k));draw(k);$('#'+pre+'t').textContent=`Step ${k+1}: ${steps[k][0]}`;$('#'+pre+'x').innerHTML=steps[k][1];$('#'+pre+'dots').innerHTML=steps.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('');$('#'+pre+'prev').disabled=k===0;$('#'+pre+'next').disabled=k===steps.length-1};
+ $('#'+pre+'next').addEventListener('click',()=>{k++;go()});$('#'+pre+'prev').addEventListener('click',()=>{k--;go()});go();return{reset(){k=0;go()}}}
+const ADDED='<span class="badge b-hl">Added for AP</span>';
+function renderGoals(){const d=st.get('goals',[]);$('#goals').innerHTML=GOALS.map((g,i)=>`<li><input type="checkbox" id="g${i}" ${d.includes(i)?'checked':''}><label for="g${i}">${g[0]}</label></li>`).join('');$$('#goals input').forEach(c=>c.addEventListener('change',()=>{const i=+c.id.slice(1);let v=st.get('goals',[]);v=c.checked?[...new Set([...v,i])]:v.filter(x=>x!==i);st.set('goals',v)}))}
+function renderCards(){$('#cards').innerHTML=TERMS.map(t=>`<button class="flip" aria-label="${t[0]}: show definition"><div class="in"><div class="f"><b>${t[0]}</b><span class="hint">${t[2]?ADDED+' ':''}Click to flip</span></div><div class="b">${t[1]}</div></div></button>`).join('');$$('#cards .flip').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')))}
+function renderMCQ(){const list=MCQ.map((q,i)=>[q,i]);
+ $('#mcqs').innerHTML=list.map(([q,i],k)=>`<div class="mcq" data-i="${i}"><p><b>${k+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="btn opt" data-j="${j}">(${String.fromCharCode(65+j)}) ${o}</button>`).join('')}</div><p class="why" hidden></p></div>`).join('');
+ const sc=()=>{const a=st.get('mcq',{});const done=list.filter(x=>a[x[1]]!=null);const ok=done.filter(x=>a[x[1]]===x[0][2]).length;$('#mcqscore').innerHTML=done.length?`Score: ${ok} / ${list.length} <button class="btn" id="mcqreset" style="margin-left:10px;padding:4px 10px">Try again</button>`:'';const r=$('#mcqreset');if(r)r.addEventListener('click',()=>{st.set('mcq',{});renderMCQ()})};
+ $$('.mcq').forEach(el=>{const i=+el.dataset.i,q=MCQ[i];const mark=j=>{el.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k===q[2])b.classList.add('ok');else if(k===j)b.classList.add('no')});const w=el.querySelector('.why');w.hidden=false;w.textContent=(j===q[2]?'✓ ':'✗ ')+q[3]};
+  const a=st.get('mcq',{});if(a[i]!=null)mark(a[i]);el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const a=st.get('mcq',{});a[i]=+b.dataset.j;st.set('mcq',a);mark(+b.dataset.j);sc()}))});sc()}
+function renderQF(){$('#qf').innerHTML=QF.map(q=>`<div class="qa"><p><b>${q[0]}</b></p><details><summary>Show answer</summary><p>${q[1]}</p></details></div>`).join('')}
+function renderStatic(){
+ $('#casebox').innerHTML=CASES.map(c=>`<article class="case"><h3>${c[0]}</h3><p>${c[1]}</p><ol>${c[2].map(q=>`<li>${q}</li>`).join('')}</ol><details><summary>Model answer</summary><ol>${c[3].map(a=>`<li>${a}</li>`).join('')}</ol></details></article>`).join('');
+ $('#mist').innerHTML=MI.map(m=>`<div><b>✗ ${m[0]}</b>${m[1]}</div>`).join('');
+ $('#exambox').innerHTML=EX.map(e=>`<article class="case"><span class="badge b-sl">${e[0]}</span><p style="font-family:var(--serif);font-size:17px">${e[1]}</p><details><summary>Scoring guide</summary><ol>${e[2].map(x=>`<li>${x}</li>`).join('')}</ol></details></article>`).join('')}
+
+/* ============================ LAB CODE ============================ */
+/* --- total revenue along Krugman's demand curve --- */
+const TR={P:st.get('trp',7)};
+function trPlots(P,k){/* k = builder steps shown (99 = all) */
+ const Q=kQ(P);
+ const L=Plot({xmax:10.5,ymax:10.5,xl:'Quantity',yl:'Price ($)',w:420,h:330});
+ const R=Plot({xmax:10.5,ymax:28,xl:'Quantity',yl:'Total revenue ($)',w:420,h:330});
+ [2,4,5,6,8,10].forEach(x=>{L.xt(x,x);R.xt(x,x)});[2,4,5,6,8,10].forEach(y=>L.yt(y,'$'+y));[10,20,25].forEach(y=>R.yt(y,'$'+y));
+ return{L,R,Q}}
+function trDraw(){
+ const P=TR.P,o=trPlots(P,99),L=o.L,R=o.R,Q=o.Q,rev=kTR(P);
+ $('#trpo').textContent='$'+f1(P);$('#trp').value=P;
+ if(P>0&&Q>0)L.poly([[0,0],[0,P],[Q,P],[Q,0]],'area');
+ L.fn(x=>10-x,'d','D',8.6);L.guide(Q,P,'','');L.dot(Q,P);
+ if(P>0&&Q>0)L.text(Q/2,P/2,'TR = '+$m(rev),'lm','middle');
+ R.fn(x=>x*(10-x),'sm','TR',8.8);R.guide(Q,rev,'','');R.dot(Q,rev);
+ $('#trd').innerHTML=L.svg('Demand Q = 10 − P with the total revenue rectangle');
+ $('#trg').innerHTML=R.svg('Total revenue against quantity');
+ $('#trtab').innerHTML='<tr><th>Price</th><th>Quantity</th><th>Total revenue</th><th>Elasticity (from the row above)</th></tr>'+ROWS.slice().reverse().map(p=>{const e=p<10?Math.abs(mid(kQ(p+1),kQ(p),p+1,p)):null;return `<tr class="${Math.abs(p-P)<1e-9||(Math.abs(p-P)===0.5&&p===Math.floor(P))?'cur':''}"><td>$${p}</td><td>${kQ(p)}</td><td>$${kTR(p)}</td><td>${e==null?'–':isFinite(e)?f2(e)+' · '+kind(Math.round(e*1e6)/1e6):'∞ · elastic'}</td></tr>`}).join('');
+ const pe=Q>0?P/Q:Infinity;
+ let rd=`<dt>Quantity</dt><dd>${f1(Q)}</dd><dt>Total revenue</dt><dd>${$m(rev)}</dd><dt>Slope of demand</dt><dd>−1 everywhere</dd><dt>Elasticity at this point (P ÷ Q here)</dt><dd>${isFinite(pe)?f2(pe):'∞'}</dd>`;
+ let x;
+ if(P<=9){const e1=Math.abs(mid(kQ(P),kQ(P+1),P,P+1)),dTR=kTR(P+1)-rev;rd+=`<dt>Midpoint elasticity for a $1 rise</dt><dd>${f2(e1)}</dd><dt>Change in TR for a $1 rise</dt><dd>${dTR>0?'+':''}${$m(dTR)}</dd>`;
+  x=`At $${f1(P)} buyers take ${f1(Q)} units and spend ${$m(rev)}. Raising the price to $${f1(P+1)} cuts the quantity to ${f1(kQ(P+1))}: by the midpoint method the elasticity over that range is ${f2(e1)}, so demand is <b>${kind(Math.round(e1*1e9)/1e9)}</b> there and total revenue ${Math.abs(dTR)<1e-9?'does not change':dTR>0?'rises by '+$m(dTR):'falls by '+$m(-dTR)}.`}
+ else x=`At $${f1(P)} almost nobody buys: demand is very elastic, and total revenue is only ${$m(rev)}.`;
+ x+=P>5?' Above the midpoint demand is elastic, so a price <b>cut</b> would raise revenue.':P<5?' Below the midpoint demand is inelastic, so a price <b>rise</b> raises revenue.':` You are at the midpoint: demand is unit elastic and revenue is at its maximum, $${kTR(PEAK)}.`;
+ x+=' The slope of the line is −1 at every point; the elasticity is not. <b>Slope is not elasticity.</b>';
+ $('#trread').innerHTML=rd;$('#trx').innerHTML=x}
+$('#trp').addEventListener('input',e=>{TR.P=+e.target.value;st.set('trp',TR.P);trDraw()});
+
+/* --- the toll bridge: price effect and quantity effect --- */
+const TL={k:st.get('tlk','unit'),d:st.get('tld','up')};
+const TLNAME={unit:'unit elastic',inel:'inelastic',el:'elastic'};
+function tlDraw(){
+ const [Qa,Qb]=TOLL[TL.k],up=TL.d==='up';
+ const P0=up?TOLL.P0:TOLL.P1,P1=up?TOLL.P1:TOLL.P0,Q0=up?Qa:Qb,Q1=up?Qb:Qa;
+ const lo=Math.min(Q0,Q1),hi=Math.max(Q0,Q1),pl=Math.min(P0,P1),ph=Math.max(P0,P1);
+ const g=Plot({xmax:1400,ymax:1.6,xl:'Crossings a day',yl:'Toll ($)',h:340});
+ const sl=(TOLL.P1-TOLL.P0)/(Qb-Qa);                                /* the demand line through both points */
+ g.poly([[0,0],[0,pl],[lo,pl],[lo,0]],'area');
+ g.poly([[0,pl],[0,ph],[lo,ph],[lo,pl]],'spend');
+ g.poly([[lo,0],[lo,pl],[hi,pl],[hi,0]],'dwl');
+ g.fn(x=>TOLL.P0+sl*(x-Qa),'d','D',Math.min(1330,Qa+(0.2-TOLL.P0)/sl));
+ g.dot(Q0,P0,'dot2');g.dot(Q1,P1);
+ g.text(lo/2,pl/2,'B','lm','middle');g.text(lo/2,(pl+ph)/2-.03,'C','lm','middle');g.text((lo+hi)/2,pl/2,'A','lm','middle');
+ [400,800,1200].forEach(x=>g.xt(x,f0(x)));g.yt(.9,'$0.90');g.yt(1.1,'$1.10');g.yt(.5,'$0.50');
+ $('#tlg').innerHTML=g.svg('Toll bridge demand with revenue areas A, B and C');
+ const C=(ph-pl)*lo,A=pl*(hi-lo),R0=P0*Q0,R1=P1*Q1,e=tollE(TL.k);
+ $('#tlread').innerHTML=`<dt>Before</dt><dd>${$m(P0)} × ${f0(Q0)} = ${$m(R0)}</dd><dt>After</dt><dd>${$m(P1)} × ${f0(Q1)} = ${$m(R1)}</dd><dt>Area C (price effect)</dt><dd>${$m(C)}</dd><dt>Area A (quantity effect)</dt><dd>${$m(A)}</dd><dt>Midpoint elasticity</dt><dd>${f2(e)}</dd>`;
+ let x=up?`Raising the toll earns $0.20 more on each of the ${f0(lo)} crossings still made (area C, ${$m(C)}) but loses $0.90 on each of the ${f0(hi-lo)} crossings no longer made (area A, ${$m(A)}).`:`Cutting the toll loses $0.20 on each of the ${f0(lo)} crossings that would have been made anyway (area C, ${$m(C)}) but earns $0.90 on each of the ${f0(hi-lo)} new crossings (area A, ${$m(A)}).`;
+ const ch=R1-R0;
+ x+=` Demand is <b>${TLNAME[TL.k]}</b> (${f2(e)}), so revenue ${Math.abs(ch)<0.005?'<b>does not change</b>: the two areas are equal':ch>0?'<b>rises</b> by '+$m(ch):'<b>falls</b> by '+$m(-ch)}. Area B is revenue kept either way.`;
+ $('#tlx').innerHTML=x;
+ $$('[data-tl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tl===TL.k));$$('[data-tld]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tld===TL.d))}
+$$('[data-tl]').forEach(b=>b.addEventListener('click',()=>{TL.k=b.dataset.tl;st.set('tlk',TL.k);tlDraw()}));
+$$('[data-tld]').forEach(b=>b.addEventListener('click',()=>{TL.d=b.dataset.tld;st.set('tld',TL.d);tlDraw()}));
+
+/* --- sorters --- */
+const SORT=[
+ ['Price rises 10%; elasticity 0.3.','up','Inelastic: quantity falls only 3%, so revenue rises.'],
+ ['Price falls 5%; elasticity 2.','up','Elastic: quantity rises 10%, more than the price fell, so revenue rises.'],
+ ['Price rises 8%; elasticity 1.5.','down','Elastic: quantity falls 12%, more than the price rose.'],
+ ['Price falls 20%; elasticity 0.4.','down','Inelastic: quantity rises only 8%, so the lower price loses more than the extra sales bring.'],
+ ['Price rises 10%; quantity demanded falls 10%.','same','Unit elastic: the two percentage changes cancel.'],
+ ['A seller facing perfectly inelastic demand raises its price.','up','Quantity does not change, so revenue rises in proportion to the price.'],
+ ['A firm cuts its price at a point above the midpoint of a linear demand curve.','up','Above the midpoint demand is elastic, so a price cut raises revenue.'],
+ ['A firm raises its price at a point below the midpoint of a linear demand curve.','up','Below the midpoint demand is inelastic, so a price rise raises revenue.'],
+ ['A firm at the exact midpoint of a linear demand curve changes its price slightly.','same','At the midpoint demand is unit elastic and revenue is at its peak: a small change leaves it (almost) unchanged.'],
+ ['A bumper harvest cuts the price of wheat, whose demand is inelastic.','down','The price falls by a larger percentage than sales rise, so farmers\' total revenue falls.']];
+const DET=[
+ ['One brand of bottled water, compared with drinking water in general.','more','The brand has many close substitutes; water in general has none.'],
+ ['Gasoline in the month after a price rise, compared with gasoline five years after it.','less','Over five years drivers can buy efficient or electric cars: demand is more elastic in the long run.'],
+ ['Salt, compared with a new car.','less','Salt takes a tiny share of income; a car takes a large one.'],
+ ['Overseas holidays, compared with electricity for the home.','more','Holidays are a luxury and can be postponed; electricity is a necessity.'],
+ ['Prescription medicine with no alternative, compared with fast food.','less','A medicine with no substitute is close to perfectly inelastic.'],
+ ['Fanta, compared with soft drinks as a whole.','more','A narrowly defined product has more substitutes than a broad category (Hoang p. 97).'],
+ ['Cigarettes for an addicted smoker, compared with chocolate bars.','less','Addiction makes demand inelastic (Hoang p. 99).'],
+ ['Furniture, compared with toothpaste.','more','A durable good can be kept a little longer when its price rises, and it takes a larger share of income.']];
+
+/* --- builder: elasticity along a linear demand curve --- */
+const DR=[
+ ['Two graphs, one above the other','Draw a demand graph (Price against Quantity) and, beneath it, a total revenue graph with the <b>same quantity axis</b>, so points line up vertically.'],
+ ['A straight demand curve','Draw a downward-sloping straight line. Its slope is the same everywhere: here −1, from $10 down to 10 units.'],
+ ['The midpoint','Mark the midpoint ($5, 5 units). Demand is <b>unit elastic</b> there, and total revenue reaches its maximum, $25.'],
+ ['The elastic upper half','Label the part above the midpoint <b>elastic</b>. There a price cut moves you right and revenue rises: price and revenue move in opposite directions.'],
+ ['The inelastic lower half','Label the part below the midpoint <b>inelastic</b>. There a price cut lowers revenue: price and revenue move the same way.'],
+ ['Slope is not elasticity','Write it on the graph. One slope, three kinds of elasticity: the same $1 and 1 unit are different percentages at different points. Checklist: labeled axes · straight D · midpoint unit elastic · elastic above · inelastic below · TR peaks at the midpoint.']];
+function drDraw(k){
+ const o=trPlots(5,k),L=o.L,R=o.R;
+ if(k>=1){L.fn(x=>10-x,'d','D',8.6)}
+ if(k>=2){L.guide(5,5,'','');L.dot(5,5);L.text(5.3,5.4,'unit elastic','lm');R.fn(x=>x*(10-x),'sm','TR',8.8);R.guide(5,25,'','');R.dot(5,25)}
+ if(k>=3){L.text(1,8.3,'elastic','ld');R.text(1.2,17,'TR rising','note')}
+ if(k>=4){L.text(6.9,1.6,'inelastic','ld');R.text(6.6,17,'TR falling','note')}
+ if(k>=5){L.text(4.6,9.6,'slope −1 everywhere','note')}
+ $('#drd').innerHTML=L.svg('Builder: demand');$('#drg').innerHTML=R.svg('Builder: total revenue')}
+
+/* ============================ INIT ============================ */
+$$('section.step').forEach(sec=>{const n=sec.querySelector('.num');const list=[...$$('section.step')].filter(x=>x.id!=='guide');if(n&&sec.id!=='guide'&&!n.dataset.fixed)n.textContent=String(list.indexOf(sec)+1).padStart(2,'0')});
+renderStatic();renderGoals();renderCards();renderMCQ();renderQF();
+trDraw();tlDraw();
+sorter('so',SORT,{up:'Total revenue rises',down:'Total revenue falls',same:'No change'},'data-so');
+sorter('de',DET,{more:'First is more elastic',less:'First is less elastic'},'data-de');
+stepper('dr',DR,drDraw);
+})();
+</script>
+<script id="cg-js">
+(function(){
+const CG={"title": "Module 47 · Interpreting Price Elasticity of Demand", "intro": "Every term you need to classify demand, predict what a price change does to total revenue, and explain why elasticity changes along a straight demand curve. Terms marked In Hoang are taught in Hoang, Wray and Chakraborty, Chapter 7, pp. 92–103. Terms marked Added for AP are not in Hoang: total expenditure and slope occur 0 times in Chapter 7, and Hoang never names the price effect and the quantity effect.", "groups": [{"name": "Measuring and classifying", "terms": [{"term": "Price elasticity of demand", "level": "Hoang", "definition": "The percentage change in quantity demanded divided by the percentage change in price: how strongly buyers respond to a change in the good's own price.", "explanation": "Hoang gives the formula on p. 94 and computes each percentage change from the original value; Krugman uses the midpoint method. The value is negative because of the law of demand, and both books drop the sign. The CED speaks of its magnitude.", "example": "Hoang p. 100: theatre tickets rise from $50 to $60 (+20%) and sales fall from 5,000 to 4,500 (−10%). The elasticity is −10% ÷ +20% = −0.5, a magnitude of 0.5.", "exam_tip": "Quantity goes on top. Write the formula before you substitute, so the marker sees the method.", "related": ["Elastic demand", "Inelastic demand", "Unit-elastic demand"]}, {"term": "Elastic demand", "level": "Hoang", "definition": "Demand whose elasticity has a magnitude greater than 1: the quantity demanded changes by a larger percentage than the price.", "explanation": "Buyers are responsive, usually because close substitutes are available. With elastic demand, price and total revenue move in opposite directions.", "example": "One brand of soft drink: a small rise in its price sends buyers to rival brands (Hoang's Pepsi, Figure 7.1).", "exam_tip": "The benchmark is a magnitude of 1, not 0. An elasticity of 1.2 is elastic; 0.8 is inelastic.", "related": ["Price elasticity of demand", "Total revenue test", "Availability of substitutes"]}, {"term": "Inelastic demand", "level": "Hoang", "definition": "Demand whose elasticity has a magnitude less than 1: the quantity demanded changes by a smaller percentage than the price.", "explanation": "Buyers are unresponsive, usually because the good is a necessity, has few substitutes or takes a small share of income. With inelastic demand, price and total revenue move in the same direction.", "example": "Hoang's safety matches (Figure 7.11, p. 99): a 50% price rise cuts quantity by only 10%, an elasticity of 0.2.", "exam_tip": "Inelastic does not mean buyers do not respond at all. That is perfectly inelastic, elasticity 0.", "related": ["Price elasticity of demand", "Perfectly inelastic demand", "Total revenue test"]}, {"term": "Unit-elastic demand", "level": "Hoang", "definition": "Demand whose elasticity has a magnitude of exactly 1: price and quantity demanded change by the same percentage.", "explanation": "The two changes cancel, so total revenue does not change when the price changes. On a linear demand curve, demand is unit elastic only at the midpoint.", "example": "Krugman's toll bridge: the toll rises from $0.90 to $1.10 and crossings fall from 1,100 to 900. Revenue is $990 before and after.", "exam_tip": "If a question says a price change left total revenue unchanged, the answer is unit elastic.", "related": ["Midpoint of a linear demand curve", "Total revenue test", "Price elasticity of demand"]}, {"term": "Perfectly inelastic demand", "level": "Hoang", "definition": "Demand with an elasticity of 0: the quantity demanded does not change at all when the price changes. The demand curve is vertical.", "explanation": "A theoretical extreme. Hoang (p. 96) and Krugman (Figure 47.1) both draw it. Close real examples are life-saving medicines and anti-venom.", "example": "Krugman's toll bridge with no alternative route: drivers cross the same number of times whatever the toll.", "exam_tip": "The phrase occurs 0 times in the CED but 15 times on the released papers. Draw it vertical and label it.", "related": ["Perfectly elastic demand", "Inelastic demand"]}, {"term": "Perfectly elastic demand", "level": "Hoang", "definition": "Demand with an infinite elasticity: buyers take any quantity at one price and none at a higher price. The demand curve is horizontal.", "explanation": "It requires perfect substitutes. Hoang draws it as Figure 7.4 (p. 95). It is the demand curve facing a single firm in perfect competition, which you meet in Unit 3.", "example": "One wheat farmer's demand curve: at a cent above the market price, no buyer would take its wheat.", "exam_tip": "The phrase occurs 0 times in the CED but 18 times on the released papers. Draw it horizontal.", "related": ["Perfectly inelastic demand", "Elastic demand"]}]}, {"name": "Elasticity and revenue", "terms": [{"term": "Total revenue", "level": "Hoang", "definition": "Price times quantity sold: the money sellers receive. On a demand graph it is the rectangle with height P and width Q.", "explanation": "Hoang also calls it sales revenue (pp. 99–100). Because a price change moves price and quantity in opposite directions, its effect on total revenue depends on which percentage change is larger.", "example": "Krugman's toll bridge: $0.90 × 1,100 crossings = $990 a day.", "exam_tip": "Show it as a rectangle on the graph: the exam often asks you to shade it.", "related": ["Total expenditure", "Total revenue test", "Price effect"]}, {"term": "Total expenditure", "level": "Added", "definition": "The total amount buyers spend on a good, price times quantity: the same number as total revenue, seen from the buyers' side.", "explanation": "The CED's statement MKT-3.E.5 says the impact of a price change on 'total revenue or total expenditure' depends on elasticity. Hoang and Krugman's module write only total revenue, so learn both names.", "example": "If the price of bus tickets rises and demand is inelastic, passengers' total expenditure on bus travel rises.", "exam_tip": "The CED's sample free-response question asks whether consumer spending would rise. Answer it with the total revenue test.", "related": ["Total revenue", "Total revenue test"]}, {"term": "Price effect", "level": "Added", "definition": "After a price rise, each unit still sold brings in more revenue; after a price cut, each unit still sold brings in less.", "explanation": "Krugman names the two effects (p. 469). Hoang shades them as 'gain' and 'loss' areas in Figures 7.12 and 7.13 without naming them. The price effect is the rectangle between the old and new prices, over the quantity still sold.", "example": "The toll rises by $0.20 and 900 cars still cross: the price effect is $0.20 × 900 = $180 more.", "exam_tip": "Compare the two rectangles: whichever is larger decides what happens to revenue.", "related": ["Quantity effect", "Total revenue"]}, {"term": "Quantity effect", "level": "Added", "definition": "After a price rise, fewer units are sold, which reduces revenue; after a price cut, more units are sold, which raises it.", "explanation": "It is the rectangle under the old price over the units no longer sold. When demand is elastic the quantity effect outweighs the price effect; when inelastic, the price effect dominates.", "example": "The toll rises and 200 fewer cars cross at $0.90 each: the quantity effect is $180 less, exactly cancelling the price effect.", "exam_tip": "Name both effects in a written explanation: it shows why the elasticity decides the result.", "related": ["Price effect", "Elastic demand"]}, {"term": "Total revenue test", "level": "Hoang", "definition": "If price and total revenue move in the same direction, demand is inelastic; in opposite directions, elastic; if revenue is unchanged, unit elastic.", "explanation": "Hoang's Table 7.3 (p. 100) and Krugman's Table 47.1 (p. 470) both set it out. It lets you classify demand from revenue figures without calculating the elasticity.", "example": "A museum raises its entry fee and its takings rise: demand was inelastic over that range of prices.", "exam_tip": "Learn it as a three-row table; it is one of the most tested results in Unit 2.", "related": ["Elastic demand", "Inelastic demand", "Unit-elastic demand", "Total expenditure"]}]}, {"name": "Along the demand curve", "terms": [{"term": "Midpoint of a linear demand curve", "level": "Hoang", "definition": "The point halfway along a straight demand line, where demand is unit elastic and total revenue is at its maximum.", "explanation": "Hoang's Figure 7.8 (p. 97) and Krugman's Figure 47.4 (p. 471) both show it. Above it demand is elastic; below it, inelastic.", "example": "Krugman's schedule Q = 10 − P: at $5 buyers take 5 units and total revenue reaches its peak of $25.", "exam_tip": "When a question asks where a seller maximizes total revenue on a linear demand curve, the answer is the midpoint, not the lowest price.", "related": ["Elasticity along a linear demand curve", "Unit-elastic demand"]}, {"term": "Elasticity along a linear demand curve", "level": "Hoang", "definition": "On a straight demand line, demand is elastic at high prices, unit elastic at the midpoint and inelastic at low prices.", "explanation": "At a high price and low quantity, a given change is a small percentage of the price and a large percentage of the quantity, so the ratio is large. At a low price and high quantity, the reverse. Hoang treats this as HL only; in AP it is required.", "example": "On Q = 10 − P, a $1 rise from $8 gives an elasticity of 5.67; a $1 rise from $1 gives 0.18.", "exam_tip": "Label the two halves 'elastic' and 'inelastic' on any linear demand curve you draw for a revenue question.", "related": ["Slope is not elasticity", "Midpoint of a linear demand curve"]}, {"term": "Slope is not elasticity", "level": "Added", "definition": "The slope of a demand curve measures absolute changes; elasticity measures percentage changes. A straight line has one slope but a different elasticity at every point.", "explanation": "The CED's statement MKT-3.E.2 ends with these words. Neither book states them: Hoang has slope 0 times in Chapter 7, and Krugman's figure demonstrates the idea without saying it.", "example": "Krugman's line Q = 10 − P has a slope of −1 everywhere, yet its elasticity runs from infinite at the top to 0 at the bottom.", "exam_tip": "Compare steepness only for two demand curves through the same point; there, the steeper one is less elastic.", "related": ["Elasticity along a linear demand curve", "Price elasticity of demand"]}]}, {"name": "Determinants", "terms": [{"term": "Availability of substitutes", "level": "Hoang", "definition": "The more close substitutes a good has, the more price elastic its demand.", "explanation": "Hoang calls it the key determinant (p. 99), and it is the one the CED names in MKT-3.E.4. A narrowly defined product, such as one brand, has more substitutes than a broad category.", "example": "Demand for Fanta is elastic because buyers can switch to other sodas; demand for soft drinks as a whole is less elastic.", "exam_tip": "When asked for a determinant, availability of substitutes is the safest answer: it is the CED's own example.", "related": ["Elastic demand", "Necessities and luxuries"]}, {"term": "Necessities and luxuries", "level": "Hoang", "definition": "Demand for necessities tends to be price inelastic; demand for luxuries, which buyers can do without, tends to be price elastic.", "explanation": "Hoang p. 98. Addictive and habit-forming goods behave like necessities: cigarettes have inelastic demand.", "example": "Electricity for the home against overseas holidays.", "exam_tip": "Explain the mechanism, not just the label: buyers of a necessity cannot easily do without it when its price rises.", "related": ["Availability of substitutes", "Share of income"]}, {"term": "Share of income", "level": "Hoang", "definition": "The larger the share of a buyer's income a good takes, the more price elastic demand for it tends to be.", "explanation": "A rise in the price of something that costs very little is hardly noticed; the same percentage rise in the price of a car is. Hoang p. 99.", "example": "A 50% rise in the price of matches barely changes how many are bought.", "exam_tip": "Pair it with an example at each end: matches or salt against cars or holidays.", "related": ["Necessities and luxuries", "Time"]}, {"term": "Time", "level": "Hoang", "definition": "Demand becomes more price elastic the longer buyers have to respond to a price change.", "explanation": "Given time, buyers find substitutes, change habits and replace equipment. Hoang p. 99; Krugman p. 472.", "example": "When gasoline prices rise, drivers first cut a few trips; over years they buy more fuel-efficient or electric cars.", "exam_tip": "Short run inelastic, long run more elastic: say which period you mean.", "related": ["Share of income", "Availability of substitutes"]}]}]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const box=document.getElementById('cgbox'),q=document.getElementById('cgq'),cnt=document.getElementById('cgcount');
+const id=t=>'cg-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const badge=l=>l==='Added'?'<span class="badge b-hl">Added for AP</span>':'<span class="badge b-sl">In Hoang</span>';
+box.innerHTML='<p style="max-width:72ch">'+esc(CG.intro)+'</p>'+CG.groups.map(g=>`<div class="cg-group"><h3>${esc(g.name)}</h3>`+g.terms.map(t=>`<details class="cg-item" id="${id(t.term)}" data-s="${esc((t.term+' '+t.definition+' '+t.explanation+' '+t.example).toLowerCase())}"><summary><b>${esc(t.term)}</b>${badge(t.level)}<span class="cg-def">${esc(t.definition)}</span></summary><div class="cg-body"><div><span class="lbl">Definition</span><p class="defn">${esc(t.definition)}</p></div><div><span class="lbl">Explanation</span><p>${esc(t.explanation)}</p></div><div class="cg-ex"><span class="lbl">Example</span><p>${esc(t.example)}</p></div><div class="cg-tip"><span class="lbl">Exam tip</span><p>${esc(t.exam_tip)}</p></div>${(t.related||[]).length?`<div><span class="lbl">Related terms</span><div class="cg-rel">${t.related.map(r=>`<button type="button" data-go="${id(r)}">${esc(r)}</button>`).join('')}</div></div>`:''}</div></details>`).join('')+'</div>').join('')+'<p class="cg-empty" id="cgnone" hidden>No terms match your search.</p>';
+function apply(){const s=(q.value||'').trim().toLowerCase();let n=0;
+ box.querySelectorAll('.cg-item').forEach(d=>{const show=!s||d.dataset.s.includes(s);d.hidden=!show;if(show)n++;if(s&&show)d.open=true});
+ box.querySelectorAll('.cg-group').forEach(g=>{g.hidden=![...g.querySelectorAll('.cg-item')].some(d=>!d.hidden)});
+ cnt.textContent=n+' term'+(n===1?'':'s');document.getElementById('cgnone').hidden=n>0}
+q.addEventListener('input',apply);
+document.getElementById('cgopen').addEventListener('click',()=>box.querySelectorAll('.cg-item:not([hidden])').forEach(d=>d.open=true));
+document.getElementById('cgclose').addEventListener('click',()=>box.querySelectorAll('.cg-item').forEach(d=>d.open=false));
+box.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(t){q.value='';apply();t.open=true;t.scrollIntoView({block:'center'})}});
+apply();
+})();
+</script>
+<script id="sb-js">
+(function(){
+const secs=[...document.querySelectorAll('section.step[id]')];
+const sb=document.createElement('aside');sb.className='sb';sb.setAttribute('aria-label','Lesson contents');
+const title=document.querySelector('.brand').childNodes[0].textContent.trim(),sub=document.querySelector('.brand span').textContent;
+sb.innerHTML=`<a class="home" href="https://sevketgunduz.github.io/ap-microeconomics/">AP Microeconomics</a><div class="sub">${title} · ${sub}</div><p class="lbl">In this lab</p>`+
+ secs.map(s=>{const n=s.querySelector('.num'),h=s.querySelector('h2');const t=h?h.childNodes[0].textContent.replace(/[:·].*$/,'').trim():s.id;return `<a class="it" href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span><span>${t}</span></a>`}).join('')+
+ `<p class="lbl">Same module, old layout</p><div class="links"><a href="m47-student.html">Student guide</a><a href="m47-test.html">Test</a><a href="m47-notes.html">Teaching notes</a></div>`;
+document.body.appendChild(sb);
+const btn=document.createElement('button');btn.className='sbbtn';btn.type='button';btn.textContent='☰ Contents';btn.setAttribute('aria-expanded','false');
+const bar=document.querySelector('.topin');if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.addEventListener('click',()=>{sb.classList.toggle('open');btn.setAttribute('aria-expanded',sb.classList.contains('open'))});
+sb.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sb.classList.remove('open')));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sb.querySelectorAll('a.it').forEach(a=>a.classList.toggle('act',a.dataset.id===e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>io.observe(s))}
+})();
+</script>
+</body>
+</html>

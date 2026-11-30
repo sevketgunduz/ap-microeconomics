@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other Elasticities Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#f4f5f1; --panel:#ffffff; --panel2:#f8f9f5; --ink:#1a2029; --muted:#5a636c; --rule:#d9ddd3; --grid:#e7eae2;
+  --supply:#c0441f; --supply2:#e8876a; --demand:#2451c4; --good:#12795f; --bad:#b3261e; --hl:#6f3aa8; --hlbg:#efe6f8; --slbg:#e2efe9; --sl:#0d6b5c;
+  --tint:#eaf0fc; --focus:#2451c4; --shade:rgba(192,68,31,.14); --shadeb:rgba(36,81,196,.14);
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--sans);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:0 80px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ground);border-bottom:1px solid var(--rule)}
+.topin{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font:650 18px var(--serif);margin-right:auto}
+.brand span{font:600 12px var(--sans);color:var(--muted);margin-left:8px}
+nav.jump{display:flex;gap:2px;flex-wrap:wrap}
+nav.jump a{font:600 12.5px var(--sans);color:var(--muted);text-decoration:none;padding:6px 9px;border-radius:6px}
+nav.jump a:hover{background:var(--panel);color:var(--ink)}
+.lvl{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.lvl button{font:700 12px var(--sans);border:0;background:var(--panel);color:var(--muted);padding:6px 12px;cursor:pointer}
+.lvl button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:40px;line-height:1.1} h2{font-size:27px;line-height:1.2} h3{font-size:19px}
+p{margin:0} .muted{color:var(--muted)}
+.eyebrow{font:700 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--demand)}
+.badge{display:inline-block;font:700 10.5px var(--sans);letter-spacing:.06em;padding:2px 7px;border-radius:4px;vertical-align:3px}
+.b-hl{background:var(--hlbg);color:var(--hl)} .b-sl{background:var(--slbg);color:var(--sl)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+section.step{padding-top:56px;scroll-margin-top:70px}
+.shead{display:grid;gap:8px;max-width:72ch;margin-bottom:20px}
+.shead .num{font:600 13px var(--mono);color:var(--muted)}
+.hero{padding-top:44px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero p.lead{font-size:18px;margin-top:14px;max-width:56ch}
+.goals{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.goals ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.goals li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px}
+.goals input{width:18px;height:18px;accent-color:var(--good);margin-top:3px}
+.lab{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.lab2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+svg.g{width:100%;height:auto;display:block;border-radius:8px;background:var(--panel2);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+svg .axis{stroke:var(--ink);stroke-width:1.7;fill:none} svg .axl{fill:var(--ink);font:700 12.5px var(--sans)} svg .tick{fill:var(--muted);font:11.5px var(--mono)}
+svg .guide{stroke:var(--muted);stroke-dasharray:4 4;fill:none}
+svg .s{stroke:var(--supply);stroke-width:3;fill:none;stroke-linecap:round} svg .s2{stroke:var(--supply2);stroke-width:2.2;fill:none;stroke-dasharray:7 5}
+svg .sm{stroke:var(--ink);stroke-width:3;fill:none} svg .d{stroke:var(--demand);stroke-width:3;fill:none}
+svg .ghost{stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 4;fill:none}
+svg text.ls{fill:var(--supply);font:700 13px var(--sans)} svg text.ld{fill:var(--demand);font:700 13px var(--sans)} svg text.lm{fill:var(--ink);font:700 13px var(--sans)} svg text.lg{fill:var(--muted);font:700 12px var(--sans)}
+svg .dot{fill:var(--ink)} svg .dot2{fill:var(--panel);stroke:var(--ink);stroke-width:1.8}
+svg .arrow{stroke:var(--good);stroke-width:2.4;fill:none;marker-end:url(#ah)} svg .ahead{fill:var(--good)}
+svg .bar{fill:var(--demand);opacity:.7} svg .bar.dim{fill:var(--supply);opacity:.75}
+svg .note{fill:var(--muted);font:600 11.5px var(--sans)} svg .area{fill:var(--shade)}
+.ctl{display:grid;grid-template-columns:1fr 70px;gap:2px 10px;align-items:center;font-size:14px;margin-bottom:12px}
+.ctl span{grid-column:1/-1;font-weight:600;color:var(--muted)} .ctl input{width:100%;accent-color:var(--demand)} .ctl output{font:600 13px var(--mono);text-align:right}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14.5px;margin:6px 0 0}
+.read dt{color:var(--muted)} .read dd{margin:0;font:600 13.5px var(--mono);text-align:right}
+.explain{margin-top:14px;padding:12px 14px;border-left:3px solid var(--demand);background:var(--tint);border-radius:0 8px 8px 0;font-size:14.5px}
+.btn{font:600 14px var(--sans);border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:9px 13px;border-radius:8px;cursor:pointer;text-align:left}
+.btn:hover{border-color:var(--demand)} .btn.pri{background:var(--ink);color:var(--ground);border-color:var(--ink)} .btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.flip{perspective:900px;height:170px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;border:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:6px}
+.flip .f{background:var(--panel);justify-content:space-between} .flip .f b{font:650 19px var(--serif)}
+.flip .b{background:var(--tint);transform:rotateY(180deg);font-size:14.5px;overflow:auto}
+.flip .hint{font-size:12px;color:var(--muted)}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:14px 0}
+.ev{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start}
+.ev .l{font:700 14px var(--mono);color:var(--demand);background:var(--tint);border-radius:6px;text-align:center;padding:2px 0}
+.ev[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.predict{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.fb{font-weight:600} .fb.ok{color:var(--good)} .fb.no{color:var(--bad)}
+.sorter .card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;display:grid;gap:10px}
+.sorter .card p{font-size:16.5px;font-family:var(--serif)}
+.score{font:600 14px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums}
+th{font:700 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left} tr.cur td{background:var(--tint);font-weight:700} tr.dmr td:nth-child(3){color:var(--supply)}
+.tblwrap{overflow-x:auto}
+.case{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;display:grid;gap:10px}
+.case details{border-top:1px solid var(--grid);padding-top:10px}
+.case summary,.qa summary{cursor:pointer;font-weight:700;color:var(--demand)}
+.case ol{margin:8px 0 0;padding-left:20px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.mcq{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.mcq .opts{display:grid;gap:6px}
+.mcq .opt{font:500 14.5px var(--sans)} .mcq .opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--panel))} .mcq .opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.mcq .why{font-size:14px;color:var(--muted)}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.qa{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.qa details p{margin-top:6px;padding:8px 10px;background:var(--panel2);border-radius:6px}
+.mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.mist div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font-size:14.5px}
+.mist b{display:block;color:var(--bad);font-size:13px;letter-spacing:.03em;margin-bottom:4px} .mist i{display:block;color:var(--good);font-style:normal;font-weight:600;margin-top:6px}
+.stepper{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.dots{display:flex;gap:5px} .dots i{width:9px;height:9px;border-radius:50%;background:var(--rule)} .dots i.on{background:var(--demand)}
+.pill{font:600 12.5px var(--mono);padding:3px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--rule)}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.hlonly[hidden]{display:none!important}
+@media (max-width:860px){.hero,.lab2{grid-template-columns:1fr} h1{font-size:32px} nav.jump{display:none}}
+@media (max-width:520px){.wrap,.topin{padding-inline:16px} .lab{padding:14px} h1{font-size:28px} h2{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+svg .d2{stroke:var(--demand);stroke-width:2.2;fill:none;stroke-dasharray:7 5} svg text.ld2{fill:var(--demand);font:700 12px var(--sans)} svg .spend{fill:var(--shadeb)}
+svg .dwl{fill:rgba(214,151,0,.38)} svg .gap{stroke:var(--supply);stroke-width:5;opacity:.45}
+.sorter .btn[aria-pressed="true"],.lab .btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.flip .f span:not(.hint){font-size:14.5px;color:var(--muted)}
+.ctl input[type=number]{font:15px var(--mono);padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px} @media (max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<style id="cg-css">
+.cg-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.cg-tools input{flex:1;min-width:220px;max-width:420px;font:15px var(--sans);padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink)}
+.cg-group{margin-top:22px} .cg-group h3{margin-bottom:10px}
+.cg-item{background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.cg-item summary{cursor:pointer;list-style:none;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.cg-item summary::-webkit-details-marker{display:none}
+.cg-item summary b{font:650 18px var(--serif)} .cg-item summary .cg-def{grid-column:1/-1;color:var(--muted);font-size:14.5px}
+.cg-item[open] summary .cg-def{display:none}
+.cg-body{padding:0 18px 16px;display:grid;gap:10px}
+.cg-body .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.cg-body .defn{font-weight:600}
+.cg-ex{background:var(--tint);border-radius:8px;padding:10px 12px}
+.cg-tip{border-left:3px solid var(--good);padding:6px 12px;background:var(--panel2);border-radius:0 8px 8px 0}
+.cg-rel{display:flex;gap:6px;flex-wrap:wrap} .cg-rel button{font:600 12.5px var(--sans);border:1px solid var(--rule);background:var(--panel2);color:var(--ink);border-radius:99px;padding:3px 10px;cursor:pointer}
+.cg-empty{color:var(--muted)}
+</style>
+<style id="sb-css">
+aside.sb{position:fixed;top:0;left:0;bottom:0;width:250px;overflow:auto;background:var(--panel);border-right:1px solid var(--rule);padding:16px 12px 40px;z-index:15;font-size:13.5px}
+aside.sb .home{display:block;font:700 15px var(--serif);color:var(--ink);text-decoration:none}
+aside.sb .sub{color:var(--muted);font-size:12px;margin:2px 0 14px}
+aside.sb .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 4px 6px}
+aside.sb a.it{display:grid;grid-template-columns:30px 1fr;gap:2px;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.3}
+aside.sb a.it span:first-child{font:600 11.5px var(--mono);color:var(--muted);padding-top:1px}
+aside.sb a.it:hover{background:var(--panel2)} aside.sb a.it.act{background:var(--tint);font-weight:700}
+aside.sb .links a{display:block;padding:4px 8px;color:var(--demand);font-weight:600;text-decoration:none}
+.sbbtn{display:none}
+@media (min-width:1100px){header.top,.wrap{margin-left:250px} nav.jump{display:none!important}}
+@media (max-width:1099px){aside.sb{transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25);width:84%;max-width:300px}
+ aside.sb.open{transform:none} nav.jump{display:none!important}
+ .sbbtn{display:inline-block;font:700 13px var(--sans);padding:6px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;order:-1}}
+@media (prefers-reduced-motion:reduce){aside.sb{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand">Other Elasticities Lab <span>AP Microeconomics Topics 2.4 and 2.5 · Hoang Ch 8–9</span></div>
+  <nav class="jump" aria-label="Sections"><a href="#terms">Terms</a><a href="#guide">Guide</a><a href="#cases">Cases</a><a href="#quiz">Quiz</a><a href="#exam">Exam</a></nav>
+</div></header>
+
+<div class="wrap">
+<section class="hero">
+  <div><p class="eyebrow">Unit 2 · Supply and Demand · Module 48</p><h1>What else can elasticity measure, and why does the sign matter now?</h1>
+  <p class="lead">Elasticity can measure the response to any determinant of demand or supply. Calculate the cross-price elasticity, the income elasticity and the price elasticity of supply, read their signs, and see why a demand increase raises the price when supply is inelastic but the quantity when supply is elastic.</p>
+  <p class="muted" style="margin-top:12px;font-size:14px">Textbooks: Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), Chapter 8, pp. 104–110, and Chapter 9, pp. 111–120, with Krugman, <i>Economics for AP</i>, Module 48, pp. 475–481. Ideas the AP course needs that Hoang does not teach are marked <span class="badge b-hl">Added for AP</span>; the largest is cross-price elasticity, which Hoang does not cover.</p></div>
+  <div class="goals"><p class="eyebrow" style="color:var(--muted)">By the end I can…</p><ul id="goals"></ul></div>
+</section>
+
+<section class="step" id="terms"><div class="shead"><span class="num">01</span><h2>Key terms: flip the cards</h2><p class="muted">Say the definition out loud first, then click to check.</p></div><div class="cards" id="cards"></div></section>
+<section class="step" id="guide"><div class="shead"><span class="num">01b</span><h2>Concept guide: every term explained</h2><p>A fuller explanation of each term in this module, with a worked example and an exam tip. Open a term, read it, then close the page and explain it to a partner in your own words.</p></div>
+  <div class="cg-tools"><input id="cgq" type="search" placeholder="Search terms, examples…" aria-label="Search the concept guide"><button class="btn" id="cgopen">Open all</button><button class="btn" id="cgclose">Close all</button><span class="pill" id="cgcount"></span></div>
+  <div id="cgbox"></div></section>
+
+<!-- LAB SECTIONS -->
+<section class="step" id="calc"><div class="shead"><span class="num"></span><h2>The elasticity calculator</h2><p>Every elasticity has the same shape: the percentage change in a quantity divided by the percentage change in whatever caused it. Choose the elasticity, enter the before and after values, or load a worked example from the books.</p></div>
+  <div class="lab lab2">
+    <div>
+      <div class="row" role="group" aria-label="Which elasticity"><button class="btn" data-ck="cross">Cross-price</button><button class="btn" data-ck="income">Income</button><button class="btn" data-ck="supply">Price elasticity of supply</button></div>
+      <div class="two" style="margin-top:12px">
+        <label class="ctl"><span id="cx0l"></span><input type="number" id="cx0" step="any"></label>
+        <label class="ctl"><span id="cx1l"></span><input type="number" id="cx1" step="any"></label>
+        <label class="ctl"><span id="cq0l"></span><input type="number" id="cq0" step="any"></label>
+        <label class="ctl"><span id="cq1l"></span><input type="number" id="cq1" step="any"></label>
+      </div>
+      <p class="eyebrow" style="color:var(--muted);margin-top:6px">Worked examples</p>
+      <div class="row" role="group" aria-label="Worked examples" id="cpres"></div>
+    </div>
+    <div><dl class="read" id="cread"></dl><div class="explain" id="cx"></div></div>
+  </div></section>
+
+<section class="step" id="pes"><div class="shead"><span class="num"></span><h2>Supply elasticity decides who moves: price or quantity</h2><p>Every supply curve below passes through the same point, 100 units at $12. Choose how elastic supply is, then increase demand. Krugman's Figure 48.1 (p. 478) gives the two extremes: radio frequencies for cell phones, fixed at 100, and pizza, supplied in any amount at $12.</p></div>
+  <div class="lab lab2">
+    <div id="pg"></div>
+    <div>
+      <label class="ctl"><span>Price elasticity of supply</span><input type="range" id="pe" min="0" max="5" step="0.1" value="0.5"><output id="peo"></output></label>
+      <label class="ctl"><span>Increase in demand (extra units wanted at every price)</span><input type="range" id="ps" min="0" max="60" step="5" value="30"><output id="pso"></output></label>
+      <div class="row" role="group" aria-label="Preset supply elasticities"><button class="btn" data-pp="0">Perfectly inelastic</button><button class="btn" data-pp="0.4">Short run</button><button class="btn" data-pp="2.5">Long run</button><button class="btn" data-pp="inf">Perfectly elastic</button></div>
+      <dl class="read" id="pread"></dl>
+      <div class="explain" id="px"></div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:13px;margin-top:8px">Illustrative market: supply Q = 100 × (P ÷ 12)<sup>e</sup>, which has the same elasticity e at every point; demand Q = 100 + 10 × (12 − P) plus the increase. Every number is computed from these.</p></section>
+
+<section class="step" id="sort"><div class="shead"><span class="num"></span><h2>Substitutes, complements or not related?</h2><p>Each card gives a cross-price elasticity of demand or describes two goods. Read the sign.</p></div>
+  <div class="sorter"><div class="card"><span class="pill" id="son"></span><p id="soq"></p>
+    <div class="row"><button class="btn" data-so="sub">Substitutes</button><button class="btn" data-so="comp">Complements</button><button class="btn" data-so="none">Not related</button></div>
+    <p class="fb" id="sofb" aria-live="polite"></p><div class="row"><button class="btn pri" id="sonext" hidden>Next card</button><span class="score" id="sosc"></span></div></div></div></section>
+
+<section class="step" id="inc"><div class="shead"><span class="num"></span><h2>Normal or inferior?</h2><p>Each card gives an income elasticity of demand or describes how buyers respond to a change in income. Classify the good.</p></div>
+  <div class="sorter"><div class="card"><span class="pill" id="yin"></span><p id="yiq"></p>
+    <div class="row"><button class="btn" data-yi="el">Normal, income elastic</button><button class="btn" data-yi="inel">Normal, income inelastic</button><button class="btn" data-yi="inf">Inferior</button></div>
+    <p class="fb" id="yifb" aria-live="polite"></p><div class="row"><button class="btn pri" id="yinext" hidden>Next card</button><span class="score" id="yisc"></span></div></div></div></section>
+
+<section class="step" id="draw"><div class="shead"><span class="num"></span><h2>Show a cross-price effect on two graphs</h2><p>Krugman's check-your-understanding question 2 (p. 479): the price of margarine rises 20% and the quantity of butter demanded rises 5%. Draw what happens in both markets.</p></div>
+  <div class="lab">
+    <div class="two"><div id="drl"></div><div id="drr"></div></div>
+    <p class="muted" style="font-size:13px;margin-top:6px">Illustrative linear markets. The butter demand shift is drawn larger than 5% so that it can be seen; the numbers in the text are computed from the 5%.</p>
+    <div style="margin-top:10px"><h3 id="drt"></h3><div id="drx" style="margin-top:8px"></div>
+      <div class="stepper"><button class="btn" id="drprev">← Back</button><button class="btn pri" id="drnext">Next →</button><div class="dots" id="drdots"></div></div></div>
+  </div></section>
+<!-- /LAB SECTIONS -->
+
+<section class="step" id="cases"><div class="shead"><span class="num"></span><h2>Real-world cases</h2><p>Answer in your notebook, sketch the diagram, then open the model answer.</p></div><div class="cases" id="casebox"></div></section>
+
+<section class="step" id="quiz"><div class="shead"><span class="num"></span><h2>Check yourself</h2><p>Auto-marked multiple choice in the AP format first, then quick-fire questions with model answers.</p><p class="score" id="mcqscore"></p></div><div class="quiz" id="mcqs"></div>
+  <h3 style="margin:30px 0 12px">Quick-fire checklist</h3><div class="quiz" id="qf"></div></section>
+
+<section class="step" id="mistakes"><div class="shead"><span class="num"></span><h2>Common mistakes to avoid</h2></div><div class="mist" id="mist"></div></section>
+
+<section class="step" id="exam"><div class="shead"><span class="num"></span><h2>Exam practice</h2><p>Plan each answer before opening the scoring guide.</p></div><div class="cases" id="exambox"></div></section>
+
+<footer>Other Elasticities Lab · based on the AP Microeconomics Course and Exam Description, Topic 2.4 Price Elasticity of Supply (<code>MKT-3.E.6</code>–<code>MKT-3.E.8</code>, CED p. 51) and Topic 2.5 Other Elasticities (<code>MKT-3.E.9</code>–<code>MKT-3.E.11</code>, CED p. 52), and Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), Chapters 8 and 9, pp. 104–120; the course's other text is Krugman, <i>Economics for AP</i>, Module 48, pp. 475–481. Figures used: Hoang Figures 8.5–8.8, 9.2, 9.3, 9.5–9.7 and Tables 9.1; Krugman Figure 48.1, Table 48.1 and the module's check-your-understanding questions. Numbers marked illustrative are invented for practice; the real-world cases go beyond both books and should be checked against current reporting.
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">For the teacher: where Hoang and Krugman need correcting or adding to</summary>
+<ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:4px">
+<li><b>Hoang has no cross-price elasticity.</b> <i>Cross price elasticity</i>, <i>cross-price elasticity</i> and <i>cross elasticity</i> occur 0 times in the book; it teaches substitutes and complements only as determinants of demand (pp. 46–52). <code>MKT-3.E.11</code> is examinable, so this whole strand of the lab is added from Krugman and the CED.</li>
+<li><code>MKT-3.E.11</code> names three cases: substitutes, complements, <b>or not related</b>. <i>Not related</i> occurs 0 times in all 927 pages of Krugman, and Table 48.1 has no row for a cross-price elasticity of zero. Hoang has the phrase once, on an unrelated topic (p. 649).</li>
+<li><code>MKT-3.E.8</code> names "the price of alternative inputs" as a determinant of supply elasticity. <i>Alternative input</i> occurs 0 times in Hoang and in Krugman's module. Hoang's nearest is the mobility of factors (p. 116); Krugman's is the availability of inputs.</li>
+<li>Hoang's definition boxes on pp. 104–105 write <b>PED</b> where YED is meant: income elastic demand is "PED &gt; 1", income inelastic "PED &lt; 1", and necessities have "a positive PED value that is less than 1". Each should read YED.</li>
+<li>Hoang p. 105 says buyers keep buying necessities "even if the price of necessities increases"; that is price elasticity, not income elasticity. p. 106 says income elasticity "can be price elastic or price inelastic", mixing the two measures.</li>
+<li>Hoang p. 115 says a linear supply curve is "more elastic at lower prices and more inelastic at higher prices". That holds only for a line that cuts the price axis; a line through the origin is unit elastic everywhere (Hoang's own Figure 9.7).</li>
+<li>Hoang uses percentage changes from the original values; Krugman's check-your-understanding answers use the midpoint method. On Krugman's CYU 1 they give 6 and 3. Say which method a question wants; the AP papers rarely force the choice.</li>
+<li>Hoang treats Engel curves and the sectoral use of income elasticity as HL material; neither is in the AP framework, so the lab leaves them out.</li>
+<li>Old layout for comparison: <a href="m48-student.html">Module 48 student guide</a>, <a href="m48-test.html">test</a> and <a href="m48-notes.html">teaching notes</a>.</li>
+</ul></details></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ============================ DATA ============================ */
+const NS='m48lab';
+/* number formatters for the data and CONFIG blocks (the core's f0-f2 are defined after them) */
+const n0=v=>Math.round(v).toLocaleString(), n1=v=>(Math.round(v*10)/10).toLocaleString(), n2=v=>(Math.round(v*100)/100).toLocaleString();
+const mid=(q0,q1,x0,x1)=>((q1-q0)/((q0+q1)/2))/((x1-x0)/((x0+x1)/2));
+const simp=(q0,q1,x0,x1)=>((q1-q0)/q0)/((x1-x0)/x0);
+const pct=(o,n)=>(n-o)/o;
+const pc=v=>(v>0?'+':v<0?'−':'')+n1(Math.abs(v*100))+'%';
+const sg=v=>(v<0?'−':v>0?'+':'')+n2(Math.abs(v));
+const $m=v=>(v<0?'−$':'$')+Math.abs(Math.round(v*100)/100).toLocaleString(undefined,{minimumFractionDigits:(Math.round(v*100)%100===0?0:2),maximumFractionDigits:2});
+/* Krugman's check-your-understanding questions, p. 479 */
+const CHEL={y0:12000,y1:18000,q0:10,q1:40};
+const WEB={p0:100,p1:150,q0:300000,q1:500000};
+const MARG={dp:0.2,dq:0.05};
+/* Hoang's worked figures */
+const BEANS={p0:2,p1:2.2,q0:10000,q1:10500};           /* Q 9.3, p. 114 */
+const F93={p0:25,p1:30,q0:20000,q1:50000};              /* Q 9.2, Figure 9.3, p. 113 */
+const RICE={dy:0.08,dq:0.02}, WINE={dy:0.08,dq:0.2};     /* Figures 8.5-8.6, pp. 106-107 */
+const FLOW={yed:2.1,dy:-0.1};                            /* p. 106 */
+const SAUS={yed:-0.25,dy:0.03};                          /* Q 8.2, p. 108 */
+const PES3={pes:3,p0:13,p1:11.7,q0:5000};                /* Q 9.1, p. 113 */
+const CALC={
+ cross:{x:'Price of the other good',q:'Quantity demanded of this good',money:true},
+ income:{x:'Income',q:'Quantity demanded',money:true},
+ supply:{x:'Price',q:'Quantity supplied',money:true}};
+const PRE=[
+ ['cross','Coffee and tea (illustrative)',4,5,100,120],
+ ['cross','Printers and ink (illustrative)',100,120,500,400],
+ ['cross','Tyres and toothpaste (illustrative)',30,36,1000,1000],
+ ['income','Krugman CYU 1: Chelsea\'s CDs',CHEL.y0,CHEL.y1,CHEL.q0,CHEL.q1],
+ ['income','Bus rides (illustrative)',40000,50000,200,180],
+ ['supply','Krugman CYU 3: web design',WEB.p0,WEB.p1,WEB.q0,WEB.q1],
+ ['supply','Hoang Q 9.3: beans',BEANS.p0,BEANS.p1,BEANS.q0,BEANS.q1],
+ ['supply','Hoang Figure 9.3',F93.p0,F93.p1,F93.q0,F93.q1]];
+const crossKind=e=>Math.abs(e)<0.05?'not related':e>0?'substitutes':'complements';
+const incKind=e=>e<0?'an inferior good':e>1?'a normal good, income elastic':e>0?'a normal good, income inelastic':'a good whose demand does not respond to income';
+const supKind=e=>Math.abs(e-1)<1e-6?'unit elastic':e>1?'elastic':e>0?'inelastic':'perfectly inelastic';
+/* Supply-elasticity graph */
+const PS0={P:12,Q:100,b:10};
+const sQ=(P,e)=>e===Infinity?NaN:PS0.Q*Math.pow(P/PS0.P,e), dQ=(P,s)=>PS0.Q+PS0.b*(PS0.P-P)+s;
+function eqm(e,s){if(e===Infinity)return{P:PS0.P,Q:dQ(PS0.P,s)};let lo=0.01,hi=40;for(let i=0;i<90;i++){const m=(lo+hi)/2;(dQ(m,s)>sQ(m,e))?lo=m:hi=m}const P=(lo+hi)/2;return{P,Q:sQ(P,e)}}
+/* Builder: margarine and butter (illustrative linear markets) */
+const MG={a:4,b:1/50,c1:1,c2:1.6,d:1/100}, BT={a:5,b:1/50,c:1,d:1/50,shift:5};
+const mgEq=c=>{const Q=(MG.a-c)/(MG.b+MG.d);return{Q,P:MG.a-MG.b*Q}};
+const btEq=a=>{const Q=(a-BT.c)/(BT.b+BT.d);return{Q,P:a-BT.b*Q}};
+const VIS=25;                                           /* drawn shift of butter demand, units */
+const mg1=mgEq(MG.c1),mg2=mgEq(MG.c2),bt1=btEq(BT.a),bt2=btEq(BT.a+BT.b*BT.shift),bt3=btEq(BT.a-BT.b*BT.shift);
+const sausQ=SAUS.yed*SAUS.dy, pes3Q=PES3.q0*(1+PES3.pes*pct(PES3.p0,PES3.p1));
+
+/* ============================ CONFIG ============================
+   GOALS [text]   TERMS [term, definition, addedForAP]
+   CASES [title, context, [questions], [model answers]]
+   MCQ   [question, [5 options], correctIndex, explanation]
+   QF    [question, answer]   MI [mistake, correction]
+   EX    [label, question, [scoring guide points]]
+================================================================== */
+const GOALS=[
+ ['Calculate the price elasticity of supply and classify supply as elastic, inelastic or unit elastic'],
+ ['Explain the determinants of supply elasticity, including time and the price of alternative inputs'],
+ ['Calculate the cross-price elasticity of demand and use its sign to identify substitutes, complements and unrelated goods'],
+ ['Calculate the income elasticity of demand and use its sign to identify normal and inferior goods'],
+ ['Explain why a demand increase mostly raises the price when supply is inelastic and mostly raises quantity when it is elastic'],
+ ['Explain why the sign matters for cross-price and income elasticity but is dropped for price elasticity of demand']];
+const TERMS=[
+ ['Price elasticity of supply','%Δ quantity supplied ÷ %Δ price. Always positive.'],
+ ['Elastic supply','Magnitude above 1: quantity supplied changes by a larger percentage than price.'],
+ ['Inelastic supply','Magnitude below 1: quantity supplied changes by a smaller percentage than price.'],
+ ['Perfectly inelastic supply','Elasticity 0: a vertical supply curve. Quantity is fixed.'],
+ ['Perfectly elastic supply','Elasticity infinite: a horizontal supply curve at one price.'],
+ ['Price of alternative inputs','A determinant of supply elasticity named in the CED: how costly it is to get more inputs by drawing them from other uses.',1],
+ ['Cross-price elasticity of demand','%Δ quantity demanded of good A ÷ %Δ price of good B.',1],
+ ['Substitutes','Positive cross-price elasticity: a rise in B\'s price raises demand for A.'],
+ ['Complements','Negative cross-price elasticity: a rise in B\'s price lowers demand for A.'],
+ ['Not related','Cross-price elasticity of zero: B\'s price has no effect on demand for A.',1],
+ ['Income elasticity of demand','%Δ quantity demanded ÷ %Δ income.'],
+ ['Normal good','Positive income elasticity: buyers want more as income rises.'],
+ ['Inferior good','Negative income elasticity: buyers want less as income rises.'],
+ ['Income elastic','Income elasticity above 1: demand rises faster than income (often called luxuries).'],
+ ['Income inelastic','Income elasticity between 0 and 1: demand rises more slowly than income (often called necessities).']];
+const CASES=[
+ ['Concert tickets and resale prices','A stadium holds 60,000 seats. When a popular band announces a single show, ticket resale prices climb to several times the face value.',
+  ['What is the price elasticity of supply of seats for that show? Draw the supply curve.','Explain why the rise in demand shows up entirely in the price.','How could the supply of the band\'s shows become more elastic over a longer period?'],
+  ['Zero: supply is perfectly inelastic, a vertical line at 60,000 (Hoang\'s concert hall, Figure 9.5).','With quantity fixed, a demand increase can only raise the price at which buyers and sellers meet.','By adding dates, larger venues or more cities: given time, more of the input (the band\'s time and venues) can be drawn in, so quantity responds.']],
+ ['Ride-hailing and public transport','Researchers studying ride-hailing services have found that in some cities ride-hailing trips rose when bus fares rose, and in others that people used ride-hailing to reach train stations.',
+  ['If a 10% rise in bus fares raised ride-hailing trips by 4%, find the cross-price elasticity and say what it means.','If a 10% rise in train fares cut ride-hailing trips to stations by 3%, find the cross-price elasticity and interpret it.','Why can the same pair of services be substitutes for some trips and complements for others?'],
+  ['+4% ÷ +10% = +0.4: positive, so the two are substitutes, weak ones.','−3% ÷ +10% = −0.3: negative, so the two are complements for those trips.','Cross-price elasticity measures how buyers actually use the goods. A rider who replaces the bus treats them as substitutes; a rider who links the two treats them as complements.']],
+ ['Recessions and fast food','Hoang notes that fast-food chains can do well in recessions (p. 109), while sellers of luxury goods suffer most.',
+  ['What sign of income elasticity would explain fast-food sales rising in a recession?','Hoang\'s fresh flowers have an income elasticity of +2.1. Calculate the change in demand if incomes fall 10%.','Which kind of firm should worry most about a recession, and why?'],
+  ['Negative: an inferior good, so demand rises when income falls.',`${sg(FLOW.yed)} × ${pc(FLOW.dy)} = ${pc(FLOW.yed*FLOW.dy)}: demand falls by about a fifth.`,'Sellers of income-elastic normal goods (luxuries): their demand falls by a larger percentage than income.']],
+ ['Lumber and housing','When house-building booms, demand for lumber rises. Sawmills can add shifts within weeks, but new forests take decades to grow.',
+  ['Is the supply of lumber more elastic in the short run or the long run? Explain.','Explain why lumber prices can spike in a building boom and then fall back.','Name a determinant of supply elasticity from the CED that matters here.'],
+  ['More elastic in the long run: given time, firms add capacity and new suppliers enter.','In the short run supply is inelastic, so the demand increase raises mostly the price; as supply becomes more elastic, quantity rises and the price eases.','The price of alternative inputs: drawing more timber and labor away from other uses is costly in the short run. Time and spare capacity also matter.']]];
+const MCQ=[
+ [`When the price of a good rises from $${WEB.p0} to $${WEB.p1}, the quantity supplied rises from ${n0(WEB.q0)} to ${n0(WEB.q1)}. Using the midpoint method, the price elasticity of supply is`,
+  [n2(mid(WEB.q0,WEB.q1,WEB.p0,WEB.p1)),n2(mid(WEB.p0,WEB.p1,WEB.q0,WEB.q1)),'0.50','2.00',n2(simp(WEB.q0,WEB.q1,WEB.p0,WEB.p1))],0,
+  `%ΔQ = 200,000 ÷ 400,000 = 50%; %ΔP = 50 ÷ 125 = 40%; 50% ÷ 40% = ${n2(mid(WEB.q0,WEB.q1,WEB.p0,WEB.p1))}, so supply is elastic. ${n2(simp(WEB.q0,WEB.q1,WEB.p0,WEB.p1))} comes from percentages of the original values, not the midpoint.`],
+ ['The cross-price elasticity of demand between goods X and Y is −1.5. X and Y are',
+  ['substitutes','complements','inferior goods','normal goods','not related'],1,
+  'A negative cross-price elasticity means a rise in one good\'s price reduces demand for the other: complements.'],
+ ['The income elasticity of demand for a good is −0.4. The good is',
+  ['a normal good, income elastic','a normal good, income inelastic','a substitute','an inferior good','price inelastic'],3,
+  'A negative income elasticity means buyers want less as income rises: an inferior good. The magnitude 0.4 tells you how strongly, not whether it is normal.'],
+ ['A vertical supply curve has a price elasticity of supply of',
+  ['1','infinity','minus one','its slope','0'],4,
+  'Quantity supplied does not respond to price: perfectly inelastic, elasticity 0.'],
+ ['Which of the following would make the supply of a good more price elastic?',
+  ['A longer period for producers to adjust','The good cannot be stored','Inputs that are costly to draw from other uses','A production process that takes years','Firms already working at full capacity'],0,
+  'Given more time, firms can add capacity and new firms can enter. Each of the other changes makes supply less elastic.'],
+ ['A 10% rise in consumers\' incomes raises the quantity demanded of a good by 25%. The good is',
+  ['inferior','a normal good, income inelastic','a normal good, income elastic','a complement','perfectly income inelastic'],2,
+  'Income elasticity = 25% ÷ 10% = 2.5: positive (normal) and greater than 1 (income elastic).'],
+ [`Krugman's check-your-understanding: the price of margarine rises ${MARG.dp*100}% and the quantity of butter demanded rises ${MARG.dq*100}%. The cross-price elasticity of demand for butter with respect to the price of margarine is`,
+  ['+4.00','−0.25','+0.05','+0.25','+20.00'],3,
+  `${MARG.dq*100}% ÷ ${MARG.dp*100}% = +${n2(MARG.dq/MARG.dp)}. Positive, so substitutes; small, so weak ones. +4 inverts the formula.`],
+ ['Demand for a good increases. The equilibrium price rises the most, and quantity the least, when supply is',
+  ['perfectly elastic','perfectly inelastic','unit elastic','elastic','upward sloping through the origin'],1,
+  'With a vertical supply curve quantity cannot change, so the whole increase in demand shows up in the price.'],
+ ['The cross-price elasticity of demand between pencils and car tires is approximately zero. This means',
+  ['they are strong substitutes','they are weak complements','they are both inferior goods','both have perfectly inelastic demand','a change in the price of one has no effect on demand for the other'],4,
+  'A cross-price elasticity of zero means the goods are not related: the CED\'s third case.'],
+ ['Why must the sign be kept when reporting a cross-price or income elasticity?',
+  ['The sign tells you the size of the response.','Price elasticity of supply is always negative.','The sign is what separates substitutes from complements, and normal goods from inferior goods.','The CED requires all elasticities to be negative.','Without the sign the elasticity cannot be calculated.'],2,
+  'For price elasticity of demand the sign is always negative, so it carries no information and is dropped. For cross-price and income elasticity it can be either, and it is the classification.']];
+const QF=[
+ ['Write the formula for the price elasticity of supply.','%Δ quantity supplied ÷ %Δ price.'],
+ ['Why is the price elasticity of supply positive?','The law of supply: price and quantity supplied move the same way.'],
+ ['Name the CED\'s example of a determinant of supply elasticity.','The price of alternative inputs (MKT-3.E.8). Time and spare capacity are others.'],
+ ['Draw perfectly elastic and perfectly inelastic supply.','Horizontal at one price (elasticity infinite); vertical at one quantity (elasticity 0).'],
+ ['Write the formula for the cross-price elasticity of demand.','%Δ quantity demanded of good A ÷ %Δ price of good B.'],
+ ['A cross-price elasticity is +0.8. What are the goods?','Substitutes: the positive sign means a rise in B\'s price raises demand for A.'],
+ ['A cross-price elasticity is zero. What does that mean?','The goods are not related: one\'s price has no effect on demand for the other.'],
+ ['Write the formula for the income elasticity of demand.','%Δ quantity demanded ÷ %Δ income.'],
+ [`Hoang's rice: income up ${RICE.dy*100}%, quantity up ${RICE.dq*100}%. Classify.`,`${RICE.dq*100}% ÷ ${RICE.dy*100}% = +${n2(RICE.dq/RICE.dy)}: normal and income inelastic.`],
+ [`Hoang Q 8.2: sausages have an income elasticity of ${SAUS.yed}. Incomes rise ${SAUS.dy*100}%. Find the change in quantity demanded.`,`${SAUS.yed} × ${SAUS.dy*100}% = ${pc(sausQ)}: sausages are an inferior good.`],
+ [`Hoang Q 9.1: supply elasticity ${PES3.pes}; the price falls from $${PES3.p0} to ${$m(PES3.p1)}, from ${n0(PES3.q0)} units. Find the new quantity.`,`The price falls ${n0(-pct(PES3.p0,PES3.p1)*100)}%, so quantity falls ${n0(-PES3.pes*pct(PES3.p0,PES3.p1)*100)}%, to ${n0(pes3Q)} units.`],
+ ['Why is supply more elastic in the long run?','Firms have time to build capacity, hire and train workers, and new firms can enter.']];
+const MI=[
+ ['Elastic supply means supply rises when the price rises.','That is the law of supply, true of every upward-sloping supply curve. Elastic means quantity supplied rises by a larger percentage than the price (Hoang p. 112).'],
+ ['Dropping the minus sign, as with price elasticity of demand.','For cross-price and income elasticity the sign is the answer. −0.5 and +0.5 describe complements and substitutes, or inferior and normal goods.'],
+ ['An inferior good is a poor-quality good.','Inferior describes how demand responds to income, not quality (Hoang p. 108). A reliable bus service can be inferior if people buy cars as they get richer.'],
+ ['Putting the price change of good A on the bottom of the cross-price elasticity.','The bottom is the percentage change in the price of the <i>other</i> good, B; the top is the change in quantity demanded of A.'],
+ ['Any good with a positive income elasticity is a luxury.','Every good with a positive income elasticity is normal. Only those above 1 are income elastic, often called luxuries.'],
+ ['Income elasticity is about what happens when the price falls.','Income elasticity measures the response to a change in income. A price change is the subject of price elasticity of demand (Hoang p. 109).']];
+const EX=[
+ ['Free response · 4 points',`Chelsea's income rises from $${n0(CHEL.y0)} to $${n0(CHEL.y1)} a year, and the number of CDs she buys rises from ${CHEL.q0} to ${CHEL.q1} a year (Krugman CYU 1, p. 479). (a) Using the midpoint method, calculate the percentage change in income and in quantity. (b) Calculate her income elasticity of demand for CDs. (c) Are CDs normal or inferior for Chelsea? Are they income elastic or inelastic? (d) What would a value of −0.5 have meant?`,
+  [`(a) Income: ${n0(CHEL.y1-CHEL.y0)} ÷ ${n0((CHEL.y0+CHEL.y1)/2)} = ${n0(pct((CHEL.y0+CHEL.y1)/2,(CHEL.y0+CHEL.y1)/2+(CHEL.y1-CHEL.y0))*100)}%; quantity: ${CHEL.q1-CHEL.q0} ÷ ${(CHEL.q0+CHEL.q1)/2} = ${n0((CHEL.q1-CHEL.q0)/((CHEL.q0+CHEL.q1)/2)*100)}% (1 point).`,`(b) ${n0((CHEL.q1-CHEL.q0)/((CHEL.q0+CHEL.q1)/2)*100)}% ÷ ${n0(pct((CHEL.y0+CHEL.y1)/2,(CHEL.y0+CHEL.y1)/2+(CHEL.y1-CHEL.y0))*100)}% = ${n2(mid(CHEL.q0,CHEL.q1,CHEL.y0,CHEL.y1))} (1 point).`,'(c) Normal, because the value is positive, and income elastic, because it is greater than 1 (1 point).','(d) An inferior good: she would buy fewer CDs as her income rose (1 point).']],
+ ['Free response · graph · 5 points','The market for fresh fish is in equilibrium. Fresh fish cannot be stored, so in the short run supply is very inelastic. (a) Draw a correctly labeled graph of the market with a steep supply curve. (b) Show the effect of an increase in demand on the equilibrium price and quantity. (c) On the same graph, draw a more elastic long-run supply curve through the original equilibrium and show the long-run outcome. (d) Explain why price rises less in the long run.',
+  ['(a) Axes Price and Quantity; downward-sloping D and steep upward-sloping S; equilibrium P<sub>1</sub>, Q<sub>1</sub> (1 point).','(b) D shifts right; P rises a lot to P<sub>2</sub>, Q rises a little to Q<sub>2</sub> (1 point).','(c) A flatter supply curve through (Q<sub>1</sub>, P<sub>1</sub>) (1 point); the new D meets it at a lower price and larger quantity than in (b) (1 point).','(d) Given time, fishers can add boats and trips and new suppliers can enter, so quantity responds more and price less (1 point).']],
+ ['Calculation set · 4 points','Calculate and classify each elasticity, using percentage changes from the original values. (a) The price of tea rises from $4 to $5 and the quantity of coffee demanded rises from 100 to 120. (b) The price of printers rises from $100 to $120 and the quantity of ink cartridges demanded falls from 500 to 400. (c) Incomes rise from $40,000 to $50,000 and bus rides fall from 200 to 180. (d) The price of beans rises from $2.00 to $2.20 and the quantity supplied rises from 10,000 to 10,500 kg (Hoang Q 9.3).',
+  [`(a) +20% ÷ +25% = ${sg(simp(100,120,4,5))}: substitutes.`,`(b) −20% ÷ +20% = ${sg(simp(500,400,100,120))}: complements.`,`(c) −10% ÷ +25% = ${sg(simp(200,180,40000,50000))}: an inferior good.`,`(d) +5% ÷ +10% = ${n2(simp(BEANS.q0,BEANS.q1,BEANS.p0,BEANS.p1))}: supply is inelastic.`]],
+ ['Free response · 3 points','The price of gasoline rises sharply. (a) Explain what happens to the demand for large, fuel-hungry cars and identify the sign of the cross-price elasticity. (b) Explain what happens to the demand for public transport and identify the sign. (c) A product\'s cross-price elasticity with gasoline is 0. What can you conclude?',
+  ['(a) Demand for large cars falls: gasoline and cars are complements, so the cross-price elasticity is negative (1 point).','(b) Demand for public transport rises: it substitutes for driving, so the cross-price elasticity is positive (1 point).','(c) The product is not related to gasoline: its demand does not respond to gasoline\'s price (1 point).']]];
+
+/* ============================ CORE (from the IB lab template) ============================ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const st={get(k,d){try{const v=localStorage.getItem(NS+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+'.'+k,JSON.stringify(v))}catch(e){}}};
+const f0=v=>Math.round(v).toLocaleString(), f1=v=>(Math.round(v*10)/10).toLocaleString(), f2=v=>(Math.round(v*100)/100).toLocaleString(), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString();
+const LC={s:'ls',s2:'ls',d:'ld',d2:'ld2',sm:'lm'};
+function Plot(o){const W=o.w||540,H=o.h||380,L=o.L||54,R=26,T=24,B=44;const sx=x=>L+x/o.xmax*(W-L-R),sy=y=>H-B-y/o.ymax*(H-T-B);const out=[];
+ return{sx,sy,
+  fn(f,cls,label,lx){let d='',pen=false;for(let i=0;i<=160;i++){const x=o.xmax*i/160,y=f(x);if(!isFinite(y)||y<0||y>o.ymax){pen=false;continue}d+=(pen?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1)+' ';pen=true}if(d)out.push(`<path class="${cls}" d="${d}"/>`);if(label){const x=lx!=null?lx:o.xmax*.86,y=f(x);if(isFinite(y)&&y>=0&&y<=o.ymax)out.push(`<text class="${LC[cls]||'lg'}" x="${sx(x)+6}" y="${sy(y)-6}">${label}</text>`)}},
+  poly(p,cls){out.push(`<polygon class="${cls}" points="${p.map(q=>sx(q[0]).toFixed(1)+','+sy(q[1]).toFixed(1)).join(' ')}"/>`)},
+  bar(x,w,h,cls,lab){out.push(`<rect class="bar ${cls||''}" x="${sx(x-w/2)}" y="${sy(h)}" width="${sx(w)-sx(0)}" height="${sy(0)-sy(h)}"/>`);if(lab!=null)out.push(`<text class="note" x="${sx(x)}" y="${sy(h)-6}" text-anchor="middle">${lab}</text>`)},
+  seg(x0,y0,x1,y1,cls){out.push(`<path class="${cls}" d="M${sx(x0)} ${sy(y0)} L${sx(x1)} ${sy(y1)}"/>`)},
+  dot(x,y,c){out.push(`<circle class="${c||'dot'}" cx="${sx(x)}" cy="${sy(y)}" r="5"/>`)},
+  guide(x,y,xl,yl){out.push(`<path class="guide" d="M${sx(0)} ${sy(y)} L${sx(x)} ${sy(y)} L${sx(x)} ${sy(0)}"/>`);if(yl)out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${yl}</text>`);if(xl)out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${xl}</text>`)},
+  xt(x,t){out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${t}</text>`)},
+  yt(y,t){out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${t}</text>`)},
+  text(x,y,t,c,a){out.push(`<text class="${c||'note'}" x="${sx(x)}" y="${sy(y)}" text-anchor="${a||'start'}">${t}</text>`)},
+  svg(aria){return `<svg class="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria||''}">${out.join('')}<path class="axis" d="M${sx(0)} ${sy(o.ymax)} L${sx(0)} ${sy(0)} L${sx(o.xmax)} ${sy(0)}"/><text class="axl" x="${sx(0)-8}" y="${T-8}">${o.yl}</text><text class="axl" x="${sx(o.xmax)}" y="${H-8}" text-anchor="end">${o.xl}</text><text class="tick" x="${sx(0)-6}" y="${sy(0)+17}" text-anchor="end">0</text></svg>`}}}
+function sorter(pre,cards,labels,attr){let i=st.get(pre+'i',0),sc=st.get(pre+'s',[0,0]);
+ const draw=()=>{i%=cards.length;$('#'+pre+'n').textContent=`Card ${i+1} of ${cards.length}`;$('#'+pre+'q').textContent=cards[i][0];$('#'+pre+'fb').textContent='';$('#'+pre+'next').hidden=true;$$(`[${attr}]`).forEach(b=>b.disabled=false);$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`};
+ $$(`[${attr}]`).forEach(b=>b.addEventListener('click',()=>{const c=cards[i],ok=b.getAttribute(attr)===c[1];sc[1]++;if(ok)sc[0]++;st.set(pre+'s',sc);const fb=$('#'+pre+'fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Correct. ':'✗ Answer: '+labels[c[1]]+'. ')+c[2];$$(`[${attr}]`).forEach(x=>x.disabled=true);$('#'+pre+'next').hidden=false;$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`}));
+ $('#'+pre+'next').addEventListener('click',()=>{i++;st.set(pre+'i',i);draw()});draw()}
+function stepper(pre,steps,draw){let k=0;const go=()=>{k=Math.max(0,Math.min(steps.length-1,k));draw(k);$('#'+pre+'t').textContent=`Step ${k+1}: ${steps[k][0]}`;$('#'+pre+'x').innerHTML=steps[k][1];$('#'+pre+'dots').innerHTML=steps.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('');$('#'+pre+'prev').disabled=k===0;$('#'+pre+'next').disabled=k===steps.length-1};
+ $('#'+pre+'next').addEventListener('click',()=>{k++;go()});$('#'+pre+'prev').addEventListener('click',()=>{k--;go()});go();return{reset(){k=0;go()}}}
+const ADDED='<span class="badge b-hl">Added for AP</span>';
+function renderGoals(){const d=st.get('goals',[]);$('#goals').innerHTML=GOALS.map((g,i)=>`<li><input type="checkbox" id="g${i}" ${d.includes(i)?'checked':''}><label for="g${i}">${g[0]}</label></li>`).join('');$$('#goals input').forEach(c=>c.addEventListener('change',()=>{const i=+c.id.slice(1);let v=st.get('goals',[]);v=c.checked?[...new Set([...v,i])]:v.filter(x=>x!==i);st.set('goals',v)}))}
+function renderCards(){$('#cards').innerHTML=TERMS.map(t=>`<button class="flip" aria-label="${t[0]}: show definition"><div class="in"><div class="f"><b>${t[0]}</b><span class="hint">${t[2]?ADDED+' ':''}Click to flip</span></div><div class="b">${t[1]}</div></div></button>`).join('');$$('#cards .flip').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')))}
+function renderMCQ(){const list=MCQ.map((q,i)=>[q,i]);
+ $('#mcqs').innerHTML=list.map(([q,i],k)=>`<div class="mcq" data-i="${i}"><p><b>${k+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="btn opt" data-j="${j}">(${String.fromCharCode(65+j)}) ${o}</button>`).join('')}</div><p class="why" hidden></p></div>`).join('');
+ const sc=()=>{const a=st.get('mcq',{});const done=list.filter(x=>a[x[1]]!=null);const ok=done.filter(x=>a[x[1]]===x[0][2]).length;$('#mcqscore').innerHTML=done.length?`Score: ${ok} / ${list.length} <button class="btn" id="mcqreset" style="margin-left:10px;padding:4px 10px">Try again</button>`:'';const r=$('#mcqreset');if(r)r.addEventListener('click',()=>{st.set('mcq',{});renderMCQ()})};
+ $$('.mcq').forEach(el=>{const i=+el.dataset.i,q=MCQ[i];const mark=j=>{el.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k===q[2])b.classList.add('ok');else if(k===j)b.classList.add('no')});const w=el.querySelector('.why');w.hidden=false;w.textContent=(j===q[2]?'✓ ':'✗ ')+q[3]};
+  const a=st.get('mcq',{});if(a[i]!=null)mark(a[i]);el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const a=st.get('mcq',{});a[i]=+b.dataset.j;st.set('mcq',a);mark(+b.dataset.j);sc()}))});sc()}
+function renderQF(){$('#qf').innerHTML=QF.map(q=>`<div class="qa"><p><b>${q[0]}</b></p><details><summary>Show answer</summary><p>${q[1]}</p></details></div>`).join('')}
+function renderStatic(){
+ $('#casebox').innerHTML=CASES.map(c=>`<article class="case"><h3>${c[0]}</h3><p>${c[1]}</p><ol>${c[2].map(q=>`<li>${q}</li>`).join('')}</ol><details><summary>Model answer</summary><ol>${c[3].map(a=>`<li>${a}</li>`).join('')}</ol></details></article>`).join('');
+ $('#mist').innerHTML=MI.map(m=>`<div><b>✗ ${m[0]}</b>${m[1]}</div>`).join('');
+ $('#exambox').innerHTML=EX.map(e=>`<article class="case"><span class="badge b-sl">${e[0]}</span><p style="font-family:var(--serif);font-size:17px">${e[1]}</p><details><summary>Scoring guide</summary><ol>${e[2].map(x=>`<li>${x}</li>`).join('')}</ol></details></article>`).join('')}
+
+/* ============================ LAB CODE ============================ */
+/* --- the calculator --- */
+const CA=st.get('calc',{k:'cross',v:[4,5,100,120]});
+function caDraw(){
+ const k=CA.k,c=CALC[k],[x0,x1,q0,q1]=CA.v.map(Number);
+ $('#cx0l').textContent=c.x+', before';$('#cx1l').textContent=c.x+', after';$('#cq0l').textContent=c.q+', before';$('#cq1l').textContent=c.q+', after';
+ [['#cx0',x0],['#cx1',x1],['#cq0',q0],['#cq1',q1]].forEach(([s,v])=>{if(document.activeElement!==$(s))$(s).value=v});
+ $$('[data-ck]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ck===k));
+ $('#cpres').innerHTML=PRE.map((p,i)=>p[0]===k?`<button class="btn" data-cpi="${i}">${p[1]}</button>`:'').join('');
+ $$('[data-cpi]').forEach(b=>b.addEventListener('click',()=>{const p=PRE[+b.dataset.cpi];CA.v=p.slice(2);st.set('calc',CA);caDraw()}));
+ const ok=[x0,x1,q0,q1].every(v=>isFinite(v)&&v>0)&&x0!==x1;
+ if(!ok){$('#cread').innerHTML='';$('#cx').innerHTML='Enter positive values, with a change in the '+c.x.toLowerCase()+'.';return}
+ const em=mid(q0,q1,x0,x1),es=simp(q0,q1,x0,x1);
+ const what={cross:'the other good\'s price',income:'income',supply:'the price'}[k];
+ $('#cread').innerHTML=`<dt>%Δ ${what} (midpoint)</dt><dd>${pc((x1-x0)/((x0+x1)/2))}</dd><dt>%Δ quantity (midpoint)</dt><dd>${pc((q1-q0)/((q0+q1)/2))}</dd><dt>Elasticity, midpoint method</dt><dd>${sg(em)}</dd><dt>Elasticity, % of original values</dt><dd>${sg(es)}</dd>`;
+ let x;
+ if(k==='cross')x=`The sign is ${em>0?'<b>positive</b>':em<0?'<b>negative</b>':'<b>zero</b>'}, so the two goods are <b>${crossKind(em)}</b>. ${em>0?'A higher price of the other good sends buyers to this one.':em<0?'A higher price of the other good means buyers use less of both.':'The other good\'s price does not affect demand for this one.'} ${Math.abs(em)>=0.05?'The size, '+f2(Math.abs(em))+', tells you how strong the relationship is.':''}`;
+ else if(k==='income')x=`The income elasticity is ${sg(em)}, so this is <b>${incKind(em)}</b>. ${em<0?'Buyers want less of it as their income rises.':em>1?'Demand rises by a larger percentage than income.':em>0?'Demand rises, but by a smaller percentage than income.':''}`;
+ else x=`The price elasticity of supply is ${f2(em)}: supply is <b>${supKind(Math.round(em*1e6)/1e6)}</b>. ${em>1?'Producers respond strongly to the price change.':'Producers find it hard to change output quickly.'} The sign is positive, as the law of supply says.`;
+ const cls=v=>k==='cross'?crossKind(v):k==='income'?incKind(v):supKind(Math.round(v*1e6)/1e6);
+ if(Math.abs(em-es)>0.005)x+=` The two methods give different values (${sg(em)} and ${sg(es)}) because they divide by different bases. ${cls(em)===cls(es)?'Both give the same classification.':'Here they fall on opposite sides of a benchmark, so say which method you used.'}`;
+ $('#cx').innerHTML=x}
+$$('[data-ck]').forEach(b=>b.addEventListener('click',()=>{CA.k=b.dataset.ck;const p=PRE.find(p=>p[0]===CA.k);CA.v=p.slice(2);st.set('calc',CA);caDraw()}));
+[['#cx0',0],['#cx1',1],['#cq0',2],['#cq1',3]].forEach(([s,i])=>$(s).addEventListener('input',e=>{CA.v[i]=e.target.value===''?NaN:+e.target.value;st.set('calc',CA);caDraw()}));
+
+/* --- supply elasticity and a demand increase --- */
+const PE={e:st.get('pe',0.5),s:st.get('ps',30)};
+function peDraw(){
+ const e=PE.e,s=PE.s,E=e==='inf'?Infinity:+e,n=eqm(E,s);
+ $('#peo').textContent=E===Infinity?'∞':f1(E);$('#pe').value=E===Infinity?5:E;$('#pso').textContent='+'+s;$('#ps').value=s;
+ const g=Plot({xmax:200,ymax:24,xl:'Quantity',yl:'Price ($)',h:360});
+ g.fn(x=>PS0.P+(PS0.Q-x)/PS0.b,'ghost','',null);g.text(188,PS0.P+(PS0.Q-188)/PS0.b+0.8,'D₁','lg');
+ if(s>0){g.fn(x=>PS0.P+(PS0.Q+s-x)/PS0.b,'d','D₂',Math.min(190,PS0.Q+s+40))}
+ if(E===Infinity)g.seg(0,PS0.P,200,PS0.P,'s'),g.text(186,PS0.P+0.8,'S','ls');
+ else if(E===0)g.seg(PS0.Q,0,PS0.Q,24,'s'),g.text(PS0.Q+3,22.5,'S','ls');
+ else{g.fn(x=>PS0.P*Math.pow(x/PS0.Q,1/E),'s','',null);const lx=Math.min(190,PS0.Q*Math.pow(23/PS0.P,E));g.text(lx-4,PS0.P*Math.pow(lx/PS0.Q,1/E)-1,'S','ls','end')}
+ g.dot(PS0.Q,PS0.P,'dot2');if(s>0){g.guide(n.Q,n.P,'','');g.dot(n.Q,n.P)}
+ [50,100,150,200].forEach(x=>g.xt(x,x));[6,12,18,24].forEach(y=>g.yt(y,'$'+y));
+ $('#pg').innerHTML=g.svg('Supply with the chosen elasticity and a demand increase');
+ const dP=pct(PS0.P,n.P),dQq=pct(PS0.Q,n.Q);
+ $('#pread').innerHTML=`<dt>New price</dt><dd>${$m(n.P)} (${pc(dP)})</dd><dt>New quantity</dt><dd>${f1(n.Q)} (${pc(dQq)})</dd><dt>Elasticity of supply</dt><dd>${E===Infinity?'∞':f1(E)} · ${E===Infinity?'perfectly elastic':supKind(E)}</dd>`;
+ let x;
+ if(s===0)x='Move the demand slider to increase demand and watch where the change shows up.';
+ else if(E===0)x=`Supply is <b>perfectly inelastic</b>: quantity cannot change, so the whole increase in demand raises the price, to ${$m(n.P)}. Like Krugman's cell-phone frequencies or Hoang's concert hall, no more can be supplied at any price.`;
+ else if(E===Infinity)x=`Supply is <b>perfectly elastic</b>: producers supply any amount at $12, so the whole increase in demand raises the quantity, to ${f0(n.Q)}, and the price does not move. Krugman's pizza: more ovens and cooks are easy to add at the same cost.`;
+ else x=`Supply is <b>${supKind(E)}</b>. The price rises ${pc(dP)} and the quantity ${pc(dQq)}. ${E<1?'With inelastic supply the demand increase shows up mostly in the price.':E>1?'With elastic supply the demand increase shows up mostly in the quantity.':'Price and quantity rise by similar percentages.'} Supply is more elastic when firms have more time, spare capacity, goods they can store, and inputs whose price does not rise much when more are drawn from other uses.`;
+ $('#px').innerHTML=x}
+$('#pe').addEventListener('input',e=>{PE.e=+e.target.value;st.set('pe',PE.e);peDraw()});
+$('#ps').addEventListener('input',e=>{PE.s=+e.target.value;st.set('ps',PE.s);peDraw()});
+$$('[data-pp]').forEach(b=>b.addEventListener('click',()=>{PE.e=b.dataset.pp==='inf'?'inf':+b.dataset.pp;st.set('pe',PE.e);peDraw()}));
+
+/* --- sorters --- */
+const SORT=[
+ ['Cross-price elasticity +1.8.','sub','Positive: a rise in one price raises demand for the other.'],
+ ['Cross-price elasticity −0.9.','comp','Negative: a rise in one price lowers demand for the other.'],
+ ['Cross-price elasticity 0.','none','Zero: the other good\'s price does not matter.'],
+ ['Hot dogs and hot dog buns.','comp','Used together: dearer hot dogs mean fewer buns bought.'],
+ ['Coca-Cola and Pepsi.','sub','Buyers switch between them when one becomes dearer.'],
+ ['Toothpaste and bicycle tires.','none','No plausible link: a cross-price elasticity of about zero.'],
+ ['Gaming consoles and the games played on them.','comp','Bought to be used together.'],
+ ['A 10% rise in the price of butter raises margarine sales 3%.','sub','+3% ÷ +10% = +0.3: positive.'],
+ ['A 20% rise in the price of printers cuts ink sales 15%.','comp','−15% ÷ +20% = −0.75: negative.'],
+ ['A 5% rise in the price of salt leaves sales of notebooks unchanged.','none','0 ÷ 5% = 0.']];
+const INC=[
+ ['Income elasticity +2.5.','el','Positive and above 1.'],
+ ['Income elasticity +0.3.','inel','Positive but below 1.'],
+ ['Income elasticity −0.6.','inf','Negative: less is bought as income rises.'],
+ ['Hoang\'s fine wine: incomes rise 8%, quantity demanded rises 20%.','el','+20% ÷ +8% = +2.5.'],
+ ['Hoang\'s rice: incomes rise 8%, quantity demanded rises 2%.','inel','+2% ÷ +8% = +0.25.'],
+ ['As incomes rise, people buy fewer bus rides and more car trips.','inf','Bus rides have a negative income elasticity here.'],
+ ['Hoang Q 8.2: sausages, income elasticity −0.25.','inf','Negative, however small.'],
+ ['Hoang\'s fresh flowers, income elasticity +2.1.','el','Positive and above 1: demand swings strongly with income.'],
+ ['Incomes fall 5% in a recession and toothpaste sales fall 1%.','inel','−1% ÷ −5% = +0.2: positive, below 1.'],
+ ['Incomes rise 10% and sales of store-brand instant noodles fall 4%.','inf','−4% ÷ +10% = −0.4.']];
+
+/* --- builder: margarine and butter --- */
+const DR=[
+ ['Two markets, side by side','Draw two graphs. Left: the market for <b>margarine</b>, the good whose price changes. Right: the market for <b>butter</b>, the good whose demand we measure.'],
+ ['The starting equilibria',`Draw demand and supply in each market. Margarine sells at ${$m(mg1.P)}, butter at ${$m(bt1.P)}, ${f0(mg1.Q)} and ${f0(bt1.Q)} units.`],
+ ['Margarine becomes dearer',`A rise in margarine's costs shifts its supply left, to S₂. Its price rises to ${$m(mg2.P)}: a ${f0(pct(mg1.P,mg2.P)*100)}% rise.`],
+ ['Demand for butter shifts right',`Some buyers switch to butter. At every price of butter, the quantity demanded rises ${BT.shift}%: demand shifts right to D₂. Butter's price rises to ${$m(bt2.P)} and its quantity to ${f1(bt2.Q)}.`],
+ ['Read the sign',`Cross-price elasticity = %Δ quantity of butter demanded ÷ %Δ price of margarine = +${MARG.dq*100}% ÷ +${MARG.dp*100}% = <b>+${f2(MARG.dq/MARG.dp)}</b>. Positive: <b>substitutes</b>. Small: weak substitutes.`],
+ ['If the goods were complements, or not related','For complements, butter\'s demand would shift <b>left</b> (dashed D₃) and the elasticity would be negative. For unrelated goods, it would not shift and the elasticity would be 0. Checklist: both markets · the cause in the first · a shift, not a movement, in the second · the sign.']];
+function drDraw(k){
+ const L=Plot({xmax:200,ymax:4.5,xl:'Margarine',yl:'Price ($)',w:420,h:320}),R=Plot({xmax:200,ymax:6,xl:'Butter',yl:'Price ($)',w:420,h:320});
+ [50,100,150].forEach(x=>{L.xt(x,x);R.xt(x,x)});[1,2,3,4].forEach(y=>L.yt(y,'$'+y));[1,2,3,4,5].forEach(y=>R.yt(y,'$'+y));
+ if(k>=1){L.fn(x=>MG.a-MG.b*x,'d','D',150);L.fn(x=>MG.c1+MG.d*x,'s','S₁',185);R.fn(x=>BT.a-BT.b*x,k>=3?'ghost':'d',k>=3?'':'D₁',180);if(k>=3)R.text(160,BT.a-BT.b*160+0.15,'D₁','lg');R.fn(x=>BT.c+BT.d*x,'s','S',190);L.dot(mg1.Q,mg1.P,k>=2?'dot2':'dot');R.dot(bt1.Q,bt1.P,k>=3?'dot2':'dot')}
+ if(k>=2){L.fn(x=>MG.c2+MG.d*x,'s2','S₂',165);L.guide(mg2.Q,mg2.P,'',$m(mg2.P));L.dot(mg2.Q,mg2.P)}
+ const v2=btEq(BT.a+BT.b*VIS),v3=btEq(BT.a-BT.b*VIS);
+ if(k>=3){R.fn(x=>BT.a+BT.b*VIS-BT.b*x,'d','D₂',185);R.guide(v2.Q,v2.P,'','');R.dot(v2.Q,v2.P)}
+ if(k>=4){R.text(10,5.6,`cross-price +${f2(MARG.dq/MARG.dp)}: substitutes`,'note')}
+ if(k>=5){R.fn(x=>BT.a-BT.b*VIS-BT.b*x,'d2','D₃',120);R.dot(v3.Q,v3.P,'dot2')}
+ $('#drl').innerHTML=L.svg('Builder: margarine market');$('#drr').innerHTML=R.svg('Builder: butter market')}
+
+/* ============================ INIT ============================ */
+$$('section.step').forEach(sec=>{const n=sec.querySelector('.num');const list=[...$$('section.step')].filter(x=>x.id!=='guide');if(n&&sec.id!=='guide'&&!n.dataset.fixed)n.textContent=String(list.indexOf(sec)+1).padStart(2,'0')});
+renderStatic();renderGoals();renderCards();renderMCQ();renderQF();
+caDraw();peDraw();
+sorter('so',SORT,{sub:'Substitutes',comp:'Complements',none:'Not related'},'data-so');
+sorter('yi',INC,{el:'Normal, income elastic',inel:'Normal, income inelastic',inf:'Inferior'},'data-yi');
+stepper('dr',DR,drDraw);
+})();
+</script>
+<script id="cg-js">
+(function(){
+const CG={"title": "Module 48 · Other Elasticities", "intro": "Every term you need to measure the responsiveness of supply to price, and of demand to income and to the price of another good. Terms marked In Hoang are taught in Hoang, Wray and Chakraborty, Chapters 8 and 9, pp. 104–120, or in Chapter 3 for substitutes and complements. Terms marked Added for AP are not in Hoang: cross-price elasticity occurs 0 times in the book, and so do the CED's phrases not related and price of alternative inputs.", "groups": [{"name": "Price elasticity of supply", "terms": [{"term": "Price elasticity of supply", "level": "Hoang", "definition": "The percentage change in quantity supplied divided by the percentage change in price: how strongly producers respond to a change in the price.", "explanation": "Hoang p. 111 gives the formula; the CED's wording is MKT-3.E.6. Because of the law of supply the value is positive, so there is no sign to drop. The benchmark is a magnitude of 1, as for demand.", "example": "Krugman CYU 3: the price of web design rises from $100 to $150 an hour and hours supplied rise from 300,000 to 500,000. By the midpoint method, 50% ÷ 40% = 1.25: elastic.", "exam_tip": "Quantity supplied on top, price on the bottom. Classify the answer against 1.", "related": ["Elastic supply", "Inelastic supply", "Time period"]}, {"term": "Elastic supply", "level": "Hoang", "definition": "Supply whose elasticity is greater than 1: the quantity supplied changes by a larger percentage than the price.", "explanation": "Producers can expand output easily, for example because they have spare capacity or stocks. A demand increase then raises mostly the quantity traded and only a little the price.", "example": "Hoang Figure 9.2: a 15% price rise brings a 150% rise in quantity supplied, an elasticity of 10.", "exam_tip": "Elastic does not just mean supply rises with price: that is the law of supply. It means it rises by a larger percentage.", "related": ["Price elasticity of supply", "Spare capacity", "Perfectly elastic supply"]}, {"term": "Inelastic supply", "level": "Hoang", "definition": "Supply whose elasticity is less than 1: the quantity supplied changes by a smaller percentage than the price.", "explanation": "Output is hard to change quickly: production takes a long time, capacity is full or the good cannot be stored. A demand increase then raises mostly the price.", "example": "Hoang Q 9.3: the price of beans rises 10% and the quantity supplied rises 5%, an elasticity of 0.5.", "exam_tip": "On a graph, draw inelastic supply steep through the equilibrium point, so the comparison with an elastic curve is fair.", "related": ["Price elasticity of supply", "Perfectly inelastic supply", "Time period"]}, {"term": "Perfectly inelastic supply", "level": "Hoang", "definition": "Supply with an elasticity of 0: the quantity supplied is fixed whatever the price. The supply curve is vertical.", "explanation": "Hoang uses a concert hall's seats and original artworks (p. 114); Krugman uses radio frequencies for cell phones (Figure 48.1). Any change in demand changes only the price.", "example": "A stadium with 60,000 seats for one concert.", "exam_tip": "Draw it vertical and label the fixed quantity. The price is decided by demand alone.", "related": ["Perfectly elastic supply", "Inelastic supply"]}, {"term": "Perfectly elastic supply", "level": "Hoang", "definition": "Supply with an infinite elasticity: producers supply any quantity at one price and none below it. The supply curve is horizontal.", "explanation": "It requires constant unit costs and no capacity limit. Krugman's example is pizza at $12 (Figure 48.1); Hoang's is a firm with large stocks of batteries (p. 115). A change in demand changes only the quantity.", "example": "Krugman's pizza: more ovens and cooks can be added at the same cost, so the price stays at $12.", "exam_tip": "Draw it horizontal at the price and label it with the elasticity: infinite.", "related": ["Perfectly inelastic supply", "Elastic supply"]}]}, {"name": "What makes supply elastic", "terms": [{"term": "Time period", "level": "Hoang", "definition": "Supply becomes more elastic the longer producers have to respond to a change in price.", "explanation": "In the short run firms are limited by their existing capacity and by how long production takes; in the long run they can build capacity and new firms can enter. Hoang p. 116; Krugman p. 478.", "example": "Milk supply responds faster than the supply of cows (Hoang p. 116).", "exam_tip": "Say which run you mean. Short run, less elastic; long run, more elastic.", "related": ["Price elasticity of supply", "Spare capacity"]}, {"term": "Price of alternative inputs", "level": "Added", "definition": "The CED's example of a determinant of supply elasticity: if more inputs can be drawn from other uses without their price rising much, supply is more elastic.", "explanation": "MKT-3.E.8 names it in these words. The phrase occurs 0 times in Hoang and in Krugman's module. Hoang's nearest determinant is the mobility of factors of production (p. 116); Krugman's is the availability of inputs.", "example": "A farmer can switch land from broccoli to carrots cheaply, so the supply of carrots responds strongly to their price.", "exam_tip": "Quote the CED's phrase in an answer about determinants of supply elasticity, then explain it.", "related": ["Time period", "Spare capacity"]}, {"term": "Spare capacity", "level": "Hoang", "definition": "Unused productive capacity. Firms with spare capacity can raise output without a large rise in costs, so their supply is more elastic.", "explanation": "Hoang lists unused capacity among his five determinants (p. 116). Firms working at full capacity can raise output only at rising marginal cost.", "example": "In a recession, factories with idle machines can respond quickly to a price rise.", "exam_tip": "Link spare capacity to marginal cost: little rise in MC as output grows means elastic supply.", "related": ["Price of alternative inputs", "Ability to store"]}, {"term": "Ability to store", "level": "Hoang", "definition": "Goods that can be stored are supplied more elastically, because stocks can be released when the price rises.", "explanation": "Hoang p. 117: canned meat against fresh fish. A seller of fresh fish cannot hold stock, so its supply is inelastic.", "example": "A warehouse of canned food against a fishmonger's daily catch.", "exam_tip": "Perishable goods are the classic example of inelastic short-run supply.", "related": ["Spare capacity", "Inelastic supply"]}]}, {"name": "Cross-price elasticity", "terms": [{"term": "Cross-price elasticity of demand", "level": "Added", "definition": "The percentage change in the quantity demanded of one good divided by the percentage change in the price of another good.", "explanation": "MKT-3.E.11 requires it, and economists use it to decide whether goods are substitutes, complements or not related. Hoang does not teach it at all; Krugman gives it as Equation 48-1 (p. 475).", "example": "Krugman CYU 2: the price of margarine rises 20% and the quantity of butter demanded rises 5%: +5% ÷ +20% = +0.25.", "exam_tip": "The top is the quantity of one good; the bottom is the price of the other. Keep the sign.", "related": ["Substitutes", "Complements", "Not related", "Reading the sign"]}, {"term": "Substitutes", "level": "Hoang", "definition": "Goods that can be used in place of each other. A rise in the price of one raises demand for the other, so their cross-price elasticity is positive.", "explanation": "Hoang teaches substitutes as a determinant of demand (p. 49), and the availability of substitutes drives price elasticity of demand. The larger the cross-price elasticity, the closer the substitutes.", "example": "Coca-Cola and Pepsi; butter and margarine.", "exam_tip": "Positive sign, substitutes. Write the sign before the number.", "related": ["Complements", "Cross-price elasticity of demand"]}, {"term": "Complements", "level": "Hoang", "definition": "Goods used together. A rise in the price of one lowers demand for the other, so their cross-price elasticity is negative.", "explanation": "Hoang p. 49 treats them as a determinant of demand. The more strongly they are used together, the larger the negative value.", "example": "Printers and ink cartridges; hot dogs and buns.", "exam_tip": "Negative sign, complements. Do not drop the minus sign as you would for price elasticity of demand.", "related": ["Substitutes", "Cross-price elasticity of demand"]}, {"term": "Not related", "level": "Added", "definition": "Goods whose cross-price elasticity is zero: a change in the price of one has no effect on demand for the other.", "explanation": "MKT-3.E.11's third case. It occurs 0 times in Krugman's 927 pages, and his Table 48.1 has no row for it; Hoang has no cross-price elasticity at all.", "example": "Toothpaste and bicycle tires.", "exam_tip": "A multiple-choice option that says the goods are not related is right when the cross-price elasticity is 0.", "related": ["Cross-price elasticity of demand", "Substitutes"]}, {"term": "Reading the sign", "level": "Hoang", "definition": "For cross-price and income elasticity the sign carries the meaning and must be kept; only for price elasticity of demand is it dropped.", "explanation": "Hoang's Top tip on p. 108 says it is vital to keep the sign for income elasticity. Price elasticity of demand is always negative, so its sign carries no information; the others can be either sign.", "example": "+0.4 and −0.4 for two pairs of goods: substitutes against complements.", "exam_tip": "Write '+' in front of a positive cross-price or income elasticity, so the marker sees you read the sign.", "related": ["Cross-price elasticity of demand", "Income elasticity of demand"]}]}, {"name": "Income elasticity", "terms": [{"term": "Income elasticity of demand", "level": "Hoang", "definition": "The percentage change in quantity demanded divided by the percentage change in consumers' income.", "explanation": "Hoang p. 104; MKT-3.E.10, which adds that economists use it to decide whether a good is normal or inferior. Hoang's boxes on pp. 104–105 misprint PED for YED.", "example": "Hoang's rice: incomes rise 8% and the quantity demanded rises 2%, an income elasticity of +0.25.", "exam_tip": "Income on the bottom, not price. A question that changes income is about income elasticity.", "related": ["Normal good", "Inferior good", "Reading the sign"]}, {"term": "Normal good", "level": "Hoang", "definition": "A good with a positive income elasticity: buyers want more of it as their income rises.", "explanation": "Hoang p. 105. Normal goods include both income-inelastic goods (often called necessities) and income-elastic goods (often called luxuries).", "example": "Restaurant meals, clothing, rice.", "exam_tip": "Every good with a positive income elasticity is normal, whatever its size.", "related": ["Inferior good", "Income elastic", "Income inelastic"]}, {"term": "Inferior good", "level": "Hoang", "definition": "A good with a negative income elasticity: buyers want less of it as their income rises.", "explanation": "Buyers switch to goods they prefer once they can afford them. Hoang stresses that inferior refers to affordability, not quality (p. 107).", "example": "Hoang Q 8.2: sausages with an income elasticity of −0.25; store-brand instant noodles; bus rides when people can afford cars.", "exam_tip": "The minus sign is the whole answer. −0.1 is inferior; +0.1 is normal.", "related": ["Normal good", "Income elasticity of demand"]}, {"term": "Income elastic", "level": "Hoang", "definition": "Demand with an income elasticity greater than 1: the quantity demanded rises by a larger percentage than income. Such goods are often called luxuries.", "explanation": "Hoang p. 105. Sellers of income-elastic goods gain most in booms and lose most in recessions.", "example": "Hoang's fine wine: incomes rise 8% and demand rises 20%, an income elasticity of +2.5.", "exam_tip": "Income elastic is a kind of normal good, so classify it as both.", "related": ["Income inelastic", "Normal good"]}, {"term": "Income inelastic", "level": "Hoang", "definition": "Demand with an income elasticity between 0 and 1: the quantity demanded rises, but by a smaller percentage than income. Such goods are often called necessities.", "explanation": "Hoang p. 105. Demand for income-inelastic goods is stable through booms and recessions.", "example": "Toothpaste, household electricity, staple foods.", "exam_tip": "Do not confuse income inelastic with inferior: income inelastic goods still have a positive value.", "related": ["Income elastic", "Inferior good"]}]}]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const box=document.getElementById('cgbox'),q=document.getElementById('cgq'),cnt=document.getElementById('cgcount');
+const id=t=>'cg-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const badge=l=>l==='Added'?'<span class="badge b-hl">Added for AP</span>':'<span class="badge b-sl">In Hoang</span>';
+box.innerHTML='<p style="max-width:72ch">'+esc(CG.intro)+'</p>'+CG.groups.map(g=>`<div class="cg-group"><h3>${esc(g.name)}</h3>`+g.terms.map(t=>`<details class="cg-item" id="${id(t.term)}" data-s="${esc((t.term+' '+t.definition+' '+t.explanation+' '+t.example).toLowerCase())}"><summary><b>${esc(t.term)}</b>${badge(t.level)}<span class="cg-def">${esc(t.definition)}</span></summary><div class="cg-body"><div><span class="lbl">Definition</span><p class="defn">${esc(t.definition)}</p></div><div><span class="lbl">Explanation</span><p>${esc(t.explanation)}</p></div><div class="cg-ex"><span class="lbl">Example</span><p>${esc(t.example)}</p></div><div class="cg-tip"><span class="lbl">Exam tip</span><p>${esc(t.exam_tip)}</p></div>${(t.related||[]).length?`<div><span class="lbl">Related terms</span><div class="cg-rel">${t.related.map(r=>`<button type="button" data-go="${id(r)}">${esc(r)}</button>`).join('')}</div></div>`:''}</div></details>`).join('')+'</div>').join('')+'<p class="cg-empty" id="cgnone" hidden>No terms match your search.</p>';
+function apply(){const s=(q.value||'').trim().toLowerCase();let n=0;
+ box.querySelectorAll('.cg-item').forEach(d=>{const show=!s||d.dataset.s.includes(s);d.hidden=!show;if(show)n++;if(s&&show)d.open=true});
+ box.querySelectorAll('.cg-group').forEach(g=>{g.hidden=![...g.querySelectorAll('.cg-item')].some(d=>!d.hidden)});
+ cnt.textContent=n+' term'+(n===1?'':'s');document.getElementById('cgnone').hidden=n>0}
+q.addEventListener('input',apply);
+document.getElementById('cgopen').addEventListener('click',()=>box.querySelectorAll('.cg-item:not([hidden])').forEach(d=>d.open=true));
+document.getElementById('cgclose').addEventListener('click',()=>box.querySelectorAll('.cg-item').forEach(d=>d.open=false));
+box.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(t){q.value='';apply();t.open=true;t.scrollIntoView({block:'center'})}});
+apply();
+})();
+</script>
+<script id="sb-js">
+(function(){
+const secs=[...document.querySelectorAll('section.step[id]')];
+const sb=document.createElement('aside');sb.className='sb';sb.setAttribute('aria-label','Lesson contents');
+const title=document.querySelector('.brand').childNodes[0].textContent.trim(),sub=document.querySelector('.brand span').textContent;
+sb.innerHTML=`<a class="home" href="https://sevketgunduz.github.io/ap-microeconomics/">AP Microeconomics</a><div class="sub">${title} · ${sub}</div><p class="lbl">In this lab</p>`+
+ secs.map(s=>{const n=s.querySelector('.num'),h=s.querySelector('h2');const t=h?h.childNodes[0].textContent.replace(/[:·].*$/,'').trim():s.id;return `<a class="it" href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span><span>${t}</span></a>`}).join('')+
+ `<p class="lbl">Same module, old layout</p><div class="links"><a href="m48-student.html">Student guide</a><a href="m48-test.html">Test</a><a href="m48-notes.html">Teaching notes</a></div>`;
+document.body.appendChild(sb);
+const btn=document.createElement('button');btn.className='sbbtn';btn.type='button';btn.textContent='☰ Contents';btn.setAttribute('aria-expanded','false');
+const bar=document.querySelector('.topin');if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.addEventListener('click',()=>{sb.classList.toggle('open');btn.setAttribute('aria-expanded',sb.classList.contains('open'))});
+sb.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sb.classList.remove('open')));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sb.querySelectorAll('a.it').forEach(a=>a.classList.toggle('act',a.dataset.id===e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>io.observe(s))}
+})();
+</script>
+</body>
+</html>

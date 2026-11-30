@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consumer and Producer Surplus Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#f4f5f1; --panel:#ffffff; --panel2:#f8f9f5; --ink:#1a2029; --muted:#5a636c; --rule:#d9ddd3; --grid:#e7eae2;
+  --supply:#c0441f; --supply2:#e8876a; --demand:#2451c4; --good:#12795f; --bad:#b3261e; --hl:#6f3aa8; --hlbg:#efe6f8; --slbg:#e2efe9; --sl:#0d6b5c;
+  --tint:#eaf0fc; --focus:#2451c4; --shade:rgba(192,68,31,.14); --shadeb:rgba(36,81,196,.14);
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--sans);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:0 80px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ground);border-bottom:1px solid var(--rule)}
+.topin{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font:650 18px var(--serif);margin-right:auto}
+.brand span{font:600 12px var(--sans);color:var(--muted);margin-left:8px}
+nav.jump{display:flex;gap:2px;flex-wrap:wrap}
+nav.jump a{font:600 12.5px var(--sans);color:var(--muted);text-decoration:none;padding:6px 9px;border-radius:6px}
+nav.jump a:hover{background:var(--panel);color:var(--ink)}
+.lvl{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.lvl button{font:700 12px var(--sans);border:0;background:var(--panel);color:var(--muted);padding:6px 12px;cursor:pointer}
+.lvl button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:40px;line-height:1.1} h2{font-size:27px;line-height:1.2} h3{font-size:19px}
+p{margin:0} .muted{color:var(--muted)}
+.eyebrow{font:700 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--demand)}
+.badge{display:inline-block;font:700 10.5px var(--sans);letter-spacing:.06em;padding:2px 7px;border-radius:4px;vertical-align:3px}
+.b-hl{background:var(--hlbg);color:var(--hl)} .b-sl{background:var(--slbg);color:var(--sl)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+section.step{padding-top:56px;scroll-margin-top:70px}
+.shead{display:grid;gap:8px;max-width:72ch;margin-bottom:20px}
+.shead .num{font:600 13px var(--mono);color:var(--muted)}
+.hero{padding-top:44px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero p.lead{font-size:18px;margin-top:14px;max-width:56ch}
+.goals{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.goals ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.goals li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px}
+.goals input{width:18px;height:18px;accent-color:var(--good);margin-top:3px}
+.lab{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.lab2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+svg.g{width:100%;height:auto;display:block;border-radius:8px;background:var(--panel2);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+svg .axis{stroke:var(--ink);stroke-width:1.7;fill:none} svg .axl{fill:var(--ink);font:700 12.5px var(--sans)} svg .tick{fill:var(--muted);font:11.5px var(--mono)}
+svg .guide{stroke:var(--muted);stroke-dasharray:4 4;fill:none}
+svg .s{stroke:var(--supply);stroke-width:3;fill:none;stroke-linecap:round} svg .s2{stroke:var(--supply2);stroke-width:2.2;fill:none;stroke-dasharray:7 5}
+svg .sm{stroke:var(--ink);stroke-width:3;fill:none} svg .d{stroke:var(--demand);stroke-width:3;fill:none}
+svg .ghost{stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 4;fill:none}
+svg text.ls{fill:var(--supply);font:700 13px var(--sans)} svg text.ld{fill:var(--demand);font:700 13px var(--sans)} svg text.lm{fill:var(--ink);font:700 13px var(--sans)} svg text.lg{fill:var(--muted);font:700 12px var(--sans)}
+svg .dot{fill:var(--ink)} svg .dot2{fill:var(--panel);stroke:var(--ink);stroke-width:1.8}
+svg .arrow{stroke:var(--good);stroke-width:2.4;fill:none;marker-end:url(#ah)} svg .ahead{fill:var(--good)}
+svg .bar{fill:var(--demand);opacity:.7} svg .bar.dim{fill:var(--supply);opacity:.75}
+svg .note{fill:var(--muted);font:600 11.5px var(--sans)} svg .area{fill:var(--shade)}
+.ctl{display:grid;grid-template-columns:1fr 70px;gap:2px 10px;align-items:center;font-size:14px;margin-bottom:12px}
+.ctl span{grid-column:1/-1;font-weight:600;color:var(--muted)} .ctl input{width:100%;accent-color:var(--demand)} .ctl output{font:600 13px var(--mono);text-align:right}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14.5px;margin:6px 0 0}
+.read dt{color:var(--muted)} .read dd{margin:0;font:600 13.5px var(--mono);text-align:right}
+.explain{margin-top:14px;padding:12px 14px;border-left:3px solid var(--demand);background:var(--tint);border-radius:0 8px 8px 0;font-size:14.5px}
+.btn{font:600 14px var(--sans);border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:9px 13px;border-radius:8px;cursor:pointer;text-align:left}
+.btn:hover{border-color:var(--demand)} .btn.pri{background:var(--ink);color:var(--ground);border-color:var(--ink)} .btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.flip{perspective:900px;height:170px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;border:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:6px}
+.flip .f{background:var(--panel);justify-content:space-between} .flip .f b{font:650 19px var(--serif)}
+.flip .b{background:var(--tint);transform:rotateY(180deg);font-size:14.5px;overflow:auto}
+.flip .hint{font-size:12px;color:var(--muted)}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:14px 0}
+.ev{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start}
+.ev .l{font:700 14px var(--mono);color:var(--demand);background:var(--tint);border-radius:6px;text-align:center;padding:2px 0}
+.ev[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.predict{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.fb{font-weight:600} .fb.ok{color:var(--good)} .fb.no{color:var(--bad)}
+.sorter .card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;display:grid;gap:10px}
+.sorter .card p{font-size:16.5px;font-family:var(--serif)}
+.score{font:600 14px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums}
+th{font:700 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left} tr.cur td{background:var(--tint);font-weight:700} tr.dmr td:nth-child(3){color:var(--supply)}
+.tblwrap{overflow-x:auto}
+.case{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;display:grid;gap:10px}
+.case details{border-top:1px solid var(--grid);padding-top:10px}
+.case summary,.qa summary{cursor:pointer;font-weight:700;color:var(--demand)}
+.case ol{margin:8px 0 0;padding-left:20px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.mcq{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.mcq .opts{display:grid;gap:6px}
+.mcq .opt{font:500 14.5px var(--sans)} .mcq .opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--panel))} .mcq .opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.mcq .why{font-size:14px;color:var(--muted)}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.qa{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.qa details p{margin-top:6px;padding:8px 10px;background:var(--panel2);border-radius:6px}
+.mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.mist div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font-size:14.5px}
+.mist b{display:block;color:var(--bad);font-size:13px;letter-spacing:.03em;margin-bottom:4px} .mist i{display:block;color:var(--good);font-style:normal;font-weight:600;margin-top:6px}
+.stepper{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.dots{display:flex;gap:5px} .dots i{width:9px;height:9px;border-radius:50%;background:var(--rule)} .dots i.on{background:var(--demand)}
+.pill{font:600 12.5px var(--mono);padding:3px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--rule)}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.hlonly[hidden]{display:none!important}
+@media (max-width:860px){.hero,.lab2{grid-template-columns:1fr} h1{font-size:32px} nav.jump{display:none}}
+@media (max-width:520px){.wrap,.topin{padding-inline:16px} .lab{padding:14px} h1{font-size:28px} h2{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+svg .d2{stroke:var(--demand);stroke-width:2.2;fill:none;stroke-dasharray:7 5} svg text.ld2{fill:var(--demand);font:700 12px var(--sans)} svg .spend{fill:var(--shadeb)}
+svg .dwl{fill:rgba(214,151,0,.38)} svg .gap{stroke:var(--supply);stroke-width:5;opacity:.45}
+.sorter .btn[aria-pressed="true"],.lab .btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.flip .f span:not(.hint){font-size:14.5px;color:var(--muted)}
+.ctl input[type=number]{font:15px var(--mono);padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px} @media (max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<style id="cg-css">
+.cg-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.cg-tools input{flex:1;min-width:220px;max-width:420px;font:15px var(--sans);padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink)}
+.cg-group{margin-top:22px} .cg-group h3{margin-bottom:10px}
+.cg-item{background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.cg-item summary{cursor:pointer;list-style:none;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.cg-item summary::-webkit-details-marker{display:none}
+.cg-item summary b{font:650 18px var(--serif)} .cg-item summary .cg-def{grid-column:1/-1;color:var(--muted);font-size:14.5px}
+.cg-item[open] summary .cg-def{display:none}
+.cg-body{padding:0 18px 16px;display:grid;gap:10px}
+.cg-body .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.cg-body .defn{font-weight:600}
+.cg-ex{background:var(--tint);border-radius:8px;padding:10px 12px}
+.cg-tip{border-left:3px solid var(--good);padding:6px 12px;background:var(--panel2);border-radius:0 8px 8px 0}
+.cg-rel{display:flex;gap:6px;flex-wrap:wrap} .cg-rel button{font:600 12.5px var(--sans);border:1px solid var(--rule);background:var(--panel2);color:var(--ink);border-radius:99px;padding:3px 10px;cursor:pointer}
+.cg-empty{color:var(--muted)}
+</style>
+<style id="sb-css">
+aside.sb{position:fixed;top:0;left:0;bottom:0;width:250px;overflow:auto;background:var(--panel);border-right:1px solid var(--rule);padding:16px 12px 40px;z-index:15;font-size:13.5px}
+aside.sb .home{display:block;font:700 15px var(--serif);color:var(--ink);text-decoration:none}
+aside.sb .sub{color:var(--muted);font-size:12px;margin:2px 0 14px}
+aside.sb .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 4px 6px}
+aside.sb a.it{display:grid;grid-template-columns:30px 1fr;gap:2px;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.3}
+aside.sb a.it span:first-child{font:600 11.5px var(--mono);color:var(--muted);padding-top:1px}
+aside.sb a.it:hover{background:var(--panel2)} aside.sb a.it.act{background:var(--tint);font-weight:700}
+aside.sb .links a{display:block;padding:4px 8px;color:var(--demand);font-weight:600;text-decoration:none}
+.sbbtn{display:none}
+@media (min-width:1100px){header.top,.wrap{margin-left:250px} nav.jump{display:none!important}}
+@media (max-width:1099px){aside.sb{transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25);width:84%;max-width:300px}
+ aside.sb.open{transform:none} nav.jump{display:none!important}
+ .sbbtn{display:inline-block;font:700 13px var(--sans);padding:6px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;order:-1}}
+@media (prefers-reduced-motion:reduce){aside.sb{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand">Consumer and Producer Surplus Lab <span>AP Microeconomics Topic 2.6 · Hoang Ch 5</span></div>
+  <nav class="jump" aria-label="Sections"><a href="#terms">Terms</a><a href="#guide">Guide</a><a href="#cases">Cases</a><a href="#quiz">Quiz</a><a href="#exam">Exam</a></nav>
+</div></header>
+
+<div class="wrap">
+<section class="hero">
+  <div><p class="eyebrow">Unit 2 · Supply and Demand · Module 49</p><h1>Who gains from a market, and by how much?</h1>
+  <p class="lead">Buyers gain when they pay less than they would have been willing to pay; sellers gain when they receive more than it costs them to sell. Measure both gains, add them up, and see why a market at equilibrium makes their total as large as it can be.</p>
+  <p class="muted" style="margin-top:12px;font-size:14px">Textbooks: Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), Chapter 5, pp. 74–76, with Krugman, <i>Economics for AP</i>, Module 49, pp. 482–494. Ideas the AP course needs that Hoang does not teach are marked <span class="badge b-hl">Added for AP</span>.</p></div>
+  <div class="goals"><p class="eyebrow" style="color:var(--muted)">By the end I can…</p><ul id="goals"></ul></div>
+</section>
+
+<section class="step" id="terms"><div class="shead"><span class="num">01</span><h2>Key terms: flip the cards</h2><p class="muted">Say the definition out loud first, then click to check.</p></div><div class="cards" id="cards"></div></section>
+<section class="step" id="guide"><div class="shead"><span class="num">01b</span><h2>Concept guide: every term explained</h2><p>A fuller explanation of each term in this module, with a worked example and an exam tip. Open a term, read it, then close the page and explain it to a partner in your own words.</p></div>
+  <div class="cg-tools"><input id="cgq" type="search" placeholder="Search terms, examples…" aria-label="Search the concept guide"><button class="btn" id="cgopen">Open all</button><button class="btn" id="cgclose">Close all</button><span class="pill" id="cgcount"></span></div>
+  <div id="cgbox"></div></section>
+
+<!-- LAB SECTIONS -->
+<section class="step" id="books"><div class="shead"><span class="num"></span><h2>Five buyers, five sellers</h2><p>Krugman's used-textbook market (Figures 49.1 and 49.6, pp. 484 and 489). Each buyer has a willingness to pay; each seller has a cost, the lowest price at which they will sell. Set the price. The shading above the price line is each buyer's consumer surplus; the shading below it is each seller's producer surplus; an orange bar is a trade worth making that does not happen.</p></div>
+  <div class="lab">
+    <label class="ctl" style="max-width:420px"><span>Price of a used textbook ($)</span><input type="range" id="bkp" min="0" max="60" step="1" value="30"><output id="bkpo"></output></label>
+    <div class="two"><div id="bkg"></div><div><dl class="read" id="bkread"></dl><div class="explain" id="bkx"></div></div></div>
+    <div class="two" style="margin-top:12px"><div class="tblwrap"><table id="bkb"></table></div><div class="tblwrap"><table id="bks"></table></div></div>
+    <p class="muted" style="font-size:13px;margin-top:6px">When the price is away from equilibrium, the smaller of the two sides decides how many books change hands, and the buyers who value a book most and the sellers with the lowest costs are the ones who trade.</p>
+  </div></section>
+
+<section class="step" id="smooth"><div class="shead"><span class="num"></span><h2>Surplus as triangles, and what is lost away from equilibrium</h2><p>Hoang's Exam practice question 5.6 (p. 76): Q<sub>d</sub> = 80 − 2P and Q<sub>s</sub> = 2P. Move the price. Away from $20 the price is being held there, for example by a law, and only the smaller of quantity demanded and quantity supplied is traded.</p></div>
+  <div class="lab lab2">
+    <div id="smg"></div>
+    <div>
+      <label class="ctl"><span>Price ($)</span><input type="range" id="smp" min="0" max="40" step="1" value="20"><output id="smpo"></output></label>
+      <div class="row" role="group" aria-label="Preset prices"><button class="btn" data-smp="10">$10 (Hoang 5.6 c)</button><button class="btn" data-smp="20">Equilibrium</button><button class="btn" data-smp="30">$30 (Hoang 5.6 e)</button></div>
+      <dl class="read" id="smread"></dl>
+      <div class="explain" id="smx"></div>
+    </div>
+  </div></section>
+
+<section class="step" id="sort"><div class="shead"><span class="num"></span><h2>What happens to consumer surplus?</h2><p>Each card describes a change in a competitive market with a downward-sloping demand curve. Decide what happens to total consumer surplus.</p></div>
+  <div class="sorter"><div class="card"><span class="pill" id="son"></span><p id="soq"></p>
+    <div class="row"><button class="btn" data-so="up">Consumer surplus rises</button><button class="btn" data-so="down">Consumer surplus falls</button><button class="btn" data-so="same">No change</button></div>
+    <p class="fb" id="sofb" aria-live="polite"></p><div class="row"><button class="btn pri" id="sonext" hidden>Next card</button><span class="score" id="sosc"></span></div></div></div></section>
+
+<section class="step" id="draw"><div class="shead"><span class="num"></span><h2>Draw and calculate the surpluses</h2><p>The AP exam asks you to shade consumer and producer surplus and to calculate them as areas. Build the graph a step at a time on Hoang's market.</p></div>
+  <div class="lab lab2">
+    <div id="drg"></div>
+    <div><h3 id="drt"></h3><div id="drx" style="margin-top:8px"></div>
+      <div class="stepper"><button class="btn" id="drprev">← Back</button><button class="btn pri" id="drnext">Next →</button><div class="dots" id="drdots"></div></div></div>
+  </div></section>
+<!-- /LAB SECTIONS -->
+
+<section class="step" id="cases"><div class="shead"><span class="num"></span><h2>Real-world cases</h2><p>Answer in your notebook, sketch the diagram, then open the model answer.</p></div><div class="cases" id="casebox"></div></section>
+
+<section class="step" id="quiz"><div class="shead"><span class="num"></span><h2>Check yourself</h2><p>Auto-marked multiple choice in the AP format first, then quick-fire questions with model answers.</p><p class="score" id="mcqscore"></p></div><div class="quiz" id="mcqs"></div>
+  <h3 style="margin:30px 0 12px">Quick-fire checklist</h3><div class="quiz" id="qf"></div></section>
+
+<section class="step" id="mistakes"><div class="shead"><span class="num"></span><h2>Common mistakes to avoid</h2></div><div class="mist" id="mist"></div></section>
+
+<section class="step" id="exam"><div class="shead"><span class="num"></span><h2>Exam practice</h2><p>Plan each answer before opening the scoring guide.</p></div><div class="cases" id="exambox"></div></section>
+
+<footer>Consumer and Producer Surplus Lab · based on the AP Microeconomics Course and Exam Description, Topic 2.6 Market Equilibrium and Consumer and Producer Surplus (<code>MKT-4.A.1</code>–<code>MKT-4.A.5</code>, CED p. 53), and Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), Chapter 5, pp. 74–76; the course's other text is Krugman, <i>Economics for AP</i>, Module 49, pp. 482–494. Figures used: Hoang Figures 5.15–5.17 and Exam practice question 5.6; Krugman Figures 49.1–49.9 and Tables 49.1–49.2. Numbers marked illustrative are invented for practice; the real-world cases go beyond both books and should be checked against current reporting.
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">For the teacher: where Hoang and Krugman need correcting or adding to</summary>
+<ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:4px">
+<li>The CED's term is <b>total economic surplus</b> (<code>MKT-4.A.5</code>). It occurs 0 times in Hoang, who writes <i>community surplus</i> or <i>social surplus</i> (p. 75), and 0 times in all 927 pages of Krugman, whose Module 49 never adds the two surpluses at all (<i>total surplus</i> 0 times in pp. 482–494).</li>
+<li>Krugman's Module 49 never says what the surpluses are for: <i>efficien</i> occurs 0 times in pp. 482–494, against <code>MKT-4.A.4</code> ("understand market efficiency") and <code>MKT-4.A.5</code>. Hoang does say it (p. 75), so this lab follows Hoang on efficiency; Krugman's Module 50 completes it.</li>
+<li>Hoang p. 74 says producer surplus "is often referred to as supernormal or abnormal profit". It is not: producer surplus is revenue minus the sellers' costs of the units sold (their variable cost), so it includes the return to fixed costs. A firm can have producer surplus and an economic loss.</li>
+<li>Hoang p. 75 defines allocative efficiency as a situation where "changing the price would result in consumers and/or producers being worse off". The AP meaning is the quantity at which marginal benefit equals marginal cost, which Hoang gives on p. 76; use that one.</li>
+<li>Hoang marks calculating consumer and producer surplus as Higher Level only (Top tip, p. 75). <code>MKT-4.A</code>(c) requires every AP student to calculate them.</li>
+<li><i>Willingness to pay</i> occurs 0 times in the CED but 10 times on the released papers; both books use it (Hoang p. 74, Krugman 5 times in the module). Teach it.</li>
+<li>Hoang's Exam practice question 5.6 asks for the deadweight-free numbers only; the lab adds the deadweight loss at $10 and $30, which Module 50 and Topic 2.8 build on.</li>
+<li>Old layout for comparison: <a href="m49-student.html">Module 49 student guide</a>, <a href="m49-test.html">test</a> and <a href="m49-notes.html">teaching notes</a>.</li>
+</ul></details></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ============================ DATA ============================ */
+const NS='m49lab';
+/* number formatters for the data and CONFIG blocks (the core's f0-f2 are defined after them) */
+const n0=v=>Math.round(v).toLocaleString(), n1=v=>(Math.round(v*10)/10).toLocaleString(), n2=v=>(Math.round(v*100)/100).toLocaleString();
+/* Krugman Figures 49.1 and 49.6: the used-textbook market */
+const BUY=[['Aleisha',59],['Brad',45],['Claudia',35],['Darren',25],['Edwina',10]];
+const SELL=[['Andrew',5],['Betty',15],['Carlos',25],['Donna',35],['Engelbert',45]];
+function book(P){const qd=BUY.filter(b=>b[1]>=P).length,qs=SELL.filter(s=>s[1]<=P).length,n=Math.min(qd,qs);
+ let cs=0,ps=0;for(let i=0;i<n;i++){cs+=BUY[i][1]-P;ps+=P-SELL[i][1]}return{qd,qs,n,cs,ps,ts:cs+ps}}
+const BEST=(()=>{let b=0;for(let p=0;p<=60;p++)if(book(p).ts>book(b).ts)b=p;return book(b).ts})();
+const B30=book(30),B40=book(40);
+/* Krugman Figure 49.4: the price falls to $20 and every buyer who wants a book at $20 gets one */
+const csAt=P=>BUY.reduce((t,b)=>t+Math.max(0,b[1]-P),0), CS20=csAt(20), GR20=(30-20)*BUY.filter(b=>b[1]>=30).length, GT20=CS20-csAt(30)-GR20;
+/* Hoang Exam practice question 5.6: Qd = 80 - 2P, Qs = 2P */
+const H={a:40,b:0.5,d:0.5};                                    /* inverse forms: P = 40 - Q/2, P = Q/2 */
+const hPd=Q=>H.a-H.b*Q, hPs=Q=>H.d*Q, hQd=P=>(H.a-P)/H.b, hQs=P=>P/H.d;
+const HE={P:H.a/(H.b+H.d)*H.d, Q:H.a/(H.b+H.d)};
+function hoang(P){const Qd=Math.max(0,hQd(P)),Qs=hQs(P),Qt=Math.min(Qd,Qs);
+ const cs=(H.a-P)*Qt-H.b*Qt*Qt/2, ps=P*Qt-H.d*Qt*Qt/2, ts=cs+ps;
+ return{Qd,Qs,Qt,cs,ps,ts,dwl:HMAX-ts}}
+const HMAX=H.a*HE.Q/2;                                          /* total surplus at equilibrium: the whole triangle */
+const H10=hoang(10),H30=hoang(30),HEQ=hoang(HE.P);
+/* builder: supply increases to Qs = 2P + 20 */
+const S2=20, HE2={P:(80-S2)/4,Q:80-2*(80-S2)/4};
+const CS2=(H.a-HE2.P)*HE2.Q/2, GAINR=(HE.P-HE2.P)*HE.Q, GAINT=(HE.P-HE2.P)*(HE2.Q-HE.Q)/2;
+const $m=v=>(v<0?'−$':'$')+Math.abs(Math.round(v*100)/100).toLocaleString(undefined,{minimumFractionDigits:(Math.round(v*100)%100===0?0:2),maximumFractionDigits:2});
+
+/* ============================ CONFIG ============================
+   GOALS [text]   TERMS [term, definition, addedForAP]
+   CASES [title, context, [questions], [model answers]]
+   MCQ   [question, [5 options], correctIndex, explanation]
+   QF    [question, answer]   MI [mistake, correction]
+   EX    [label, question, [scoring guide points]]
+================================================================== */
+const GOALS=[
+ ['Define willingness to pay, consumer surplus and producer surplus'],
+ ['Calculate individual and total consumer and producer surplus from a table'],
+ ['Shade and calculate consumer and producer surplus as areas on a supply and demand graph'],
+ ['Explain why market equilibrium maximizes total economic surplus, so that competitive markets are efficient'],
+ ['Show how a change in price splits a change in surplus into a rectangle and a triangle'],
+ ['Identify the deadweight loss when the quantity traded differs from the equilibrium quantity']];
+const TERMS=[
+ ['Willingness to pay','The highest price a buyer would pay for a good.'],
+ ['Consumer surplus','Willingness to pay minus the price paid, added up over every buyer who buys.'],
+ ['Seller\'s cost','The lowest price at which a seller would be willing to sell.'],
+ ['Producer surplus','The price received minus the seller\'s cost, added up over every seller who sells.'],
+ ['Total economic surplus','Consumer surplus plus producer surplus: the total gain from trade.',1],
+ ['Market equilibrium','The price at which quantity demanded equals quantity supplied: no shortage, no surplus.'],
+ ['Efficient market','One that makes total economic surplus as large as it can be.'],
+ ['Allocative efficiency','Producing the quantity at which marginal benefit equals marginal cost.'],
+ ['Deadweight loss','The fall in total economic surplus when the quantity traded is not the efficient quantity.'],
+ ['Demand curve as willingness to pay','The height of the demand curve at each quantity is the willingness to pay of the marginal buyer.'],
+ ['Supply curve as cost','The height of the supply curve at each quantity is the cost of the marginal seller.'],
+ ['Area of a triangle','½ × base × height: how consumer and producer surplus are calculated on straight-line graphs.'],
+ ['Gain to existing buyers','After a price fall, the price cut on units already bought: a rectangle.',1],
+ ['Gain to new buyers','After a price fall, the surplus of buyers who now enter the market: a triangle.',1]];
+const CASES=[
+ ['Hoang\'s laptop and potatoes','Hoang p. 74: a customer willing to pay $800 for a laptop buys it at $750. A farmer willing to supply potatoes at $3 a kilogram sells them at $3.80.',
+  ['Calculate the customer\'s consumer surplus.','Calculate the farmer\'s producer surplus on each kilogram.','If the price of the laptop rose to $820, what would happen to this customer\'s consumer surplus?'],
+  ['$800 − $750 = $50.','$3.80 − $3.00 = $0.80 a kilogram.','She would not buy: the price is above her willingness to pay, so her consumer surplus would be zero, not negative.']],
+ ['Concert ticket resale','Fans who buy tickets at face value for a popular concert often say they would have paid much more. Some resell their tickets online at several times face value.',
+  ['Where does the fans\' consumer surplus come from?','When a fan resells a ticket for more than she paid, whose surplus is created, and why is total surplus higher if the ticket goes to the buyer who values it more?','Explain why a ticket price below equilibrium leaves some fans who value tickets highly without one.'],
+  ['From the gap between what they would have been willing to pay and the face value.','The reseller gains the difference between the resale price and her own value; the new buyer gains his willingness to pay minus the resale price. Total surplus rises because the ticket moves to someone who values it more.','At a price below equilibrium the quantity demanded exceeds the seats available. Tickets go to those who are first in line, not necessarily those who value them most.']],
+ ['A bumper crop','Excellent weather increases the supply of strawberries one summer; the market price falls.',
+  ['Show the change on a graph. Does consumer surplus rise or fall?','Divide the change in consumer surplus into two parts and explain each.','Can producer surplus rise even though the price fell? Explain.'],
+  ['Supply shifts right, price falls and quantity rises: consumer surplus rises.','A rectangle: the lower price on the strawberries buyers would have bought anyway. A triangle: the surplus of buyers who now buy at the lower price.','It can: the sellers sell more, and the new supply curve is lower. Whether it rises depends on the elasticities; the area above the new supply curve and below the new price may be larger or smaller.']],
+ ['Online marketplaces','Sites such as eBay let people sell used goods they no longer value much to buyers who value them more.',
+  ['Explain how a used-goods marketplace creates surplus for both sides.','Krugman\'s used textbooks: at $30, what are total consumer and producer surplus?','Why would forcing the price to $40 reduce total surplus in Krugman\'s market?'],
+  ['A seller who values the item less than the price gains producer surplus; a buyer who values it more than the price gains consumer surplus. Trade moves goods to those who value them most.',`Consumer surplus ${$m(B30.cs)}, producer surplus ${$m(B30.ps)}, total ${$m(B30.ts)}.`,`At $40 only ${B40.qd} buyers want a book although ${B40.qs} sellers would sell, so only ${B40.n} trade. Total surplus falls to ${$m(B40.ts)}: the trade between Claudia and Carlos, worth ${$m(BUY[2][1]-SELL[2][1])}, is lost.`]]];
+const MCQ=[
+ ['Consumer surplus is',
+  ['the price a buyer pays','the difference between a buyer\'s willingness to pay and the price paid','the difference between the price and the seller\'s cost','the total amount buyers spend','the quantity demanded minus the quantity supplied'],1,
+  'Consumer surplus is the buyer\'s net gain: what she would have paid minus what she did pay. The price minus cost is producer surplus; a gap between quantities is a shortage.'],
+ [`In Krugman's textbook market, buyers' willingness to pay is ${BUY.map(b=>'$'+b[1]).join(', ')}. At a price of $30 total consumer surplus is`,
+  ['$30','$90',`$${B30.cs}`,'$139','$174'],2,
+  `Aleisha, Brad and Claudia buy: ($59 − $30) + ($45 − $30) + ($35 − $30) = $${B30.cs}. Darren and Edwina do not buy and gain nothing.`],
+ [`In the same market sellers' costs are ${SELL.map(s=>'$'+s[1]).join(', ')}. At $30 total producer surplus is`,
+  [`$${B30.ps}`,'$5','$90','$125','$30'],0,
+  `Andrew, Betty and Carlos sell: ($30 − $5) + ($30 − $15) + ($30 − $25) = $${B30.ps}.`],
+ ['Demand is Q<sub>d</sub> = 80 − 2P and supply Q<sub>s</sub> = 2P. Consumer surplus at the equilibrium price is',
+  ['$800','$40','$20','$1,600',`$${HEQ.cs}`],4,
+  `Equilibrium is $${HE.P} and ${HE.Q} units. Demand meets the price axis at $${H.a}, so CS = ½ × ${HE.Q} × ($${H.a} − $${HE.P}) = $${HEQ.cs}. $800 is total surplus.`],
+ ['In a perfectly competitive market with no market failures, total economic surplus is largest',
+  ['at the equilibrium price and quantity','when the price is as low as possible','when the price is as high as possible','when producer surplus is zero','when consumer surplus equals producer surplus'],0,
+  'Equilibrium trades every unit whose value to buyers is at least its cost to sellers, and no other. That is why competitive markets are efficient (MKT-4.A.5).'],
+ [`Krugman's Figure 49.4: the price of a used textbook falls from $30 to $20, and every buyer who wants a book gets one. Consumer surplus rises from $${B30.cs} to $${CS20}. How much of the rise goes to buyers who would have bought at $30?`,
+  [`$${CS20-B30.cs}`,'$5','$10',`$${GR20}`,`$${CS20}`],3,
+  `The three buyers who already bought each save $10: $${GR20}. Darren, who now buys, gains $25 − $20 = $${GT20}, the rest of the $${CS20-B30.cs}.`],
+ ['On a supply and demand graph, producer surplus at equilibrium is the area',
+  ['below the demand curve and above the price','below the price and above the supply curve','below the supply curve','under the demand curve up to the equilibrium quantity','between the two curves to the right of equilibrium'],1,
+  'Each seller gains the price minus its cost; the supply curve measures cost, so the gains fill the area between the price and the supply curve.'],
+ ['A law holds the price below the equilibrium price. Compared with equilibrium, total economic surplus',
+  ['rises, because buyers pay less','is unchanged, because surplus moves from sellers to buyers','rises, because more is demanded','could rise or fall depending on how many buyers there are','falls, because fewer units are traded'],4,
+  'Only the quantity supplied is traded. Units whose value exceeds their cost are no longer produced, so surplus is lost: a deadweight loss.'],
+ ['A seller\'s cost of selling a used book is $35 and the market price is $30. The seller\'s producer surplus is',
+  ['−$5','$5','$30','$0, because the seller does not sell','$35'],3,
+  'A seller sells only if the price covers its cost. At $30 Donna keeps her book, so her producer surplus is zero, not negative.'],
+ ['Which statement about the height of the demand curve is correct?',
+  ['It is the cost of the marginal seller.','It is the consumer surplus of all buyers.','It is the willingness to pay of the marginal buyer.','It equals total expenditure.','It is always equal to the price.'],2,
+  'Reading up from any quantity to the demand curve gives what the last buyer at that quantity would pay. That is why consumer surplus is the area between the demand curve and the price.']];
+const QF=[
+ ['Define willingness to pay.','The highest price a buyer would pay for a unit of a good.'],
+ ['Write consumer surplus for one buyer as a formula.','Willingness to pay − price (Hoang: CS = WTP − P).'],
+ ['Write producer surplus for one seller as a formula.','Price − the seller\'s cost (Hoang: PS = P − WTS).'],
+ [`Krugman's market at $30: consumer surplus, producer surplus, total?`,`${$m(B30.cs)}, ${$m(B30.ps)} and ${$m(B30.ts)}.`],
+ ['Where is consumer surplus on a graph?','Below the demand curve and above the price, up to the quantity bought.'],
+ ['Where is producer surplus on a graph?','Above the supply curve and below the price, up to the quantity sold.'],
+ [`Hoang's market Q<sub>d</sub> = 80 − 2P, Q<sub>s</sub> = 2P: find the equilibrium.`,`$${HE.P} and ${HE.Q} units.`],
+ [`In Hoang's market, find producer surplus at equilibrium.`,`½ × ${HE.Q} × $${HE.P} = ${$m(HEQ.ps)}.`],
+ [`In Hoang's market, find producer surplus if the price is held at $10.`,`Only ${H10.Qt} units are supplied: ½ × ${H10.Qt} × $10 = ${$m(H10.ps)}.`],
+ ['What is total economic surplus?','Consumer surplus plus producer surplus. Hoang calls it community or social surplus.'],
+ ['Why are competitive markets efficient?','At equilibrium total economic surplus is maximized: every unit worth more to a buyer than it costs a seller is traded, and no other.'],
+ ['A price fall raises consumer surplus in two ways. Name them.','Buyers who were already buying pay less (a rectangle); new buyers enter and gain surplus (a triangle).']];
+const MI=[
+ ['Consumer surplus is the money buyers spend.','Spending is P × Q. Consumer surplus is the gap between what buyers would have paid and what they did pay.'],
+ ['A buyer whose willingness to pay is below the price has negative consumer surplus.','That buyer does not buy, so her surplus is zero. Only buyers who buy count.'],
+ ['Producer surplus is the same as profit.','Producer surplus is the price minus the sellers\' costs of the units sold; fixed costs are not subtracted. A firm can have producer surplus and still make a loss (against Hoang p. 74).'],
+ ['Shading consumer surplus under the whole demand curve.','Shade only between the demand curve and the price, and only up to the quantity actually bought.'],
+ ['A price below equilibrium must help consumers overall, so it raises total surplus.','Fewer units are traded, so total economic surplus falls: there is a deadweight loss, whatever happens to consumer surplus.'],
+ ['Forgetting the ½ when the surplus is a triangle.','On straight-line graphs consumer and producer surplus at equilibrium are triangles: ½ × base × height.']];
+const EX=[
+ ['Free response · 5 points','Hoang Exam practice question 5.6 (p. 76): at prices of $0, $10, $20, $30 and $40 the quantity demanded is 80, 60, 40, 20 and 0, and the quantity supplied is 0, 20, 40, 60 and 80. (a) Identify the equilibrium price and quantity. (b) Calculate consumer surplus at equilibrium. (c) Calculate producer surplus if the price is held at $10. (d) Calculate the shortage at $10. (e) Calculate the deadweight loss at $10.',
+  [`(a) $${HE.P} and ${HE.Q} units, where quantity demanded equals quantity supplied (1 point).`,`(b) ½ × ${HE.Q} × ($${H.a} − $${HE.P}) = ${$m(HEQ.cs)} (1 point).`,`(c) Only ${H10.Qt} units are supplied: ½ × ${H10.Qt} × $10 = ${$m(H10.ps)} (1 point).`,`(d) ${H10.Qd} − ${H10.Qs} = ${H10.Qd-H10.Qs} units (1 point).`,`(e) Total surplus falls from ${$m(HMAX)} to ${$m(H10.ts)} (CS ${$m(H10.cs)} + PS ${$m(H10.ps)}), a deadweight loss of ${$m(H10.dwl)} (1 point).`]],
+ ['Free response · graph · 5 points','The market for apples is perfectly competitive and in equilibrium. (a) Draw a correctly labeled graph and shade consumer surplus. (b) Label producer surplus. (c) An improvement in technology increases supply. Show the new equilibrium. (d) Shade the part of the gain in consumer surplus that goes to buyers who were already buying. (e) Explain why total economic surplus is maximized at the new equilibrium.',
+  ['(a) Axes Price and Quantity; D and S; P<sub>1</sub> and Q<sub>1</sub>; the area below D and above P<sub>1</sub> shaded (1 point).','(b) The area above S and below P<sub>1</sub> labeled (1 point).','(c) S shifts right; price falls to P<sub>2</sub>, quantity rises to Q<sub>2</sub> (1 point).','(d) The rectangle between P<sub>1</sub> and P<sub>2</sub> from 0 to Q<sub>1</sub> (1 point).','(e) Every apple whose value to buyers is at least its cost to sellers is traded, and no other, so consumer plus producer surplus is as large as possible (1 point).']],
+ ['Calculation set · 4 points',`Krugman's textbook market: willingness to pay ${BUY.map(b=>'$'+b[1]).join(', ')}; sellers' costs ${SELL.map(s=>'$'+s[1]).join(', ')}. (a) At $30, how many books are sold? (b) Calculate total consumer surplus and total producer surplus at $30. (c) Calculate total economic surplus at $30. (d) The price falls to $20 and every buyer who wants a book gets one (Krugman Figure 49.4). Calculate consumer surplus now, and split the rise into its two parts.`,
+  [`(a) ${B30.n}: three buyers value a book at $30 or more, and three sellers have costs of $30 or less.`,`(b) Consumer surplus ${$m(B30.cs)}; producer surplus ${$m(B30.ps)}.`,`(c) ${$m(B30.cs)} + ${$m(B30.ps)} = ${$m(B30.ts)}, the largest possible in this market.`,`(d) $39 + $25 + $15 + $5 = ${$m(CS20)}. The rise of ${$m(CS20-B30.cs)} is ${$m(GR20)} for the three buyers who already bought (a rectangle) and ${$m(GT20)} for Darren, the new buyer.`]],
+ ['Free response · 3 points','Explain, using the idea of total economic surplus, (a) why a quantity smaller than the equilibrium quantity is inefficient, (b) why a quantity larger than the equilibrium quantity is inefficient, and (c) what the equilibrium price tells sellers when demand increases.',
+  ['(a) Some units that buyers value more than they cost sellers are not traded, so surplus is lost (1 point).','(b) The extra units cost sellers more than buyers value them, so producing them lowers total surplus (1 point).','(c) A higher price signals that buyers value more output; sellers whose costs are now covered produce more, moving resources to where they are valued (1 point).']]];
+
+/* ============================ CORE (from the IB lab template) ============================ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const st={get(k,d){try{const v=localStorage.getItem(NS+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+'.'+k,JSON.stringify(v))}catch(e){}}};
+const f0=v=>Math.round(v).toLocaleString(), f1=v=>(Math.round(v*10)/10).toLocaleString(), f2=v=>(Math.round(v*100)/100).toLocaleString(), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString();
+const LC={s:'ls',s2:'ls',d:'ld',d2:'ld2',sm:'lm'};
+function Plot(o){const W=o.w||540,H=o.h||380,L=o.L||54,R=26,T=24,B=44;const sx=x=>L+x/o.xmax*(W-L-R),sy=y=>H-B-y/o.ymax*(H-T-B);const out=[];
+ return{sx,sy,
+  fn(f,cls,label,lx){let d='',pen=false;for(let i=0;i<=160;i++){const x=o.xmax*i/160,y=f(x);if(!isFinite(y)||y<0||y>o.ymax){pen=false;continue}d+=(pen?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1)+' ';pen=true}if(d)out.push(`<path class="${cls}" d="${d}"/>`);if(label){const x=lx!=null?lx:o.xmax*.86,y=f(x);if(isFinite(y)&&y>=0&&y<=o.ymax)out.push(`<text class="${LC[cls]||'lg'}" x="${sx(x)+6}" y="${sy(y)-6}">${label}</text>`)}},
+  poly(p,cls){out.push(`<polygon class="${cls}" points="${p.map(q=>sx(q[0]).toFixed(1)+','+sy(q[1]).toFixed(1)).join(' ')}"/>`)},
+  bar(x,w,h,cls,lab){out.push(`<rect class="bar ${cls||''}" x="${sx(x-w/2)}" y="${sy(h)}" width="${sx(w)-sx(0)}" height="${sy(0)-sy(h)}"/>`);if(lab!=null)out.push(`<text class="note" x="${sx(x)}" y="${sy(h)-6}" text-anchor="middle">${lab}</text>`)},
+  seg(x0,y0,x1,y1,cls){out.push(`<path class="${cls}" d="M${sx(x0)} ${sy(y0)} L${sx(x1)} ${sy(y1)}"/>`)},
+  dot(x,y,c){out.push(`<circle class="${c||'dot'}" cx="${sx(x)}" cy="${sy(y)}" r="5"/>`)},
+  guide(x,y,xl,yl){out.push(`<path class="guide" d="M${sx(0)} ${sy(y)} L${sx(x)} ${sy(y)} L${sx(x)} ${sy(0)}"/>`);if(yl)out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${yl}</text>`);if(xl)out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${xl}</text>`)},
+  xt(x,t){out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${t}</text>`)},
+  yt(y,t){out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${t}</text>`)},
+  text(x,y,t,c,a){out.push(`<text class="${c||'note'}" x="${sx(x)}" y="${sy(y)}" text-anchor="${a||'start'}">${t}</text>`)},
+  svg(aria){return `<svg class="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria||''}">${out.join('')}<path class="axis" d="M${sx(0)} ${sy(o.ymax)} L${sx(0)} ${sy(0)} L${sx(o.xmax)} ${sy(0)}"/><text class="axl" x="${sx(0)-8}" y="${T-8}">${o.yl}</text><text class="axl" x="${sx(o.xmax)}" y="${H-8}" text-anchor="end">${o.xl}</text><text class="tick" x="${sx(0)-6}" y="${sy(0)+17}" text-anchor="end">0</text></svg>`}}}
+function sorter(pre,cards,labels,attr){let i=st.get(pre+'i',0),sc=st.get(pre+'s',[0,0]);
+ const draw=()=>{i%=cards.length;$('#'+pre+'n').textContent=`Card ${i+1} of ${cards.length}`;$('#'+pre+'q').textContent=cards[i][0];$('#'+pre+'fb').textContent='';$('#'+pre+'next').hidden=true;$$(`[${attr}]`).forEach(b=>b.disabled=false);$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`};
+ $$(`[${attr}]`).forEach(b=>b.addEventListener('click',()=>{const c=cards[i],ok=b.getAttribute(attr)===c[1];sc[1]++;if(ok)sc[0]++;st.set(pre+'s',sc);const fb=$('#'+pre+'fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Correct. ':'✗ Answer: '+labels[c[1]]+'. ')+c[2];$$(`[${attr}]`).forEach(x=>x.disabled=true);$('#'+pre+'next').hidden=false;$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`}));
+ $('#'+pre+'next').addEventListener('click',()=>{i++;st.set(pre+'i',i);draw()});draw()}
+function stepper(pre,steps,draw){let k=0;const go=()=>{k=Math.max(0,Math.min(steps.length-1,k));draw(k);$('#'+pre+'t').textContent=`Step ${k+1}: ${steps[k][0]}`;$('#'+pre+'x').innerHTML=steps[k][1];$('#'+pre+'dots').innerHTML=steps.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('');$('#'+pre+'prev').disabled=k===0;$('#'+pre+'next').disabled=k===steps.length-1};
+ $('#'+pre+'next').addEventListener('click',()=>{k++;go()});$('#'+pre+'prev').addEventListener('click',()=>{k--;go()});go();return{reset(){k=0;go()}}}
+const ADDED='<span class="badge b-hl">Added for AP</span>';
+function renderGoals(){const d=st.get('goals',[]);$('#goals').innerHTML=GOALS.map((g,i)=>`<li><input type="checkbox" id="g${i}" ${d.includes(i)?'checked':''}><label for="g${i}">${g[0]}</label></li>`).join('');$$('#goals input').forEach(c=>c.addEventListener('change',()=>{const i=+c.id.slice(1);let v=st.get('goals',[]);v=c.checked?[...new Set([...v,i])]:v.filter(x=>x!==i);st.set('goals',v)}))}
+function renderCards(){$('#cards').innerHTML=TERMS.map(t=>`<button class="flip" aria-label="${t[0]}: show definition"><div class="in"><div class="f"><b>${t[0]}</b><span class="hint">${t[2]?ADDED+' ':''}Click to flip</span></div><div class="b">${t[1]}</div></div></button>`).join('');$$('#cards .flip').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')))}
+function renderMCQ(){const list=MCQ.map((q,i)=>[q,i]);
+ $('#mcqs').innerHTML=list.map(([q,i],k)=>`<div class="mcq" data-i="${i}"><p><b>${k+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="btn opt" data-j="${j}">(${String.fromCharCode(65+j)}) ${o}</button>`).join('')}</div><p class="why" hidden></p></div>`).join('');
+ const sc=()=>{const a=st.get('mcq',{});const done=list.filter(x=>a[x[1]]!=null);const ok=done.filter(x=>a[x[1]]===x[0][2]).length;$('#mcqscore').innerHTML=done.length?`Score: ${ok} / ${list.length} <button class="btn" id="mcqreset" style="margin-left:10px;padding:4px 10px">Try again</button>`:'';const r=$('#mcqreset');if(r)r.addEventListener('click',()=>{st.set('mcq',{});renderMCQ()})};
+ $$('.mcq').forEach(el=>{const i=+el.dataset.i,q=MCQ[i];const mark=j=>{el.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k===q[2])b.classList.add('ok');else if(k===j)b.classList.add('no')});const w=el.querySelector('.why');w.hidden=false;w.textContent=(j===q[2]?'✓ ':'✗ ')+q[3]};
+  const a=st.get('mcq',{});if(a[i]!=null)mark(a[i]);el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const a=st.get('mcq',{});a[i]=+b.dataset.j;st.set('mcq',a);mark(+b.dataset.j);sc()}))});sc()}
+function renderQF(){$('#qf').innerHTML=QF.map(q=>`<div class="qa"><p><b>${q[0]}</b></p><details><summary>Show answer</summary><p>${q[1]}</p></details></div>`).join('')}
+function renderStatic(){
+ $('#casebox').innerHTML=CASES.map(c=>`<article class="case"><h3>${c[0]}</h3><p>${c[1]}</p><ol>${c[2].map(q=>`<li>${q}</li>`).join('')}</ol><details><summary>Model answer</summary><ol>${c[3].map(a=>`<li>${a}</li>`).join('')}</ol></details></article>`).join('');
+ $('#mist').innerHTML=MI.map(m=>`<div><b>✗ ${m[0]}</b>${m[1]}</div>`).join('');
+ $('#exambox').innerHTML=EX.map(e=>`<article class="case"><span class="badge b-sl">${e[0]}</span><p style="font-family:var(--serif);font-size:17px">${e[1]}</p><details><summary>Scoring guide</summary><ol>${e[2].map(x=>`<li>${x}</li>`).join('')}</ol></details></article>`).join('')}
+
+/* ============================ LAB CODE ============================ */
+/* --- Krugman's textbook market --- */
+const BK={P:st.get('bkp',30)};
+function bkDraw(){
+ const P=BK.P,r=book(P);$('#bkpo').textContent='$'+P;$('#bkp').value=P;
+ const g=Plot({xmax:5.6,ymax:64,xl:'Quantity of books',yl:'Price ($)',h:340});
+ for(let i=0;i<5;i++){
+  if(i<r.n){g.poly([[i,P],[i,BUY[i][1]],[i+1,BUY[i][1]],[i+1,P]],'area');g.poly([[i,SELL[i][1]],[i,P],[i+1,P],[i+1,SELL[i][1]]],'spend')}
+  else if(BUY[i][1]>SELL[i][1])g.poly([[i,SELL[i][1]],[i,BUY[i][1]],[i+1,BUY[i][1]],[i+1,SELL[i][1]]],'dwl')}
+ for(let i=0;i<5;i++){g.seg(i,BUY[i][1],i+1,BUY[i][1],'d');if(i<4)g.seg(i+1,BUY[i][1],i+1,BUY[i+1][1],'d');g.seg(i,SELL[i][1],i+1,SELL[i][1],'s');if(i<4)g.seg(i+1,SELL[i][1],i+1,SELL[i+1][1],'s');g.xt(i+1,String(i+1))}
+ g.text(5.05,BUY[4][1]+2,'D','ld');g.text(5.05,SELL[4][1]+2,'S','ls');
+ g.seg(0,P,5.6,P,'guide');g.yt(P,'$'+P);[10,20,40,50,60].filter(y=>Math.abs(y-P)>3).forEach(y=>g.yt(y,'$'+y));
+ $('#bkg').innerHTML=g.svg("Krugman's used-textbook market: step demand and supply");
+ $('#bkread').innerHTML=`<dt>Buyers who want a book</dt><dd>${r.qd}</dd><dt>Sellers who will sell</dt><dd>${r.qs}</dd><dt>Books traded</dt><dd>${r.n}</dd><dt>Consumer surplus</dt><dd>${$m(r.cs)}</dd><dt>Producer surplus</dt><dd>${$m(r.ps)}</dd><dt>Total economic surplus</dt><dd>${$m(r.ts)}</dd>`;
+ let x=r.qd===r.qs?`At $${P} the market clears: ${r.n} buyers and ${r.n} sellers trade.`:r.qd>r.qs?`At $${P} there is a <b>shortage</b>: ${r.qd} want a book but only ${r.qs} will sell.`:`At $${P} there is a <b>surplus</b> of books: ${r.qs} would sell but only ${r.qd} want to buy.`;
+ x+=` Consumer surplus is ${$m(r.cs)} and producer surplus ${$m(r.ps)}, a total of ${$m(r.ts)}.`;
+ x+=r.ts===BEST?` That is the largest total surplus this market can produce, ${$m(BEST)}: every book worth more to a buyer than to its seller changes hands.`:` That is ${$m(BEST-r.ts)} less than the ${$m(BEST)} at equilibrium. The orange bars are trades worth making that no longer happen: a <b>deadweight loss</b>.`;
+ $('#bkx').innerHTML=x;
+ $('#bkb').innerHTML='<tr><th>Buyer</th><th>Willing to pay</th><th>Buys?</th><th>Consumer surplus</th></tr>'+BUY.map((b,i)=>`<tr class="${i<r.n?'cur':''}"><td>${b[0]}</td><td>$${b[1]}</td><td>${i<r.n?'Yes':b[1]>=P?'Wants to, cannot':'No'}</td><td>${i<r.n?$m(b[1]-P):'–'}</td></tr>`).join('');
+ $('#bks').innerHTML='<tr><th>Seller</th><th>Cost</th><th>Sells?</th><th>Producer surplus</th></tr>'+SELL.map((s,i)=>`<tr class="${i<r.n?'cur':''}"><td>${s[0]}</td><td>$${s[1]}</td><td>${i<r.n?'Yes':s[1]<=P?'Wants to, cannot':'No'}</td><td>${i<r.n?$m(P-s[1]):'–'}</td></tr>`).join('')}
+$('#bkp').addEventListener('input',e=>{BK.P=+e.target.value;st.set('bkp',BK.P);bkDraw()});
+
+/* --- Hoang's market with smooth curves --- */
+const SM={P:st.get('smp',20)};
+function hoangPlot(){const g=Plot({xmax:85,ymax:44,xl:'Quantity (units)',yl:'Price ($)',h:360});[20,40,60,80].forEach(x=>g.xt(x,x));[10,20,30,40].forEach(y=>g.yt(y,'$'+y));return g}
+function smDraw(){
+ const P=SM.P,r=hoang(P),Qt=r.Qt;$('#smpo').textContent='$'+P;$('#smp').value=P;
+ const g=hoangPlot();
+ if(Qt>0){g.poly([[0,P],[0,H.a],[Qt,hPd(Qt)],[Qt,P]],'area');g.poly([[0,0],[0,P],[Qt,P],[Qt,hPs(Qt)]],'spend')}
+ if(r.dwl>0.01)g.poly([[Qt,hPd(Qt)],[HE.Q,HE.P],[Qt,hPs(Qt)]],'dwl');
+ g.fn(hPd,'d','D',70);g.fn(hPs,'s','S',76);g.seg(0,P,85,P,'guide');
+ if(Qt>0){g.guide(Qt,hPs(Qt)>P?hPs(Qt):P,'','');g.dot(Qt,P)}
+ if(Qt>4){g.text(Qt/3,(P+H.a)/2-1,'CS','lm','middle');if(P>4)g.text(Qt/3,P/2,'PS','lm','middle')}
+ $('#smg').innerHTML=g.svg("Hoang's market with consumer surplus, producer surplus and any deadweight loss");
+ $('#smread').innerHTML=`<dt>Quantity demanded</dt><dd>${f0(r.Qd)}</dd><dt>Quantity supplied</dt><dd>${f0(r.Qs)}</dd><dt>Quantity traded</dt><dd>${f0(Qt)}</dd><dt>Consumer surplus</dt><dd>${$m(r.cs)}</dd><dt>Producer surplus</dt><dd>${$m(r.ps)}</dd><dt>Total economic surplus</dt><dd>${$m(r.ts)}</dd><dt>Deadweight loss</dt><dd>${$m(r.dwl)}</dd>`;
+ let x;
+ if(P===HE.P)x=`At the equilibrium price of $${HE.P}, ${HE.Q} units are traded. Consumer surplus is the triangle ½ × ${HE.Q} × ($${H.a} − $${HE.P}) = ${$m(r.cs)}; producer surplus is ½ × ${HE.Q} × $${HE.P} = ${$m(r.ps)}. Total economic surplus, ${$m(r.ts)}, is the largest it can be: the market is <b>efficient</b>.`;
+ else x=`At $${P} buyers want ${f0(r.Qd)} and sellers offer ${f0(r.Qs)}, so only ${f0(Qt)} are traded (${P<HE.P?'a shortage':'a surplus'} of ${f0(Math.abs(r.Qd-r.Qs))}). Consumer surplus is ${$m(r.cs)} and producer surplus ${$m(r.ps)}. ${P<HE.P?'Buyers who still get the good pay less, but':'Sellers who still sell receive more, but'} the units between ${f0(Qt)} and ${HE.Q} are worth more to buyers than they cost sellers and are not traded: a <b>deadweight loss</b> of ${$m(r.dwl)}.`;
+ $('#smx').innerHTML=x}
+$('#smp').addEventListener('input',e=>{SM.P=+e.target.value;st.set('smp',SM.P);smDraw()});
+$$('[data-smp]').forEach(b=>b.addEventListener('click',()=>{SM.P=+b.dataset.smp;st.set('smp',SM.P);smDraw()}));
+
+/* --- sorter --- */
+const SORT=[
+ ['A new technology lowers the cost of producing the good.','up','Supply shifts right: the price falls and buyers buy more.'],
+ ['A frost destroys half the orange crop. (The orange market)','down','Supply shifts left: the price rises and buyers buy less.'],
+ ['The price of a used textbook falls from $30 to $20 and four books are sold.','up',`Existing buyers save $10 each and a new buyer enters: consumer surplus rises from $${B30.cs} to $${CS20}.`],
+ ['A law holds the price above the equilibrium price.','down','Buyers pay more and buy less.'],
+ ['The price of an input used to make the good rises.','down','Supply shifts left: the price rises and quantity falls.'],
+ ['Supply is perfectly inelastic, and every buyer\'s willingness to pay rises by $5, so the price rises by $5.','same','Quantity cannot change, and each buyer\'s value and the price both rise by $5: the gap is unchanged.'],
+ ['More sellers enter the market.','up','Supply increases: a lower price and a larger quantity.'],
+ ['Sellers\' costs rise and supply decreases.','down','A higher price and a smaller quantity.']];
+
+/* --- builder --- */
+const DR=[
+ ['Axes and curves','Label the axes <b>Price</b> and <b>Quantity</b>. Draw downward-sloping demand <b>D</b> and upward-sloping supply <b>S</b>: here Hoang\'s Q<sub>d</sub> = 80 − 2P and Q<sub>s</sub> = 2P.'],
+ ['The equilibrium',`Mark where they cross: P<sub>e</sub> = $${HE.P}, Q<sub>e</sub> = ${HE.Q}. Draw dashed lines to both axes.`],
+ ['Consumer surplus',`Shade the triangle <b>below D and above P<sub>e</sub></b>, up to Q<sub>e</sub>. Its height is $${H.a} − $${HE.P} = $${H.a-HE.P}, so CS = ½ × ${HE.Q} × $${H.a-HE.P} = ${$m(HEQ.cs)}.`],
+ ['Producer surplus',`Shade the triangle <b>above S and below P<sub>e</sub></b>. PS = ½ × ${HE.Q} × $${HE.P} = ${$m(HEQ.ps)}.`],
+ ['Total economic surplus',`CS + PS = ${$m(HMAX)}. At any other quantity the total would be smaller, so the equilibrium is <b>efficient</b>: marginal benefit (the height of D) equals marginal cost (the height of S) at Q<sub>e</sub>.`],
+ ['A fall in price splits the gain',`Supply increases to S₂ (Q<sub>s</sub> = 2P + ${S2}). The price falls to $${HE2.P} and quantity rises to ${HE2.Q}. Consumer surplus rises from ${$m(HEQ.cs)} to ${$m(CS2)}: a <b>rectangle</b> of ${$m(GAINR)} for the ${HE.Q} units already bought, plus a <b>triangle</b> of ${$m(GAINT)} for the new buyers (Krugman Figures 49.4–49.5). Checklist: labeled axes · D and S · P<sub>e</sub>, Q<sub>e</sub> · CS above the price · PS below it · ½ × base × height.`]];
+function drDraw(k){
+ const g=hoangPlot();
+ if(k>=2&&k<5)g.poly([[0,HE.P],[0,H.a],[HE.Q,HE.P]],'area');
+ if(k>=3&&k<5)g.poly([[0,0],[0,HE.P],[HE.Q,HE.P]],'spend');
+ if(k===4){g.text(12,27,'CS '+$m(HEQ.cs),'lm');g.text(12,13,'PS '+$m(HEQ.ps),'lm')}
+ if(k>=5){g.poly([[0,HE.P],[0,H.a],[HE.Q,HE.P]],'area');g.poly([[0,HE2.P],[0,HE.P],[HE.Q,HE.P],[HE.Q,HE2.P]],'spend');g.poly([[HE.Q,HE2.P],[HE.Q,HE.P],[HE2.Q,HE2.P]],'dwl');g.fn(Q=>(Q-S2)/2,'s2','S₂',78);g.guide(HE2.Q,HE2.P,'',$m(HE2.P));g.dot(HE2.Q,HE2.P);g.text(14,HE.P-3.2,'rectangle','note');g.text(HE.Q+1,HE2.P+1.2,'triangle','note')}
+ g.fn(hPd,'d','D',70);g.fn(hPs,'s','S',76);
+ if(k>=1){g.guide(HE.Q,HE.P,String(HE.Q),'');g.dot(HE.Q,HE.P)}
+ $('#drg').innerHTML=g.svg('Builder: consumer and producer surplus')}
+
+/* ============================ INIT ============================ */
+$$('section.step').forEach(sec=>{const n=sec.querySelector('.num');const list=[...$$('section.step')].filter(x=>x.id!=='guide');if(n&&sec.id!=='guide'&&!n.dataset.fixed)n.textContent=String(list.indexOf(sec)+1).padStart(2,'0')});
+renderStatic();renderGoals();renderCards();renderMCQ();renderQF();
+bkDraw();smDraw();
+sorter('so',SORT,{up:'Consumer surplus rises',down:'Consumer surplus falls',same:'No change'},'data-so');
+stepper('dr',DR,drDraw);
+})();
+</script>
+<script id="cg-js">
+(function(){
+const CG={"title": "Module 49 · Consumer and Producer Surplus", "intro": "Every term you need to measure what buyers and sellers gain from a market and to explain why a competitive market at equilibrium is efficient. Terms marked In Hoang are taught in Hoang, Wray and Chakraborty, Chapter 5, pp. 74–76. Terms marked Added for AP are not in Hoang: total economic surplus occurs 0 times in the book (Hoang says community or social surplus), and Hoang never splits a change in surplus into its two parts.", "groups": [{"name": "Buyers and consumer surplus", "terms": [{"term": "Willingness to pay", "level": "Hoang", "definition": "The highest price a buyer would pay for a unit of a good.", "explanation": "Hoang uses it in the formula CS = WTP − P (p. 74); Krugman builds Module 49 on it. The phrase occurs 0 times in the CED but 10 times on the released exam papers.", "example": "Krugman's Aleisha would pay up to $59 for a used textbook.", "exam_tip": "A buyer buys only if the price is no higher than her willingness to pay.", "related": ["Consumer surplus", "Demand curve as willingness to pay"]}, {"term": "Consumer surplus", "level": "Hoang", "definition": "A buyer's willingness to pay minus the price actually paid; for the market, the sum over every buyer who buys. On a graph, the area below the demand curve and above the price.", "explanation": "It measures the benefit buyers get from the market (MKT-4.A.4). Buyers whose willingness to pay is below the price do not buy, so they add nothing, never a negative amount.", "example": "Hoang p. 74: willing to pay $800 for a laptop, paying $750, a consumer surplus of $50. Krugman's market at $30: $29 + $15 + $5 = $49.", "exam_tip": "Shade it as the area between the demand curve and the price, only up to the quantity bought.", "related": ["Willingness to pay", "Producer surplus", "Total economic surplus"]}, {"term": "Demand curve as willingness to pay", "level": "Hoang", "definition": "The height of the demand curve at any quantity is the willingness to pay of the buyer of that last unit.", "explanation": "Hoang describes consumer surplus as the sum of the vertical distances between the demand curve and the price (p. 74). Krugman draws the step-shaped demand curve of five named buyers (Figure 49.1).", "example": "Krugman's demand curve steps down from $59 to $45, $35, $25 and $10.", "exam_tip": "Reading up to the demand curve gives marginal benefit; you will use this again for allocative efficiency.", "related": ["Willingness to pay", "Allocative efficiency"]}, {"term": "Gain to existing buyers", "level": "Added", "definition": "When the price falls, buyers who were already buying pay less on every unit they bought before: a rectangle of the price fall times the old quantity.", "explanation": "Krugman's Figures 49.4 and 49.5 split the rise in consumer surplus into this rectangle and a triangle. Hoang draws only the surplus at one price.", "example": "Krugman's books fall from $30 to $20: Aleisha, Brad and Claudia each save $10, a $30 rectangle.", "exam_tip": "When asked to shade the gain to existing consumers, shade the rectangle only.", "related": ["Gain to new buyers", "Consumer surplus"]}, {"term": "Gain to new buyers", "level": "Added", "definition": "When the price falls, buyers who were not buying before now buy and gain surplus: a triangle between the demand curve and the new price, beyond the old quantity.", "explanation": "The second part of the split in Krugman's Figure 49.5. A rise in the price works the same way in reverse.", "example": "At $20 Darren, willing to pay $25, now buys and gains $5.", "exam_tip": "Rectangle for existing buyers, triangle for new ones. The same split applies to producer surplus when the price rises (Figure 49.9).", "related": ["Gain to existing buyers", "Consumer surplus"]}]}, {"name": "Sellers and producer surplus", "terms": [{"term": "Seller's cost", "level": "Hoang", "definition": "The lowest price at which a seller is willing to sell a unit; Hoang calls it the willingness to supply.", "explanation": "It is the seller's opportunity cost of parting with or producing the unit. A seller sells only if the price is at least this cost.", "example": "Krugman's Andrew would sell his book for as little as $5; Engelbert needs $45.", "exam_tip": "Krugman says cost, Hoang says willingness to supply (WTS); they are the same number.", "related": ["Producer surplus", "Supply curve as cost"]}, {"term": "Producer surplus", "level": "Hoang", "definition": "The price received minus the seller's cost; for the market, the sum over every seller who sells. On a graph, the area above the supply curve and below the price.", "explanation": "It measures the benefit sellers get from the market (MKT-4.A.4). Hoang p. 74 calls it supernormal profit, which it is not: fixed costs are not subtracted.", "example": "Hoang's potatoes: sold at $3.80 by a farmer willing to supply at $3, a surplus of $0.80 a kilogram. Krugman's market at $30: $25 + $15 + $5 = $45.", "exam_tip": "Shade it between the price and the supply curve, up to the quantity sold.", "related": ["Seller's cost", "Consumer surplus", "Total economic surplus"]}, {"term": "Supply curve as cost", "level": "Hoang", "definition": "The height of the supply curve at any quantity is the cost of the seller of that last unit.", "explanation": "Hoang describes producer surplus as the vertical distances between the price and the supply curve (p. 74); Krugman draws five named sellers as a step-shaped supply curve (Figure 49.6).", "example": "Krugman's supply curve steps up from $5 to $15, $25, $35 and $45.", "exam_tip": "Reading up to the supply curve gives marginal cost, the other half of allocative efficiency.", "related": ["Seller's cost", "Allocative efficiency"]}, {"term": "Area of a triangle", "level": "Hoang", "definition": "½ × base × height. With straight-line curves, consumer and producer surplus at equilibrium are triangles.", "explanation": "Hoang asks students to calculate the surpluses from a diagram (Top tip, p. 75), though only at Higher Level; in AP every student must (MKT-4.A c).", "example": "Hoang Q 5.6: consumer surplus at equilibrium is ½ × 40 × ($40 − $20) = $400.", "exam_tip": "The base is the quantity; the height is the vertical distance between the curve's intercept and the price.", "related": ["Consumer surplus", "Producer surplus"]}, {"term": "Gain to sellers from a price rise", "level": "Added", "definition": "When the price rises, producer surplus rises by a rectangle for the units sellers were already selling plus a triangle for the sellers or units that now enter the market.", "explanation": "Krugman's Figure 49.9 (p. 492) shows it on the wheat market, with the price rising from $5 to $7. It mirrors the split of consumer surplus after a price fall. Hoang does not draw it.", "example": "In Krugman's textbook market the price rises from $30 to $40 and every seller who wants to sell finds a buyer: Andrew, Betty and Carlos each gain $10, and Donna, whose cost is $35, now sells and gains $5.", "exam_tip": "Rectangle for sellers already selling, triangle for new sales. Shade only the part the question asks for.", "related": ["Producer surplus", "Gain to existing buyers"]}]}, {"name": "Equilibrium and efficiency", "terms": [{"term": "Market equilibrium", "level": "Hoang", "definition": "The price at which quantity demanded equals quantity supplied, so the market clears with no shortage or surplus.", "explanation": "MKT-4.A.2. Hoang Chapter 5 opens with it. The equilibrium price also carries information that guides resource allocation (MKT-4.A.3).", "example": "Hoang Q 5.6: $20, where both quantities are 40.", "exam_tip": "Below equilibrium the traded quantity is the quantity supplied; above it, the quantity demanded.", "related": ["Total economic surplus", "Efficient market"]}, {"term": "Price signal", "level": "Hoang", "definition": "The information the equilibrium price gives buyers and sellers about how scarce a good is, which guides where resources go.", "explanation": "MKT-4.A.3: equilibrium price provides information to economic decision-makers to guide resource allocation. Hoang teaches the signalling and incentive functions of the price mechanism in Chapter 5 (pp. 72–74).", "example": "A rise in the price of lumber tells builders to economize on wood and tells sawmills to produce more.", "exam_tip": "When a question asks how the market responds to a change, say what the price change signals to each side.", "related": ["Market equilibrium", "Efficient market"]}, {"term": "Total economic surplus", "level": "Added", "definition": "Consumer surplus plus producer surplus: the total net gain to everyone who trades in the market.", "explanation": "The CED's term (MKT-4.A.5). Hoang says community or social surplus (p. 75); Krugman's Module 49 never adds the two. The phrase total economic surplus occurs 0 times in either book.", "example": "Krugman's market at $30: $49 + $45 = $94, the largest this market can produce.", "exam_tip": "Use the CED's phrase in answers about efficiency.", "related": ["Consumer surplus", "Producer surplus", "Efficient market", "Deadweight loss"]}, {"term": "Efficient market", "level": "Hoang", "definition": "A market that makes total economic surplus as large as possible. In the absence of market failures, a perfectly competitive market at equilibrium is efficient.", "explanation": "MKT-4.A.5. At equilibrium every unit whose value to a buyer is at least its cost to a seller is traded, and no other. Hoang says community surplus is maximized at the market-clearing price (p. 75).", "example": "In Krugman's market, any price other than one that clears the market loses a trade worth making.", "exam_tip": "Explain efficiency in terms of surplus: maximized at equilibrium, reduced at any other quantity.", "related": ["Total economic surplus", "Allocative efficiency"]}, {"term": "Allocative efficiency", "level": "Hoang", "definition": "Producing the quantity at which the marginal benefit to buyers equals the marginal cost to sellers.", "explanation": "Hoang states it on p. 76 (P = MC, MB = MC); his earlier definition on p. 75, about changing the price, is not the AP meaning. At the competitive equilibrium, the height of demand equals the height of supply.", "example": "At 40 units in Hoang's market, the last buyer values a unit at $20 and the last seller's cost is $20.", "exam_tip": "MB = MC is the test; you will use it again for perfect competition and market failure.", "related": ["Efficient market", "Demand curve as willingness to pay", "Supply curve as cost"]}, {"term": "Deadweight loss", "level": "Hoang", "definition": "The fall in total economic surplus when the quantity traded is not the efficient quantity: the value of the trades that do not happen.", "explanation": "Hoang introduces it with government intervention (pp. 126–133), not in Chapter 5; the lab uses it here to show what is lost away from equilibrium. It returns in Module 50 and Topic 2.8.", "example": "Hoang's market with the price held at $10: only 20 units are traded, and total surplus falls from $800 to $600, a deadweight loss of $200.", "exam_tip": "On a graph, the deadweight loss is the triangle between demand and supply from the traded quantity to the equilibrium quantity.", "related": ["Total economic surplus", "Market equilibrium"]}]}]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const box=document.getElementById('cgbox'),q=document.getElementById('cgq'),cnt=document.getElementById('cgcount');
+const id=t=>'cg-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const badge=l=>l==='Added'?'<span class="badge b-hl">Added for AP</span>':'<span class="badge b-sl">In Hoang</span>';
+box.innerHTML='<p style="max-width:72ch">'+esc(CG.intro)+'</p>'+CG.groups.map(g=>`<div class="cg-group"><h3>${esc(g.name)}</h3>`+g.terms.map(t=>`<details class="cg-item" id="${id(t.term)}" data-s="${esc((t.term+' '+t.definition+' '+t.explanation+' '+t.example).toLowerCase())}"><summary><b>${esc(t.term)}</b>${badge(t.level)}<span class="cg-def">${esc(t.definition)}</span></summary><div class="cg-body"><div><span class="lbl">Definition</span><p class="defn">${esc(t.definition)}</p></div><div><span class="lbl">Explanation</span><p>${esc(t.explanation)}</p></div><div class="cg-ex"><span class="lbl">Example</span><p>${esc(t.example)}</p></div><div class="cg-tip"><span class="lbl">Exam tip</span><p>${esc(t.exam_tip)}</p></div>${(t.related||[]).length?`<div><span class="lbl">Related terms</span><div class="cg-rel">${t.related.map(r=>`<button type="button" data-go="${id(r)}">${esc(r)}</button>`).join('')}</div></div>`:''}</div></details>`).join('')+'</div>').join('')+'<p class="cg-empty" id="cgnone" hidden>No terms match your search.</p>';
+function apply(){const s=(q.value||'').trim().toLowerCase();let n=0;
+ box.querySelectorAll('.cg-item').forEach(d=>{const show=!s||d.dataset.s.includes(s);d.hidden=!show;if(show)n++;if(s&&show)d.open=true});
+ box.querySelectorAll('.cg-group').forEach(g=>{g.hidden=![...g.querySelectorAll('.cg-item')].some(d=>!d.hidden)});
+ cnt.textContent=n+' term'+(n===1?'':'s');document.getElementById('cgnone').hidden=n>0}
+q.addEventListener('input',apply);
+document.getElementById('cgopen').addEventListener('click',()=>box.querySelectorAll('.cg-item:not([hidden])').forEach(d=>d.open=true));
+document.getElementById('cgclose').addEventListener('click',()=>box.querySelectorAll('.cg-item').forEach(d=>d.open=false));
+box.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(t){q.value='';apply();t.open=true;t.scrollIntoView({block:'center'})}});
+apply();
+})();
+</script>
+<script id="sb-js">
+(function(){
+const secs=[...document.querySelectorAll('section.step[id]')];
+const sb=document.createElement('aside');sb.className='sb';sb.setAttribute('aria-label','Lesson contents');
+const title=document.querySelector('.brand').childNodes[0].textContent.trim(),sub=document.querySelector('.brand span').textContent;
+sb.innerHTML=`<a class="home" href="https://sevketgunduz.github.io/ap-microeconomics/">AP Microeconomics</a><div class="sub">${title} · ${sub}</div><p class="lbl">In this lab</p>`+
+ secs.map(s=>{const n=s.querySelector('.num'),h=s.querySelector('h2');const t=h?h.childNodes[0].textContent.replace(/[:·].*$/,'').trim():s.id;return `<a class="it" href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span><span>${t}</span></a>`}).join('')+
+ `<p class="lbl">Same module, old layout</p><div class="links"><a href="m49-student.html">Student guide</a><a href="m49-test.html">Test</a><a href="m49-notes.html">Teaching notes</a></div>`;
+document.body.appendChild(sb);
+const btn=document.createElement('button');btn.className='sbbtn';btn.type='button';btn.textContent='☰ Contents';btn.setAttribute('aria-expanded','false');
+const bar=document.querySelector('.topin');if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.addEventListener('click',()=>{sb.classList.toggle('open');btn.setAttribute('aria-expanded',sb.classList.contains('open'))});
+sb.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sb.classList.remove('open')));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sb.querySelectorAll('a.it').forEach(a=>a.classList.toggle('act',a.dataset.id===e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>io.observe(s))}
+})();
+</script>
+</body>
+</html>

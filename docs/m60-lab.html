@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long-Run Competition Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#f4f5f1; --panel:#ffffff; --panel2:#f8f9f5; --ink:#1a2029; --muted:#5a636c; --rule:#d9ddd3; --grid:#e7eae2;
+  --supply:#c0441f; --supply2:#e8876a; --demand:#2451c4; --good:#12795f; --bad:#b3261e; --hl:#6f3aa8; --hlbg:#efe6f8; --slbg:#e2efe9; --sl:#0d6b5c;
+  --tint:#eaf0fc; --focus:#2451c4; --shade:rgba(192,68,31,.14); --shadeb:rgba(36,81,196,.14);
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--sans);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:0 80px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ground);border-bottom:1px solid var(--rule)}
+.topin{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font:650 18px var(--serif);margin-right:auto}
+.brand span{font:600 12px var(--sans);color:var(--muted);margin-left:8px}
+nav.jump{display:flex;gap:2px;flex-wrap:wrap}
+nav.jump a{font:600 12.5px var(--sans);color:var(--muted);text-decoration:none;padding:6px 9px;border-radius:6px}
+nav.jump a:hover{background:var(--panel);color:var(--ink)}
+.lvl{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.lvl button{font:700 12px var(--sans);border:0;background:var(--panel);color:var(--muted);padding:6px 12px;cursor:pointer}
+.lvl button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:40px;line-height:1.1} h2{font-size:27px;line-height:1.2} h3{font-size:19px}
+p{margin:0} .muted{color:var(--muted)}
+.eyebrow{font:700 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--demand)}
+.badge{display:inline-block;font:700 10.5px var(--sans);letter-spacing:.06em;padding:2px 7px;border-radius:4px;vertical-align:3px}
+.b-hl{background:var(--hlbg);color:var(--hl)} .b-sl{background:var(--slbg);color:var(--sl)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+section.step{padding-top:56px;scroll-margin-top:70px}
+.shead{display:grid;gap:8px;max-width:72ch;margin-bottom:20px}
+.shead .num{font:600 13px var(--mono);color:var(--muted)}
+.hero{padding-top:44px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero p.lead{font-size:18px;margin-top:14px;max-width:56ch}
+.goals{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.goals ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.goals li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px}
+.goals input{width:18px;height:18px;accent-color:var(--good);margin-top:3px}
+.lab{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.lab2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+svg.g{width:100%;height:auto;display:block;border-radius:8px;background:var(--panel2);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+svg .axis{stroke:var(--ink);stroke-width:1.7;fill:none} svg .axl{fill:var(--ink);font:700 12.5px var(--sans)} svg .tick{fill:var(--muted);font:11.5px var(--mono)}
+svg .guide{stroke:var(--muted);stroke-dasharray:4 4;fill:none}
+svg .s{stroke:var(--supply);stroke-width:3;fill:none;stroke-linecap:round} svg .s2{stroke:var(--supply2);stroke-width:2.2;fill:none;stroke-dasharray:7 5}
+svg .sm{stroke:var(--ink);stroke-width:3;fill:none} svg .d{stroke:var(--demand);stroke-width:3;fill:none}
+svg .ghost{stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 4;fill:none}
+svg text.ls{fill:var(--supply);font:700 13px var(--sans)} svg text.ld{fill:var(--demand);font:700 13px var(--sans)} svg text.lm{fill:var(--ink);font:700 13px var(--sans)} svg text.lg{fill:var(--muted);font:700 12px var(--sans)}
+svg .dot{fill:var(--ink)} svg .dot2{fill:var(--panel);stroke:var(--ink);stroke-width:1.8}
+svg .arrow{stroke:var(--good);stroke-width:2.4;fill:none;marker-end:url(#ah)} svg .ahead{fill:var(--good)}
+svg .bar{fill:var(--demand);opacity:.7} svg .bar.dim{fill:var(--supply);opacity:.75}
+svg .note{fill:var(--muted);font:600 11.5px var(--sans)} svg .area{fill:var(--shade)}
+.ctl{display:grid;grid-template-columns:1fr 70px;gap:2px 10px;align-items:center;font-size:14px;margin-bottom:12px}
+.ctl span{grid-column:1/-1;font-weight:600;color:var(--muted)} .ctl input{width:100%;accent-color:var(--demand)} .ctl output{font:600 13px var(--mono);text-align:right}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14.5px;margin:6px 0 0}
+.read dt{color:var(--muted)} .read dd{margin:0;font:600 13.5px var(--mono);text-align:right}
+.explain{margin-top:14px;padding:12px 14px;border-left:3px solid var(--demand);background:var(--tint);border-radius:0 8px 8px 0;font-size:14.5px}
+.btn{font:600 14px var(--sans);border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:9px 13px;border-radius:8px;cursor:pointer;text-align:left}
+.btn:hover{border-color:var(--demand)} .btn.pri{background:var(--ink);color:var(--ground);border-color:var(--ink)} .btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.flip{perspective:900px;height:170px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;border:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:6px}
+.flip .f{background:var(--panel);justify-content:space-between} .flip .f b{font:650 19px var(--serif)}
+.flip .b{background:var(--tint);transform:rotateY(180deg);font-size:14.5px;overflow:auto}
+.flip .hint{font-size:12px;color:var(--muted)}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:14px 0}
+.ev{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start}
+.ev .l{font:700 14px var(--mono);color:var(--demand);background:var(--tint);border-radius:6px;text-align:center;padding:2px 0}
+.ev[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.predict{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.fb{font-weight:600} .fb.ok{color:var(--good)} .fb.no{color:var(--bad)}
+.sorter .card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;display:grid;gap:10px}
+.sorter .card p{font-size:16.5px;font-family:var(--serif)}
+.score{font:600 14px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums}
+th{font:700 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left} tr.cur td{background:var(--tint);font-weight:700} tr.dmr td:nth-child(3){color:var(--supply)}
+.tblwrap{overflow-x:auto}
+.case{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;display:grid;gap:10px}
+.case details{border-top:1px solid var(--grid);padding-top:10px}
+.case summary,.qa summary{cursor:pointer;font-weight:700;color:var(--demand)}
+.case ol{margin:8px 0 0;padding-left:20px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.mcq{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.mcq .opts{display:grid;gap:6px}
+.mcq .opt{font:500 14.5px var(--sans)} .mcq .opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--panel))} .mcq .opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.mcq .why{font-size:14px;color:var(--muted)}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.qa{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.qa details p{margin-top:6px;padding:8px 10px;background:var(--panel2);border-radius:6px}
+.mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.mist div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font-size:14.5px}
+.mist b{display:block;color:var(--bad);font-size:13px;letter-spacing:.03em;margin-bottom:4px} .mist i{display:block;color:var(--good);font-style:normal;font-weight:600;margin-top:6px}
+.stepper{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.dots{display:flex;gap:5px} .dots i{width:9px;height:9px;border-radius:50%;background:var(--rule)} .dots i.on{background:var(--demand)}
+.pill{font:600 12.5px var(--mono);padding:3px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--rule)}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.hlonly[hidden]{display:none!important}
+@media (max-width:860px){.hero,.lab2{grid-template-columns:1fr} h1{font-size:32px} nav.jump{display:none}}
+@media (max-width:520px){.wrap,.topin{padding-inline:16px} .lab{padding:14px} h1{font-size:28px} h2{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+svg .d2{stroke:var(--demand);stroke-width:2.2;fill:none;stroke-dasharray:7 5} svg text.ld2{fill:var(--demand);font:700 12px var(--sans)} svg .spend{fill:var(--shadeb)}
+svg .dwl{fill:rgba(214,151,0,.38)} svg .gap{stroke:var(--supply);stroke-width:5;opacity:.45}
+.sorter .btn[aria-pressed="true"],.lab .btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.flip .f span:not(.hint){font-size:14.5px;color:var(--muted)}
+.ctl input[type=number]{font:15px var(--mono);padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px} @media (max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<style id="cg-css">
+.cg-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.cg-tools input{flex:1;min-width:220px;max-width:420px;font:15px var(--sans);padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink)}
+.cg-group{margin-top:22px} .cg-group h3{margin-bottom:10px}
+.cg-item{background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.cg-item summary{cursor:pointer;list-style:none;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.cg-item summary::-webkit-details-marker{display:none}
+.cg-item summary b{font:650 18px var(--serif)} .cg-item summary .cg-def{grid-column:1/-1;color:var(--muted);font-size:14.5px}
+.cg-item[open] summary .cg-def{display:none}
+.cg-body{padding:0 18px 16px;display:grid;gap:10px}
+.cg-body .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.cg-body .defn{font-weight:600}
+.cg-ex{background:var(--tint);border-radius:8px;padding:10px 12px}
+.cg-tip{border-left:3px solid var(--good);padding:6px 12px;background:var(--panel2);border-radius:0 8px 8px 0}
+.cg-rel{display:flex;gap:6px;flex-wrap:wrap} .cg-rel button{font:600 12.5px var(--sans);border:1px solid var(--rule);background:var(--panel2);color:var(--ink);border-radius:99px;padding:3px 10px;cursor:pointer}
+.cg-empty{color:var(--muted)}
+</style>
+<style id="sb-css">
+aside.sb{position:fixed;top:0;left:0;bottom:0;width:250px;overflow:auto;background:var(--panel);border-right:1px solid var(--rule);padding:16px 12px 40px;z-index:15;font-size:13.5px}
+aside.sb .home{display:block;font:700 15px var(--serif);color:var(--ink);text-decoration:none}
+aside.sb .sub{color:var(--muted);font-size:12px;margin:2px 0 14px}
+aside.sb .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 4px 6px}
+aside.sb a.it{display:grid;grid-template-columns:30px 1fr;gap:2px;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.3}
+aside.sb a.it span:first-child{font:600 11.5px var(--mono);color:var(--muted);padding-top:1px}
+aside.sb a.it:hover{background:var(--panel2)} aside.sb a.it.act{background:var(--tint);font-weight:700}
+aside.sb .links a{display:block;padding:4px 8px;color:var(--demand);font-weight:600;text-decoration:none}
+.sbbtn{display:none}
+@media (min-width:1100px){header.top,.wrap{margin-left:250px} nav.jump{display:none!important}}
+@media (max-width:1099px){aside.sb{transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25);width:84%;max-width:300px}
+ aside.sb.open{transform:none} nav.jump{display:none!important}
+ .sbbtn{display:inline-block;font:700 13px var(--sans);padding:6px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;order:-1}}
+@media (prefers-reduced-motion:reduce){aside.sb{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand">Long-Run Competition Lab <span>AP Microeconomics Topic 3.7 · Hoang Ch 14</span></div>
+  <nav class="jump" aria-label="Sections"><a href="#terms">Terms</a><a href="#guide">Guide</a><a href="#cases">Cases</a><a href="#quiz">Quiz</a><a href="#exam">Exam</a></nav>
+</div></header>
+<style>svg .loss{fill:rgba(214,80,60,.30)}</style>
+
+<div class="wrap">
+<section class="hero">
+  <div><p class="eyebrow">Unit 3 · Production, Cost and the Perfect Competition Model · Module 60</p><h1>Why can't competitive firms keep their profits?</h1>
+  <p class="lead">In perfect competition any profit is an invitation. New firms enter, the price falls, and the profit disappears; losses work the same way in reverse. Follow an industry to its long-run equilibrium, see what a change in demand does in the short run and the long run, and find out why the result is efficient in two different senses.</p>
+  <p class="muted" style="margin-top:12px;font-size:14px">Textbooks: Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), Chapter 14, pp. 193–196, with Krugman, <i>Economics for AP</i>, Module 60, pp. 599–607. Ideas the AP course needs that Hoang does not teach are marked <span class="badge b-hl">Added for AP</span>.</p></div>
+  <div class="goals"><p class="eyebrow" style="color:var(--muted)">By the end I can…</p><ul id="goals"></ul></div>
+</section>
+
+<section class="step" id="terms"><div class="shead"><span class="num">01</span><h2>Key terms: flip the cards</h2><p class="muted">Say the definition out loud first, then click to check.</p></div><div class="cards" id="cards"></div></section>
+<section class="step" id="guide"><div class="shead"><span class="num">01b</span><h2>Concept guide: every term explained</h2><p>A fuller explanation of each term in this module, with a worked example and an exam tip. Open a term, read it, then close the page and explain it to a partner in your own words.</p></div>
+  <div class="cg-tools"><input id="cgq" type="search" placeholder="Search terms, examples…" aria-label="Search the concept guide"><button class="btn" id="cgopen">Open all</button><button class="btn" id="cgclose">Close all</button><span class="pill" id="cgcount"></span></div>
+  <div id="cgbox"></div></section>
+
+<!-- LAB SECTIONS -->
+<section class="step" id="entry"><div class="shead"><span class="num"></span><h2>Entry and exit, one farm at a time</h2><p>Krugman's Figure 60.2 (p. 601) and Hoang's Figure 14.16 (p. 194) put the market beside one firm. Here identical blueberry farms sell into a market with demand P = 45 − Q ÷ 50. Change the number of farms and watch the price, each farm's output and each farm's profit.</p></div>
+  <div class="lab">
+    <div class="two"><div id="enm"></div><div id="enf"></div></div>
+    <label class="ctl" style="max-width:520px;margin-top:12px"><span>Number of farms</span><input type="range" id="enn" min="60" max="400" step="10" value="100"><output id="enno"></output></label>
+    <div class="row" role="group" aria-label="Preset numbers of farms"><button class="btn" data-enp="100">100 farms</button><button class="btn" data-enp="200">200 farms</button><button class="btn" data-enp="300">300 farms</button><button class="btn" data-enp="380">380 farms</button></div>
+    <dl class="read" id="enread" style="max-width:520px"></dl>
+    <div class="explain" id="enx"></div>
+    <p class="muted" style="font-size:13px;margin-top:8px">Illustrative farm, the same as the Module 58 lab's: fixed cost $32 a day and MC = 3(q − 2)² + 9 per crate, so AVC is lowest at 3 crates ($12) and ATC at 4 crates ($21). Every number is computed from these.</p>
+  </div></section>
+
+<section class="step" id="shift"><div class="shead"><span class="num"></span><h2>A change in demand: short run, then long run</h2><p>Krugman's Figure 60.3 (p. 603). The market starts in long-run equilibrium at X: 300 farms, $21, 1,200 crates. Move demand, then choose how the industry's costs respond as it grows (Figure 60.4, p. 604).</p></div>
+  <div class="lab lab2">
+    <div id="shg"></div>
+    <div>
+      <label class="ctl"><span>Demand: price at which buyers want nothing ($)</span><input type="range" id="sha" min="33" max="60" step="1" value="55"><output id="shao"></output></label>
+      <div class="row" role="group" aria-label="Industry type"><button class="btn" data-sht="c">Constant cost</button><button class="btn" data-sht="i">Increasing cost</button><button class="btn" data-sht="d">Decreasing cost</button></div>
+      <dl class="read" id="shread"></dl>
+      <div class="explain" id="shx"></div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:13px;margin-top:8px">Illustrative long-run supply curves through X: horizontal at $21 (constant cost), P = 21 + (Q − 1,200) ÷ 400 (increasing cost), P = 21 − (Q − 1,200) ÷ 400 (decreasing cost).</p></section>
+
+<section class="step" id="sort"><div class="shead"><span class="num"></span><h2>Which efficiency?</h2><p>Productive efficiency: P = minimum ATC. Allocative efficiency: P = MC. Each card describes a market. Which kinds of efficiency does it have?</p></div>
+  <div class="sorter"><div class="card"><span class="pill" id="son"></span><p id="soq"></p>
+    <div class="row"><button class="btn" data-so="both">Both</button><button class="btn" data-so="alloc">Allocatively only</button><button class="btn" data-so="none">Neither</button></div>
+    <p class="fb" id="sofb" aria-live="polite"></p><div class="row"><button class="btn pri" id="sonext" hidden>Next card</button><span class="score" id="sosc"></span></div></div></div></section>
+
+<section class="step" id="draw"><div class="shead"><span class="num"></span><h2>Draw the long-run adjustment side by side</h2><p>The CED's sample free-response question 1 opens with side-by-side graphs of a constant-cost industry in long-run equilibrium. Build them, then follow a rise in demand to the new long run.</p></div>
+  <div class="lab lab2">
+    <div class="two"><div id="drm"></div><div id="drf"></div></div>
+    <div><h3 id="drt"></h3><div id="drx" style="margin-top:8px"></div>
+      <div class="stepper"><button class="btn" id="drprev">← Back</button><button class="btn pri" id="drnext">Next →</button><div class="dots" id="drdots"></div></div></div>
+  </div></section>
+<!-- /LAB SECTIONS -->
+
+<section class="step" id="cases"><div class="shead"><span class="num"></span><h2>Real-world cases</h2><p>Answer in your notebook, sketch the diagram, then open the model answer.</p></div><div class="cases" id="casebox"></div></section>
+
+<section class="step" id="quiz"><div class="shead"><span class="num"></span><h2>Check yourself</h2><p>Auto-marked multiple choice in the AP format first, then quick-fire questions with model answers.</p><p class="score" id="mcqscore"></p></div><div class="quiz" id="mcqs"></div>
+  <h3 style="margin:30px 0 12px">Quick-fire checklist</h3><div class="quiz" id="qf"></div></section>
+
+<section class="step" id="mistakes"><div class="shead"><span class="num"></span><h2>Common mistakes to avoid</h2></div><div class="mist" id="mist"></div></section>
+
+<section class="step" id="exam"><div class="shead"><span class="num"></span><h2>Exam practice</h2><p>Plan each answer before opening the scoring guide.</p></div><div class="cases" id="exambox"></div></section>
+
+<footer>Long-Run Competition Lab · based on the AP Microeconomics Course and Exam Description, Topic 3.7 Perfect Competition (<code>PRD-3.A.6</code>–<code>PRD-3.A.9</code>, CED p. 69), and Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), Chapter 14, pp. 193–196; the course's other text is Krugman, <i>Economics for AP</i>, Module 60, pp. 599–607. Figures used: Hoang Figures 14.16 and 14.17; Krugman Figures 60.1–60.4 and the FYI on wine grapes. The blueberry farm and the numbers marked illustrative are invented for practice; the real-world cases go beyond both books and should be checked against current reporting.
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">For the teacher: where Hoang and Krugman need correcting or adding to</summary>
+<ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:4px">
+<li>Hoang has no industry supply curve and no long-run supply curve: <i>industry supply</i>, <i>long-run supply</i>, <i>constant cost</i>, <i>increasing cost</i> and <i>decreasing cost</i> occur 0 times in the book. <code>PRD-3.A.8</code> is taught here from Krugman (p. 604).</li>
+<li>Hoang p. 194 says entry continues "until they reach the minimum efficient scale (occurring at the lowest point on the LRAC curve)". In AP terms the long-run firm produces at its <b>efficient scale</b>, the minimum of ATC (<code>PRD-3.A.7</code>); minimum efficient scale is the smallest output at which long-run average total cost is lowest (Module 56). Hoang also draws the firm's long-run graph with LRAC where the exam draws ATC.</li>
+<li>Hoang p. 195 again defines allocative efficiency as the "maximum possible ratio of total national output to total factor inputs" with "no unemployed resources". The AP test is P = MC, which Hoang gives a few lines later.</li>
+<li>Hoang p. 196 is right where Krugman is not: perfectly competitive firms are "allocatively efficient … in both the short run and the long run" and productively efficient only in the long run. Krugman's MCQ 2 (p. 606) keys efficiency as attained "the long run but not the short run"; that is true only of productive efficiency.</li>
+<li>Krugman's Module 60 never uses the words <i>productive efficiency</i>, <i>efficient scale</i> or <i>allocative</i> (0 times in all 927 pages); p. 605 states both results in other words.</li>
+<li>Krugman p. 602: "167 × 4.5 = 750 bushels (rounded)" is 751.5. His decreasing-cost example (electric cars, p. 604) rests on scale economies of the battery suppliers, which lower every car maker's input prices; it is not a car maker's own economies of scale.</li>
+<li>Vocabulary: Krugman's <i>break-even price</i> and Hoang's <i>normal profit</i> are the exam's <b>minimum average total cost</b> and <b>zero economic profit</b> (19 times on the released papers). Krugman's "constant costs across the industry" is the exam's <b>constant-cost industry</b>.</li>
+<li>Old layout for comparison: <a href="m60-student.html">Module 60 student guide</a>, <a href="m60-test.html">test</a> and <a href="m60-notes.html">teaching notes</a>.</li>
+</ul></details></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ============================ DATA ============================ */
+const NS='m60lab';
+/* number formatters for the data and CONFIG blocks (the core's f0-f2 are defined after them) */
+const n0=v=>Math.round(v).toLocaleString(), n1=v=>(Math.round(v*10)/10).toLocaleString(), n2=v=>(Math.round(v*100)/100).toLocaleString();
+const $m=v=>(v<0?'−$':'$')+Math.abs(Math.round(v*100)/100).toLocaleString(undefined,{minimumFractionDigits:(Math.round(v*100)%100===0?0:2),maximumFractionDigits:2});
+/* Illustrative blueberry farm (the Module 58 lab's): FC $32, VC = q^3 - 6q^2 + 21q */
+const BF={FC:32,K:50};
+const bVC=q=>q*q*q-6*q*q+21*q, bMC=q=>3*(q-2)*(q-2)+9, bATC=q=>(bVC(q)+BF.FC)/q, bAVC=q=>bVC(q)/q;
+const bQ=P=>P<12?0:2+Math.sqrt((P-9)/3);          /* each farm's output: MC above minimum AVC ($12 at 3 crates) */
+const MINATC=bATC(4), MINAVC=bAVC(3);              /* $21 at 4 crates, $12 at 3 */
+function mkt(a,n){let lo=0.01,hi=a;for(let i=0;i<80;i++){const m=(lo+hi)/2;(n*bQ(m)>BF.K*(a-m))?hi=m:lo=m}const P=(lo+hi)/2;return{P,q:bQ(P),Q:n*bQ(P)}}
+const profitAt=P=>{const q=bQ(P);return q>0?P*q-bVC(q)-BF.FC:-BF.FC};
+/* the long run: P = minimum ATC, each farm at 4 crates */
+const A0=45, N0=(A0-MINATC)*BF.K/4;               /* 300 farms at demand a = 45 */
+const Q0=N0*4;
+const LRS={c:Q=>MINATC, i:Q=>MINATC+(Q-Q0)/400, d:Q=>MINATC-(Q-Q0)/400};
+function lr(a,t){if(t==='c'){const Q=BF.K*(a-MINATC);return{P:MINATC,Q}}
+ const s=t==='i'?1/400:-1/400;const Q=(a-MINATC+s*Q0)/(1/BF.K+s);return{P:a-Q/BF.K,Q}}
+/* Krugman's tomato industry (Figures 60.1-60.2), for the cases and the quiz */
+const TOM={n:[100,167,250],p:[18,16,14],q:[500,750,1000]};
+/* Exam question 4 industry: constant cost, LR price $10, 50 units each */
+const E4={P0:10,q0:50,n0:200,P1:13,q1:60,atc1:10.5,LRQ:13000};
+const S100=mkt(A0,100), S200=mkt(A0,200), S380=mkt(A0,380);
+
+/* ============================ CONFIG ============================
+   GOALS [text]   TERMS [term, definition, addedForAP]
+   CASES [title, context, [questions], [model answers]]
+   MCQ   [question, [5 options], correctIndex, explanation]
+   QF    [question, answer]   MI [mistake, correction]
+   EX    [label, question, [scoring guide points]]
+================================================================== */
+const GOALS=[
+ ['Build the short-run industry supply curve from identical firms'],
+ ['Explain how profits cause entry and losses cause exit, moving the price to minimum average total cost'],
+ ['Draw side-by-side graphs of a market and a firm in long-run equilibrium, with zero economic profit'],
+ ['Show what an increase or a decrease in demand does in the short run and in the long run'],
+ ['Distinguish constant-cost, increasing-cost and decreasing-cost industries by their long-run supply curves'],
+ ['Explain why the long-run equilibrium is productively and allocatively efficient, and which of the two the short run already has']];
+const TERMS=[
+ ['Industry supply curve','The quantity the whole industry supplies at each price: the firms\' supply added up.',1],
+ ['Short-run industry supply curve','Industry supply with the number of firms fixed.',1],
+ ['Entry','New firms join an industry when price is above minimum ATC.'],
+ ['Exit','Firms leave an industry when price is below minimum ATC.'],
+ ['Long-run equilibrium','Supply equals demand after entry and exit stop: P = minimum ATC.'],
+ ['Zero economic profit','TR = TC including opportunity costs: a normal profit.'],
+ ['Long-run industry supply curve','How the industry\'s quantity responds to price once firms can enter or exit.',1],
+ ['Constant-cost industry','Input prices unchanged as the industry grows: long-run supply horizontal.',1],
+ ['Increasing-cost industry','Input prices rise as the industry grows: long-run supply slopes up.',1],
+ ['Decreasing-cost industry','Input prices fall as the industry grows: long-run supply slopes down.',1],
+ ['Productive efficiency','Production at the lowest possible ATC: P = minimum ATC.'],
+ ['Efficient scale','The output at which a firm\'s ATC is at its minimum.',1],
+ ['Allocative efficiency','P = MC: the last unit is worth to buyers what it costs to make.'],
+ ['P = MC = minimum ATC','The long-run competitive firm: both efficiencies, zero economic profit.']];
+const CASES=[
+ ['A crushing reversal: wine grapes','Krugman\'s FYI (p. 605): Americans drank 59% more wine in 2006 than in 1993. Red wine grape prices rose about 50% between 1993 and 2000, production almost doubled between 1994 and 2002, and when demand growth slowed in 2002 prices fell 17%; by 2004 production was 20% below 2002.',
+  ['Explain the first price rise with a short-run graph.','Why did production almost double?','Why did prices then fall, and growers leave?'],
+  ['Demand shifted right along the short-run supply curve of the existing vineyards: the price rose and they earned profits.','The profits drew in new growers and existing ones expanded: entry shifted supply right.','Supply overshot as demand growth slowed: the price fell below minimum average total cost, growers made losses, and some exited until the price recovered.']],
+ ['Eggs and cholesterol','Krugman\'s CYU 2 (p. 606): the egg industry is perfectly competitive and in long-run equilibrium, with a horizontal long-run supply curve. Health worries cut the demand for eggs.',
+  ['What happens to the price and to each farm\'s profit in the short run?','What happens to the number of farms in the long run, and why?','Where does the price end up, and how much does each remaining farm produce?'],
+  ['The price falls along the short-run supply curve; each farm produces less and makes an economic loss (it keeps producing if the price covers average variable cost).','Some farms exit, because the price is below minimum average total cost. Supply shifts left.','Back at minimum average total cost, with each remaining farm producing its old output; the whole fall in output comes from the farms that left.']],
+ ['Beach-front hotels','Krugman (p. 604): resort hotels compete for a limited supply of beach-front land.',
+  ['Is this a constant-, increasing- or decreasing-cost industry? Why?','Demand for beach holidays rises for good. Compare the long-run price with the original price and the short-run peak.','Draw the long-run supply curve beside the short-run one.'],
+  ['Increasing cost: as more hotels are built, the price of the scarce land rises, raising every hotel\'s costs.','Above the original price, because costs have risen, but below the short-run peak, because entry still adds rooms.','An upward-sloping long-run curve, flatter than the short-run supply curve.']],
+ ['Farmer Lamo and the price floor','The CED\'s sample free-response question 1 (Exam Information p. 133): potatoes on Gratin come from a perfectly competitive constant cost industry in long-run equilibrium at $5 a sack. The government sets a binding price floor of $7 and buys any surplus.',
+  ['Draw side-by-side graphs of the market and of farmer Lamo before the floor.','Show Lamo\'s profit at $7.','What would happen in the long run if the floor stayed, and is the market efficient?'],
+  ['Market: D and S meeting at $5 and Q<sub>M</sub>. Lamo: a horizontal line at $5 tangent to his ATC at its minimum, Q<sub>L</sub> where P = MC.','At $7 Lamo produces where MC = $7, beyond the bottom of ATC; his profit is (7 − ATC) × his new quantity.','Profits would attract new farms, adding to the surplus the government buys. The market produces more than buyers value at its cost: neither productively nor allocatively efficient.']]];
+const MCQ=[
+ ['In long-run equilibrium, a firm in a perfectly competitive industry produces where',
+  ['P = MC = minimum ATC','P > MC','P = minimum AVC','MR > MC','P = maximum ATC'],0,
+  'Free entry and exit drive the price to minimum ATC, and every firm produces where price equals marginal cost; MC crosses ATC at its minimum.'],
+ ['Firms in a perfectly competitive industry are earning economic profits. Which of the following will happen in the long run?',
+  ['Firms will exit.','The short-run industry supply curve will shift right and the price will fall.','Each firm\'s output will rise.','The market price will rise.','Demand will fall.'],1,
+  'Profits attract entry; supply shifts right; the price falls until profits are zero. Each existing firm produces less as the price falls.'],
+ ['Demand increases in a constant-cost, perfectly competitive industry that was in long-run equilibrium. In the new long-run equilibrium, compared with the original one,',
+  ['the price is higher','each firm produces more','the price is the same and there are more firms','there are fewer firms','each firm earns an economic profit'],2,
+  'In a constant-cost industry the price returns to the same minimum ATC; each firm produces its old output; the extra quantity comes from new firms.'],
+ ['Compared with the short-run industry supply curve, the long-run industry supply curve is',
+  ['steeper','vertical','always horizontal','more elastic','downward sloping in every industry'],3,
+  'Entry and exit let quantity respond with little change in price, so the long-run curve is flatter. It is horizontal only in a constant-cost industry.'],
+ ['An industry uses an input in limited supply, whose price rises as the industry grows. Its long-run industry supply curve',
+  ['is horizontal','slopes downward','is vertical','is the same as its short-run curve','slopes upward'],4,
+  'Rising input prices raise every firm\'s minimum ATC as the industry grows: an increasing-cost industry.'],
+ ['A perfectly competitive market is in a short-run equilibrium in which firms earn economic profits. The market is',
+  ['allocatively efficient but not productively efficient','productively efficient but not allocatively efficient','both allocatively and productively efficient','neither','productively efficient only after firms exit'],0,
+  'Firms produce where P = MC, so the market is allocatively efficient; but price is above minimum ATC, so firms produce beyond their efficient scale.'],
+ [`With ${TOM.n[0]} farms Krugman's tomato price is $${TOM.p[0]}; with ${TOM.n[2]} farms it is $${TOM.p[2]}. Each farm's minimum ATC is $14. With ${TOM.n[1]} farms and a price of $${TOM.p[1]},`,
+  ['farms exit','farms keep entering','entry stops','the industry is in long-run equilibrium','each farm makes a loss'],1,
+  `$${TOM.p[1]} is still above minimum ATC, so each farm earns a profit ($8 in Krugman's figure) and entry continues until the price is $${TOM.p[2]}.`],
+ ['Which of the following correctly describes a firm\'s graph in long-run perfectly competitive equilibrium?',
+  ['The price line lies above ATC at the chosen output.','MC crosses the price line where AVC is lowest.','The horizontal demand curve is tangent to ATC at its minimum.','ATC is falling at the chosen output.','The firm\'s demand curve slopes downward.'],2,
+  'The scoring guidelines of the CED\'s sample FRQ 1 award exactly this: ATC tangent to the firm\'s horizontal demand curve at the profit-maximizing quantity.'],
+ ['Demand for a good falls in a constant-cost industry in long-run equilibrium. In the long run, compared with the original equilibrium,',
+  ['the price is lower','each firm produces less','firms earn economic losses','the price is the same and there are fewer firms','the price is higher and there are fewer firms'],3,
+  'Losses cause exit until the price returns to minimum ATC; each remaining firm produces its old output, and the fall in output comes from the firms that left.'],
+ ['A competitive firm\'s efficient scale is the output at which',
+  ['MC is at its minimum','AVC is at its minimum','total revenue is at its maximum','price equals AVC','ATC is at its minimum'],4,
+  'Efficient scale is the minimum of ATC. In long-run equilibrium every firm produces there: productive efficiency.']];
+const QF=[
+ ['How is the short-run industry supply curve built?','Add up the firms\' supply curves (MC above minimum AVC) at each price, with the number of firms fixed.'],
+ [`Krugman's 100 farms at $18 each produce 5 bushels. Industry supply at $18?`,`${n0(100*5)} bushels.`],
+ ['What draws firms into a perfectly competitive industry?','Economic profit: a price above minimum average total cost.'],
+ ['When does entry stop?','When the price has fallen to minimum ATC and economic profit is zero.'],
+ ['State the long-run equilibrium condition for a competitive firm.','P = MR = MC = minimum ATC.'],
+ ['Is zero economic profit a bad result for the owner?','No: it already pays her opportunity cost; it is a normal profit.'],
+ ['After a rise in demand in a constant-cost industry, where does the extra long-run output come from?','From new firms; each existing firm returns to its minimum-ATC output.'],
+ ['Draw the long-run supply curve of a constant-cost industry.','A horizontal line at minimum ATC.'],
+ ['Why does an increasing-cost industry\'s long-run supply curve slope up?','Its expansion bids up the price of an input in limited supply.'],
+ ['Why is long-run supply more elastic than short-run supply?','Entry and exit let quantity change without much change in price.'],
+ ['Which efficiency holds in a short-run competitive equilibrium with profits?','Allocative (P = MC) but not productive (P > minimum ATC).'],
+ [`In this lab, how many blueberry farms give the long-run equilibrium at demand P = 45 − Q ÷ 50?`,`${n0(N0)}: at $${n0(MINATC)} buyers want ${n0(Q0)} crates, 4 from each farm.`]];
+const MI=[
+ ['Entry raises each existing firm\'s output.','Entry lowers the price, so each existing firm moves down its MC curve and produces less; industry output rises because there are more firms.'],
+ ['In the long run the price falls to minimum AVC.','Entry stops at minimum ATC, where economic profit is zero. Minimum AVC is the short-run shut-down point.'],
+ ['Zero economic profit means the firm earns nothing.','It earns a normal profit: revenue covers every cost, including the owner\'s opportunity cost.'],
+ ['The long-run industry supply curve is always horizontal.','Only in a constant-cost industry. It slopes up in an increasing-cost industry and down in a decreasing-cost one, and it is always flatter than short-run supply.'],
+ ['A competitive market becomes allocatively efficient only in the long run.','P = MC holds in the short run too. What the long run adds is productive efficiency, P = minimum ATC.'],
+ ['A decreasing-cost industry is one whose firms have economies of scale.','A firm\'s economies of scale are along its own LRATC. A decreasing-cost industry is one whose input prices fall as the whole industry grows.']];
+const EX=[
+ ['Free response · 5 points',`A perfectly competitive constant-cost industry is in long-run equilibrium at a price of $${E4.P0}. Each of its ${E4.n0} identical firms produces ${E4.q0} units at minimum ATC. Demand increases and the price rises to $${E4.P1}; each firm then produces ${E4.q1} units at an ATC of $${n2(E4.atc1)}. (a) Calculate each firm's economic profit. (b) Explain what happens to the number of firms and the price in the long run. (c) What is each firm's output in the new long-run equilibrium? (d) The new long-run market quantity is ${n0(E4.LRQ)}. How many firms are there?`,
+  [`(a) ($${E4.P1} − $${n2(E4.atc1)}) × ${E4.q1} = $${n0((E4.P1-E4.atc1)*E4.q1)} (1 point).`,'(b) The profit draws in new firms (1 point); supply shifts right and the price falls back to minimum ATC (1 point).',`(c) ${E4.q0} units, at minimum ATC (1 point).`,`(d) ${n0(E4.LRQ)} ÷ ${E4.q0} = ${n0(E4.LRQ/E4.q0)} firms (1 point).`]],
+ ['Free response · graph · 6 points','Draw correctly labeled side-by-side graphs for a perfectly competitive constant-cost industry and a typical firm in long-run equilibrium. Then show the effect of a decrease in demand in the short run, and show the new long-run equilibrium in the market.',
+  ['Market: D and S meeting at P<sub>1</sub>, Q<sub>1</sub> (1 point). Firm: a horizontal line at P<sub>1</sub>, labeled D = MR (1 point).','Firm: ATC tangent to the price line at its minimum, MC through that point, output q<sub>1</sub> (1 point).','D shifts left; the price falls to P<sub>2</sub> along S (1 point); the firm produces less where P<sub>2</sub> = MC and makes a loss (1 point).','Firms exit: S shifts left until the price returns to P<sub>1</sub>, at a lower market quantity (1 point).']],
+ ['Free response · 3 points','In long-run equilibrium a perfectly competitive market is said to be productively and allocatively efficient. (a) State the condition for productive efficiency and explain why it holds. (b) State the condition for allocative efficiency and explain why it holds. (c) Which of the two can fail in a short-run equilibrium with economic profits? Explain.',
+  ['(a) P = minimum ATC: entry and exit push the price to the bottom of ATC, where each firm produces at its efficient scale (1 point).','(b) P = MC: each firm produces where price equals marginal cost, and the price measures buyers\' marginal benefit (1 point).','(c) Productive efficiency: with profits, price is above minimum ATC and each firm produces beyond its efficient scale; P = MC still holds (1 point).']],
+ ['Calculation set · 4 points',`Krugman's tomato industry (Figures 60.1–60.2): market demand is P = 22 − Q ÷ 125, and every farm's minimum ATC is $14 at 4 bushels. (a) With 100 farms each producing 5 bushels, find the market price. (b) Find the long-run market quantity. (c) How many farms are there in the long run? (d) Check that ${TOM.n[1]} farms producing 4.5 bushels each clear the market near $${TOM.p[1]}.`,
+  [`(a) Q = ${n0(TOM.q[0])}, so P = 22 − ${n0(TOM.q[0])} ÷ 125 = $${n0(22-TOM.q[0]/125)}.`,`(b) At $14, Q = (22 − 14) × 125 = ${n0((22-14)*125)}.`,`(c) ${n0((22-14)*125)} ÷ 4 = ${n0((22-14)*125/4)} farms.`,`(d) ${TOM.n[1]} × 4.5 = ${n1(TOM.n[1]*4.5)}; 22 − ${n1(TOM.n[1]*4.5)} ÷ 125 = $${n2(22-TOM.n[1]*4.5/125)}, which Krugman rounds to 750 bushels and $16.`]]];
+
+/* ============================ CORE (from the IB lab template) ============================ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const st={get(k,d){try{const v=localStorage.getItem(NS+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+'.'+k,JSON.stringify(v))}catch(e){}}};
+const f0=v=>Math.round(v).toLocaleString(), f1=v=>(Math.round(v*10)/10).toLocaleString(), f2=v=>(Math.round(v*100)/100).toLocaleString(), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString();
+const LC={s:'ls',s2:'ls',d:'ld',d2:'ld2',sm:'lm'};
+function Plot(o){const W=o.w||540,H=o.h||380,L=o.L||54,R=26,T=24,B=44;const sx=x=>L+x/o.xmax*(W-L-R),sy=y=>H-B-y/o.ymax*(H-T-B);const out=[];
+ return{sx,sy,
+  fn(f,cls,label,lx){let d='',pen=false;for(let i=0;i<=160;i++){const x=o.xmax*i/160,y=f(x);if(!isFinite(y)||y<0||y>o.ymax){pen=false;continue}d+=(pen?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1)+' ';pen=true}if(d)out.push(`<path class="${cls}" d="${d}"/>`);if(label){const x=lx!=null?lx:o.xmax*.86,y=f(x);if(isFinite(y)&&y>=0&&y<=o.ymax)out.push(`<text class="${LC[cls]||'lg'}" x="${sx(x)+6}" y="${sy(y)-6}">${label}</text>`)}},
+  poly(p,cls){out.push(`<polygon class="${cls}" points="${p.map(q=>sx(q[0]).toFixed(1)+','+sy(q[1]).toFixed(1)).join(' ')}"/>`)},
+  bar(x,w,h,cls,lab){out.push(`<rect class="bar ${cls||''}" x="${sx(x-w/2)}" y="${sy(h)}" width="${sx(w)-sx(0)}" height="${sy(0)-sy(h)}"/>`);if(lab!=null)out.push(`<text class="note" x="${sx(x)}" y="${sy(h)-6}" text-anchor="middle">${lab}</text>`)},
+  seg(x0,y0,x1,y1,cls){out.push(`<path class="${cls}" d="M${sx(x0)} ${sy(y0)} L${sx(x1)} ${sy(y1)}"/>`)},
+  dot(x,y,c){out.push(`<circle class="${c||'dot'}" cx="${sx(x)}" cy="${sy(y)}" r="5"/>`)},
+  guide(x,y,xl,yl){out.push(`<path class="guide" d="M${sx(0)} ${sy(y)} L${sx(x)} ${sy(y)} L${sx(x)} ${sy(0)}"/>`);if(yl)out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${yl}</text>`);if(xl)out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${xl}</text>`)},
+  xt(x,t){out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${t}</text>`)},
+  yt(y,t){out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${t}</text>`)},
+  text(x,y,t,c,a){out.push(`<text class="${c||'note'}" x="${sx(x)}" y="${sy(y)}" text-anchor="${a||'start'}">${t}</text>`)},
+  svg(aria){return `<svg class="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria||''}">${out.join('')}<path class="axis" d="M${sx(0)} ${sy(o.ymax)} L${sx(0)} ${sy(0)} L${sx(o.xmax)} ${sy(0)}"/><text class="axl" x="${sx(0)-8}" y="${T-8}">${o.yl}</text><text class="axl" x="${sx(o.xmax)}" y="${H-8}" text-anchor="end">${o.xl}</text><text class="tick" x="${sx(0)-6}" y="${sy(0)+17}" text-anchor="end">0</text></svg>`}}}
+function sorter(pre,cards,labels,attr){let i=st.get(pre+'i',0),sc=st.get(pre+'s',[0,0]);
+ const draw=()=>{i%=cards.length;$('#'+pre+'n').textContent=`Card ${i+1} of ${cards.length}`;$('#'+pre+'q').textContent=cards[i][0];$('#'+pre+'fb').textContent='';$('#'+pre+'next').hidden=true;$$(`[${attr}]`).forEach(b=>b.disabled=false);$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`};
+ $$(`[${attr}]`).forEach(b=>b.addEventListener('click',()=>{const c=cards[i],ok=b.getAttribute(attr)===c[1];sc[1]++;if(ok)sc[0]++;st.set(pre+'s',sc);const fb=$('#'+pre+'fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Correct. ':'✗ Answer: '+labels[c[1]]+'. ')+c[2];$$(`[${attr}]`).forEach(x=>x.disabled=true);$('#'+pre+'next').hidden=false;$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`}));
+ $('#'+pre+'next').addEventListener('click',()=>{i++;st.set(pre+'i',i);draw()});draw()}
+function stepper(pre,steps,draw){let k=0;const go=()=>{k=Math.max(0,Math.min(steps.length-1,k));draw(k);$('#'+pre+'t').textContent=`Step ${k+1}: ${steps[k][0]}`;$('#'+pre+'x').innerHTML=steps[k][1];$('#'+pre+'dots').innerHTML=steps.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('');$('#'+pre+'prev').disabled=k===0;$('#'+pre+'next').disabled=k===steps.length-1};
+ $('#'+pre+'next').addEventListener('click',()=>{k++;go()});$('#'+pre+'prev').addEventListener('click',()=>{k--;go()});go();return{reset(){k=0;go()}}}
+const ADDED='<span class="badge b-hl">Added for AP</span>';
+function renderGoals(){const d=st.get('goals',[]);$('#goals').innerHTML=GOALS.map((g,i)=>`<li><input type="checkbox" id="g${i}" ${d.includes(i)?'checked':''}><label for="g${i}">${g[0]}</label></li>`).join('');$$('#goals input').forEach(c=>c.addEventListener('change',()=>{const i=+c.id.slice(1);let v=st.get('goals',[]);v=c.checked?[...new Set([...v,i])]:v.filter(x=>x!==i);st.set('goals',v)}))}
+function renderCards(){$('#cards').innerHTML=TERMS.map(t=>`<button class="flip" aria-label="${t[0]}: show definition"><div class="in"><div class="f"><b>${t[0]}</b><span class="hint">${t[2]?ADDED+' ':''}Click to flip</span></div><div class="b">${t[1]}</div></div></button>`).join('');$$('#cards .flip').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')))}
+function renderMCQ(){const list=MCQ.map((q,i)=>[q,i]);
+ $('#mcqs').innerHTML=list.map(([q,i],k)=>`<div class="mcq" data-i="${i}"><p><b>${k+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="btn opt" data-j="${j}">(${String.fromCharCode(65+j)}) ${o}</button>`).join('')}</div><p class="why" hidden></p></div>`).join('');
+ const sc=()=>{const a=st.get('mcq',{});const done=list.filter(x=>a[x[1]]!=null);const ok=done.filter(x=>a[x[1]]===x[0][2]).length;$('#mcqscore').innerHTML=done.length?`Score: ${ok} / ${list.length} <button class="btn" id="mcqreset" style="margin-left:10px;padding:4px 10px">Try again</button>`:'';const r=$('#mcqreset');if(r)r.addEventListener('click',()=>{st.set('mcq',{});renderMCQ()})};
+ $$('.mcq').forEach(el=>{const i=+el.dataset.i,q=MCQ[i];const mark=j=>{el.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k===q[2])b.classList.add('ok');else if(k===j)b.classList.add('no')});const w=el.querySelector('.why');w.hidden=false;w.textContent=(j===q[2]?'✓ ':'✗ ')+q[3]};
+  const a=st.get('mcq',{});if(a[i]!=null)mark(a[i]);el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const a=st.get('mcq',{});a[i]=+b.dataset.j;st.set('mcq',a);mark(+b.dataset.j);sc()}))});sc()}
+function renderQF(){$('#qf').innerHTML=QF.map(q=>`<div class="qa"><p><b>${q[0]}</b></p><details><summary>Show answer</summary><p>${q[1]}</p></details></div>`).join('')}
+function renderStatic(){
+ $('#casebox').innerHTML=CASES.map(c=>`<article class="case"><h3>${c[0]}</h3><p>${c[1]}</p><ol>${c[2].map(q=>`<li>${q}</li>`).join('')}</ol><details><summary>Model answer</summary><ol>${c[3].map(a=>`<li>${a}</li>`).join('')}</ol></details></article>`).join('');
+ $('#mist').innerHTML=MI.map(m=>`<div><b>✗ ${m[0]}</b>${m[1]}</div>`).join('');
+ $('#exambox').innerHTML=EX.map(e=>`<article class="case"><span class="badge b-sl">${e[0]}</span><p style="font-family:var(--serif);font-size:17px">${e[1]}</p><details><summary>Scoring guide</summary><ol>${e[2].map(x=>`<li>${x}</li>`).join('')}</ol></details></article>`).join('')}
+
+/* ============================ LAB CODE ============================ */
+/* --- entry and exit --- */
+const EN={n:st.get('enn',100)};
+function firmPlot(P,showProfit){
+ const R=Plot({xmax:7,ymax:50,xl:'Crates a day, one farm',yl:'Price, cost ($)',w:420,h:330});
+ [1,2,3,4,5,6,7].forEach(x=>R.xt(x,x));[12,21,30,40].forEach(y=>R.yt(y,'$'+y));
+ const q=bQ(P),atc=q>0?bATC(q):NaN;
+ if(showProfit&&q>0&&Math.abs(P-atc)>0.05)R.poly([[0,Math.min(P,atc)],[0,Math.max(P,atc)],[q,Math.max(P,atc)],[q,Math.min(P,atc)]],P>atc?'area':'loss');
+ R.fn(x=>x>=0.8?bMC(x):NaN,'s','MC',5.9);R.fn(x=>x>=0.8?bATC(x):NaN,'sm','ATC',1.05);R.fn(x=>x>=0.8?bAVC(x):NaN,'ghost','',null);R.text(0.9,bAVC(0.9)-2.5,'AVC','lg');
+ R.fn(x=>P,'d','D = MR',.15);
+ if(q>0){R.guide(q,P,'','');R.dot(q,P)}
+ return{R,q,atc}}
+function enDraw(){
+ const n=EN.n,m=mkt(A0,n),P=m.P;
+ $('#enno').textContent=n;$('#enn').value=n;
+ const L=Plot({xmax:1800,ymax:50,xl:'Crates a day, market',yl:'Price ($)',w:420,h:330});
+ [600,1200,1800].forEach(x=>L.xt(x,x));[12,21,30,40].forEach(y=>L.yt(y,'$'+y));
+ L.fn(x=>A0-x/BF.K,'d','D',Math.min(1700,BF.K*(A0-6)));
+ L.fn(x=>x>=3*n?bMC(x/n):NaN,'s','S ('+n+' farms)',Math.min(1250,n*5.2));
+ L.fn(x=>MINATC,'ghost','',null);L.text(1450,MINATC+1.5,'min ATC $21','note');
+ L.guide(m.Q,P,'','');L.dot(m.Q,P);
+ const F=firmPlot(P,true),pr=profitAt(P);
+ $('#enm').innerHTML=L.svg('The blueberry market with the chosen number of farms');
+ $('#enf').innerHTML=F.R.svg('One farm at the market price, with its profit or loss');
+ $('#enread').innerHTML=`<dt>Market price</dt><dd>${$m(P)}</dd><dt>Market quantity</dt><dd>${f0(m.Q)} crates</dd><dt>Each farm produces</dt><dd>${f2(F.q)} crates</dd><dt>ATC there</dt><dd>${$m(F.atc)}</dd><dt>Each farm's profit</dt><dd>${$m(pr)}</dd>`;
+ let x;
+ if(Math.abs(P-MINATC)<0.05)x=`With ${n} farms the price is minimum ATC, ${$m(MINATC)}. Each farm produces 4 crates and earns <b>zero economic profit</b>: nobody wants to enter or leave. This is the <b>long-run equilibrium</b>, and P = MC = minimum ATC.`;
+ else if(P>MINATC)x=`With ${n} farms the price is ${$m(P)}, above minimum ATC (${$m(MINATC)}). Each farm earns an <b>economic profit</b> of ${$m(pr)} a day, so new farms <b>enter</b>: move the slider right. Notice that each farm produces less as the price falls, while the market quantity rises.`;
+ else x=`With ${n} farms the price is ${$m(P)}, below minimum ATC. Each farm makes an <b>economic loss</b> of ${$m(-pr)} a day${P>=MINAVC?' (it keeps producing for now, because the price covers average variable cost)':''}, so in the long run farms <b>exit</b>: move the slider left.`;
+ $('#enx').innerHTML=x}
+$('#enn').addEventListener('input',e=>{EN.n=+e.target.value;st.set('enn',EN.n);enDraw()});
+$$('[data-enp]').forEach(b=>b.addEventListener('click',()=>{EN.n=+b.dataset.enp;st.set('enn',EN.n);enDraw()}));
+
+/* --- a change in demand --- */
+const SH={a:st.get('sha',55),t:st.get('sht','c')};
+const TNAME={c:'constant-cost',i:'increasing-cost',d:'decreasing-cost'};
+function shDraw(){
+ const a=SH.a,t=SH.t,sr=mkt(a,N0),L=lr(a,t);
+ $('#shao').textContent='$'+a;$('#sha').value=a;
+ $$('[data-sht]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sht===t));
+ const g=Plot({xmax:2600,ymax:50,xl:'Crates a day, market',yl:'Price ($)',h:360});
+ [600,1200,1800,2400].forEach(x=>g.xt(x,x));[12,21,30,40].forEach(y=>g.yt(y,'$'+y));
+ g.fn(x=>A0-x/BF.K,'ghost','',null);g.text(1950,A0-1950/BF.K+1.2,'D₁','lg');
+ if(a!==A0)g.fn(x=>a-x/BF.K,'d','D₂',Math.min(2450,BF.K*(a-8)));
+ g.fn(x=>x>=3*N0?bMC(x/N0):NaN,'s','S (300 farms)',1650);
+ g.fn(LRS[t],'s2','LRS',2350);
+ g.dot(Q0,MINATC,'dot2');g.text(Q0-110,MINATC-3,'X','lm');
+ if(a!==A0){g.dot(sr.Q,sr.P);g.text(sr.Q+40,sr.P+1.5,'Y','lm');g.dot(L.Q,L.P);g.text(L.Q+40,L.P-3.5,'Z','lm')}
+ $('#shg').innerHTML=g.svg('A change in demand: short run along S, long run along LRS');
+ const prSR=profitAt(sr.P);
+ $('#shread').innerHTML=`<dt>Short-run price (Y)</dt><dd>${$m(sr.P)}</dd><dt>Each farm, short run</dt><dd>${f2(sr.q)} crates, ${$m(prSR)}</dd><dt>Long-run price (Z)</dt><dd>${$m(L.P)}</dd><dt>Long-run quantity (Z)</dt><dd>${f0(L.Q)} crates</dd><dt>Farms in the long run</dt><dd>${t==='c'?f0(L.Q/4):'– (costs change)'}</dd>`;
+ let x;
+ if(a===A0)x=`Demand is unchanged: the market stays at X, ${$m(MINATC)} and ${f0(Q0)} crates from 300 farms. Move the demand slider.`;
+ else{const up=a>A0;
+  x=`Demand ${up?'rises':'falls'}. With the same 300 farms the price ${up?'rises':'falls'} along S to ${$m(sr.P)} at Y: each farm makes ${f2(sr.q)} crates and ${prSR>=0?'earns '+$m(prSR):'loses '+$m(-prSR)}. `;
+  x+=up?'The profit draws in new farms. ':'The losses push farms out. ';
+  x+=t==='c'?`In a <b>constant-cost</b> industry the price returns to ${$m(MINATC)} at Z; the market sells ${f0(L.Q)} crates from about ${f0(L.Q/4)} farms, each back at 4 crates.`
+   :t==='i'?`In an <b>increasing-cost</b> industry input prices ${up?'rise':'fall'} as the industry ${up?'grows':'shrinks'}, so the long-run price ends at ${$m(L.P)}: ${up?'above':'below'} ${$m(MINATC)}, but ${up?'below':'above'} the short-run ${up?'peak':'low'}.`
+   :`In a <b>decreasing-cost</b> industry input prices ${up?'fall':'rise'} as the industry ${up?'grows':'shrinks'}, so the long-run price ends at ${$m(L.P)}: ${up?'below':'above'} where it started.`;
+  x+=' Either way the long-run curve is flatter than S: entry and exit let quantity respond.'}
+ $('#shx').innerHTML=x}
+$('#sha').addEventListener('input',e=>{SH.a=+e.target.value;st.set('sha',SH.a);shDraw()});
+$$('[data-sht]').forEach(b=>b.addEventListener('click',()=>{SH.t=b.dataset.sht;st.set('sht',SH.t);shDraw()}));
+
+/* --- sorter --- */
+const SORT=[
+ ['A perfectly competitive industry in long-run equilibrium.','both','P = MC = minimum ATC.'],
+ ['Krugman\'s 250 tomato farms at $14, each producing 4 bushels at minimum ATC.','both','The long-run equilibrium: both conditions hold.'],
+ ['Farmer Lamo\'s potato industry in long-run equilibrium at $5 a sack.','both','His price line is tangent to ATC at its minimum, where P = MC.'],
+ ['A constant-cost industry after entry has finished.','both','Back at minimum ATC with P = MC.'],
+ ['Every firm produces where P = MC and the price equals its minimum ATC.','both','That is exactly the two conditions.'],
+ ['A competitive industry in a short-run equilibrium with economic profits.','alloc','P = MC, but price is above minimum ATC.'],
+ ['A competitive industry in a short-run equilibrium with economic losses, the price above AVC.','alloc','P = MC, but price is below minimum ATC and firms produce below their efficient scale.'],
+ ['Krugman\'s 100 tomato farms at $18, each producing 5 bushels at an ATC of $14.40.','alloc','P = MC = $18, but ATC is above its minimum of $14.'],
+ ['Blueberry farms just after a rise in demand, before any entry.','alloc','Each farm produces where P = MC beyond its efficient scale.'],
+ ['Egg farms just after a fall in demand, before any exit.','alloc','P = MC, but each farm produces below its efficient scale.'],
+ ['A monopoly earning economic profits.','none','Price above MC, and no entry to push the firm to minimum ATC.'],
+ ['A binding price floor on Gratin potatoes, with the government buying the surplus.','none','Farms produce beyond minimum ATC, and more is grown than buyers value at its cost.'],
+ ['A monopolistically competitive industry in long-run equilibrium.','none','Zero profit, but price is above MC and the firm is not at minimum ATC.'],
+ ['A cartel of farms agrees to cut output to raise the price.','none','Price above MC and output below the efficient level.'],
+ ['A binding price ceiling causing a shortage in a competitive market.','none','Too little is produced: buyers value the missing units above their cost.']];
+
+/* --- builder: the long-run adjustment, side by side --- */
+const DA1=55, SRD=mkt(DA1,N0), LRD=lr(DA1,'c');
+const DR=[
+ ['Two graphs, side by side','Left: the <b>market</b>, Price against Quantity. Right: one <b>firm</b>, Price and cost against Quantity. Keep the price axes level with each other.'],
+ ['The long-run equilibrium',`Market: D₁ and S₁ meet at $${f0(MINATC)} and ${f0(Q0)} crates. Firm: a horizontal line at $${f0(MINATC)} labeled <b>D = MR</b>, tangent to ATC at its minimum, where MC crosses ATC; q = 4. Zero economic profit.`],
+ ['Demand rises',`Market demand shifts right to D₂. With the same 300 farms the price rises along S₁ to ${$m(SRD.P)}.`],
+ ['The firm in the short run',`Carry the new price across. The firm produces where it meets MC, ${f2(SRD.q)} crates, and earns the profit shaded between the price and ATC: ${$m(profitAt(SRD.P))} a day.`],
+ ['Entry',`The profit draws in new farms. Supply shifts right to S₂, and the price falls back to $${f0(MINATC)}. The firm's D = MR line falls with it and its output returns to 4 crates.`],
+ ['The long-run supply curve',`Join the two long-run equilibria: ${f0(Q0)} and ${f0(LRD.Q)} crates, both at $${f0(MINATC)}. That horizontal line is the long-run industry supply curve of a <b>constant-cost</b> industry. Checklist: both graphs · D = MR tangent to ATC at its minimum · MC through that point · the short-run profit · S shifts right · price back to minimum ATC · LRS horizontal.`]];
+function drDraw(k){
+ const L=Plot({xmax:2400,ymax:50,xl:'Market quantity',yl:'Price ($)',w:420,h:330});
+ [1200,2400].forEach(x=>L.xt(x,x));[21,40].forEach(y=>L.yt(y,'$'+y));
+ if(k>=1){L.fn(x=>A0-x/BF.K,k>=2?'ghost':'d',k>=2?'':'D₁',1900);if(k>=2)L.text(1900,A0-1900/BF.K+1.5,'D₁','lg');
+  L.fn(x=>x>=3*N0?bMC(x/N0):NaN,'s','S₁',1500);L.dot(Q0,MINATC,k>=2?'dot2':'dot')}
+ if(k>=2){L.fn(x=>DA1-x/BF.K,'d','D₂',2300);L.dot(SRD.Q,SRD.P)}
+ if(k>=4){const n2=LRD.Q/4;L.fn(x=>x>=3*n2?bMC(x/n2):NaN,'s2','S₂',2350);L.dot(LRD.Q,MINATC)}
+ if(k>=5)L.fn(x=>MINATC,'s2','LRS',.05);
+ const P=k<=1?MINATC:k<=3?SRD.P:MINATC;
+ const F=k>=1?firmPlot(P,k===3):{R:Plot({xmax:7,ymax:50,xl:'Crates a day, one farm',yl:'Price, cost ($)',w:420,h:330})};
+ $('#drm').innerHTML=L.svg('Builder: market');$('#drf').innerHTML=F.R.svg('Builder: firm')}
+
+/* ============================ INIT ============================ */
+$$('section.step').forEach(sec=>{const n=sec.querySelector('.num');const list=[...$$('section.step')].filter(x=>x.id!=='guide');if(n&&sec.id!=='guide'&&!n.dataset.fixed)n.textContent=String(list.indexOf(sec)+1).padStart(2,'0')});
+renderStatic();renderGoals();renderCards();renderMCQ();renderQF();
+enDraw();shDraw();
+sorter('so',SORT,{both:'Both',alloc:'Allocatively only',none:'Neither'},'data-so');
+stepper('dr',DR,drDraw);
+})();
+</script>
+<script id="cg-js">
+(function(){
+const CG={"title": "Module 60 · Long-Run Outcomes in Perfect Competition", "intro": "Every term you need to explain how entry and exit move a perfectly competitive industry to its long-run equilibrium, what a change in demand does in the short and long run, and why the result is efficient. Terms marked In Hoang are taught in Hoang, Wray and Chakraborty, Chapter 14, pp. 193–196. Terms marked Added for AP are not in Hoang: industry supply, long-run supply and constant, increasing and decreasing cost occur 0 times in the book.", "groups": [{"name": "Industry supply in the short run", "terms": [{"term": "Industry supply curve", "level": "Added", "definition": "The relationship between the price and the total output of the whole industry: at each price, the quantities of all the firms added together.", "explanation": "Krugman's margin definition, p. 599. It is the market supply curve, built from the firms' own supply curves. Hoang draws the industry beside the firm (Figure 14.16) but never derives it.", "example": "Krugman's 100 tomato farms each supply 5 bushels at $18, so the industry supplies 500.", "exam_tip": "Add quantities at each price: supply curves are summed horizontally.", "related": ["Short-run industry supply curve", "Long-run industry supply curve"]}, {"term": "Short-run industry supply curve", "level": "Added", "definition": "The industry supply curve with the number of firms fixed: the firms' MC curves above minimum AVC, added together.", "explanation": "Krugman p. 600, Figure 60.1. It starts at the firms' minimum AVC, below which every firm shuts down, and slopes up because each firm moves up its MC curve.", "example": "100 tomato farms supply 300 bushels at $10, 400 at $14 and 500 at $18.", "exam_tip": "Entry or exit shifts this curve; a price change moves along it.", "related": ["Industry supply curve", "Short-run market equilibrium", "Entry"]}, {"term": "Short-run market equilibrium", "level": "Added", "definition": "Quantity supplied equals quantity demanded, with the number of firms taken as given. Firms may earn profits or losses.", "explanation": "Krugman p. 601. The CED's PRD-3.A.6: in a short-run competitive equilibrium the price can be above or below its long-run level.", "example": "With 100 farms, Krugman's tomato market clears at $18 and 500 bushels, and each farm earns $18.", "exam_tip": "A short-run equilibrium with profit is not the end of the story: entry follows.", "related": ["Short-run industry supply curve", "Long-run equilibrium"]}]}, {"name": "Entry, exit and the long run", "terms": [{"term": "Entry", "level": "Hoang", "definition": "When price is above minimum average total cost, firms earn economic profits; new firms enter, industry supply shifts right and the price falls.", "explanation": "Hoang p. 194: with no barriers to entry, other firms enter quickly and the price falls until only normal profit is left. Each existing firm produces less as the price falls; industry output rises because there are more firms.", "example": "Krugman's tomato industry: 100 farms at $18, then 167 at $16, then 250 at $14.", "exam_tip": "Say what happens to the price, each firm's output and the industry's output: they move in different directions.", "related": ["Exit", "Long-run equilibrium", "Short-run industry supply curve"]}, {"term": "Exit", "level": "Hoang", "definition": "When price is below minimum average total cost, firms make economic losses; some leave the industry, supply shifts left and the price rises.", "explanation": "Hoang p. 195. Exit is a long-run decision compared with ATC; shutting down is a short-run decision compared with AVC.", "example": "After 2002 California grape prices fell and some growers left: by 2004 production was 20% below 2002 (Krugman p. 605).", "exam_tip": "Do not write 'shut down' when you mean exit.", "related": ["Entry", "Long-run equilibrium"]}, {"term": "Long-run equilibrium", "level": "Hoang", "definition": "Quantity supplied equals quantity demanded after entry and exit have stopped: the price equals minimum ATC and every firm earns zero economic profit.", "explanation": "Krugman's margin definition (p. 602) and Hoang's Figure 14.17 (p. 195). The firm's horizontal demand curve is tangent to ATC at its minimum.", "example": "250 tomato farms at $14, each producing 4 bushels.", "exam_tip": "The CED's sample FRQ 1 scores 'ATC curve tangent to Lamo's demand curve at QL'. Draw it exactly.", "related": ["Zero economic profit", "P = MC = minimum ATC", "Entry", "Exit", "Short-run market equilibrium"]}, {"term": "Zero economic profit", "level": "Hoang", "definition": "Total revenue equals total cost, including the owners' opportunity cost: a normal profit.", "explanation": "Hoang p. 194: 'normal profits (zero economic profit)'. It is the long-run result of free entry and exit. Krugman calls the price that gives it the break-even price; the exam does not.", "example": "A farm sells 4 bushels at $14 for $56; its total cost is $56.", "exam_tip": "Zero economic profit is not a reason to leave: the owner does as well as in her best alternative.", "related": ["Long-run equilibrium", "P = MC = minimum ATC"]}, {"term": "P = MC = minimum ATC", "level": "Hoang", "definition": "The long-run condition for a perfectly competitive firm: it produces where price equals marginal cost, and the price equals the minimum of average total cost.", "explanation": "Hoang writes it as MR = MC = AR = AC (p. 195). Both efficiencies follow from it: P = MC is allocative, P = minimum ATC is productive.", "example": "At $21 a blueberry farm produces 4 crates, where MC = $21 and ATC is at its minimum, $21.", "exam_tip": "Write all three equalities in a long-run answer; each earns its own point.", "related": ["Long-run equilibrium", "Productive efficiency", "Allocative efficiency"]}]}, {"name": "Long-run industry supply", "terms": [{"term": "Long-run industry supply curve", "level": "Added", "definition": "How the industry's quantity supplied responds to the price once firms have had time to enter or exit; it joins the long-run equilibria.", "explanation": "Krugman p. 603, Figure 60.3. Hoang has no long-run supply curve.", "example": "Krugman's tomato industry: $14 at 1,000 bushels and at every other long-run quantity: a horizontal line.", "exam_tip": "Label it LRS and draw it through the long-run equilibria, not through the short-run points.", "related": ["Constant-cost industry", "Increasing-cost industry", "Decreasing-cost industry", "Long-run supply is more elastic", "Industry supply curve"]}, {"term": "Constant-cost industry", "level": "Added", "definition": "An industry whose input prices do not change as it grows or shrinks, so its long-run supply curve is horizontal at minimum ATC.", "explanation": "PRD-3.A.8. Krugman writes 'constant costs across the industry' (p. 604): agriculture and bakeries. The CED's sample FRQ 1 is set in one.", "example": "After any change in demand, the egg price returns to the same minimum ATC.", "exam_tip": "In a constant-cost industry the long-run price after a demand change is the original price.", "related": ["Long-run industry supply curve", "Increasing-cost industry"]}, {"term": "Increasing-cost industry", "level": "Added", "definition": "An industry whose growth bids up the price of an input in limited supply, raising every firm's costs; its long-run supply curve slopes upward.", "explanation": "Krugman p. 604 and Figure 60.4: beach-front resort hotels. After a rise in demand the long-run price ends above the original, below the short-run peak.", "example": "More resort hotels raise the price of beach-front land.", "exam_tip": "An upward-sloping long-run curve is still flatter than the short-run curve.", "related": ["Constant-cost industry", "Decreasing-cost industry", "Long-run industry supply curve"]}, {"term": "Decreasing-cost industry", "level": "Added", "definition": "An industry whose growth lowers the prices of its inputs, lowering every firm's costs; its long-run supply curve slopes downward.", "explanation": "Krugman p. 604: electric cars, whose battery suppliers gain scale as the industry grows. It is about input prices across the industry, not one firm's economies of scale.", "example": "As electric-car output grows, batteries get cheaper for every car maker.", "exam_tip": "After a rise in demand the long-run price ends below the original.", "related": ["Increasing-cost industry", "Long-run industry supply curve"]}, {"term": "Long-run supply is more elastic", "level": "Added", "definition": "The long-run industry supply curve is flatter than the short-run one, because entry and exit let quantity respond with little change in price.", "explanation": "Krugman p. 604 and Figure 60.4, and his MCQ 3. It holds whatever the shape of the long-run curve.", "example": "Wine grape prices first rose about 50%; years later production had almost doubled.", "exam_tip": "Short run: mostly a price change. Long run: mostly a quantity change.", "related": ["Long-run industry supply curve"]}]}, {"name": "Efficiency", "terms": [{"term": "Productive efficiency", "level": "Hoang", "definition": "Producing at the lowest possible average total cost. In long-run competitive equilibrium P = minimum ATC, so every firm is productively efficient.", "explanation": "Hoang p. 196: productive efficiency occurs where average costs are minimized; competitive firms are productively efficient in the long run, 'although not necessarily in the short run'. Krugman never uses the words.", "example": "500 crates from 100 egg farms at 5 crates each cost $14,400; from 125 farms at 4 crates each, $14,000.", "exam_tip": "The test is P = minimum ATC. A firm earning a profit is beyond its efficient scale.", "related": ["Efficient scale", "Allocative efficiency", "P = MC = minimum ATC"]}, {"term": "Efficient scale", "level": "Added", "definition": "The output at which a firm's average total cost is at its minimum. In long-run competitive equilibrium every firm produces there.", "explanation": "PRD-3.A.7's term, 0 times in Krugman. Hoang p. 194 says 'minimum efficient scale', which in AP is a different idea: the smallest output at which long-run average total cost reaches its minimum (Module 56).", "example": "A blueberry farm's efficient scale is 4 crates, where ATC is $21.", "exam_tip": "Efficient scale is about one firm's ATC; minimum efficient scale is about the long-run average total cost curve.", "related": ["Productive efficiency"]}, {"term": "Allocative efficiency", "level": "Hoang", "definition": "Producing the quantity at which price equals marginal cost, so the last unit is worth to buyers exactly what it costs to make.", "explanation": "Hoang p. 195 gives P = MC; his first definition, about output-to-input ratios, is not the AP one. A perfectly competitive market in long-run equilibrium is allocatively and productively efficient (PRD-3.A.9).", "example": "At $14 the last tomato bushel's marginal cost equals its value to buyers.", "exam_tip": "The test is P = MC. Monopoly fails it; perfect competition passes it.", "related": ["Productive efficiency", "Short-run allocative efficiency", "P = MC = minimum ATC"]}, {"term": "Short-run allocative efficiency", "level": "Hoang", "definition": "A short-run competitive equilibrium is already allocatively efficient, because firms produce where P = MC; only productive efficiency waits for the long run.", "explanation": "Hoang p. 196 says so directly. Krugman's MCQ 2 (p. 606) keys efficiency as attained only in the long run, which is true of productive efficiency alone.", "example": "Krugman's 100 farms at $18: P = MC = $18, but ATC is $14.40, above its minimum of $14.", "exam_tip": "If a question asks which efficiency a short-run equilibrium with profits has, the answer is allocative only.", "related": ["Allocative efficiency"]}]}]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const box=document.getElementById('cgbox'),q=document.getElementById('cgq'),cnt=document.getElementById('cgcount');
+const id=t=>'cg-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const badge=l=>l==='Added'?'<span class="badge b-hl">Added for AP</span>':'<span class="badge b-sl">In Hoang</span>';
+box.innerHTML='<p style="max-width:72ch">'+esc(CG.intro)+'</p>'+CG.groups.map(g=>`<div class="cg-group"><h3>${esc(g.name)}</h3>`+g.terms.map(t=>`<details class="cg-item" id="${id(t.term)}" data-s="${esc((t.term+' '+t.definition+' '+t.explanation+' '+t.example).toLowerCase())}"><summary><b>${esc(t.term)}</b>${badge(t.level)}<span class="cg-def">${esc(t.definition)}</span></summary><div class="cg-body"><div><span class="lbl">Definition</span><p class="defn">${esc(t.definition)}</p></div><div><span class="lbl">Explanation</span><p>${esc(t.explanation)}</p></div><div class="cg-ex"><span class="lbl">Example</span><p>${esc(t.example)}</p></div><div class="cg-tip"><span class="lbl">Exam tip</span><p>${esc(t.exam_tip)}</p></div>${(t.related||[]).length?`<div><span class="lbl">Related terms</span><div class="cg-rel">${t.related.map(r=>`<button type="button" data-go="${id(r)}">${esc(r)}</button>`).join('')}</div></div>`:''}</div></details>`).join('')+'</div>').join('')+'<p class="cg-empty" id="cgnone" hidden>No terms match your search.</p>';
+function apply(){const s=(q.value||'').trim().toLowerCase();let n=0;
+ box.querySelectorAll('.cg-item').forEach(d=>{const show=!s||d.dataset.s.includes(s);d.hidden=!show;if(show)n++;if(s&&show)d.open=true});
+ box.querySelectorAll('.cg-group').forEach(g=>{g.hidden=![...g.querySelectorAll('.cg-item')].some(d=>!d.hidden)});
+ cnt.textContent=n+' term'+(n===1?'':'s');document.getElementById('cgnone').hidden=n>0}
+q.addEventListener('input',apply);
+document.getElementById('cgopen').addEventListener('click',()=>box.querySelectorAll('.cg-item:not([hidden])').forEach(d=>d.open=true));
+document.getElementById('cgclose').addEventListener('click',()=>box.querySelectorAll('.cg-item').forEach(d=>d.open=false));
+box.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(t){q.value='';apply();t.open=true;t.scrollIntoView({block:'center'})}});
+apply();
+})();
+</script>
+<script id="sb-js">
+(function(){
+const secs=[...document.querySelectorAll('section.step[id]')];
+const sb=document.createElement('aside');sb.className='sb';sb.setAttribute('aria-label','Lesson contents');
+const title=document.querySelector('.brand').childNodes[0].textContent.trim(),sub=document.querySelector('.brand span').textContent;
+sb.innerHTML=`<a class="home" href="https://sevketgunduz.github.io/ap-microeconomics/">AP Microeconomics</a><div class="sub">${title} · ${sub}</div><p class="lbl">In this lab</p>`+
+ secs.map(s=>{const n=s.querySelector('.num'),h=s.querySelector('h2');const t=h?h.childNodes[0].textContent.replace(/[:·].*$/,'').trim():s.id;return `<a class="it" href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span><span>${t}</span></a>`}).join('')+
+ `<p class="lbl">Same module, old layout</p><div class="links"><a href="m60-student.html">Student guide</a><a href="m60-test.html">Test</a><a href="m60-notes.html">Teaching notes</a></div>`;
+document.body.appendChild(sb);
+const btn=document.createElement('button');btn.className='sbbtn';btn.type='button';btn.textContent='☰ Contents';btn.setAttribute('aria-expanded','false');
+const bar=document.querySelector('.topin');if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.addEventListener('click',()=>{sb.classList.toggle('open');btn.setAttribute('aria-expanded',sb.classList.contains('open'))});
+sb.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sb.classList.remove('open')));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sb.querySelectorAll('a.it').forEach(a=>a.classList.toggle('act',a.dataset.id===e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>io.observe(s))}
+})();
+</script>
+</body>
+</html>

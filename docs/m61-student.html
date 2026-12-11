@@ -1,0 +1,1819 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 61 · Introduction to Monopoly · AP Microeconomics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/course.css">
+<style>.page .bar{position:static;background:none;backdrop-filter:none}.page .bar-in{max-width:none;padding-inline:0}.page .wrap{max-width:none;padding-inline:0;padding-block:0 24px}.page .masthead{padding-block:10px 24px}</style></head>
+<body>
+<main class="page">
+<style>
+
+
+:root{
+  --paper:#f3f5f8;
+  --surface:#ffffff;
+  --surface-2:#eef1f6;
+  --ink:#15181f;
+  --ink-2:#4d5566;
+  --ink-3:#737c8e;
+  --rule:#d6dae2;
+  --rule-strong:#b3bac7;
+  --accent:#1d4e89;
+  --accent-soft:#e6edf7;
+  --down:#a3372a;
+  --down-soft:#fbeeeb;
+  --up:#1a6b55;
+  --up-soft:#e6f2ee;
+  --flag:#7a5310;
+  --flag-soft:#f8f0e0;
+  --shadow:0 1px 2px rgba(21,24,31,.06), 0 8px 24px rgba(21,24,31,.05);
+  --serif:"IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1218;
+    --surface:#171b23;
+    --surface-2:#1e232d;
+    --ink:#e8ebf1;
+    --ink-2:#a3adc0;
+    --ink-3:#7e8799;
+    --rule:#2c323d;
+    --rule-strong:#3c4351;
+    --accent:#7dabe2;
+    --accent-soft:#1a2634;
+    --down:#e5907f;
+    --down-soft:#2a1d1a;
+    --up:#6cc4a7;
+    --up-soft:#16291f;
+    --flag:#d8b169;
+    --flag-soft:#2a2418;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1218;
+  --surface:#171b23;
+  --surface-2:#1e232d;
+  --ink:#e8ebf1;
+  --ink-2:#a3adc0;
+  --ink-3:#7e8799;
+  --rule:#2c323d;
+  --rule-strong:#3c4351;
+  --accent:#7dabe2;
+  --accent-soft:#1a2634;
+  --down:#e5907f;
+  --down-soft:#2a1d1a;
+  --up:#6cc4a7;
+  --up-soft:#16291f;
+  --flag:#d8b169;
+  --flag-soft:#2a2418;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  margin:0;
+}
+.wrap{max-width:820px;margin:0 auto;padding-inline:18px;padding-block:0 72px}
+
+/* ---------- sticky bar ---------- */
+.bar{
+  position:sticky;
+  top:env(safe-area-inset-top, 0px);
+  z-index:40;
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.bar-in{
+  max-width:820px;margin:0 auto;padding-inline:18px;
+  display:flex;align-items:center;gap:14px;min-height:50px;flex-wrap:wrap;
+}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.progress{flex:1 1 140px;min-width:120px;display:flex;align-items:center;gap:9px}
+.progress-track{flex:1;height:5px;border-radius:3px;background:var(--rule);overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.progress-num{font-family:var(--mono);font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar button{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+  background:none;border:1px solid var(--rule-strong);color:var(--ink-2);
+  padding:5px 10px;border-radius:4px;cursor:pointer;
+}
+.bar button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- masthead ---------- */
+.masthead{padding-block:40px 28px;border-bottom:2px solid var(--ink)}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 12px;
+}
+h1{
+  font-family:var(--serif);font-weight:700;font-size:clamp(30px,6.4vw,44px);
+  line-height:1.1;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em;
+}
+.standfirst{font-size:17.5px;color:var(--ink-2);margin:0;max-width:62ch}
+.source-line{
+  font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin-top:18px;
+  display:flex;gap:6px 18px;flex-wrap:wrap;
+}
+
+h2{
+  font-family:var(--serif);font-weight:600;font-size:clamp(21px,3.8vw,26px);
+  line-height:1.25;margin:0 0 10px;text-wrap:balance;
+}
+h3{font-family:var(--sans);font-weight:600;font-size:16px;margin:26px 0 8px;letter-spacing:.01em}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+.section{padding-block:34px 4px}
+
+.kicker{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 8px;
+}
+
+/* ---------- entries ---------- */
+.entry{padding-block:34px 10px;border-top:1px solid var(--rule)}
+.entry-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.entry-num{
+  font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+.entry h2{margin:0;flex:1 1 auto;min-width:0}
+.mark{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 8px;border-radius:3px;white-space:nowrap;
+}
+.mark.exam{background:var(--accent-soft);color:var(--accent)}
+.mark.bg{background:var(--surface-2);color:var(--ink-3)}
+.defn{
+  background:var(--surface);border-left:3px solid var(--accent);
+  padding:14px 16px;border-radius:0 5px 5px 0;margin:14px 0 16px;box-shadow:var(--shadow);
+}
+.defn p{margin:0}
+.defn .lbl{
+  display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:5px;
+}
+.reading{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin:-6px 0 16px}
+
+.watch{
+  background:var(--down-soft);border:1px solid color-mix(in srgb, var(--down) 28%, transparent);
+  border-radius:5px;padding:13px 16px;margin:18px 0;
+}
+.watch p{margin:0;font-size:15.3px}
+.watch b{color:var(--down)}
+
+.notinbook{
+  background:var(--flag-soft);border:1px dashed color-mix(in srgb, var(--flag) 48%, transparent);
+  border-radius:5px;padding:13px 16px;margin:16px 0;
+}
+.notinbook p{margin:0;font-size:15.3px}
+.notinbook b{color:var(--flag)}
+
+.examples{margin:18px 0;display:flex;flex-direction:column;gap:12px}
+.ex{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.ex-n{
+  font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink-3);
+  border:1px solid var(--rule-strong);border-radius:3px;padding:1px 6px;margin-top:3px;white-space:nowrap;
+}
+.ex p{margin:0;font-size:15.3px}
+.ex .who{font-weight:600;color:var(--ink)}
+
+.connects{font-size:15.3px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px;margin-top:6px}
+.connects b{color:var(--ink)}
+
+/* ---------- check yourself ---------- */
+.check{margin:20px 0 6px;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:14px 16px}
+.check > .lbl{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);display:block;margin-bottom:10px;
+}
+.q{margin-bottom:12px}
+.q:last-child{margin-bottom:0}
+.q > p{margin:0 0 7px;font-size:15.3px}
+.q .qn{font-family:var(--mono);font-weight:600;color:var(--accent);font-size:13.5px;margin-right:4px}
+details.reveal{border-top:1px dashed var(--rule)}
+details.reveal > summary{
+  list-style:none;cursor:pointer;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);padding:7px 0 0;
+}
+details.reveal > summary::-webkit-details-marker{display:none}
+details.reveal > summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details.reveal[open] > summary::before{content:"▾ "}
+details.reveal > summary:hover{text-decoration:underline}
+details.reveal .ans{font-size:15.3px;color:var(--ink-2);padding:6px 0 4px}
+details.reveal .ans p{margin:0 0 8px}
+details.reveal .ans p:last-child{margin:0}
+
+.got{
+  display:flex;align-items:center;gap:8px;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);
+  cursor:pointer;user-select:none;
+}
+.got input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--rule);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:420px}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);background:var(--surface-2);font-weight:600;
+}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.tight td,.tight th{padding:8px 12px;font-size:14.5px}
+
+/* ---------- widgets ---------- */
+.widget{
+  background:var(--surface);border:1px solid var(--rule-strong);border-radius:8px;
+  padding:18px;margin:26px 0;box-shadow:var(--shadow);
+}
+.widget-title{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 4px;
+}
+.widget h3{margin-top:0}
+.widget-note{font-size:14.5px;color:var(--ink-2);margin:12px 0 0}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+  border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink-2);
+  border-radius:16px;padding:5px 13px;cursor:pointer;transition:all .15s;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"],
+:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#0f1218}
+
+.cyclefig{width:100%;height:auto;display:block;overflow:visible}
+.figcap{font-size:14.5px;color:var(--ink-2);margin:10px 0 0;min-height:3em}
+.figcap b{color:var(--ink)}
+
+.svg-dim{opacity:.22;transition:opacity .2s}
+.svg-lit{opacity:1;transition:opacity .2s}
+
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0}
+.field label{
+  display:block;font-family:var(--mono);font-size:11px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:5px;
+}
+.field input[type=number]{
+  width:100%;font-family:var(--mono);font-size:16px;padding:8px 10px;
+  border:1px solid var(--rule-strong);border-radius:5px;background:var(--paper);color:var(--ink);
+}
+.field input[type=range]{width:100%;accent-color:var(--accent)}
+.field input:focus-visible,.chip:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-top:6px}
+.ro{background:var(--surface-2);padding:12px 14px}
+.ro .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:3px}
+.ro .v{font-family:var(--mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ro .v.hl{color:var(--accent)}
+
+/* ---------- quiz ---------- */
+.mcq{border-top:1px solid var(--rule);padding-top:18px;margin-top:18px}
+.mcq:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.mcq .stem{font-size:15.6px;margin:0 0 12px}
+.mcq .stem .qn{font-family:var(--mono);font-weight:600;color:var(--accent);margin-right:6px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{
+  display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+  font-family:var(--sans);font-size:15.2px;line-height:1.5;color:var(--ink);
+  background:var(--surface);border:1px solid var(--rule);border-radius:6px;
+  padding:10px 13px;cursor:pointer;transition:border-color .15s,background .15s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt .ltr{font-family:var(--mono);font-weight:600;color:var(--ink-3);flex:0 0 auto}
+.opt .why{display:block;font-size:14.3px;color:var(--ink-2);margin-top:6px}
+.opt[data-state="right"]{border-color:var(--up);background:var(--up-soft)}
+.opt[data-state="right"] .ltr{color:var(--up)}
+.opt[data-state="wrong"]{border-color:var(--down);background:var(--down-soft)}
+.opt[data-state="wrong"] .ltr{color:var(--down)}
+.opt[disabled]{cursor:default}
+.score{
+  font-family:var(--mono);font-size:13px;color:var(--ink-2);
+  border:1px solid var(--rule-strong);border-radius:6px;padding:11px 14px;margin-top:20px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;
+}
+.score b{color:var(--ink);font-size:15px}
+
+.frq{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:15px 17px;margin:16px 0}
+.frq .stem{margin:0 0 6px;font-size:15.6px}
+.frq .pts{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.rubric{margin:8px 0 0;padding:0;list-style:none}
+.rubric li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:7px 0;border-top:1px dotted var(--rule);font-size:15.2px}
+.rubric li .pt{font-family:var(--mono);font-size:11.5px;color:var(--up);white-space:nowrap;padding-top:3px}
+
+.closing{background:var(--accent-soft);border-radius:8px;padding:20px 22px;margin-top:28px}
+.closing h2{margin-top:0}
+.closing ol{margin:0;padding-left:20px}
+.closing li{margin-bottom:10px;font-size:15.5px}
+.closing li:last-child{margin-bottom:0}
+
+.toc{columns:2 220px;column-gap:26px;margin:16px 0 0;padding:0;list-style:none}
+.toc li{break-inside:avoid;padding:3px 0;font-size:15px}
+.toc a{text-decoration:none;color:var(--ink)}
+.toc a:hover{color:var(--accent);text-decoration:underline}
+.toc .n{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin-right:7px;font-variant-numeric:tabular-nums}
+.toc .m{font-size:11px;color:var(--ink-3);margin-left:5px}
+
+.footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:12px;color:var(--ink-3);line-height:1.8}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  .bar,.got,.chips{display:none}
+  body{background:#fff}
+  details.reveal > *{display:block!important}
+  .entry{break-inside:avoid-page}
+}
+@media (max-width:520px){
+  .toc{columns:1}
+  .ro .v{font-size:19px}
+}
+
+/* ---------- Module 3 supplement ---------- */
+.mark.flag{background:var(--flag-soft);color:var(--flag)}
+.ppc-wrap{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:720px){.ppc-wrap{grid-template-columns:1fr 210px}}
+.ppc-svg{width:100%;height:auto;display:block;background:var(--surface);
+  border:1px solid var(--rule);border-radius:6px;cursor:crosshair;touch-action:none}
+.ppc-side{display:flex;flex-direction:column;gap:10px}
+.status{font-family:var(--mono);font-size:12.5px;padding:9px 11px;border-radius:5px;
+  border:1px solid var(--rule-strong);background:var(--surface-2);line-height:1.45}
+.status[data-s="on"]{border-color:color-mix(in srgb,var(--up) 45%,transparent);background:var(--up-soft);color:var(--up)}
+.status[data-s="in"]{border-color:var(--rule-strong);color:var(--ink-2)}
+.status[data-s="out"]{border-color:color-mix(in srgb,var(--down) 45%,transparent);background:var(--down-soft);color:var(--down)}
+.ppc-legend{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);line-height:1.6}
+.ppc-legend b{color:var(--ink-2);font-weight:600}
+.chips.tight{gap:6px}
+.tbl{overflow-x:auto;max-width:100%}
+.sumtable{width:100%;border-collapse:collapse;font-size:14.5px;margin:16px 0}
+.sumtable th,.sumtable td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.sumtable th{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.sumtable td.mk{font-family:var(--mono);font-size:12px;white-space:nowrap;color:var(--accent)}
+.sumtable td.mk.bgm{color:var(--ink-3)}
+.sumtable td.mk.flagm{color:var(--flag)}
+.final{background:var(--surface);border:1px solid var(--rule);border-radius:6px;
+  padding:18px 20px;margin:22px 0;box-shadow:var(--shadow)}
+.final ol{margin:0;padding-left:20px}
+.final li{margin:0 0 9px}
+.final li:last-child{margin-bottom:0}
+
+/* ---------- PPC explorer svg ---------- */
+.ppc-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.ppc-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.ppc-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.ppc-svg .al{font-family:var(--sans);font-size:12px;font-weight:600;fill:var(--ink-2)}
+.ppc-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ppc-svg .ghost{fill:none;stroke:var(--rule-strong);stroke-width:1.8;stroke-dasharray:6 5}
+.ppc-svg .cl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.ppc-svg .drop{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:3 3}
+.ppc-svg .pt{stroke:var(--surface);stroke-width:2}
+.ppc-svg .pt-on{fill:var(--up)}
+.ppc-svg .pt-in{fill:var(--ink-3)}
+.ppc-svg .pt-out{fill:var(--down)}
+
+
+/* ---------- Module 4 supplement ---------- */
+.two-panel{width:100%;height:auto;display:block;background:var(--surface);
+  border:1px solid var(--rule);border-radius:6px}
+.ca-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+@media (min-width:640px){.ca-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ca-grid .field{display:flex;flex-direction:column;gap:5px}
+.ca-grid .field span{font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-3)}
+.ca-grid .field b{color:var(--ink-2);font-weight:600;text-transform:none;letter-spacing:0}
+.ca-grid input{font-family:var(--mono);font-size:15px;padding:7px 9px;width:100%;
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);border-radius:5px}
+.ca-grid input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.catab{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 14px}
+.catab th,.catab td{border-bottom:1px solid var(--rule);padding:7px 9px;text-align:left}
+.catab th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600}
+.catab td.v{font-family:var(--mono);color:var(--ink)}
+.catab td.win{font-family:var(--mono);color:var(--up);font-weight:600}
+.dealrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:0 0 12px}
+.dealrow .field{display:flex;flex-direction:column;gap:5px;min-width:190px;flex:1}
+.dealrow .field span{font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-3)}
+.dealrow input{font-family:var(--mono);font-size:16px;padding:8px 10px;
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);border-radius:5px}
+.line-svg{width:100%;height:auto;display:block;margin:6px 0 2px}
+.line-svg g[hidden]{display:none}
+.line-svg .band{fill:var(--up-soft);stroke:none}
+.line-svg .axl{stroke:var(--ink);stroke-width:1.6}
+.line-svg .tk{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tlb{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg .edge{stroke:var(--up);stroke-width:2}
+.line-svg .edgel{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--up)}
+.line-svg .prop{stroke:var(--accent);stroke-width:2.4}
+.line-svg .propbad{stroke:var(--down);stroke-width:2.4}
+.line-svg .propl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.line-svg .propl.bad{fill:var(--down)}
+.two-panel .ax{stroke:var(--ink);stroke-width:1.6}
+.two-panel .tick{stroke:var(--ink-3);stroke-width:1.1}
+.two-panel .tl{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.two-panel .al{font-family:var(--sans);font-size:11.5px;font-weight:600;fill:var(--ink-2)}
+.two-panel .ph{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--ink-2)}
+.two-panel .curve{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round}
+.two-panel .slope{font-family:var(--mono);font-size:11px;fill:var(--accent)}
+.two-panel .drop{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:3 3}
+.two-panel .pt{stroke:var(--surface);stroke-width:2}
+.two-panel .pt-on{fill:var(--ink-2)}
+.two-panel .pt-out{fill:var(--up)}
+.two-panel .ptl{font-family:var(--mono);font-size:11px;fill:var(--ink-2)}
+.two-panel .ptl.good{fill:var(--up);font-weight:600}
+
+
+/* The inherited stylesheet styles .curve, .ax, .tick, .tl, .cl, .pt and .ptl only under .ppc-svg and
+   .two-panel, and its .line-svg .axl rule is for an axis LINE - so give the figure's own classes rules
+   under .line-svg. Without these the curves, axes and ticks have stroke:none and do not render. */
+.line-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.line-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg text.axl{stroke:none;font-family:var(--mono);font-size:12px;fill:var(--ink-2)}
+.line-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+.line-svg .cl{font-family:var(--mono);font-size:13px;font-weight:600;fill:var(--accent)}
+.line-svg .pt{stroke:var(--surface);stroke-width:2}
+.line-svg .pt-on{fill:var(--ink-2)}
+.line-svg .ptl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--ink-2)}
+/* Module 8 price-control figure */
+.pc-line{stroke:var(--down);stroke-width:2.2;stroke-dasharray:7 4}
+.pc-lab{font-family:var(--mono);font-size:12px;fill:var(--down)}
+.pc-gap{stroke:var(--ink-2);stroke-width:1.4}
+.pc-gl{font-family:var(--mono);font-size:11.5px;fill:var(--ink-2)}
+.pc-dwl{fill:var(--flag-soft);stroke:var(--flag);stroke-width:1}
+.pc-dl{font-family:var(--mono);font-size:11.5px;fill:var(--flag)}
+
+/* Module 9 quota figure */
+.qt-line{stroke:var(--down);stroke-width:2.2;stroke-dasharray:7 4}
+.qt-lab{font-family:var(--mono);font-size:12px;fill:var(--down)}
+.qt-rent{fill:var(--up-soft);stroke:var(--up);stroke-width:1}
+.qt-rl{font-family:var(--mono);font-size:11.5px;fill:var(--up)}
+
+/* Module 46: the base figure classes, the calculator and the sorter */
+.line-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.line-svg text.axl{stroke:none;font-family:var(--mono);font-size:12px;fill:var(--ink-2)}
+.line-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.line-svg .cl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.line-svg .pt{stroke:var(--surface);stroke-width:2}
+.line-svg .pt-on{fill:var(--ink-2)}
+.line-svg .ptl{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--ink-2)}
+.formula{font-family:var(--mono);font-size:13.5px;background:var(--surface-2);border-left:3px solid var(--accent);
+  padding:9px 12px;margin:10px 0;border-radius:0 6px 6px 0;line-height:1.5}
+.calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.calc-grid label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.calc-grid input{font-family:var(--mono);font-size:14px;padding:6px 8px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);color:var(--ink)}
+.two-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.way{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.way h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.way .big{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--accent)}
+.way .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+.way.mid .big{color:var(--up)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two-ways{grid-template-columns:1fr}}
+
+/* Module 47: the revenue bars and the elasticity zones */
+.line-svg .trbar{fill:var(--accent);opacity:.45}
+.line-svg .trbar.peak{fill:var(--up);opacity:.85}
+.line-svg .zone{font-family:var(--mono);font-size:11.5px;fill:var(--ink-3);text-anchor:middle}
+.line-svg .zone.unit{fill:var(--up);font-weight:600}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.case{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.case h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.case .big{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--accent)}
+.case .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+.case.up .big{color:var(--up)}
+.case.down .big{color:var(--down)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.cases{grid-template-columns:1fr}}
+
+/* Module 48: the two-panel supply figure and the identifier */
+.line-svg .curve.sup{stroke:var(--up)}
+.line-svg .cl.sup{fill:var(--up)}
+.line-svg .zone{font-family:var(--mono);font-size:11.5px;fill:var(--ink-3);text-anchor:middle}
+.ident-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.ident-grid label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.ident-grid input{font-family:var(--mono);font-size:14px;padding:6px 8px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);color:var(--ink)}
+.verdictbox{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;background:var(--surface-2);margin-top:12px}
+.verdictbox .big{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--accent);margin:0}
+.verdictbox .what{font-size:14px;margin:6px 0 0}
+.verdictbox .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:4px 0 0}
+.verdictbox.pos .big{color:var(--up)}
+.verdictbox.neg .big{color:var(--down)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.ident-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Module 49: the surplus blocks and the price line */
+.line-svg .cs-block{fill:var(--accent);opacity:.28;stroke:var(--accent);stroke-width:.8}
+.line-svg .ps-block{fill:var(--up);opacity:.28;stroke:var(--up);stroke-width:.8}
+.line-svg .pline{stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:6 4}
+.line-svg g[hidden]{display:none}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+
+/* Module 50: the surplus, revenue, cost and deadweight-loss areas */
+.line-svg .cs-area{fill:var(--accent);opacity:.26;stroke:var(--accent);stroke-width:.8}
+.line-svg .ps-area{fill:var(--up);opacity:.26;stroke:var(--up);stroke-width:.8}
+.line-svg .rev-area{fill:var(--ink-3);opacity:.30;stroke:var(--ink-2);stroke-width:.8}
+.line-svg .cost-area{fill:var(--amber-rule,#c98a1e);opacity:.30;stroke:var(--amber-rule,#c98a1e);stroke-width:.8}
+.line-svg .dwl-area{fill:var(--down);opacity:.42;stroke:var(--down);stroke-width:.8}
+.line-svg .qline{stroke:var(--ink-3);stroke-width:1.1;stroke-dasharray:4 3}
+.inc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.inc{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.inc h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.inc .big{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--accent);margin:0}
+.inc .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+@media (max-width:620px){.inc-grid{grid-template-columns:1fr}}
+
+/* Topic 2.9: the gain-from-trade triangle and the world-price line */
+.line-svg .gain-area{fill:var(--up);opacity:.38;stroke:var(--up);stroke-width:.8}
+.line-svg .wline{stroke:var(--accent);stroke-width:1.8;stroke-dasharray:7 4}
+
+/* Module 61: marginal revenue, total revenue, and monopoly against competition */
+.line-svg .curve.d{stroke:var(--accent)}
+.line-svg .curve.mr{stroke:var(--down);stroke-width:2.4}
+.line-svg .curve.tr{stroke:var(--up);stroke-width:3}
+.line-svg .mcl{stroke:var(--ink-2);stroke-width:2.4}
+.line-svg .cl.d{fill:var(--accent)}
+.line-svg .cl.mr{fill:var(--down)}
+.line-svg .cl.tr{fill:var(--up)}
+.line-svg .cl.mc{fill:var(--ink-2)}
+.line-svg .rqe{fill:var(--up-soft);stroke:var(--up);stroke-width:1;opacity:.95}
+.line-svg .rpe{fill:var(--down-soft);stroke:var(--down);stroke-width:1;opacity:.95}
+.line-svg .acs{fill:var(--accent-soft);stroke:var(--accent);stroke-width:.8;opacity:.9}
+.line-svg .aprof{fill:var(--up-soft);stroke:var(--up);stroke-width:.8;opacity:.9}
+.line-svg .adwl{fill:var(--down-soft);stroke:var(--down);stroke-width:.8;opacity:.95}
+.line-svg .arl{font-family:var(--mono);font-size:12px;font-weight:700;fill:var(--ink)}
+.line-svg .vq{stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:4 3}
+.line-svg .pt-e{fill:var(--ink)}
+.line-svg .pt-m{fill:var(--down)}
+.line-svg .ptl.mr{fill:var(--down)}
+.line-svg .ptl.tr{fill:var(--up)}
+.tblscroll{overflow-x:auto;margin:10px 0}
+.tblscroll .tbl{margin:0}
+.tblscroll td,.tblscroll th{white-space:nowrap}
+</style>
+<style id="entry-toggle-css">
+/* collapsible term entries: build/collapsible.py */
+:where(button.entry-toggle){padding:0;margin:0}
+button.entry-toggle{font:inherit;color:inherit;background:none;border:0;width:100%;text-align:left;cursor:pointer}
+button.entry-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;font-family:var(--mono);font-size:15px;color:var(--ink-3);padding-left:8px}
+.entry.closed button.entry-toggle::after{content:"\25B8"}
+.entry-sum{margin:2px 0 0;color:var(--ink-2);font-size:.97em}
+.entry-sum .entry-sum-l{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:8px}
+.entry-body[hidden],.entry-sum[hidden]{display:none!important}
+.entry.closed{padding-bottom:14px}
+.entry-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 18px}
+.entry-tools button{font:600 13px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--rule-strong);border-radius:999px;padding:6px 14px;cursor:pointer}
+.entry-tools button:hover{border-color:var(--accent);color:var(--accent)}
+.entry-tools .entry-count{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:4px}
+@media print{.entry-body[hidden]{display:block!important}.entry-sum,.entry-tools{display:none!important}button.entry-toggle::after{content:none}}
+</style>
+
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="bar-title">Micro &middot; Module 61</span>
+    <span class="progress">
+      <span class="progress-track"><span class="progress-fill" id="pfill"></span></span>
+      <span class="progress-num" id="pnum">0 / 17</span>
+    </span>
+    <button type="button" id="resetBtn">Reset progress</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<p class="eyebrow">AP Microeconomics &middot; Unit 4 &middot; Student guide</p>
+  <h1>Introduction to Monopoly</h1>
+  <p class="standfirst">Seventeen terms for the market with one seller. Because a monopolist must lower its price
+  to sell more, its marginal revenue is below its price. See how it chooses its quantity and price, what
+  profit it makes, and what the market loses compared with perfect competition.</p>
+  <div class="source-line">
+    <span>Krugman pp. 608&ndash;616</span><span>&middot;</span>
+    <span>17 terms</span><span>&middot;</span><span>Topic 4.2</span><span>&middot;</span><span>2 periods</span>
+  </div>
+<section class="section" id="howto">
+  <h2>How to use this guide</h2>
+  <p>Entries 1 to 7 are demand, marginal revenue and total revenue; entries 8 to 11 are the monopolist's
+  choice and its profit or loss; entries 12 to 14 compare monopoly with perfect competition; entries 15 to
+  17 are what monopoly costs the market, and the natural monopoly.</p>
+  <ul>
+    <li><b>&#9733; Exam</b> means the framework can test it.</li>
+    <li><b>&#9733; &#9873;</b> means it is examinable <b>and Module 61 does not teach it</b>. Entries
+      6, 15, 16 and 17 carry the flag.</li>
+    <li>Every entry ends with two <b>Check yourself</b> questions. Answer them before opening the
+      answer, then tick <b>Got it</b>.</li>
+  </ul>
+  <div class="flag">
+    <p><b>The one picture.</b> Find the quantity where MR = MC. Go straight up to the demand curve for the
+    price. Profit is (P &minus; ATC) &times; Q. The competitive quantity is where demand meets MC, and the
+    triangle between the two quantities is the deadweight loss.</p>
+  </div>
+  <div class="notinbook"><p><b>&#9873; Two things to translate.</b> Your textbook calls MR = MC the
+  <i>optimal output rule</i>; your exam says <b>MR = MC</b> and asks for the <b>profit-maximizing
+  quantity</b>. And your textbook's Module 61 stops at the profit; your exam also asks for <b>consumer
+  surplus</b>, <b>producer surplus</b> and <b>deadweight loss</b> on the same graph.</p></div>
+</section>
+
+<!-- ============ MARGINAL REVENUE ============ -->
+<section class="section" id="diagram1">
+  <h2>One more diamond</h2>
+  <p>Your textbook's De Beers sells diamonds on the demand schedule P = 1,000 &minus; 50Q. Each extra diamond
+  means a $50 cut on every diamond.</p>
+  <div class="tblscroll"><table class="tbl">
+    <tbody>
+      <tr><th>Diamonds</th><th>1</th><th>4</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>16</th><th>20</th></tr>
+      <tr><td>Price</td><td>$950</td><td>$800</td><td>$600</td><td>$550</td><td>$500</td><td>$450</td><td>$400</td><td>$200</td><td>$0</td></tr>
+      <tr><td>Total revenue</td><td>$950</td><td>$3,200</td><td>$4,800</td><td>$4,950</td><td>$5,000</td><td>$4,950</td><td>$4,800</td><td>$3,200</td><td>$0</td></tr>
+      <tr><td>MR of that diamond</td><td>$950</td><td>$650</td><td>$250</td><td>$150</td><td>$50</td><td>&minus;$50</td><td>&minus;$150</td><td>&minus;$550</td><td>&minus;$950</td></tr>
+    </tbody>
+  </table></div>
+  <p>Choose a diamond. The green bar is its quantity effect, its price; the red strip is its price effect,
+  the cut on the diamonds before it.</p>
+  <div class="widget">
+    <div class="widget-title">Marginal revenue = quantity effect + price effect</div>
+    <div class="chips" id="qChips">
+      <button type="button" class="chip" aria-pressed="false" data-k="q4">The 4th diamond</button>
+      <button type="button" class="chip" aria-pressed="true" data-k="q10">The 10th diamond</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="q12">The 12th diamond</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="q16">The 16th diamond</button>
+    </div>
+    <svg class="line-svg" viewBox="0 0 680 400" role="img"
+         aria-label="De Beers's demand P = 1,000 minus 50Q and marginal revenue MR = 1,000 minus 100Q; for the chosen diamond, the quantity effect is a bar the height of its price and the price effect a strip across the earlier diamonds">
+      <line class="ax" x1="80" y1="25" x2="80" y2="350"></line>
+      <line class="ax" x1="80" y1="231.9" x2="640" y2="231.9"></line>
+      <text class="axl" x="16" y="18" text-anchor="start">Price, marginal revenue ($)</text>
+      <text class="axl" x="640" y="392" text-anchor="end">Quantity of diamonds</text>
+      <line class="tick" x1="76" y1="330.3" x2="80" y2="330.3"></line>
+      <text class="tl" x="70" y="334.3" text-anchor="end">−$500</text>
+      <line class="tick" x1="76" y1="133.4" x2="80" y2="133.4"></line>
+      <text class="tl" x="70" y="137.4" text-anchor="end">$500</text>
+      <line class="tick" x1="76" y1="35" x2="80" y2="35"></line>
+      <text class="tl" x="70" y="39" text-anchor="end">$1,000</text>
+      <line class="tick" x1="210" y1="231.9" x2="210" y2="235.9"></line>
+      <text class="tl" x="210" y="249.9" text-anchor="middle">5</text>
+      <line class="tick" x1="340" y1="231.9" x2="340" y2="235.9"></line>
+      <text class="tl" x="340" y="249.9" text-anchor="middle">10</text>
+      <line class="tick" x1="470" y1="231.9" x2="470" y2="235.9"></line>
+      <text class="tl" x="470" y="249.9" text-anchor="middle">15</text>
+      <line class="tick" x1="600" y1="231.9" x2="600" y2="235.9"></line>
+      <text class="tl" x="600" y="249.9" text-anchor="middle">20</text>
+      <g id="g-q4" hidden="hidden">
+        <polygon class="rqe" points="158,231.9 184,231.9 184,74.4 158,74.4"></polygon>
+        <polygon class="rpe" points="80,74.4 158,74.4 158,64.5 80,64.5"></polygon>
+        <circle class="pt pt-e" cx="184" cy="74.4" r="5.5"></circle>
+        <text class="ptl" x="193" y="65.4">$800</text>
+        <circle class="pt pt-m" cx="171" cy="103.9" r="5"></circle>
+        <text class="ptl mr" x="162" y="119.9" text-anchor="end">MR $650</text>
+      </g>
+      <g id="g-q10">
+        <polygon class="rqe" points="314,231.9 340,231.9 340,133.4 314,133.4"></polygon>
+        <polygon class="rpe" points="80,133.4 314,133.4 314,123.6 80,123.6"></polygon>
+        <circle class="pt pt-e" cx="340" cy="133.4" r="5.5"></circle>
+        <text class="ptl" x="349" y="124.4">$500</text>
+        <circle class="pt pt-m" cx="327" cy="222" r="5"></circle>
+        <text class="ptl mr" x="318" y="238" text-anchor="end">MR $50</text>
+      </g>
+      <g id="g-q12" hidden="hidden">
+        <polygon class="rqe" points="366,231.9 392,231.9 392,153.1 366,153.1"></polygon>
+        <polygon class="rpe" points="80,153.1 366,153.1 366,143.3 80,143.3"></polygon>
+        <circle class="pt pt-e" cx="392" cy="153.1" r="5.5"></circle>
+        <text class="ptl" x="401" y="144.1">$400</text>
+        <circle class="pt pt-m" cx="379" cy="261.4" r="5"></circle>
+        <text class="ptl mr" x="370" y="277.4" text-anchor="end">MR −$150</text>
+      </g>
+      <g id="g-q16" hidden="hidden">
+        <polygon class="rqe" points="470,231.9 496,231.9 496,192.5 470,192.5"></polygon>
+        <polygon class="rpe" points="80,192.5 470,192.5 470,182.7 80,182.7"></polygon>
+        <circle class="pt pt-e" cx="496" cy="192.5" r="5.5"></circle>
+        <text class="ptl" x="505" y="183.5">$200</text>
+        <circle class="pt pt-m" cx="483" cy="340.2" r="5"></circle>
+        <text class="ptl mr" x="474" y="356.2" text-anchor="end">MR −$550</text>
+      </g>
+      <polyline class="curve d" points="80,35 600,231.9"></polyline>
+      <polyline class="curve mr" points="80,35 496,350"></polyline>
+      <text class="cl d" x="606" y="223.9">D</text>
+      <text class="cl mr" x="504" y="354">MR</text>
+    </svg>
+    <div class="readouts">
+      <div class="ro"><span class="k">Price</span><span class="v" id="qp">$500</span></div>
+      <div class="ro"><span class="k">Quantity effect</span><span class="v" id="qqe">+$500</span></div>
+      <div class="ro"><span class="k">Price effect</span><span class="v" id="qpe">&minus;$450</span></div>
+      <div class="ro"><span class="k">Marginal revenue</span><span class="v hl" id="qmr">$50</span></div>
+    </div>
+    <p class="figcap" id="qcap"></p>
+  </div>
+  <p>Add the marginal revenues up and you get total revenue: a hill.</p>
+  <div class="widget">
+    <div class="widget-title">The total revenue hill</div>
+    <svg class="line-svg" viewBox="0 0 680 400" role="img"
+         aria-label="De Beers's total revenue: a hill rising from 0 to $5,000 at 10 diamonds and falling to 0 at 20; 8 and 12 diamonds both bring in $4,800">
+      <line class="ax" x1="80" y1="25" x2="80" y2="350"></line>
+      <line class="ax" x1="80" y1="350" x2="640" y2="350"></line>
+      <text class="axl" x="16" y="18" text-anchor="start">Total revenue ($)</text>
+      <text class="axl" x="640" y="392" text-anchor="end">Quantity of diamonds</text>
+      <line class="tick" x1="76" y1="297.5" x2="80" y2="297.5"></line>
+      <text class="tl" x="70" y="301.5" text-anchor="end">$1,000</text>
+      <line class="tick" x1="76" y1="192.5" x2="80" y2="192.5"></line>
+      <text class="tl" x="70" y="196.5" text-anchor="end">$3,000</text>
+      <line class="tick" x1="76" y1="87.5" x2="80" y2="87.5"></line>
+      <text class="tl" x="70" y="91.5" text-anchor="end">$5,000</text>
+      <line class="tick" x1="184" y1="350" x2="184" y2="354"></line>
+      <text class="tl" x="184" y="368" text-anchor="middle">4</text>
+      <line class="tick" x1="288" y1="350" x2="288" y2="354"></line>
+      <text class="tl" x="288" y="368" text-anchor="middle">8</text>
+      <line class="tick" x1="340" y1="350" x2="340" y2="354"></line>
+      <text class="tl" x="340" y="368" text-anchor="middle">10</text>
+      <line class="tick" x1="392" y1="350" x2="392" y2="354"></line>
+      <text class="tl" x="392" y="368" text-anchor="middle">12</text>
+      <line class="tick" x1="496" y1="350" x2="496" y2="354"></line>
+      <text class="tl" x="496" y="368" text-anchor="middle">16</text>
+      <line class="tick" x1="600" y1="350" x2="600" y2="354"></line>
+      <text class="tl" x="600" y="368" text-anchor="middle">20</text>
+      <polyline class="curve tr" points="80,350 106,300.1 132,255.5 158,216.1 184,182 210,153.1 236,129.5 262,111.1 288,98 314,90.1 340,87.5 366,90.1 392,98 418,111.1 444,129.5 470,153.1 496,182 522,216.1 548,255.5 574,300.1 600,350"></polyline>
+      <line class="vq" x1="288" y1="350" x2="288" y2="98"></line>
+      <circle class="pt pt-e" cx="288" cy="98" r="5.5"></circle>
+      <line class="vq" x1="340" y1="350" x2="340" y2="87.5"></line>
+      <circle class="pt pt-e" cx="340" cy="87.5" r="5.5"></circle>
+      <text class="ptl tr" x="340" y="73.5" text-anchor="middle">10 diamonds: $5,000, the peak, MR = 0</text>
+      <text class="ptl" x="278" y="118" text-anchor="end">8: $4,800</text>
+      <text class="ptl" x="402" y="118">12: $4,800</text>
+      <text class="cl tr" x="532" y="210.1">TR</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ MONOPOLY AGAINST COMPETITION ============ -->
+<section class="section" id="diagram2">
+  <h2>Monopoly against competition</h2>
+  <p>Each diamond costs the same to produce, so MC = ATC is a horizontal line. A monopoly produces where MR = MC
+  (point A) and charges the price on demand above it (B). A competitive industry produces where demand meets
+  MC (C). Choose the marginal cost.</p>
+  <div class="widget">
+    <div class="widget-title">Consumer surplus, profit and deadweight loss</div>
+    <div class="chips" id="mChips">
+      <button type="button" class="chip" aria-pressed="true" data-k="mc200">MC = $200</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="mc400">MC = $400</button>
+    </div>
+    <svg class="line-svg" viewBox="0 0 680 400" role="img"
+         aria-label="Monopoly against competition: MR = MC at A gives the monopoly quantity, the price is B on demand above it, the competitive point C is where demand meets MC; consumer surplus, profit and the deadweight loss are shaded">
+      <line class="ax" x1="80" y1="25" x2="80" y2="350"></line>
+      <line class="ax" x1="80" y1="350" x2="640" y2="350"></line>
+      <text class="axl" x="16" y="18" text-anchor="start">Price, cost of a diamond ($)</text>
+      <text class="axl" x="640" y="392" text-anchor="end">Quantity of diamonds</text>
+      <line class="tick" x1="76" y1="287" x2="80" y2="287"></line>
+      <text class="tl" x="70" y="291" text-anchor="end">$200</text>
+      <line class="tick" x1="76" y1="224" x2="80" y2="224"></line>
+      <text class="tl" x="70" y="228" text-anchor="end">$400</text>
+      <line class="tick" x1="76" y1="161" x2="80" y2="161"></line>
+      <text class="tl" x="70" y="165" text-anchor="end">$600</text>
+      <line class="tick" x1="76" y1="129.5" x2="80" y2="129.5"></line>
+      <text class="tl" x="70" y="133.5" text-anchor="end">$700</text>
+      <line class="tick" x1="76" y1="35" x2="80" y2="35"></line>
+      <text class="tl" x="70" y="39" text-anchor="end">$1,000</text>
+      <g id="g-mc200">
+        <polygon class="acs" points="80,35 80,161 288,161"></polygon>
+        <polygon class="aprof" points="80,287 288,287 288,161 80,161"></polygon>
+        <polygon class="adwl" points="288,161 288,287 496,287"></polygon>
+        <line class="mcl" x1="80" y1="287" x2="600" y2="287"></line>
+        <text class="cl mc" x="604" y="291">MC = ATC</text>
+        <text class="arl" x="149.3" y="123" text-anchor="middle">CS</text>
+        <text class="arl" x="184" y="228" text-anchor="middle">Profit</text>
+        <text class="arl" x="357.3" y="249" text-anchor="middle">DWL</text>
+        <line class="vq" x1="288" y1="350" x2="288" y2="161"></line>
+        <circle class="pt pt-e" cx="288" cy="161" r="5.5"></circle>
+        <text class="ptl" x="297" y="153">B: $600</text>
+        <circle class="pt pt-m" cx="288" cy="287" r="5"></circle>
+        <text class="ptl" x="280" y="305" text-anchor="end">A</text>
+        <circle class="pt pt-e" cx="496" cy="287" r="5.5"></circle>
+        <text class="ptl" x="502" y="278">C</text>
+        <text class="tl" x="288" y="368" text-anchor="middle">8</text>
+        <text class="tl" x="496" y="368" text-anchor="middle">16</text>
+      </g>
+      <g id="g-mc400" hidden="hidden">
+        <polygon class="acs" points="80,35 80,129.5 236,129.5"></polygon>
+        <polygon class="aprof" points="80,224 236,224 236,129.5 80,129.5"></polygon>
+        <polygon class="adwl" points="236,129.5 236,224 392,224"></polygon>
+        <line class="mcl" x1="80" y1="224" x2="600" y2="224"></line>
+        <text class="cl mc" x="604" y="228">MC = ATC</text>
+        <text class="arl" x="132" y="102" text-anchor="middle">CS</text>
+        <text class="arl" x="158" y="180.8" text-anchor="middle">Profit</text>
+        <text class="arl" x="288" y="196.5" text-anchor="middle">DWL</text>
+        <line class="vq" x1="236" y1="350" x2="236" y2="129.5"></line>
+        <circle class="pt pt-e" cx="236" cy="129.5" r="5.5"></circle>
+        <text class="ptl" x="245" y="121.5">B: $700</text>
+        <circle class="pt pt-m" cx="236" cy="224" r="5"></circle>
+        <text class="ptl" x="228" y="242" text-anchor="end">A</text>
+        <circle class="pt pt-e" cx="392" cy="224" r="5.5"></circle>
+        <text class="ptl" x="398" y="215">C</text>
+        <text class="tl" x="236" y="368" text-anchor="middle">6</text>
+        <text class="tl" x="392" y="368" text-anchor="middle">12</text>
+      </g>
+      <polyline class="curve d" points="80,35 600,350"></polyline>
+      <polyline class="curve mr" points="80,35 340,350"></polyline>
+      <text class="cl d" x="606" y="342">D</text>
+      <text class="cl mr" x="346" y="342">MR</text>
+    </svg>
+    <div class="readouts">
+      <div class="ro"><span class="k">Monopoly</span><span class="v" id="mq">8 at $600</span></div>
+      <div class="ro"><span class="k">Profit</span><span class="v" id="mpr">$3,200</span></div>
+      <div class="ro"><span class="k">Consumer surplus</span><span class="v" id="mcs">$1,600</span></div>
+      <div class="ro"><span class="k">Deadweight loss</span><span class="v hl" id="mdw">$1,600</span></div>
+    </div>
+    <p class="figcap" id="mcap"></p>
+  </div>
+</section>
+
+<!-- ============ THE DRILL ============ -->
+<section class="section" id="sorter">
+  <h2>More, less or keep?</h2>
+  <p>Fifteen monopolies. To maximize profit, should each produce more, produce less, or keep its output?</p>
+  <div class="widget sorter" id="sortWidget">
+    <div class="widget-title">Compare marginal revenue with marginal cost</div>
+    <p class="stem" id="sortStem"></p>
+    <div class="opts3">
+      <button type="button" data-a="mor">Produce more</button>
+      <button type="button" data-a="les">Produce less</button>
+      <button type="button" data-a="kee">Keep this output</button>
+    </div>
+    <p class="verdict" id="sortVerdict"></p>
+    <div class="chips">
+      <button type="button" class="chip" id="sortNext">Next monopoly</button>
+      <span class="progress-num" id="sortScore">0 / 0</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE ENTRIES ============ -->
+<section class="section" id="entries">
+  <h2>The seventeen terms</h2>
+</section>
+
+<div class="entry-tools" id="entryTools"><button type="button" id="expandAll">Expand all</button><button type="button" id="collapseAll">Collapse all</button><span class="entry-count" id="entryCount"></span></div>
+
+<article class="entry" id="e1">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e1-body"><span class="entry-num">01</span><h2>The monopolist's demand curve</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A monopolist is the only seller, so its demand curve is the market demand curve.</p>
+  <div class="entry-body" id="e1-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A monopolist is the only seller, so its demand curve is the <b>market demand curve</b>. It slopes downward: to sell more, the monopolist must <b>lower its price</b>.</p></div>
+  <p class="reading">Textbook pages 608&ndash;609, Figure 61.1.</p>
+
+  <p>A perfectly competitive firm faces a horizontal demand curve: it can sell all it wants at the market
+  price. De Beers faces the whole market. Your textbook's demand schedule is <b>P = 1,000 &minus; 50Q</b>:
+  9 diamonds sell at <b>$550</b>, and to sell a 10th De Beers must cut the price to <b>$500</b> &mdash; on
+  every diamond, not just the last one.</p>
+  <p>That is the whole difference between monopoly and perfect competition. Everything else in this guide
+  follows from it.</p>
+
+  <div class="watch"><p><b>Watch out.</b> A monopolist chooses its price, but not any price it likes. Demand still decides how much it can sell at each price.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">De Beers, 9 diamonds.</span> Price $550. To sell 10 it must charge $500 for all of them.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">A tomato farm.</span> A price taker: horizontal demand at the market price.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A town's only cinema.</span> To fill more seats it has to lower the ticket price for everyone.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It creates <a href="#e2">the price effect</a> (entry 2), which puts <a href="#e3">marginal revenue below price</a> (entry 3).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">1.1</span> Why does a monopolist's demand curve slope downward?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>It is the market demand curve: buyers buy more only at a lower price.</p></div></details></div>
+    <div class="q"><p><span class="qn">1.2</span> De Beers sells 12 diamonds. What price does it charge?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>1,000 &minus; 50 &times; 12 = <b>$400</b>.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got1"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e2">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e2-body"><span class="entry-num">02</span><h2>Quantity effect and price effect</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Selling one more unit has two effects on total revenue: the quantity effect adds the price of that unit; the price effect subtracts the price cut on every unit sold before.</p>
+  <div class="entry-body" id="e2-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Selling one more unit has two effects on total revenue: the <b>quantity effect</b> adds the price of that unit; the <b>price effect</b> subtracts the price cut on every unit sold before.</p></div>
+  <p class="reading">Textbook pages 609&ndash;611, Figure 61.2(a).</p>
+
+  <p>De Beers moves from 9 to 10 diamonds. The quantity effect is the 10th diamond's price, <b>+$500</b>.
+  The price effect is the $50 cut on the first 9: 9 &times; $50 = <b>&minus;$450</b>. Together they give
+  marginal revenue of <b>$50</b>.</p>
+  <p>The price effect grows with every diamond, because the cut applies to more units. At the 12th diamond
+  it is 11 &times; $50 = $550, larger than the quantity effect of $400.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The price effect is not the price of the new unit. It is the revenue lost on all the earlier units.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The 10th diamond.</span> +$500 and &minus;$450: MR $50.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The 12th diamond.</span> +$400 and &minus;$550: MR &minus;$150.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Emerald, Inc., the 3rd emerald (textbook CYU 1).</span> +$84 and &minus;$18 (2 &times; $9): MR $66.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It follows from <a href="#e1">the downward-sloping demand curve</a> (entry 1), explains <a href="#e3">why MR is below price</a> (entry 3) and shapes <a href="#e5">the total revenue curve</a> (entry 5).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">2.1</span> De Beers sells 4 diamonds and moves to 5. What are the two effects?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Quantity effect +$750; price effect 4 &times; &minus;$50 = &minus;$200; MR $550.</p></div></details></div>
+    <div class="q"><p><span class="qn">2.2</span> Why does a perfectly competitive firm have no price effect?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>It can sell another unit without lowering the market price.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got2"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e3">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e3-body"><span class="entry-num">03</span><h2>Marginal revenue below price</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>After the first unit, a monopolist's marginal revenue is less than its price, because of the price effect.</p>
+  <div class="entry-body" id="e3-body">
+  <div class="defn"><span class="lbl">Definition</span><p>After the first unit, a monopolist's <b>marginal revenue is less than its price</b>, because of the price effect. Its MR curve lies below its demand curve.</p></div>
+  <p class="reading">Textbook pages 610&ndash;611, Table 61.1.</p>
+
+  <p>The 10th diamond sells for $500 but adds only $50 to total revenue. The 5th sells for $750 and adds
+  $3,750 &minus; $3,200 = <b>$550</b>. Only the 1st diamond, with no earlier units to cut, has MR equal to its
+  price, $950.</p>
+  <p>For a perfectly competitive firm price and marginal revenue are always equal. For any firm that must
+  lower its price to sell more, MR is below the price.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Do not write MR = P for a monopolist. That is the perfectly competitive firm's demand curve.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The 10th diamond.</span> Price $500, MR $50.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The 5th diamond.</span> Price $750, MR $550.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A competitive wheat farm.</span> Price $5, MR $5.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It comes from <a href="#e1">the demand curve</a> (entry 1) and <a href="#e2">the quantity and price effects</a> (entry 2); drawn as a line, it is <a href="#e4">a straight MR line</a> (entry 4). Because of it, <a href="#e12">price is above marginal cost</a> (entry 12).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">3.1</span> A monopolist sells 20 units at $10 and must cut the price to $9.80 to sell 21. What is the MR of the 21st?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>21 &times; $9.80 &minus; 20 &times; $10 = $205.80 &minus; $200 = <b>$5.80</b>, below the $9.80 price.</p></div></details></div>
+    <div class="q"><p><span class="qn">3.2</span> Can MR be negative?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Yes: when the price effect is larger than the quantity effect, as for De Beers's 11th diamond onward.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got3"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e4">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e4-body"><span class="entry-num">04</span><h2>Marginal revenue of a straight-line demand curve</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>When demand is a straight line, MR is a straight line from the same starting price, twice as steep.</p>
+  <div class="entry-body" id="e4-body">
+  <div class="defn"><span class="lbl">Definition</span><p>When demand is a straight line, MR is a straight line from the same starting price, <b>twice as steep</b>. It reaches zero at <b>half the quantity</b> where demand reaches zero.</p></div>
+  <p class="reading">Textbook Figure 61.2(a) draws it; your textbook does not state the rule.</p>
+
+  <p>De Beers's demand is P = 1,000 &minus; 50Q, reaching zero at 20 diamonds. Its MR line is
+  <b>MR = 1,000 &minus; 100Q</b>: same intercept, slope &minus;100 instead of &minus;50, zero at <b>10</b>
+  diamonds.</p>
+  <p>Each unit's MR sits on that line halfway between two quantities: the 10th diamond's $50 is at 9.5. Your
+  exam draws MR as the straight line, so do that.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Start the MR line at the same point on the price axis as demand, and make it hit the quantity axis halfway to demand.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">De Beers.</span> Demand to 20, MR to 10.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">P = 100 &minus; Q.</span> MR = 100 &minus; 2Q, zero at 50.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">P = 120 &minus; 4Q.</span> MR = 120 &minus; 8Q, zero at 15.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is <a href="#e3">MR below price</a> (entry 3) drawn as a line; where it crosses zero is <a href="#e6">the revenue-maximizing quantity</a> (entry 6).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">4.1</span> Demand is P = 60 &minus; 3Q. What is the MR line?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>MR = 60 &minus; 6Q.</p></div></details></div>
+    <div class="q"><p><span class="qn">4.2</span> Demand reaches the quantity axis at 40 units. Where does MR?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>At 20 units.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got4"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e5">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e5-body"><span class="entry-num">05</span><h2>The total revenue curve</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A monopolist's total revenue curve is hill-shaped: it rises while MR is positive, peaks where MR is zero, and falls when MR is negative.</p>
+  <div class="entry-body" id="e5-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A monopolist's total revenue curve is <b>hill-shaped</b>: it rises while MR is positive, peaks where MR is zero, and falls when MR is negative.</p></div>
+  <p class="reading">Textbook pages 611&ndash;612, Figure 61.2(b).</p>
+
+  <p>De Beers's total revenue rises from $0 to <b>$5,000</b> at 10 diamonds and falls back to $0 at 20.
+  It is symmetric: 8 diamonds and 12 diamonds both bring in <b>$4,800</b>.</p>
+  <p>On the way up the quantity effect wins: few earlier units need a price cut. On the way down the price
+  effect wins.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Selling more does not always raise revenue. Beyond the top of the hill, each extra unit lowers it.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">8 diamonds.</span> 8 &times; $600 = $4,800.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">10 diamonds.</span> 10 &times; $500 = $5,000, the peak.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">12 diamonds.</span> 12 &times; $400 = $4,800 again.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> Its slope is <a href="#e2">the sum of the two effects</a> (entry 2); its peak is <a href="#e6">the revenue-maximizing quantity</a> (entry 6).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">5.1</span> Where is total revenue rising?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Wherever MR is positive: from 0 to 10 diamonds.</p></div></details></div>
+    <div class="q"><p><span class="qn">5.2</span> De Beers sells 16 diamonds. Total revenue?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>16 &times; $200 = <b>$3,200</b>, on the falling side of the hill.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got5"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e6">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e6-body"><span class="entry-num">06</span><h2>Revenue-maximizing quantity</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The quantity at which marginal revenue is zero, so total revenue is at its peak.</p>
+  <div class="entry-body" id="e6-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The quantity at which <b>marginal revenue is zero</b>, so total revenue is at its peak. On a straight-line demand curve it is the <b>midpoint</b>, where demand is <b>unit elastic</b>.</p></div>
+  <p class="reading">Not in Module 61 by name. Textbook Figure 61.2(b) puts the peak at MR = 0.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 61 &mdash; learn it from here.</b> Your textbook draws total revenue peaking at 10 diamonds where MR = 0, but it never uses the words <b>revenue-maximizing quantity</b>. Your exam does, and asks you to find it on a monopoly graph alongside the profit-maximizing quantity.</p></div>
+
+  <p>De Beers's revenue-maximizing quantity is <b>10</b> diamonds at <b>$500</b>, total revenue
+  <b>$5,000</b>. Between 9 and 11 diamonds, by the midpoint method, the quantity changes by 2 &divide; 10 =
+  20% and the price by $100 &divide; $500 = 20%: elasticity <b>1</b>.</p>
+  <p>It is <b>not</b> the profit-maximizing quantity. That is where MR equals marginal cost, and with any
+  positive marginal cost it comes before the top of the hill: 8 diamonds, not 10.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Revenue-maximizing is MR = 0; profit-maximizing is MR = MC. On a graph, they are two different quantities.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">De Beers.</span> 10 diamonds at $500: TR $5,000.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">P = 100 &minus; Q.</span> MR = 0 at 50 units, price $50.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A monopoly graph with five marked quantities.</span> The one under the point where MR meets the quantity axis.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the top of <a href="#e5">the total revenue curve</a> (entry 5) and the zero of <a href="#e4">the MR line</a> (entry 4); compare <a href="#e8">the profit-maximizing rule</a> (entry 8), and see <a href="#e7">why a monopolist stops before it</a> (entry 7).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">6.1</span> Where is the revenue-maximizing quantity on a monopoly graph?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Directly below the point where the MR curve crosses the quantity axis.</p></div></details></div>
+    <div class="q"><p><span class="qn">6.2</span> Is De Beers's revenue-maximizing quantity more or less than its profit-maximizing quantity?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>More: 10 against 8, because MC is positive.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got6"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e7">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e7-body"><span class="entry-num">07</span><h2>A monopolist produces on the elastic part of demand</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A profit-maximizing monopolist with positive marginal cost always produces where demand is elastic: MR = MC needs MR above zero, and MR is positive only where demand is elastic.</p>
+  <div class="entry-body" id="e7-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A profit-maximizing monopolist with positive marginal cost always produces where <b>demand is elastic</b>: MR = MC needs MR above zero, and MR is positive only where demand is elastic.</p></div>
+  <p class="reading">Textbook FYI, page 613.</p>
+
+  <p>Above the midpoint of a straight-line demand curve demand is elastic and MR is positive; below it
+  demand is inelastic and MR is negative. De Beers produces 8 diamonds at $600, above the $500 midpoint.
+  Between 7 and 9 diamonds the quantity changes 2 &divide; 8 = 25% and the price $100 &divide; $600 = about
+  16.7%: elasticity <b>1.5</b>, elastic.</p>
+  <p>On the inelastic part a monopolist could raise its price, sell less, earn more revenue <i>and</i> save
+  cost. It never stops there.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Do not say a monopolist charges a price on the inelastic portion of demand because buyers have no substitutes. It never does.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">De Beers at 8 diamonds.</span> Elasticity 1.5: elastic.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Amtrak (textbook FYI).</span> Very elastic demand: little power to raise prices.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Cable TV (textbook FYI).</span> Less elastic demand: much higher prices, output restricted more.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It follows from <a href="#e6">MR = 0 at unit elasticity</a> (entry 6) and <a href="#e8">the profit-maximizing rule</a> (entry 8).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">7.1</span> A monopolist's marginal cost is positive. Can it maximize profit where demand is inelastic?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. There MR is negative, below MC.</p></div></details></div>
+    <div class="q"><p><span class="qn">7.2</span> Demand is P = 100 &minus; Q. Which prices are on the elastic part?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Prices above $50.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got7"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e8">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e8-body"><span class="entry-num">08</span><h2>The profit-maximizing rule, MR = MC</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A monopolist maximizes profit by producing the quantity at which marginal revenue equals marginal cost: every unit whose MR covers its MC, and no more.</p>
+  <div class="entry-body" id="e8-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A monopolist maximizes profit by producing the quantity at which <b>marginal revenue equals marginal cost</b>: every unit whose MR covers its MC, and no more.</p></div>
+  <p class="reading">Textbook pages 608 and 612&ndash;613, Figure 61.3.</p>
+
+  <p>De Beers's marginal cost is $200 a diamond. The 8th diamond brings in $250 of MR, more than $200: make
+  it. The 9th brings in $150, less than $200: do not. On the graph, the MR line crosses MC at <b>8</b>
+  diamonds (point A).</p>
+  <p>Your textbook calls MR = MC the <i>optimal output rule</i>. Your exam says <b>MR = MC</b> and asks for the
+  <b>profit-maximizing quantity</b>.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The rule finds the quantity, not the price. Never read the price off the MC curve.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">De Beers, MC $200.</span> MR = MC at 8 diamonds.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">De Beers, MC $400 (textbook CYU 2).</span> MR = MC at 6 diamonds.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">P = 100 &minus; Q, MC $20.</span> 100 &minus; 2Q = 20 at 40 units.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It gives the quantity; <a href="#e9">the monopoly price</a> (entry 9) gives the price. Compare <a href="#e6">the revenue-maximizing quantity</a> (entry 6), and <a href="#e7">why that quantity is on the elastic part</a> (entry 7).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">8.1</span> At its current output a monopoly's MR is $30 and its MC $18. What should it do?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Produce more: the next unit adds more to revenue than to cost.</p></div></details></div>
+    <div class="q"><p><span class="qn">8.2</span> Why does a monopolist not produce where P = MC?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>There MR is below the price, so MR &lt; MC: the last units lose money.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got8"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e9">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e9-body"><span class="entry-num">09</span><h2>The monopoly price</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The monopolist charges the highest price buyers will pay for the profit-maximizing quantity: the price on the demand curve directly above the point where MR = MC.</p>
+  <div class="entry-body" id="e9-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The monopolist charges the <b>highest price buyers will pay for the profit-maximizing quantity</b>: the price on the demand curve directly above the point where MR = MC.</p></div>
+  <p class="reading">Textbook pages 612&ndash;613, Figure 61.3, point B.</p>
+
+  <p>At 8 diamonds MR = MC = $200, but De Beers does not charge $200. Buyers will pay <b>$600</b> for 8
+  diamonds (1,000 &minus; 50 &times; 8), so that is the price: point B, straight above point A.</p>
+  <p>With a marginal cost of $400 the quantity is 6 and the price <b>$700</b>.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Go up from the MR = MC point to the demand curve, then across to the price axis. The point where MR meets MC is not the price.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">De Beers, MC $200.</span> 8 diamonds at $600.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">De Beers, MC $400.</span> 6 diamonds at $700.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">P = 100 &minus; Q, MC $20.</span> 40 units at $60.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is set from <a href="#e8">the profit-maximizing quantity</a> (entry 8), and it is <a href="#e12">above marginal cost</a> (entry 12).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">9.1</span> MR = MC at 30 units, where MC is $15. Demand is P = 90 &minus; 2Q. What price does the monopolist charge?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>90 &minus; 60 = <b>$30</b>, not $15.</p></div></details></div>
+    <div class="q"><p><span class="qn">9.2</span> On the graph, where is the monopoly price?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>On the demand curve directly above the MR = MC point.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got9"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e10">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e10-body"><span class="entry-num">10</span><h2>Monopoly profit</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Profit = total revenue &minus; total cost = (P &minus; ATC) &times; Q at the profit-maximizing quantity: a rectangle between the price and average total cost.</p>
+  <div class="entry-body" id="e10-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Profit = total revenue &minus; total cost = <b>(P &minus; ATC) &times; Q</b> at the profit-maximizing quantity: a rectangle between the price and average total cost.</p></div>
+  <p class="reading">Textbook pages 613&ndash;615, equation 61-4, Figure 61.4.</p>
+
+  <p>De Beers sells 8 diamonds at $600, each costing $200: profit is ($600 &minus; $200) &times; 8 =
+  <b>$3,200</b>. With a marginal cost of $400 it is ($700 &minus; $400) &times; 6 = <b>$1,800</b>.</p>
+  <p>With a U-shaped ATC the rule is the same: read ATC at the profit-maximizing quantity, not at its
+  minimum. A monopoly selling 100 units at $12 with ATC $9 there earns ($12 &minus; $9) &times; 100 =
+  <b>$300</b>.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Measure ATC at the quantity produced, straight above Q<sub>M</sub>, not at the bottom of the ATC curve.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">De Beers, MC $200.</span> $400 &times; 8 = $3,200.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">De Beers, MC $400.</span> $300 &times; 6 = $1,800.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">100 units at $12, ATC $9.</span> $300.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the rectangle beside <a href="#e15">the surplus triangles</a> (entry 15), and <a href="#e14">barriers to entry</a> (entry 14) keep it; its opposite is <a href="#e11">a monopoly loss</a> (entry 11).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">10.1</span> A monopoly sells 50 units at $20; ATC there is $14. Profit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>($20 &minus; $14) &times; 50 = <b>$300</b>.</p></div></details></div>
+    <div class="q"><p><span class="qn">10.2</span> Does a monopoly always earn a profit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No: if ATC is above the price at Q<sub>M</sub>, it makes a loss.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got10"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e11">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e11-body"><span class="entry-num">11</span><h2>Monopoly loss</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>If average total cost is above the price at the profit-maximizing quantity, the monopoly makes a loss.</p>
+  <div class="entry-body" id="e11-body">
+  <div class="defn"><span class="lbl">Definition</span><p>If average total cost is above the price at the profit-maximizing quantity, the monopoly makes a <b>loss</b>. In the short run it still produces if the price covers <b>average variable cost</b>.</p></div>
+  <p class="reading">Textbook page 615; FRQ 1, page 616.</p>
+
+  <p>A monopoly's best output is 50 units at $8, where ATC is $10 and AVC $6. Producing loses ($8 &minus;
+  $10) &times; 50 = <b>$100</b>. Shutting down would lose its fixed cost, ($10 &minus; $6) &times; 50 =
+  <b>$200</b>. It produces.</p>
+  <p>In the long run a monopoly that cannot cover its costs leaves the market. Barriers to entry protect a
+  profit; they do not create one.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Market power is not a guarantee of profit. Weak demand can leave a monopoly with a loss.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">50 units at $8, ATC $10, AVC $6.</span> Loss $100; producing beats shutting down.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Price $5, AVC $6.</span> The price does not cover AVC: shut down.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Textbook FRQ 1.</span> ATC above the price at Q<sub>M</sub>; produce if P &ge; AVC.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the opposite case of <a href="#e10">monopoly profit</a> (entry 10).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">11.1</span> A monopoly's price is $15, ATC $18, AVC $12. Produce or shut down in the short run?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Produce: the price covers AVC.</p></div></details></div>
+    <div class="q"><p><span class="qn">11.2</span> What happens if the loss continues into the long run?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The firm leaves the market.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got11"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e12">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e12-body"><span class="entry-num">12</span><h2>Price above marginal cost</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>At the monopoly quantity P &gt; MR = MC: the price is greater than marginal cost.</p>
+  <div class="entry-body" id="e12-body">
+  <div class="defn"><span class="lbl">Definition</span><p>At the monopoly quantity <b>P &gt; MR = MC</b>: the price is greater than marginal cost. In perfect competition P = MR = MC.</p></div>
+  <p class="reading">Textbook page 613, equation 61-3.</p>
+
+  <p>De Beers charges $600 for a diamond that costs $200 to produce. The gap is not luck: because MR is
+  below the price, the MR = MC quantity always has a price above MC.</p>
+  <p>That gap is what makes monopoly inefficient, as entries 15 and 16 show.</p>
+
+  <div class="watch"><p><b>Watch out.</b> P &gt; MC is not the same as a profit. A monopoly can have P &gt; MC and still make a loss if ATC is high.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">De Beers, MC $200.</span> P $600 &gt; MC $200.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">De Beers, MC $400.</span> P $700 &gt; MC $400.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A competitive farm.</span> P = MC.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It follows from <a href="#e3">MR below price</a> (entry 3) and <a href="#e9">the monopoly price</a> (entry 9), and causes <a href="#e16">allocative inefficiency</a> (entry 16).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">12.1</span> Why must the price be above MC at the monopoly quantity?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>There MR = MC, and MR is below the price.</p></div></details></div>
+    <div class="q"><p><span class="qn">12.2</span> A monopoly charges $40 with MC $15 and ATC $45. Is P &gt; MC? Is there a profit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>P &gt; MC, yes; but P &lt; ATC, so it makes a loss.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got12"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e13">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e13-body"><span class="entry-num">13</span><h2>Monopoly against perfect competition</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Compared with a perfectly competitive industry with the same costs, a monopoly produces a smaller quantity at a higher price, and earns a profit.</p>
+  <div class="entry-body" id="e13-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Compared with a perfectly competitive industry with the same costs, a monopoly produces a <b>smaller quantity</b> at a <b>higher price</b>, and earns a profit.</p></div>
+  <p class="reading">Textbook page 613, Figure 61.3.</p>
+
+  <p>If the diamond industry were perfectly competitive, firms would produce where P = MC: <b>16</b>
+  diamonds at <b>$200</b>, point C, with zero economic profit. As a monopoly it produces <b>8</b> at
+  <b>$600</b>.</p>
+  <p>With a marginal cost of $400: competition gives 12 at $400, monopoly 6 at $700.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The competitive quantity is where demand meets MC, not where MR meets MC.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">MC $200.</span> Competition 16 at $200; monopoly 8 at $600.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">MC $400.</span> Competition 12 at $400; monopoly 6 at $700.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">P = 100 &minus; Q, MC $20.</span> Competition 80 at $20; monopoly 40 at $60.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It sets up <a href="#e15">the deadweight loss</a> (entry 15).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">13.1</span> With the same costs, which produces more: a monopoly or a competitive industry?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The competitive industry.</p></div></details></div>
+    <div class="q"><p><span class="qn">13.2</span> Where is the competitive output on a monopoly graph?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Where the demand curve crosses MC.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got13"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e14">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e14-body"><span class="entry-num">14</span><h2>Barriers to entry protect profit</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A monopoly exists because of barriers to entry, and they let it keep an economic profit in the long run.</p>
+  <div class="entry-body" id="e14-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A monopoly exists because of <b>barriers to entry</b>, and they let it keep an economic profit <b>in the long run</b>. A perfectly competitive firm's profit is competed away by entry.</p></div>
+  <p class="reading">Textbook page 615.</p>
+
+  <p>De Beers's $3,200 would draw in rivals if they could enter. Control of the diamond mines kept them
+  out, so the profit lasted. In perfect competition the same profit would bring entry until the price fell
+  to minimum ATC.</p>
+  <p>Barriers include patents and licences, control of a key resource, and high fixed or start-up
+  costs.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Barriers let a profit last; they do not guarantee one.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">De Beers.</span> Control of most of the world's diamond mines.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">A drug patent.</span> No rival can sell the drug until the patent expires.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A railway network.</span> The fixed cost of building a second one keeps rivals out.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> They keep <a href="#e10">monopoly profit</a> (entry 10) and come before <a href="#e17">natural monopoly</a> (entry 17).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">14.1</span> A drug's patent expires and many firms start selling copies. What happens to its price and profit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Entry pushes the price down toward marginal cost and the profit toward zero.</p></div></details></div>
+    <div class="q"><p><span class="qn">14.2</span> Why can a monopoly earn a profit in the long run when a competitive firm cannot?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Barriers stop new firms from entering and competing the profit away.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got14"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e15">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e15-body"><span class="entry-num">15</span><h2>Consumer surplus, producer surplus and deadweight loss</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Under monopoly consumer surplus is the triangle above the monopoly price, producer surplus is the area between the price and marginal cost, and deadweight loss is the triangle between the monopoly and the competitive quantity.</p>
+  <div class="entry-body" id="e15-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Under monopoly <b>consumer surplus</b> is the triangle above the monopoly price, <b>producer surplus</b> is the area between the price and marginal cost, and <b>deadweight loss</b> is the triangle between the monopoly and the competitive quantity.</p></div>
+  <p class="reading">Not in Module 61. Your textbook draws these areas in Module 62.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 61 &mdash; learn it from here.</b> The words <b>consumer surplus</b>, <b>producer surplus</b> and <b>deadweight loss</b> appear nowhere in your textbook's Module 61; its Figure 61.3 shades only the profit. Your exam asks you to show and calculate all of them on a monopoly graph.</p></div>
+
+  <p>On Figure 61.3, MC $200: consumer surplus is &frac12; &times; 8 &times; ($1,000 &minus; $600) =
+  <b>$1,600</b>. Producer surplus is ($600 &minus; $200) &times; 8 = <b>$3,200</b>, the profit, since there is
+  no fixed cost. The deadweight loss is &frac12; &times; (16 &minus; 8) &times; ($600 &minus; $200) =
+  <b>$1,600</b>.</p>
+  <p>Under competition consumer surplus would be &frac12; &times; 16 &times; $800 = <b>$6,400</b>, all of it.
+  Monopoly turns $3,200 of it into profit and destroys $1,600: $1,600 + $3,200 + $1,600 = $6,400.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The deadweight loss is not the profit. Profit moves surplus from buyers to the seller; the deadweight loss is surplus nobody gets.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">MC $200.</span> CS $1,600, PS $3,200, DWL $1,600.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">MC $400.</span> CS $900, PS $1,800, DWL &frac12; &times; 6 &times; $300 = $900.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">P = 100 &minus; Q, MC $20.</span> CS $800, PS $1,600, DWL $800.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It measures <a href="#e16">allocative inefficiency</a> (entry 16) against <a href="#e13">the competitive outcome</a> (entry 13), beside <a href="#e10">the profit rectangle</a> (entry 10).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">15.1</span> Where is the deadweight loss on a monopoly graph?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The triangle between the demand curve and MC, from the monopoly quantity to the competitive quantity.</p></div></details></div>
+    <div class="q"><p><span class="qn">15.2</span> With MC $400, what was consumer surplus under competition, and where did it go?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>&frac12; &times; 12 &times; $600 = $3,600: $900 left to buyers, $1,800 profit, $900 deadweight loss.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got15"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e16">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e16-body"><span class="entry-num">16</span><h2>Allocative inefficiency of monopoly</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A monopoly is allocatively inefficient: because P &gt; MC, units that buyers value more than they cost to make are not produced.</p>
+  <div class="entry-body" id="e16-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A monopoly is <b>allocatively inefficient</b>: because P &gt; MC, units that buyers value more than they cost to make are not produced.</p></div>
+  <p class="reading">Not in Module 61. The word <i>allocative</i> is not in your textbook.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 61 &mdash; learn it from here.</b> Your textbook's Module 61 never uses the words <b>efficient</b> or <b>inefficient</b>, and <b>allocative</b> is not in the book at all. Your exam asks whether a monopoly is allocatively efficient and expects the answer P &gt; MC.</p></div>
+
+  <p>The 9th diamond is worth $550 to some buyer and costs only $200 to produce, but De Beers does not
+  make it: selling it would cut the price on the first 8. The same is true of every diamond from the 9th to
+  the 16th. Their lost net value is the deadweight loss.</p>
+  <p>Allocative efficiency needs <b>P = MC</b>, where the last unit is worth exactly what it costs. Perfect
+  competition gets there; monopoly stops short.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Moving surplus from buyers to the seller is not the inefficiency. The inefficiency is the units that are never produced.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The 9th diamond.</span> Worth $550, costs $200, not made.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The 12th diamond.</span> Worth $400, costs $200, not made.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A competitive diamond industry.</span> 16 diamonds: P = MC = $200, allocatively efficient.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It comes from <a href="#e12">price above marginal cost</a> (entry 12) and is measured by <a href="#e15">the deadweight loss</a> (entry 15).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">16.1</span> Which condition shows allocative efficiency, and does a monopoly meet it?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>P = MC; a monopoly has P &gt; MC, so no.</p></div></details></div>
+    <div class="q"><p><span class="qn">16.2</span> A student says: &ldquo;Monopoly is inefficient because it takes surplus from consumers.&rdquo; What is wrong?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The transfer to profit is not the inefficiency; the lost units, the deadweight loss, are.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got16"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e17">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e17-body"><span class="entry-num">17</span><h2>Natural monopoly</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A natural monopoly has economies of scale over the whole of market demand: long-run average total cost is still falling where demand ends, so one firm can supply the market more cheaply than two.</p>
+  <div class="entry-body" id="e17-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A <b>natural monopoly</b> has economies of scale over the <b>whole of market demand</b>: long-run average total cost is still falling where demand ends, so one firm can supply the market more cheaply than two.</p></div>
+  <p class="reading">Not in Module 61. Your textbook defines it in Module 57 and returns to it in Module 62.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 61 &mdash; learn it from here.</b> Module 61 never mentions <b>natural monopoly</b> or <b>economies of scale</b>. Your exam names it as one of the three things to know about monopoly: economies of scale for one firm across the entire market demand.</p></div>
+
+  <p>A water network costs $1,000,000 a year to run and $2 per household to supply. Serving all 200,000
+  households, its average total cost is $2 + $1,000,000 &divide; 200,000 = <b>$7</b>. Two rival networks
+  with 100,000 each would each have ATC $2 + $10 = <b>$12</b>.</p>
+  <p>The barrier here is the cost structure itself: the market is cheapest to serve with one firm.</p>
+
+  <div class="watch"><p><b>Watch out.</b> A natural monopoly is defined by its costs, not by a law or a patent. Its ATC falls all the way across market demand.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Water network, 200,000 households.</span> ATC $7 with one firm, $12 with two.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Electricity cables.</span> Laying a second set into every home would double the fixed cost.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">An underground railway.</span> Huge fixed costs; ATC falls with every extra passenger.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is a cost-based case of <a href="#e14">barriers to entry</a> (entry 14).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">17.1</span> On a graph, how do you show a natural monopoly?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Draw ATC still falling where it crosses the demand curve.</p></div></details></div>
+    <div class="q"><p><span class="qn">17.2</span> Why would two firms raise costs in a natural monopoly?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Each spreads the fixed cost over fewer units, so ATC is higher.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got17"> Got it</label>
+  </div>
+</div>
+</article>
+
+
+<!-- ============ PRACTICE ============ -->
+<section class="section" id="mcq">
+  <h2>Five questions to try</h2>
+  <p>Click an option to see why it is right or wrong.</p>
+  <div class="mcq" data-key="C">
+    <p class="stem"><span class="qn">1</span> De Beers's demand is P = 1,000 &minus; 50Q. What is the marginal revenue of the 10th diamond?</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>$500<span class="why" hidden>&#10007; That is its price, the quantity effect alone.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>$5,000<span class="why" hidden>&#10007; That is total revenue at 10 diamonds.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>$50<span class="why" hidden>&#10003; +$500 from the 10th diamond, &minus;$450 on the first 9.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>&minus;$450<span class="why" hidden>&#10007; That is the price effect alone.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>$0<span class="why" hidden>&#10007; MR is zero between the 10th and the 11th diamond on the line, but the 10th diamond's own MR is $50.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="A">
+    <p class="stem"><span class="qn">2</span> A monopolist maximizes profit by producing where</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>MR = MC, and charging the price on the demand curve above that quantity<span class="why" hidden>&#10003; The quantity from MR = MC, the price from demand.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>P = MC<span class="why" hidden>&#10007; That is the competitive rule; for a monopoly MR is below P there.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>MR = 0<span class="why" hidden>&#10007; That maximizes revenue, not profit.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>ATC is at its minimum<span class="why" hidden>&#10007; Nothing pushes a monopoly to minimum ATC.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>MR = MC, and charging a price equal to MC<span class="why" hidden>&#10007; The price is read off demand, above MC.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="E">
+    <p class="stem"><span class="qn">3</span> With MC = ATC = $400, De Beers sells 6 diamonds at $700. Its profit is</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>$4,200<span class="why" hidden>&#10007; That is total revenue.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>$2,400<span class="why" hidden>&#10007; That is total cost.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>$700<span class="why" hidden>&#10007; That is the price.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>$900<span class="why" hidden>&#10007; That is the deadweight loss.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>$1,800<span class="why" hidden>&#10003; ($700 &minus; $400) &times; 6.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="B">
+    <p class="stem"><span class="qn">4</span> Compared with a perfectly competitive industry with the same costs, a monopoly</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>produces more at a lower price<span class="why" hidden>&#10007; The reverse.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>produces less at a higher price, causing a deadweight loss<span class="why" hidden>&#10003; Q<sub>M</sub> &lt; Q<sub>C</sub>, P<sub>M</sub> &gt; P<sub>C</sub>.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>produces the same quantity at a higher price<span class="why" hidden>&#10007; It restricts output.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>is allocatively efficient because it earns a profit<span class="why" hidden>&#10007; Profit says nothing about efficiency; P &gt; MC.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>always earns zero economic profit in the long run<span class="why" hidden>&#10007; Barriers to entry let profit last.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="D">
+    <p class="stem"><span class="qn">5</span> A profit-maximizing monopolist with positive marginal cost produces where demand is</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>perfectly inelastic<span class="why" hidden>&#10007; There MR would be negative.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>inelastic<span class="why" hidden>&#10007; There MR is negative, below MC.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>unit elastic<span class="why" hidden>&#10007; There MR = 0, below a positive MC.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>elastic<span class="why" hidden>&#10003; MR = MC &gt; 0 needs MR positive, which happens only where demand is elastic.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>perfectly elastic<span class="why" hidden>&#10007; That is a price taker's demand curve.</span></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FREE RESPONSE ============ -->
+<section class="section" id="frq">
+  <h2>A free-response question</h2>
+
+  <div class="frq">
+    <p class="stem"><b>1.</b> (7 points) A monopoly faces the demand curve P = 100 &minus; Q. Its marginal cost
+    and average total cost are constant at $20.</p>
+    <p><b>(a)</b> Draw a correctly labeled graph showing demand, marginal revenue and marginal cost, and label
+    the profit-maximizing quantity Q<sub>M</sub> and price P<sub>M</sub>. <b>(b)</b> Calculate Q<sub>M</sub> and
+    P<sub>M</sub>. <b>(c)</b> Calculate the monopoly's profit. <b>(d)</b> Calculate consumer surplus and the
+    deadweight loss. <b>(e)</b> At what quantity would the firm maximize total revenue? <b>(f)</b> What quantity
+    is allocatively efficient?</p>
+    <details class="reveal"><summary>Show the mark scheme</summary><div class="ans">
+      <p><b>(a) 1 point</b> &mdash; a downward-sloping D, an MR line below it hitting the quantity axis at half
+      D's quantity, a horizontal MC = ATC, Q<sub>M</sub> where MR = MC and P<sub>M</sub> on D above it.</p>
+      <p><b>(b) 1 point</b> &mdash; MR = 100 &minus; 2Q = $20, so Q<sub>M</sub> = <b>40</b> and
+      P<sub>M</sub> = 100 &minus; 40 = <b>$60</b>.</p>
+      <p><b>(c) 1 point</b> &mdash; ($60 &minus; $20) &times; 40 = <b>$1,600</b>.</p>
+      <p><b>(d) 2 points</b> &mdash; consumer surplus &frac12; &times; 40 &times; (100 &minus; 60) =
+      <b>$800</b>; deadweight loss &frac12; &times; (80 &minus; 40) &times; ($60 &minus; $20) =
+      <b>$800</b>.</p>
+      <p><b>(e) 1 point</b> &mdash; where MR = 0: <b>50</b> units.</p>
+      <p><b>(f) 1 point</b> &mdash; where P = MC: 100 &minus; Q = 20, <b>80</b> units.</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ============ SUMMARY ============ -->
+<section class="section" id="summary">
+  <h2>One page to revise from</h2>
+  <table class="tbl">
+    <thead><tr><th>Term</th><th>In one line</th></tr></thead>
+    <tbody>
+      <tr><td>The monopolist's demand curve</td><td>The market demand curve: to sell more, cut the price on every unit.</td></tr>
+      <tr><td>Quantity effect and price effect</td><td>+ the new unit's price, &minus; the cut on all earlier units.</td></tr>
+      <tr><td>Marginal revenue below price</td><td>After the first unit, MR &lt; P.</td></tr>
+      <tr><td>MR of a straight-line demand curve</td><td>Same intercept, twice as steep, zero at half the quantity.</td></tr>
+      <tr><td>Total revenue curve</td><td>A hill: rising while MR &gt; 0, peak at MR = 0.</td></tr>
+      <tr><td>Revenue-maximizing quantity</td><td>MR = 0, the midpoint of demand, unit elastic.</td></tr>
+      <tr><td>Elastic part of demand</td><td>MR = MC &gt; 0 needs elastic demand.</td></tr>
+      <tr><td>Profit-maximizing rule</td><td>Produce where MR = MC.</td></tr>
+      <tr><td>Monopoly price</td><td>Up from MR = MC to the demand curve.</td></tr>
+      <tr><td>Monopoly profit</td><td>(P &minus; ATC) &times; Q at the profit-maximizing quantity.</td></tr>
+      <tr><td>Monopoly loss</td><td>ATC above P; in the short run produce if P &ge; AVC.</td></tr>
+      <tr><td>Price above marginal cost</td><td>P &gt; MR = MC.</td></tr>
+      <tr><td>Monopoly against competition</td><td>Less output, higher price, a profit.</td></tr>
+      <tr><td>Barriers to entry</td><td>Keep entrants out, so profit can last.</td></tr>
+      <tr><td>CS, PS and deadweight loss</td><td>CS above P<sub>M</sub>; profit between P<sub>M</sub> and MC; DWL from Q<sub>M</sub> to Q<sub>C</sub>.</td></tr>
+      <tr><td>Allocative inefficiency</td><td>P &gt; MC: units worth more than they cost are not made.</td></tr>
+      <tr><td>Natural monopoly</td><td>Economies of scale across the whole market demand.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section" id="getright">
+  <h2>Things to get right</h2>
+  <ul>
+    <li><b>A monopolist's MR is below its price,</b> and its MR line is twice as steep as a straight demand line.</li>
+    <li><b>Quantity from MR = MC;</b> price from the demand curve above it, never from MC.</li>
+    <li><b>Profit is (P &minus; ATC) &times; Q</b> with ATC read at Q<sub>M</sub>.</li>
+    <li><b>Revenue-maximizing is MR = 0;</b> profit-maximizing is MR = MC.</li>
+    <li><b>A monopolist produces on the elastic part of demand.</b></li>
+    <li><b>P &gt; MC:</b> the monopoly is allocatively inefficient, and the triangle from Q<sub>M</sub> to Q<sub>C</sub> is the deadweight loss.</li>
+    <li><b>Barriers to entry let profit last;</b> a natural monopoly's barrier is economies of scale over the whole market.</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var N = 17;
+  function $(id){ return document.getElementById(id); }
+
+  /* progress */
+  var KEY = "m61-got";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+  function paint(){
+    var o = load(), n = 0, i;
+    for (i = 1; i <= N; i++){ var b = $("got" + i); if (b){ b.checked = !!o[i]; if (o[i]) n++; } }
+    $("pnum").textContent = n + " / " + N;
+    $("pfill").style.width = (100 * n / N) + "%";
+  }
+  var boxes = document.querySelectorAll(".gotbox"), bi;
+  for (bi = 0; bi < boxes.length; bi++){
+    boxes[bi].addEventListener("change", function(){
+      var o = load(); o[this.id.replace("got", "")] = this.checked; save(o); paint();
+    });
+  }
+  $("resetBtn").addEventListener("click", function(){ save({}); paint(); });
+  paint();
+
+  function pick(secId, chipsId, rows, apply){
+    function show(k){
+      var s = null, i;
+      for (i = 0; i < rows.length; i++){ if (rows[i].k === k) s = rows[i]; }
+      if (!s) return;
+      var gs = document.querySelectorAll("#" + secId + " svg g[id^='g-']");
+      for (i = 0; i < gs.length; i++){
+        if (gs[i].id === "g-" + k) gs[i].removeAttribute("hidden");
+        else gs[i].setAttribute("hidden", "hidden");
+      }
+      var chips = document.querySelectorAll("#" + chipsId + " .chip");
+      for (i = 0; i < chips.length; i++){
+        chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-k") === k ? "true" : "false");
+      }
+      apply(s);
+    }
+    var cs = document.querySelectorAll("#" + chipsId + " .chip"), ci;
+    for (ci = 0; ci < cs.length; ci++){
+      cs[ci].addEventListener("click", function(){ show(this.getAttribute("data-k")); });
+    }
+    return show;
+  }
+
+  /* one more diamond */
+  var QROWS = [
+    { k: "q4", q: 4, p: "$800", qe: "+$800", pe: "−$150", mr: "$650", tr: "$3,200" },
+    { k: "q10", q: 10, p: "$500", qe: "+$500", pe: "−$450", mr: "$50", tr: "$5,000" },
+    { k: "q12", q: 12, p: "$400", qe: "+$400", pe: "−$550", mr: "−$150", tr: "$4,800" },
+    { k: "q16", q: 16, p: "$200", qe: "+$200", pe: "−$750", mr: "−$550", tr: "$3,200" }
+  ];
+  pick("diagram1", "qChips", QROWS, function(s){
+    $("qp").textContent = s.p;
+    $("qqe").textContent = s.qe;
+    $("qpe").textContent = s.pe;
+    $("qmr").textContent = s.mr;
+    var c = "To sell diamond number " + s.q + " De Beers charges " + s.p + " for every diamond. The new diamond brings in "
+      + s.qe.replace("+", "") + "; the $50 cut on the " + (s.q - 1) + " before it costs " + s.pe.replace("\u2212", "") + ". Marginal revenue is "
+      + s.mr + ", and total revenue is " + s.tr + ".";
+    if (s.mr.charAt(0) === "\u2212") c += " The price effect is larger than the quantity effect: selling this diamond lowers total revenue.";
+    $("qcap").textContent = c;
+  })("q10");
+
+  /* monopoly against competition */
+  var MROWS = [
+    { k: "mc200", mc: "$200", qm: 8, pm: "$600", prof: "$3,200", cs: "$1,600", dwl: "$1,600", qc: 16, csc: "$6,400" },
+    { k: "mc400", mc: "$400", qm: 6, pm: "$700", prof: "$1,800", cs: "$900", dwl: "$900", qc: 12, csc: "$3,600" }
+  ];
+  pick("diagram2", "mChips", MROWS, function(s){
+    $("mq").textContent = s.qm + " at " + s.pm;
+    $("mpr").textContent = s.prof;
+    $("mcs").textContent = s.cs;
+    $("mdw").textContent = s.dwl;
+    $("mcap").textContent = "With MC = " + s.mc + ", MR = MC at " + s.qm + " diamonds and buyers pay " + s.pm
+      + ". Profit is " + s.prof + " and consumer surplus " + s.cs + ". A competitive industry would sell " + s.qc
+      + " at " + s.mc + ", with consumer surplus " + s.csc + ". The diamonds from " + (s.qm + 1) + " to " + s.qc
+      + " are worth more to buyers than they cost but are not produced: a deadweight loss of " + s.dwl + ".";
+  })("mc200");
+
+  /* more, less or keep? */
+  var SORT = [
+    { t: "De Beers sells 7 diamonds. The 8th would bring in $250 of marginal revenue and cost $200.", a: "mor",
+      w: "MR $250 is above MC $200: produce more; the 8th adds $50 to profit." },
+    { t: "At its current output a monopoly's marginal revenue is $30 and its marginal cost $18.", a: "mor",
+      w: "MR above MC: produce more." },
+    { t: "A monopoly's marginal cost is zero and its marginal revenue is still positive.", a: "mor",
+      w: "Each extra unit adds revenue and no cost: produce more, up to MR = 0." },
+    { t: "A monopoly charges $40; at its output MR is $25 and MC is $15.", a: "mor",
+      w: "MR $25 above MC $15: produce more." },
+    { t: "A monopoly produces where price equals average total cost; there MR is above MC.", a: "mor",
+      w: "MR above MC: produce more, and profit rises." },
+    { t: "De Beers sells 10 diamonds with MC $200; the 10th brought in only $50 of MR.", a: "les",
+      w: "MR $50 is below MC $200: produce less; dropping the 10th adds $150 to profit." },
+    { t: "A monopoly produces where price equals marginal cost.", a: "les",
+      w: "There MR is below the price, so MR is below MC: produce less." },
+    { t: "A monopoly with marginal cost $5 maximizes total revenue.", a: "les",
+      w: "At the revenue maximum MR = 0, below MC $5: produce less." },
+    { t: "At its current output a monopoly's MR is negative and its MC positive.", a: "les",
+      w: "The last units cut revenue and add cost: produce less." },
+    { t: "A monopoly's MR is $12 and its MC $20 at its current output.", a: "les",
+      w: "MR below MC: produce less." },
+    { t: "De Beers sells 8 diamonds with MC $200: MR = MC there.", a: "kee",
+      w: "MR = MC: keep this output and charge $600." },
+    { t: "MR equals MC at the current output, and the price is above ATC.", a: "kee",
+      w: "Profit is maximized: keep this output." },
+    { t: "MR equals MC; the price is below ATC but above AVC.", a: "kee",
+      w: "Keep this output in the short run: the loss is smaller than shutting down." },
+    { t: "De Beers with MC $400 sells 6 diamonds at $700.", a: "kee",
+      w: "MR = MC at 6: keep this output." },
+    { t: "MR = MC = $24 at 12 units; the price is $72.", a: "kee",
+      w: "MR = MC: keep this output; the price is read off demand." }
+  ];
+  var sAt = 0, score = 0, done = 0, answered = false;
+  function card(){
+    answered = false;
+    $("sortStem").innerHTML = SORT[sAt].t;
+    $("sortVerdict").textContent = "";
+    $("sortVerdict").className = "verdict";
+  }
+  var opts = document.querySelectorAll("#sortWidget .opts3 button"), oi;
+  for (oi = 0; oi < opts.length; oi++){
+    opts[oi].addEventListener("click", function(){
+      if (answered) return;
+      answered = true; done++;
+      var c = SORT[sAt], ok = (this.getAttribute("data-a") === c.a);
+      if (ok) score++;
+      $("sortVerdict").innerHTML = (ok ? "\u2713 " : "\u2717 ") + c.w;
+      $("sortVerdict").className = "verdict " + (ok ? "ok" : "no");
+      $("sortScore").textContent = score + " / " + done;
+    });
+  }
+  $("sortNext").addEventListener("click", function(){ sAt = (sAt + 1) % SORT.length; card(); });
+  card();
+
+  /* the practice questions */
+  var mcqs = document.querySelectorAll(".mcq"), mi;
+  for (mi = 0; mi < mcqs.length; mi++){
+    (function(box){
+      var os = box.querySelectorAll(".opt"), j;
+      for (j = 0; j < os.length; j++){
+        os[j].addEventListener("click", function(){
+          var w = this.querySelector(".why");
+          if (w) w.hidden = !w.hidden;
+          this.classList.toggle("open");
+        });
+      }
+    })(mcqs[mi]);
+  }
+})();
+</script>
+<script id="entry-toggle-js">
+(function(){
+  var OPENKEY = "m61-got-open";
+  var arts = [].slice.call(document.querySelectorAll("article.entry"));
+  function load(){ try { return JSON.parse(localStorage.getItem(OPENKEY) || "{}") || {}; } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem(OPENKEY, JSON.stringify(o)); } catch(e){} }
+  function parts(a){ return { btn: a.querySelector(".entry-toggle"), sum: a.querySelector(".entry-sum"),
+                              body: a.querySelector(".entry-body") }; }
+  function set(a, open){
+    var p = parts(a);
+    if (!p.btn || !p.body) return;
+    if (open){ p.body.removeAttribute("hidden"); p.sum.setAttribute("hidden", "hidden"); a.classList.remove("closed"); }
+    else { p.body.setAttribute("hidden", "hidden"); p.sum.removeAttribute("hidden"); a.classList.add("closed"); }
+    p.btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function count(){
+    var n = arts.filter(function(a){ return !a.classList.contains("closed"); }).length;
+    var c = document.getElementById("entryCount");
+    if (c) c.textContent = n + " of " + arts.length + " open";
+  }
+  function remember(){
+    var o = {};
+    arts.forEach(function(a){ if (a.classList.contains("closed")) o[a.id] = 1; });
+    save(o);
+  }
+  var closed = load();
+  arts.forEach(function(a){
+    if (closed[a.id]) set(a, false);
+    var p = parts(a);
+    if (p.btn) p.btn.addEventListener("click", function(){
+      set(a, a.classList.contains("closed")); remember(); count();
+    });
+  });
+  function all(open){ arts.forEach(function(a){ set(a, open); }); remember(); count(); }
+  var ea = document.getElementById("expandAll"), ca = document.getElementById("collapseAll");
+  if (ea) ea.addEventListener("click", function(){ all(true); });
+  if (ca) ca.addEventListener("click", function(){ all(false); });
+  function openTarget(hash){
+    var m = /^#(e\d+)$/.exec(hash || "");
+    if (!m) return;
+    var a = document.getElementById(m[1]);
+    if (a && a.classList.contains("closed")){ set(a, true); remember(); count(); }
+  }
+  document.addEventListener("click", function(ev){
+    var l = ev.target.closest ? ev.target.closest('a[href^="#e"]') : null;
+    if (l) openTarget(l.getAttribute("href"));
+  }, true);
+  window.addEventListener("hashchange", function(){ openTarget(location.hash); });
+  openTarget(location.hash);
+  var rb = document.getElementById("resetBtn");
+  if (rb) rb.addEventListener("click", function(){ save({}); arts.forEach(function(a){ set(a, true); }); count(); });
+  count();
+})();
+</script>
+</main>
+<script>window.COURSE_NAV={"kicker": "4.2 Monopoly", "title": "Module 61 · Introduction to Monopoly", "map": [{"label": "Course", "items": [{"href": "index.html", "label": "Home", "current": false}, {"href": "spec.html", "label": "Course specification", "current": false}]}, {"label": "Unit 1 · Basic Economic Concepts", "items": [{"href": "m01-student.html", "label": "Module 1 · Student guide", "current": false}, {"href": "m01-notes.html", "label": "Module 1 · Teaching notes", "current": false}, {"href": "m01-test.html", "label": "Module 1 · Test", "current": false}, {"label": "Module 2 · Introduction to Macroeconomics", "planned": true}, {"href": "m03-student.html", "label": "Module 3 · Student guide", "current": false}, {"href": "m03-notes.html", "label": "Module 3 · Teaching notes", "current": false}, {"href": "m03-test.html", "label": "Module 3 · Test", "current": false}, {"href": "m04-student.html", "label": "Module 4 · Student guide", "current": false}, {"href": "m04-notes.html", "label": "Module 4 · Teaching notes", "current": false}, {"href": "m04-test.html", "label": "Module 4 · Test", "current": false}, {"href": "m51-student.html", "label": "Module 51 · Student guide", "current": false}, {"href": "m51-notes.html", "label": "Module 51 · Teaching notes", "current": false}, {"href": "m51-test.html", "label": "Module 51 · Test", "current": false}, {"label": "Unit 1 · Gap analysis", "planned": true}]}, {"label": "Unit 2 · Supply and Demand", "items": [{"href": "m05-student.html", "label": "Module 5 · Student guide", "current": false}, {"href": "m05-notes.html", "label": "Module 5 · Teaching notes", "current": false}, {"href": "m05-test.html", "label": "Module 5 · Test", "current": false}, {"href": "m06-student.html", "label": "Module 6 · Student guide", "current": false}, {"href": "m06-notes.html", "label": "Module 6 · Teaching notes", "current": false}, {"href": "m06-test.html", "label": "Module 6 · Test", "current": false}, {"href": "m07-student.html", "label": "Module 7 · Student guide", "current": false}, {"href": "m07-notes.html", "label": "Module 7 · Teaching notes", "current": false}, {"href": "m07-test.html", "label": "Module 7 · Test", "current": false}, {"href": "m08-student.html", "label": "Module 8 · Student guide", "current": false}, {"href": "m08-notes.html", "label": "Module 8 · Teaching notes", "current": false}, {"href": "m08-test.html", "label": "Module 8 · Test", "current": false}, {"href": "m09-student.html", "label": "Module 9 · Student guide", "current": false}, {"href": "m09-notes.html", "label": "Module 9 · Teaching notes", "current": false}, {"href": "m09-test.html", "label": "Module 9 · Test", "current": false}, {"href": "m46-student.html", "label": "Module 46 · Student guide", "current": false}, {"href": "m46-notes.html", "label": "Module 46 · Teaching notes", "current": false}, {"href": "m46-test.html", "label": "Module 46 · Test", "current": false}, {"href": "m47-student.html", "label": "Module 47 · Student guide", "current": false}, {"href": "m47-notes.html", "label": "Module 47 · Teaching notes", "current": false}, {"href": "m47-test.html", "label": "Module 47 · Test", "current": false}, {"href": "m47-lab.html", "label": "Module 47 · Lab", "current": false}, {"href": "m48-student.html", "label": "Module 48 · Student guide", "current": false}, {"href": "m48-notes.html", "label": "Module 48 · Teaching notes", "current": false}, {"href": "m48-test.html", "label": "Module 48 · Test", "current": false}, {"href": "m48-lab.html", "label": "Module 48 · Lab", "current": false}, {"href": "m49-student.html", "label": "Module 49 · Student guide", "current": false}, {"href": "m49-notes.html", "label": "Module 49 · Teaching notes", "current": false}, {"href": "m49-test.html", "label": "Module 49 · Test", "current": false}, {"href": "m49-lab.html", "label": "Module 49 · Lab", "current": false}, {"href": "m50-student.html", "label": "Module 50 · Student guide", "current": false}, {"href": "m50-notes.html", "label": "Module 50 · Teaching notes", "current": false}, {"href": "m50-test.html", "label": "Module 50 · Test", "current": false}, {"href": "m50-lab.html", "label": "Module 50 · Lab", "current": false}, {"href": "t29-student.html", "label": "Topic 2.9 · Student guide", "current": false}, {"href": "t29-notes.html", "label": "Topic 2.9 · Teaching notes", "current": false}, {"href": "t29-test.html", "label": "Topic 2.9 · Test", "current": false}, {"href": "t29-lab.html", "label": "Topic 2.9 · Lab", "current": false}, {"label": "Unit 2 · Gap analysis", "planned": true}]}, {"label": "Unit 3 · Production, Cost and Perfect Competition", "items": [{"href": "m52-student.html", "label": "Module 52 · Student guide", "current": false}, {"href": "m52-notes.html", "label": "Module 52 · Teaching notes", "current": false}, {"href": "m52-test.html", "label": "Module 52 · Test", "current": false}, {"href": "m52-lab.html", "label": "Module 52 · Lab", "current": false}, {"href": "m53-student.html", "label": "Module 53 · Student guide", "current": false}, {"href": "m53-notes.html", "label": "Module 53 · Teaching notes", "current": false}, {"href": "m53-test.html", "label": "Module 53 · Test", "current": false}, {"href": "m53-lab.html", "label": "Module 53 · Lab", "current": false}, {"href": "m54-student.html", "label": "Module 54 · Student guide", "current": false}, {"href": "m54-notes.html", "label": "Module 54 · Teaching notes", "current": false}, {"href": "m54-test.html", "label": "Module 54 · Test", "current": false}, {"href": "m54-lab.html", "label": "Module 54 · Lab", "current": false}, {"href": "m55-student.html", "label": "Module 55 · Student guide", "current": false}, {"href": "m55-notes.html", "label": "Module 55 · Teaching notes", "current": false}, {"href": "m55-test.html", "label": "Module 55 · Test", "current": false}, {"href": "m55-lab.html", "label": "Module 55 · Lab", "current": false}, {"href": "m56-student.html", "label": "Module 56 · Student guide", "current": false}, {"href": "m56-notes.html", "label": "Module 56 · Teaching notes", "current": false}, {"href": "m56-test.html", "label": "Module 56 · Test", "current": false}, {"href": "m56-lab.html", "label": "Module 56 · Lab", "current": false}, {"href": "m57-student.html", "label": "Module 57 · Student guide", "current": false}, {"href": "m57-notes.html", "label": "Module 57 · Teaching notes", "current": false}, {"href": "m57-test.html", "label": "Module 57 · Test", "current": false}, {"href": "m57-lab.html", "label": "Module 57 · Lab", "current": false}, {"href": "m58-student.html", "label": "Module 58 · Student guide", "current": false}, {"href": "m58-notes.html", "label": "Module 58 · Teaching notes", "current": false}, {"href": "m58-test.html", "label": "Module 58 · Test", "current": false}, {"href": "m58-lab.html", "label": "Module 58 · Lab", "current": false}, {"href": "m59-student.html", "label": "Module 59 · Student guide", "current": false}, {"href": "m59-notes.html", "label": "Module 59 · Teaching notes", "current": false}, {"href": "m59-test.html", "label": "Module 59 · Test", "current": false}, {"href": "m59-lab.html", "label": "Module 59 · Lab", "current": false}, {"href": "m60-student.html", "label": "Module 60 · Student guide", "current": false}, {"href": "m60-notes.html", "label": "Module 60 · Teaching notes", "current": false}, {"href": "m60-test.html", "label": "Module 60 · Test", "current": false}, {"href": "m60-lab.html", "label": "Module 60 · Lab", "current": false}, {"label": "Unit 3 · Gap analysis", "planned": true}]}, {"label": "Unit 4 · Imperfect Competition", "items": [{"href": "t41-textbook.html", "label": "Topic 4.1 · Textbook", "current": false}, {"href": "m61-student.html", "label": "Module 61 · Student guide", "current": true}, {"href": "m61-notes.html", "label": "Module 61 · Teaching notes", "current": false}, {"href": "m61-test.html", "label": "Module 61 · Test", "current": false}, {"href": "m61-lab.html", "label": "Module 61 · Lab", "current": false}, {"href": "m62-student.html", "label": "Module 62 · Student guide", "current": false}, {"href": "m62-notes.html", "label": "Module 62 · Teaching notes", "current": false}, {"href": "m62-test.html", "label": "Module 62 · Test", "current": false}, {"href": "m62-lab.html", "label": "Module 62 · Lab", "current": false}, {"href": "m63-student.html", "label": "Module 63 · Student guide", "current": false}, {"href": "m63-notes.html", "label": "Module 63 · Teaching notes", "current": false}, {"href": "m63-test.html", "label": "Module 63 · Test", "current": false}, {"href": "m63-lab.html", "label": "Module 63 · Lab", "current": false}, {"label": "Modules 67–68 · Monopolistic Competition", "planned": true}, {"label": "Modules 64–66 · Oligopoly and Game Theory", "planned": true}, {"label": "Unit 4 · Gap analysis", "planned": true}]}, {"label": "Unit 5 · Factor Markets", "items": [{"label": "Module 69 · Introduction and Factor Demand", "planned": true}, {"label": "Module 70 · The Markets for Land and Capital", "planned": true}, {"label": "Module 71 · The Market for Labor", "planned": true}, {"label": "Module 72 · The Cost-Minimising Input Combination", "planned": true}, {"label": "Module 73 · Theories of Income Distribution", "planned": true}, {"label": "Unit 5 · Gap analysis", "planned": true}]}, {"label": "Unit 6 · Market Failure and the Role of Government", "items": [{"label": "Modules 74–75 · Externalities", "planned": true}, {"label": "Module 76 · Public Goods", "planned": true}, {"label": "Module 77 · Public Policy to Promote Competition", "planned": true}, {"label": "Module 78 · Income Inequality and Income Distribution", "planned": true}, {"label": "Unit 6 · Gap analysis", "planned": true}]}, {"label": "Practice exams", "items": [{"href": "pe-units-1-2.html", "label": "Practice exam · Units 1 and 2", "current": false}]}, {"label": "Interactive", "items": [{"label": "PPC explorer", "planned": true}, {"label": "Supply and demand explorer", "planned": true}, {"label": "Elasticity and total revenue", "planned": true}, {"label": "Cost curves", "planned": true}, {"label": "Market structure comparison", "planned": true}]}], "prev": {"href": "t41-textbook.html", "label": "Topic 4.1 · Textbook"}, "next": {"href": "m61-notes.html", "label": "Module 61 · Teaching notes"}, "variants": [{"href": "m61-student.html", "label": "Student", "current": true}, {"href": "m61-notes.html", "label": "Notes", "current": false}, {"href": "m61-test.html", "label": "Test", "current": false}, {"href": "m61-lab.html", "label": "Lab", "current": false}]};</script>
+<script src="assets/course.js"></script>
+</body>
+</html>

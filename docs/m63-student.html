@@ -1,0 +1,1704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 63 · Price Discrimination · AP Microeconomics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/course.css">
+<style>.page .bar{position:static;background:none;backdrop-filter:none}.page .bar-in{max-width:none;padding-inline:0}.page .wrap{max-width:none;padding-inline:0;padding-block:0 24px}.page .masthead{padding-block:10px 24px}</style></head>
+<body>
+<main class="page">
+<style>
+
+
+:root{
+  --paper:#f3f5f8;
+  --surface:#ffffff;
+  --surface-2:#eef1f6;
+  --ink:#15181f;
+  --ink-2:#4d5566;
+  --ink-3:#737c8e;
+  --rule:#d6dae2;
+  --rule-strong:#b3bac7;
+  --accent:#1d4e89;
+  --accent-soft:#e6edf7;
+  --down:#a3372a;
+  --down-soft:#fbeeeb;
+  --up:#1a6b55;
+  --up-soft:#e6f2ee;
+  --flag:#7a5310;
+  --flag-soft:#f8f0e0;
+  --shadow:0 1px 2px rgba(21,24,31,.06), 0 8px 24px rgba(21,24,31,.05);
+  --serif:"IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1218;
+    --surface:#171b23;
+    --surface-2:#1e232d;
+    --ink:#e8ebf1;
+    --ink-2:#a3adc0;
+    --ink-3:#7e8799;
+    --rule:#2c323d;
+    --rule-strong:#3c4351;
+    --accent:#7dabe2;
+    --accent-soft:#1a2634;
+    --down:#e5907f;
+    --down-soft:#2a1d1a;
+    --up:#6cc4a7;
+    --up-soft:#16291f;
+    --flag:#d8b169;
+    --flag-soft:#2a2418;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1218;
+  --surface:#171b23;
+  --surface-2:#1e232d;
+  --ink:#e8ebf1;
+  --ink-2:#a3adc0;
+  --ink-3:#7e8799;
+  --rule:#2c323d;
+  --rule-strong:#3c4351;
+  --accent:#7dabe2;
+  --accent-soft:#1a2634;
+  --down:#e5907f;
+  --down-soft:#2a1d1a;
+  --up:#6cc4a7;
+  --up-soft:#16291f;
+  --flag:#d8b169;
+  --flag-soft:#2a2418;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  margin:0;
+}
+.wrap{max-width:820px;margin:0 auto;padding-inline:18px;padding-block:0 72px}
+
+/* ---------- sticky bar ---------- */
+.bar{
+  position:sticky;
+  top:env(safe-area-inset-top, 0px);
+  z-index:40;
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.bar-in{
+  max-width:820px;margin:0 auto;padding-inline:18px;
+  display:flex;align-items:center;gap:14px;min-height:50px;flex-wrap:wrap;
+}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.progress{flex:1 1 140px;min-width:120px;display:flex;align-items:center;gap:9px}
+.progress-track{flex:1;height:5px;border-radius:3px;background:var(--rule);overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.progress-num{font-family:var(--mono);font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar button{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+  background:none;border:1px solid var(--rule-strong);color:var(--ink-2);
+  padding:5px 10px;border-radius:4px;cursor:pointer;
+}
+.bar button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- masthead ---------- */
+.masthead{padding-block:40px 28px;border-bottom:2px solid var(--ink)}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 12px;
+}
+h1{
+  font-family:var(--serif);font-weight:700;font-size:clamp(30px,6.4vw,44px);
+  line-height:1.1;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em;
+}
+.standfirst{font-size:17.5px;color:var(--ink-2);margin:0;max-width:62ch}
+.source-line{
+  font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin-top:18px;
+  display:flex;gap:6px 18px;flex-wrap:wrap;
+}
+
+h2{
+  font-family:var(--serif);font-weight:600;font-size:clamp(21px,3.8vw,26px);
+  line-height:1.25;margin:0 0 10px;text-wrap:balance;
+}
+h3{font-family:var(--sans);font-weight:600;font-size:16px;margin:26px 0 8px;letter-spacing:.01em}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+.section{padding-block:34px 4px}
+
+.kicker{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 8px;
+}
+
+/* ---------- entries ---------- */
+.entry{padding-block:34px 10px;border-top:1px solid var(--rule)}
+.entry-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.entry-num{
+  font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+.entry h2{margin:0;flex:1 1 auto;min-width:0}
+.mark{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 8px;border-radius:3px;white-space:nowrap;
+}
+.mark.exam{background:var(--accent-soft);color:var(--accent)}
+.mark.bg{background:var(--surface-2);color:var(--ink-3)}
+.defn{
+  background:var(--surface);border-left:3px solid var(--accent);
+  padding:14px 16px;border-radius:0 5px 5px 0;margin:14px 0 16px;box-shadow:var(--shadow);
+}
+.defn p{margin:0}
+.defn .lbl{
+  display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:5px;
+}
+.reading{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin:-6px 0 16px}
+
+.watch{
+  background:var(--down-soft);border:1px solid color-mix(in srgb, var(--down) 28%, transparent);
+  border-radius:5px;padding:13px 16px;margin:18px 0;
+}
+.watch p{margin:0;font-size:15.3px}
+.watch b{color:var(--down)}
+
+.notinbook{
+  background:var(--flag-soft);border:1px dashed color-mix(in srgb, var(--flag) 48%, transparent);
+  border-radius:5px;padding:13px 16px;margin:16px 0;
+}
+.notinbook p{margin:0;font-size:15.3px}
+.notinbook b{color:var(--flag)}
+
+.examples{margin:18px 0;display:flex;flex-direction:column;gap:12px}
+.ex{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.ex-n{
+  font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink-3);
+  border:1px solid var(--rule-strong);border-radius:3px;padding:1px 6px;margin-top:3px;white-space:nowrap;
+}
+.ex p{margin:0;font-size:15.3px}
+.ex .who{font-weight:600;color:var(--ink)}
+
+.connects{font-size:15.3px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px;margin-top:6px}
+.connects b{color:var(--ink)}
+
+/* ---------- check yourself ---------- */
+.check{margin:20px 0 6px;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:14px 16px}
+.check > .lbl{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);display:block;margin-bottom:10px;
+}
+.q{margin-bottom:12px}
+.q:last-child{margin-bottom:0}
+.q > p{margin:0 0 7px;font-size:15.3px}
+.q .qn{font-family:var(--mono);font-weight:600;color:var(--accent);font-size:13.5px;margin-right:4px}
+details.reveal{border-top:1px dashed var(--rule)}
+details.reveal > summary{
+  list-style:none;cursor:pointer;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);padding:7px 0 0;
+}
+details.reveal > summary::-webkit-details-marker{display:none}
+details.reveal > summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details.reveal[open] > summary::before{content:"▾ "}
+details.reveal > summary:hover{text-decoration:underline}
+details.reveal .ans{font-size:15.3px;color:var(--ink-2);padding:6px 0 4px}
+details.reveal .ans p{margin:0 0 8px}
+details.reveal .ans p:last-child{margin:0}
+
+.got{
+  display:flex;align-items:center;gap:8px;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);
+  cursor:pointer;user-select:none;
+}
+.got input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--rule);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:420px}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);background:var(--surface-2);font-weight:600;
+}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.tight td,.tight th{padding:8px 12px;font-size:14.5px}
+
+/* ---------- widgets ---------- */
+.widget{
+  background:var(--surface);border:1px solid var(--rule-strong);border-radius:8px;
+  padding:18px;margin:26px 0;box-shadow:var(--shadow);
+}
+.widget-title{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 4px;
+}
+.widget h3{margin-top:0}
+.widget-note{font-size:14.5px;color:var(--ink-2);margin:12px 0 0}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+  border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink-2);
+  border-radius:16px;padding:5px 13px;cursor:pointer;transition:all .15s;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"],
+:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#0f1218}
+
+.cyclefig{width:100%;height:auto;display:block;overflow:visible}
+.figcap{font-size:14.5px;color:var(--ink-2);margin:10px 0 0;min-height:3em}
+.figcap b{color:var(--ink)}
+
+.svg-dim{opacity:.22;transition:opacity .2s}
+.svg-lit{opacity:1;transition:opacity .2s}
+
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0}
+.field label{
+  display:block;font-family:var(--mono);font-size:11px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:5px;
+}
+.field input[type=number]{
+  width:100%;font-family:var(--mono);font-size:16px;padding:8px 10px;
+  border:1px solid var(--rule-strong);border-radius:5px;background:var(--paper);color:var(--ink);
+}
+.field input[type=range]{width:100%;accent-color:var(--accent)}
+.field input:focus-visible,.chip:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-top:6px}
+.ro{background:var(--surface-2);padding:12px 14px}
+.ro .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:3px}
+.ro .v{font-family:var(--mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ro .v.hl{color:var(--accent)}
+
+/* ---------- quiz ---------- */
+.mcq{border-top:1px solid var(--rule);padding-top:18px;margin-top:18px}
+.mcq:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.mcq .stem{font-size:15.6px;margin:0 0 12px}
+.mcq .stem .qn{font-family:var(--mono);font-weight:600;color:var(--accent);margin-right:6px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{
+  display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+  font-family:var(--sans);font-size:15.2px;line-height:1.5;color:var(--ink);
+  background:var(--surface);border:1px solid var(--rule);border-radius:6px;
+  padding:10px 13px;cursor:pointer;transition:border-color .15s,background .15s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt .ltr{font-family:var(--mono);font-weight:600;color:var(--ink-3);flex:0 0 auto}
+.opt .why{display:block;font-size:14.3px;color:var(--ink-2);margin-top:6px}
+.opt[data-state="right"]{border-color:var(--up);background:var(--up-soft)}
+.opt[data-state="right"] .ltr{color:var(--up)}
+.opt[data-state="wrong"]{border-color:var(--down);background:var(--down-soft)}
+.opt[data-state="wrong"] .ltr{color:var(--down)}
+.opt[disabled]{cursor:default}
+.score{
+  font-family:var(--mono);font-size:13px;color:var(--ink-2);
+  border:1px solid var(--rule-strong);border-radius:6px;padding:11px 14px;margin-top:20px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;
+}
+.score b{color:var(--ink);font-size:15px}
+
+.frq{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:15px 17px;margin:16px 0}
+.frq .stem{margin:0 0 6px;font-size:15.6px}
+.frq .pts{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.rubric{margin:8px 0 0;padding:0;list-style:none}
+.rubric li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:7px 0;border-top:1px dotted var(--rule);font-size:15.2px}
+.rubric li .pt{font-family:var(--mono);font-size:11.5px;color:var(--up);white-space:nowrap;padding-top:3px}
+
+.closing{background:var(--accent-soft);border-radius:8px;padding:20px 22px;margin-top:28px}
+.closing h2{margin-top:0}
+.closing ol{margin:0;padding-left:20px}
+.closing li{margin-bottom:10px;font-size:15.5px}
+.closing li:last-child{margin-bottom:0}
+
+.toc{columns:2 220px;column-gap:26px;margin:16px 0 0;padding:0;list-style:none}
+.toc li{break-inside:avoid;padding:3px 0;font-size:15px}
+.toc a{text-decoration:none;color:var(--ink)}
+.toc a:hover{color:var(--accent);text-decoration:underline}
+.toc .n{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin-right:7px;font-variant-numeric:tabular-nums}
+.toc .m{font-size:11px;color:var(--ink-3);margin-left:5px}
+
+.footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:12px;color:var(--ink-3);line-height:1.8}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  .bar,.got,.chips{display:none}
+  body{background:#fff}
+  details.reveal > *{display:block!important}
+  .entry{break-inside:avoid-page}
+}
+@media (max-width:520px){
+  .toc{columns:1}
+  .ro .v{font-size:19px}
+}
+
+/* ---------- Module 3 supplement ---------- */
+.mark.flag{background:var(--flag-soft);color:var(--flag)}
+.ppc-wrap{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:720px){.ppc-wrap{grid-template-columns:1fr 210px}}
+.ppc-svg{width:100%;height:auto;display:block;background:var(--surface);
+  border:1px solid var(--rule);border-radius:6px;cursor:crosshair;touch-action:none}
+.ppc-side{display:flex;flex-direction:column;gap:10px}
+.status{font-family:var(--mono);font-size:12.5px;padding:9px 11px;border-radius:5px;
+  border:1px solid var(--rule-strong);background:var(--surface-2);line-height:1.45}
+.status[data-s="on"]{border-color:color-mix(in srgb,var(--up) 45%,transparent);background:var(--up-soft);color:var(--up)}
+.status[data-s="in"]{border-color:var(--rule-strong);color:var(--ink-2)}
+.status[data-s="out"]{border-color:color-mix(in srgb,var(--down) 45%,transparent);background:var(--down-soft);color:var(--down)}
+.ppc-legend{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);line-height:1.6}
+.ppc-legend b{color:var(--ink-2);font-weight:600}
+.chips.tight{gap:6px}
+.tbl{overflow-x:auto;max-width:100%}
+.sumtable{width:100%;border-collapse:collapse;font-size:14.5px;margin:16px 0}
+.sumtable th,.sumtable td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.sumtable th{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.sumtable td.mk{font-family:var(--mono);font-size:12px;white-space:nowrap;color:var(--accent)}
+.sumtable td.mk.bgm{color:var(--ink-3)}
+.sumtable td.mk.flagm{color:var(--flag)}
+.final{background:var(--surface);border:1px solid var(--rule);border-radius:6px;
+  padding:18px 20px;margin:22px 0;box-shadow:var(--shadow)}
+.final ol{margin:0;padding-left:20px}
+.final li{margin:0 0 9px}
+.final li:last-child{margin-bottom:0}
+
+/* ---------- PPC explorer svg ---------- */
+.ppc-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.ppc-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.ppc-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.ppc-svg .al{font-family:var(--sans);font-size:12px;font-weight:600;fill:var(--ink-2)}
+.ppc-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ppc-svg .ghost{fill:none;stroke:var(--rule-strong);stroke-width:1.8;stroke-dasharray:6 5}
+.ppc-svg .cl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.ppc-svg .drop{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:3 3}
+.ppc-svg .pt{stroke:var(--surface);stroke-width:2}
+.ppc-svg .pt-on{fill:var(--up)}
+.ppc-svg .pt-in{fill:var(--ink-3)}
+.ppc-svg .pt-out{fill:var(--down)}
+
+
+/* ---------- Module 4 supplement ---------- */
+.two-panel{width:100%;height:auto;display:block;background:var(--surface);
+  border:1px solid var(--rule);border-radius:6px}
+.ca-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+@media (min-width:640px){.ca-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ca-grid .field{display:flex;flex-direction:column;gap:5px}
+.ca-grid .field span{font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-3)}
+.ca-grid .field b{color:var(--ink-2);font-weight:600;text-transform:none;letter-spacing:0}
+.ca-grid input{font-family:var(--mono);font-size:15px;padding:7px 9px;width:100%;
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);border-radius:5px}
+.ca-grid input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.catab{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 14px}
+.catab th,.catab td{border-bottom:1px solid var(--rule);padding:7px 9px;text-align:left}
+.catab th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600}
+.catab td.v{font-family:var(--mono);color:var(--ink)}
+.catab td.win{font-family:var(--mono);color:var(--up);font-weight:600}
+.dealrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:0 0 12px}
+.dealrow .field{display:flex;flex-direction:column;gap:5px;min-width:190px;flex:1}
+.dealrow .field span{font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-3)}
+.dealrow input{font-family:var(--mono);font-size:16px;padding:8px 10px;
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);border-radius:5px}
+.line-svg{width:100%;height:auto;display:block;margin:6px 0 2px}
+.line-svg g[hidden]{display:none}
+.line-svg .band{fill:var(--up-soft);stroke:none}
+.line-svg .axl{stroke:var(--ink);stroke-width:1.6}
+.line-svg .tk{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tlb{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg .edge{stroke:var(--up);stroke-width:2}
+.line-svg .edgel{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--up)}
+.line-svg .prop{stroke:var(--accent);stroke-width:2.4}
+.line-svg .propbad{stroke:var(--down);stroke-width:2.4}
+.line-svg .propl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.line-svg .propl.bad{fill:var(--down)}
+.two-panel .ax{stroke:var(--ink);stroke-width:1.6}
+.two-panel .tick{stroke:var(--ink-3);stroke-width:1.1}
+.two-panel .tl{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.two-panel .al{font-family:var(--sans);font-size:11.5px;font-weight:600;fill:var(--ink-2)}
+.two-panel .ph{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--ink-2)}
+.two-panel .curve{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round}
+.two-panel .slope{font-family:var(--mono);font-size:11px;fill:var(--accent)}
+.two-panel .drop{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:3 3}
+.two-panel .pt{stroke:var(--surface);stroke-width:2}
+.two-panel .pt-on{fill:var(--ink-2)}
+.two-panel .pt-out{fill:var(--up)}
+.two-panel .ptl{font-family:var(--mono);font-size:11px;fill:var(--ink-2)}
+.two-panel .ptl.good{fill:var(--up);font-weight:600}
+
+
+/* The inherited stylesheet styles .curve, .ax, .tick, .tl, .cl, .pt and .ptl only under .ppc-svg and
+   .two-panel, and its .line-svg .axl rule is for an axis LINE - so give the figure's own classes rules
+   under .line-svg. Without these the curves, axes and ticks have stroke:none and do not render. */
+.line-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.line-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg text.axl{stroke:none;font-family:var(--mono);font-size:12px;fill:var(--ink-2)}
+.line-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+.line-svg .cl{font-family:var(--mono);font-size:13px;font-weight:600;fill:var(--accent)}
+.line-svg .pt{stroke:var(--surface);stroke-width:2}
+.line-svg .pt-on{fill:var(--ink-2)}
+.line-svg .ptl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--ink-2)}
+/* Module 8 price-control figure */
+.pc-line{stroke:var(--down);stroke-width:2.2;stroke-dasharray:7 4}
+.pc-lab{font-family:var(--mono);font-size:12px;fill:var(--down)}
+.pc-gap{stroke:var(--ink-2);stroke-width:1.4}
+.pc-gl{font-family:var(--mono);font-size:11.5px;fill:var(--ink-2)}
+.pc-dwl{fill:var(--flag-soft);stroke:var(--flag);stroke-width:1}
+.pc-dl{font-family:var(--mono);font-size:11.5px;fill:var(--flag)}
+
+/* Module 9 quota figure */
+.qt-line{stroke:var(--down);stroke-width:2.2;stroke-dasharray:7 4}
+.qt-lab{font-family:var(--mono);font-size:12px;fill:var(--down)}
+.qt-rent{fill:var(--up-soft);stroke:var(--up);stroke-width:1}
+.qt-rl{font-family:var(--mono);font-size:11.5px;fill:var(--up)}
+
+/* Module 46: the base figure classes, the calculator and the sorter */
+.line-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.line-svg text.axl{stroke:none;font-family:var(--mono);font-size:12px;fill:var(--ink-2)}
+.line-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.line-svg .cl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.line-svg .pt{stroke:var(--surface);stroke-width:2}
+.line-svg .pt-on{fill:var(--ink-2)}
+.line-svg .ptl{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--ink-2)}
+.formula{font-family:var(--mono);font-size:13.5px;background:var(--surface-2);border-left:3px solid var(--accent);
+  padding:9px 12px;margin:10px 0;border-radius:0 6px 6px 0;line-height:1.5}
+.calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.calc-grid label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.calc-grid input{font-family:var(--mono);font-size:14px;padding:6px 8px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);color:var(--ink)}
+.two-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.way{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.way h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.way .big{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--accent)}
+.way .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+.way.mid .big{color:var(--up)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two-ways{grid-template-columns:1fr}}
+
+/* Module 47: the revenue bars and the elasticity zones */
+.line-svg .trbar{fill:var(--accent);opacity:.45}
+.line-svg .trbar.peak{fill:var(--up);opacity:.85}
+.line-svg .zone{font-family:var(--mono);font-size:11.5px;fill:var(--ink-3);text-anchor:middle}
+.line-svg .zone.unit{fill:var(--up);font-weight:600}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.case{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.case h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.case .big{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--accent)}
+.case .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+.case.up .big{color:var(--up)}
+.case.down .big{color:var(--down)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.cases{grid-template-columns:1fr}}
+
+/* Module 48: the two-panel supply figure and the identifier */
+.line-svg .curve.sup{stroke:var(--up)}
+.line-svg .cl.sup{fill:var(--up)}
+.line-svg .zone{font-family:var(--mono);font-size:11.5px;fill:var(--ink-3);text-anchor:middle}
+.ident-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.ident-grid label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.ident-grid input{font-family:var(--mono);font-size:14px;padding:6px 8px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);color:var(--ink)}
+.verdictbox{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;background:var(--surface-2);margin-top:12px}
+.verdictbox .big{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--accent);margin:0}
+.verdictbox .what{font-size:14px;margin:6px 0 0}
+.verdictbox .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:4px 0 0}
+.verdictbox.pos .big{color:var(--up)}
+.verdictbox.neg .big{color:var(--down)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.ident-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Module 49: the surplus blocks and the price line */
+.line-svg .cs-block{fill:var(--accent);opacity:.28;stroke:var(--accent);stroke-width:.8}
+.line-svg .ps-block{fill:var(--up);opacity:.28;stroke:var(--up);stroke-width:.8}
+.line-svg .pline{stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:6 4}
+.line-svg g[hidden]{display:none}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+
+/* Module 50: the surplus, revenue, cost and deadweight-loss areas */
+.line-svg .cs-area{fill:var(--accent);opacity:.26;stroke:var(--accent);stroke-width:.8}
+.line-svg .ps-area{fill:var(--up);opacity:.26;stroke:var(--up);stroke-width:.8}
+.line-svg .rev-area{fill:var(--ink-3);opacity:.30;stroke:var(--ink-2);stroke-width:.8}
+.line-svg .cost-area{fill:var(--amber-rule,#c98a1e);opacity:.30;stroke:var(--amber-rule,#c98a1e);stroke-width:.8}
+.line-svg .dwl-area{fill:var(--down);opacity:.42;stroke:var(--down);stroke-width:.8}
+.line-svg .qline{stroke:var(--ink-3);stroke-width:1.1;stroke-dasharray:4 3}
+.inc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.inc{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.inc h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.inc .big{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--accent);margin:0}
+.inc .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+@media (max-width:620px){.inc-grid{grid-template-columns:1fr}}
+
+/* Topic 2.9: the gain-from-trade triangle and the world-price line */
+.line-svg .gain-area{fill:var(--up);opacity:.38;stroke:var(--up);stroke-width:.8}
+.line-svg .wline{stroke:var(--accent);stroke-width:1.8;stroke-dasharray:7 4}
+
+/* Module 63: price discrimination - shaded surpluses */
+.line-svg .curve.d{stroke:var(--accent)}
+.line-svg .curve.mc{stroke:var(--down)}
+.line-svg .curve.mr{stroke:var(--ink-3);stroke-width:2;stroke-dasharray:7 4}
+.line-svg .cl.d{fill:var(--accent)}
+.line-svg .cl.mc{fill:var(--down)}
+.line-svg .cl.mr{fill:var(--ink-3)}
+.line-svg .acs{fill:var(--accent);opacity:.22;stroke:var(--accent);stroke-width:.8}
+.line-svg .apr{fill:var(--up);opacity:.32;stroke:var(--up);stroke-width:.8}
+.line-svg .adw{fill:var(--flag);opacity:.55;stroke:var(--flag);stroke-width:.8}
+.line-svg .arl{font-family:var(--mono);font-size:13px;font-weight:700;fill:var(--ink-2)}
+.line-svg .vq{stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:4 3}
+.line-svg .pt-e{fill:var(--ink)}
+.keyrow{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;margin:4px 0 8px}
+.keyrow span{display:inline-flex;align-items:center;gap:6px}
+.keyrow i{display:inline-block;width:14px;height:14px;border-radius:3px}
+.keyrow i.k-cs{background:var(--accent);opacity:.4}
+.keyrow i.k-pr{background:var(--up);opacity:.5}
+.keyrow i.k-dw{background:var(--flag);opacity:.7}
+.tblscroll{overflow-x:auto;margin:10px 0}
+.tblscroll .tbl{margin:0}
+</style>
+<style id="entry-toggle-css">
+/* collapsible term entries: build/collapsible.py */
+:where(button.entry-toggle){padding:0;margin:0}
+button.entry-toggle{font:inherit;color:inherit;background:none;border:0;width:100%;text-align:left;cursor:pointer}
+button.entry-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;font-family:var(--mono);font-size:15px;color:var(--ink-3);padding-left:8px}
+.entry.closed button.entry-toggle::after{content:"\25B8"}
+.entry-sum{margin:2px 0 0;color:var(--ink-2);font-size:.97em}
+.entry-sum .entry-sum-l{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:8px}
+.entry-body[hidden],.entry-sum[hidden]{display:none!important}
+.entry.closed{padding-bottom:14px}
+.entry-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 18px}
+.entry-tools button{font:600 13px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--rule-strong);border-radius:999px;padding:6px 14px;cursor:pointer}
+.entry-tools button:hover{border-color:var(--accent);color:var(--accent)}
+.entry-tools .entry-count{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:4px}
+@media print{.entry-body[hidden]{display:block!important}.entry-sum,.entry-tools{display:none!important}button.entry-toggle::after{content:none}}
+</style>
+
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="bar-title">Micro &middot; Module 63</span>
+    <span class="progress">
+      <span class="progress-track"><span class="progress-fill" id="pfill"></span></span>
+      <span class="progress-num" id="pnum">0 / 14</span>
+    </span>
+    <button type="button" id="resetBtn">Reset progress</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<p class="eyebrow">AP Microeconomics &middot; Unit 4 &middot; Student guide</p>
+  <h1>Price Discrimination</h1>
+  <p class="standfirst">Fourteen terms for a firm that charges different buyers different prices for the same good.
+  See why it pays, what it needs, and what happens in the extreme, when every buyer pays exactly what he or she is
+  willing to pay: the firm produces as much as a competitive market would, no surplus is wasted, and all of it is
+  the firm's.</p>
+  <div class="source-line">
+    <span>Krugman pp. 624&ndash;630</span><span>&middot;</span>
+    <span>14 terms</span><span>&middot;</span><span>Topic 4.3</span><span>&middot;</span><span>2 periods</span>
+  </div>
+<section class="section" id="howto">
+  <h2>How to use this guide</h2>
+  <p>Entries 1 to 3 compare one price with several; entries 4 to 6 are what price discrimination needs and how firms
+  do it; entries 7 to 9 are perfect price discrimination and efficiency; entries 10 to 14 are the graph and the
+  numbers your exam asks for.</p>
+  <ul>
+    <li><b>&#9733; Exam</b> means the exam can test it.</li>
+    <li><b>&#9733; &#9873;</b> means it is examinable <b>and Module 63 does not teach it</b>. Entries
+      10, 11, 13 and 14 carry the flag.</li>
+    <li>Every entry ends with two <b>Check yourself</b> questions. Answer them before opening the
+      answer, then tick <b>Got it</b>.</li>
+  </ul>
+  <div class="flag">
+    <p><b>The one picture.</b> On a monopoly graph the single-price monopolist produces where MR meets MC and
+    charges more than MC. The perfect price discriminator sells each unit at its own price, so its MR is the demand
+    curve: it produces where <b>demand meets MC</b>, the competitive quantity, with <b>zero consumer surplus</b> and
+    <b>zero deadweight loss</b>.</p>
+  </div>
+  <div class="notinbook"><p><b>&#9873; Two things to translate.</b> Your textbook says perfect price discrimination
+  &ldquo;doesn&rsquo;t cause any inefficiency&rdquo;; your exam says it has <b>no deadweight loss</b> and is
+  <b>allocatively efficient</b>. Your textbook shades the firm's gain as <i>profit</i>; your exam also calls it
+  <b>producer surplus</b>, and asks you to calculate it.</p></div>
+</section>
+
+<!-- ============ AIR SUNSHINE ============ -->
+<section class="section" id="diagram1">
+  <h2>Air Sunshine: one price or two?</h2>
+  <p>Your textbook's airline. 2,000 business travelers will pay up to $550 a ticket; 2,000 students up to $150. A
+  seat costs the airline $125, and there is no fixed cost.</p>
+  <div class="tblscroll"><table class="tbl">
+    <tbody>
+      <tr><th></th><th>One price, $550</th><th>One price, $150</th><th>$550 and $150</th></tr>
+      <tr><td>Tickets</td><td>2,000</td><td>4,000</td><td>4,000</td></tr>
+      <tr><td>Revenue</td><td>$1,100,000</td><td>$600,000</td><td>$1,400,000</td></tr>
+      <tr><td>Cost at $125 a seat</td><td>$250,000</td><td>$500,000</td><td>$500,000</td></tr>
+      <tr><td>Profit</td><td><b>$850,000</b></td><td><b>$100,000</b></td><td><b>$900,000</b></td></tr>
+      <tr><td>Average revenue a ticket</td><td>$550</td><td>$150</td><td>$350</td></tr>
+    </tbody>
+  </table></div>
+  <p>Choose how the airline prices its tickets.</p>
+  <div class="widget">
+    <div class="widget-title">Two groups, one seat</div>
+    <div class="chips" id="aChips">
+      <button type="button" class="chip" aria-pressed="true" data-k="a550">One price, $550</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="a150">One price, $150</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="a2">$550 and $150</button>
+    </div>
+    <div class="keyrow"><span><i class="k-cs"></i>Consumer surplus</span><span><i class="k-pr"></i>Producer surplus (profit)</span><span><i class="k-dw"></i>Deadweight loss</span></div>
+    <svg class="line-svg" viewBox="0 0 680 400" role="img"
+         aria-label="Air Sunshine: a two-step demand curve, 2,000 business travelers at $550 and 2,000 students at $150, with marginal cost $125; the shaded areas show profit, consumer surplus and deadweight loss for each pricing choice">
+      <line class="ax" x1="80" y1="25" x2="80" y2="350"></line>
+      <line class="ax" x1="80" y1="350" x2="640" y2="350"></line>
+      <text class="axl" x="16" y="18" text-anchor="start">Price, cost of a ticket</text>
+      <text class="axl" x="640" y="392" text-anchor="end">Tickets a week</text>
+      <line class="tick" x1="76" y1="284.4" x2="80" y2="284.4"></line>
+      <text class="tl" x="70" y="288.4" text-anchor="end">$125</text>
+      <line class="tick" x1="76" y1="61.2" x2="80" y2="61.2"></line>
+      <text class="tl" x="70" y="65.2" text-anchor="end">$550</text>
+      <line class="tick" x1="311.1" y1="350" x2="311.1" y2="354"></line>
+      <text class="tl" x="311.1" y="368" text-anchor="middle">2,000</text>
+      <line class="tick" x1="542.2" y1="350" x2="542.2" y2="354"></line>
+      <text class="tl" x="542.2" y="368" text-anchor="middle">4,000</text>
+      <line class="tick" x1="76" y1="271.2" x2="80" y2="271.2"></line>
+      <text class="tl" x="40" y="269.2" text-anchor="end">$150</text>
+      <g id="g-a550">
+        <polygon class="apr" points="80,284.4 80,61.2 311.1,61.2 311.1,284.4"></polygon>
+        <polygon class="adw" points="311.1,284.4 311.1,271.2 542.2,271.2 542.2,284.4"></polygon>
+        <circle class="pt pt-e" cx="311.1" cy="61.2" r="5.5"></circle>
+      </g>
+      <g id="g-a150" hidden="hidden">
+        <polygon class="apr" points="80,284.4 80,271.2 542.2,271.2 542.2,284.4"></polygon>
+        <polygon class="acs" points="80,271.2 80,61.2 311.1,61.2 311.1,271.2"></polygon>
+        <circle class="pt pt-e" cx="542.2" cy="271.2" r="5.5"></circle>
+      </g>
+      <g id="g-a2" hidden="hidden">
+        <polygon class="apr" points="80,284.4 80,61.2 311.1,61.2 311.1,284.4"></polygon>
+        <polygon class="apr" points="311.1,284.4 311.1,271.2 542.2,271.2 542.2,284.4"></polygon>
+        <text class="arl" x="195.6" y="171.5" text-anchor="middle">B</text>
+        <text class="arl" x="426.7" y="250.2" text-anchor="middle">S</text>
+        <circle class="pt pt-e" cx="542.2" cy="271.2" r="5.5"></circle>
+        <circle class="pt pt-e" cx="311.1" cy="61.2" r="5.5"></circle>
+      </g>
+      <polyline class="curve d" points="80,61.2 311.1,61.2 311.1,271.2 542.2,271.2 542.2,350"></polyline>
+      <text class="cl d" x="319.1" y="53.2">D</text>
+      <polyline class="curve mc" points="80,284.4 600,284.4"></polyline>
+      <text class="cl mc" x="604" y="288.4">MC = ATC</text>
+    </svg>
+    <div class="readouts">
+      <div class="ro"><span class="k">Tickets</span><span class="v" id="aq">2,000</span></div>
+      <div class="ro"><span class="k">Profit</span><span class="v hl" id="apr">$850,000</span></div>
+      <div class="ro"><span class="k">Consumer surplus</span><span class="v" id="acs">$0</span></div>
+      <div class="ro"><span class="k">Deadweight loss</span><span class="v" id="adw">$50,000</span></div>
+    </div>
+    <p class="figcap" id="acap"></p>
+  </div>
+</section>
+
+<!-- ============ THE SKI LIFT ============ -->
+<section class="section" id="diagram2">
+  <h2>From one price to perfect price discrimination</h2>
+  <p>A ski lift is the only one on its mountain. Its demand is P = 140 &minus; Q, in passes a day; each pass costs it
+  $20, and there is no fixed cost. Passes carry the skier's photo, so they cannot be resold. Each set of prices below
+  is the best the lift can choose with that many prices.</p>
+  <div class="widget">
+    <div class="widget-title">More prices, more profit, less deadweight loss</div>
+    <div class="chips" id="sChips">
+      <button type="button" class="chip" aria-pressed="true" data-k="one">One price</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="two">Two prices</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="three">Three prices</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="perf">Perfect</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="comp">Competitive market</button>
+    </div>
+    <div class="keyrow"><span><i class="k-cs"></i>Consumer surplus</span><span><i class="k-pr"></i>Producer surplus (profit)</span><span><i class="k-dw"></i>Deadweight loss</span></div>
+    <svg class="line-svg" viewBox="0 0 680 400" role="img"
+         aria-label="A ski lift with demand P = 140 minus Q and marginal cost $20: consumer surplus, profit and deadweight loss for one, two and three prices, for perfect price discrimination and for a competitive market">
+      <line class="ax" x1="80" y1="25" x2="80" y2="350"></line>
+      <line class="ax" x1="80" y1="350" x2="640" y2="350"></line>
+      <text class="axl" x="16" y="18" text-anchor="start">Price, cost of a pass</text>
+      <text class="axl" x="640" y="392" text-anchor="end">Lift passes a day</text>
+      <line class="tick" x1="76" y1="308" x2="80" y2="308"></line>
+      <text class="tl" x="70" y="312" text-anchor="end">$20</text>
+      <line class="tick" x1="76" y1="245" x2="80" y2="245"></line>
+      <text class="tl" x="70" y="249" text-anchor="end">$50</text>
+      <line class="tick" x1="76" y1="182" x2="80" y2="182"></line>
+      <text class="tl" x="70" y="186" text-anchor="end">$80</text>
+      <line class="tick" x1="76" y1="119" x2="80" y2="119"></line>
+      <text class="tl" x="70" y="123" text-anchor="end">$110</text>
+      <line class="tick" x1="76" y1="56" x2="80" y2="56"></line>
+      <text class="tl" x="70" y="60" text-anchor="end">$140</text>
+      <line class="tick" x1="184" y1="350" x2="184" y2="354"></line>
+      <text class="tl" x="184" y="368" text-anchor="middle">30</text>
+      <line class="tick" x1="288" y1="350" x2="288" y2="354"></line>
+      <text class="tl" x="288" y="368" text-anchor="middle">60</text>
+      <line class="tick" x1="392" y1="350" x2="392" y2="354"></line>
+      <text class="tl" x="392" y="368" text-anchor="middle">90</text>
+      <line class="tick" x1="496" y1="350" x2="496" y2="354"></line>
+      <text class="tl" x="496" y="368" text-anchor="middle">120</text>
+      <g id="g-one">
+        <polygon class="acs" points="80,56 80,182 288,182"></polygon>
+        <polygon class="apr" points="80,308 80,182 288,182 288,308"></polygon>
+        <polygon class="adw" points="288,182 288,308 496,308"></polygon>
+        <polyline class="curve mr" points="80,56 322.7,350"></polyline>
+        <text class="cl mr" x="330.7" y="344">MR</text>
+        <text class="cl d" x="561.3" y="334">D</text>
+        <line class="vq" x1="288" y1="350" x2="288" y2="182"></line>
+        <circle class="pt pt-e" cx="288" cy="182" r="5.5"></circle>
+      </g>
+      <g id="g-two" hidden="hidden">
+        <polygon class="acs" points="80,56 80,140 218.7,140"></polygon>
+        <polygon class="acs" points="218.7,140 218.7,224 357.3,224"></polygon>
+        <polygon class="apr" points="80,308 80,140 218.7,140 218.7,224 357.3,224 357.3,308"></polygon>
+        <polygon class="adw" points="357.3,224 357.3,308 496,308"></polygon>
+        <text class="cl d" x="561.3" y="334">D</text>
+        <line class="vq" x1="357.3" y1="350" x2="357.3" y2="224"></line>
+        <circle class="pt pt-e" cx="357.3" cy="224" r="5.5"></circle>
+      </g>
+      <g id="g-three" hidden="hidden">
+        <polygon class="acs" points="80,56 80,119 184,119"></polygon>
+        <polygon class="acs" points="184,119 184,182 288,182"></polygon>
+        <polygon class="acs" points="288,182 288,245 392,245"></polygon>
+        <polygon class="apr" points="80,308 80,119 184,119 184,182 288,182 288,245 392,245 392,308"></polygon>
+        <polygon class="adw" points="392,245 392,308 496,308"></polygon>
+        <text class="cl d" x="561.3" y="334">D</text>
+        <line class="vq" x1="392" y1="350" x2="392" y2="245"></line>
+        <circle class="pt pt-e" cx="392" cy="245" r="5.5"></circle>
+      </g>
+      <g id="g-perf" hidden="hidden">
+        <polygon class="apr" points="80,56 80,308 496,308"></polygon>
+        <text class="cl d" x="561.3" y="334">D = MR</text>
+        <line class="vq" x1="496" y1="350" x2="496" y2="308"></line>
+        <circle class="pt pt-e" cx="496" cy="308" r="5.5"></circle>
+      </g>
+      <g id="g-comp" hidden="hidden">
+        <polygon class="acs" points="80,56 80,308 496,308"></polygon>
+        <text class="cl d" x="561.3" y="334">D</text>
+        <line class="vq" x1="496" y1="350" x2="496" y2="308"></line>
+        <circle class="pt pt-e" cx="496" cy="308" r="5.5"></circle>
+      </g>
+      <polyline class="curve d" points="80,56 565.3,350"></polyline>
+      <polyline class="curve mc" points="80,308 600,308"></polyline>
+      <text class="cl mc" x="604" y="312">MC = ATC</text>
+    </svg>
+    <div class="readouts">
+      <div class="ro"><span class="k">Passes sold</span><span class="v" id="sq">60</span></div>
+      <div class="ro"><span class="k">Producer surplus</span><span class="v hl" id="spr">$3,600</span></div>
+      <div class="ro"><span class="k">Consumer surplus</span><span class="v" id="scs">$1,800</span></div>
+      <div class="ro"><span class="k">Deadweight loss</span><span class="v" id="sdw">$1,800</span></div>
+    </div>
+    <p class="figcap" id="scap"></p>
+  </div>
+  <div class="tblscroll"><table class="tbl">
+    <tbody>
+      <tr><th></th><th>One price</th><th>Two prices</th><th>Three prices</th><th>Perfect</th><th>Competitive market</th></tr>
+      <tr><td>Passes sold</td><td>60</td><td>80</td><td>90</td><td>120</td><td>120</td></tr>
+      <tr><td>Lowest price</td><td>$80</td><td>$60</td><td>$50</td><td>$20</td><td>$20</td></tr>
+      <tr><td>Consumer surplus</td><td>$1,800</td><td>$1,600</td><td>$1,350</td><td>$0</td><td>$7,200</td></tr>
+      <tr><td>Producer surplus (profit)</td><td>$3,600</td><td>$4,800</td><td>$5,400</td><td>$7,200</td><td>$0</td></tr>
+      <tr><td>Deadweight loss</td><td>$1,800</td><td>$800</td><td>$450</td><td>$0</td><td>$0</td></tr>
+      <tr><td>Total surplus</td><td><b>$5,400</b></td><td><b>$6,400</b></td><td><b>$6,750</b></td><td><b>$7,200</b></td><td><b>$7,200</b></td></tr>
+    </tbody>
+  </table></div>
+  <p>Read the last two columns together: perfect price discrimination and a competitive market sell the same 120
+  passes and create the same total surplus. The only difference is who gets it.</p>
+</section>
+
+<!-- ============ THE DRILL ============ -->
+<section class="section" id="sorter">
+  <h2>Price discrimination or not?</h2>
+  <p>Fifteen pricing choices. Is each one price discrimination, something else, or a plan that cannot work?</p>
+  <div class="widget sorter" id="sortWidget">
+    <div class="widget-title">Same good, different prices &mdash; and can the firm keep it up?</div>
+    <p class="stem" id="sortStem"></p>
+    <div class="opts3">
+      <button type="button" data-a="pd">Price discrimination</button>
+      <button type="button" data-a="not">Not price discrimination</button>
+      <button type="button" data-a="fail">It cannot work</button>
+    </div>
+    <p class="verdict" id="sortVerdict"></p>
+    <div class="chips">
+      <button type="button" class="chip" id="sortNext">Next case</button>
+      <span class="progress-num" id="sortScore">0 / 0</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE ENTRIES ============ -->
+<section class="section" id="entries">
+  <h2>The fourteen terms</h2>
+</section>
+
+<div class="entry-tools" id="entryTools"><button type="button" id="expandAll">Expand all</button><button type="button" id="collapseAll">Collapse all</button><span class="entry-count" id="entryCount"></span></div>
+
+<article class="entry" id="e1">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e1-body"><span class="entry-num">01</span><h2>Single-price monopolist</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A monopolist that charges every buyer the same price.</p>
+  <div class="entry-body" id="e1-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A monopolist that charges <b>every buyer the same price</b>. To sell one more unit it must lower the price on every unit it sells.</p></div>
+  <p class="reading">Textbook page 624.</p>
+
+  <p>Air Sunshine has the only nonstop flight between Bismarck and Ft. Lauderdale. Business travelers will
+  pay up to $550; students up to $150; a seat costs the airline $125. If it must charge everyone the same
+  price, it has two choices. At <b>$550</b> it sells only to the 2,000 business travelers: 2,000 &times; ($550
+  &minus; $125) = <b>$850,000</b>. At <b>$150</b> it sells to all 4,000: 4,000 &times; ($150 &minus; $125) =
+  <b>$100,000</b>.</p>
+  <p>So the single-price airline charges $550 and gives up the students, although every student would pay
+  more than the $125 a seat costs.</p>
+
+  <div class="watch"><p><b>Watch out.</b> A single-price monopolist leaves out buyers who would pay more than the good costs to make. That lost surplus is its deadweight loss.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Air Sunshine at one price of $550.</span> Profit $850,000; the 2,000 students fly by bus.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Air Sunshine at one price of $150.</span> Profit $100,000; business travelers keep $400 each of consumer surplus.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A ski lift with demand P = 140 &minus; Q and a cost of $20 a pass.</span> Its best single price is $80: 60 passes, profit ($80 &minus; $20) &times; 60 = $3,600.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the comparison for <a href="#e2">price discrimination</a> (entry 2), and the reason <a href="#e3">price discrimination raises profit</a> (entry 3).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">1.1</span> Why does a single-price monopolist not simply sell to the students as well?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>It would have to lower the price for everyone, including the business travelers, and that loses more than the students bring in.</p></div></details></div>
+    <div class="q"><p><span class="qn">1.2</span> A single-price monopolist charges $80 and sells 60 units. To sell the 61st, what must it do?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Lower its price on all 61 units, not just on the last one.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got1"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e2">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e2-body"><span class="entry-num">02</span><h2>Price discrimination</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Charging different prices to different buyers for the same good, when the difference is not explained by a difference in cost.</p>
+  <div class="entry-body" id="e2-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Charging <b>different prices to different buyers for the same good</b>, when the difference is not explained by a difference in cost.</p></div>
+  <p class="reading">Textbook page 624.</p>
+
+  <p>A round trip bought a month ahead with a Saturday-night stay may cost $150; the same seat bought for a
+  Tuesday-to-Wednesday business trip may cost $550. The business traveler and the visiting grandparent get the
+  same product. That is price discrimination.</p>
+  <p>The test has two parts: the <b>same good</b>, and a price gap that <b>costs do not explain</b>. A first-class
+  seat costs more because it is a different product. A damaged sweater marked down is a different product too.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Higher summer air fares are not price discrimination: a summer seat and a winter seat are sold at different times, and every buyer can choose either. That is supply and demand.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">A cinema charges students $6 and adults $12 for the same film.</span> Price discrimination.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Restaurants give senior citizens a discount.</span> Price discrimination (your textbook's CYU 2b).</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Damaged goods are marked down.</span> Not price discrimination: the damaged item is a different, less valuable product (CYU 2a).</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the opposite of <a href="#e1">the single-price monopolist</a> (entry 1); it works only under <a href="#e4">the conditions</a> (entry 4); its extreme is <a href="#e7">perfect price discrimination</a> (entry 7).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">2.1</span> A bakery sells yesterday's bread at half price. Is that price discrimination?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. Day-old bread is a different, less valuable product.</p></div></details></div>
+    <div class="q"><p><span class="qn">2.2</span> A software firm sells the same program to students for $20 and to businesses for $200. Is that price discrimination?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Yes: the same good, and the price gap is not a cost difference.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got2"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e3">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e3-body"><span class="entry-num">03</span><h2>Why price discrimination raises profit</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Each group pays closer to what it is willing to pay, and the firm adds sales priced above marginal cost that one price would lose.</p>
+  <div class="entry-body" id="e3-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Each group pays <b>closer to what it is willing to pay</b>, and the firm adds sales priced <b>above marginal cost</b> that one price would lose.</p></div>
+  <p class="reading">Textbook pages 624&ndash;626, Figure 63.1.</p>
+
+  <p>With two prices Air Sunshine charges business travelers $550 and students $150. It keeps the $850,000
+  from business travelers and adds 2,000 &times; ($150 &minus; $125) = $50,000 from students:
+  <b>$850,000 + $50,000 = $900,000</b>, areas B and S in your textbook's figure.</p>
+  <p>Its revenue is 2,000 &times; $550 + 2,000 &times; $150 = $1,400,000 for 4,000 tickets, an <b>average
+  revenue of $350</b> a ticket. No single price earns as much: $550 earns $850,000 and $150 earns $100,000.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Price discrimination adds profit only from sales priced at or above marginal cost. Selling a student ticket below $125 would lose money however many groups there are.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Air Sunshine, two prices.</span> $850,000 + $50,000 = $900,000.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Average revenue with two prices.</span> $1,400,000 &divide; 4,000 = $350 a ticket.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A cinema with 900 students who will pay $5, 100 professors who will pay $10, and a cost of $3 a ticket (textbook Problem 19).</span> One price of $5: 1,000 &times; $2 = $2,000. Two prices: 900 &times; $2 + 100 &times; $7 = $2,500.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It needs <a href="#e5">a less elastic group</a> (entry 5) to beat <a href="#e1">the single price</a> (entry 1); the gains grow with <a href="#e9">efficiency, when new buyers are served</a> (entry 9).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">3.1</span> In the cinema, why is one price of $10 worse than one price of $5?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>At $10 only the 100 professors buy: 100 &times; $7 = $700, against $2,000 at $5.</p></div></details></div>
+    <div class="q"><p><span class="qn">3.2</span> Air Sunshine already charges business travelers $550. Why does selling to students at $150 add profit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Each student ticket brings in $150 and costs $125, adding $25, and it does not lower the business price.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got3"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e4">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e4-body"><span class="entry-num">04</span><h2>The conditions for price discrimination</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Three things must hold: the firm has market power; it can tell the groups apart, and they differ in price elasticity of demand; and buyers cannot resell to each other.</p>
+  <div class="entry-body" id="e4-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Three things must hold: the firm has <b>market power</b>; it can <b>tell the groups apart</b>, and they differ in price elasticity of demand; and buyers <b>cannot resell</b> to each other.</p></div>
+  <p class="reading">Textbook pages 624 and 626.</p>
+
+  <p><b>Market power.</b> A perfectly competitive firm is a price taker: it cannot charge anyone more than the
+  market price. Price discrimination happens under monopoly, oligopoly and monopolistic competition, never under
+  perfect competition.</p>
+  <p><b>Groups that differ and can be told apart.</b> The airline cannot ask who is on business, so it uses rules
+  that sort people: a Saturday-night stay, booking far ahead, standby.</p>
+  <p><b>No resale.</b> Customers show ID at check-in, so a student cannot buy a cheap ticket and sell it to a
+  business traveler. If resale were easy, the cheap price would become everyone's price.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Your textbook gives all three conditions but never lists them as conditions. On the exam, "the firm can prevent resale" is a correct answer to "what is necessary to price discriminate?"</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">A wheat farmer in a perfectly competitive market.</span> No market power: any price above the market price loses every sale.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">A cinema that asks for a student ID.</span> The ID separates the groups and stops adults using student tickets.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Cheap student textbooks that students resell online to everyone.</span> Resale undoes the discrimination: the low price becomes the market price.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is what makes <a href="#e2">price discrimination</a> (entry 2) possible; <a href="#e6">the techniques</a> (entry 6) are ways of meeting it; the groups differ as in <a href="#e5">the less elastic group pays more</a> (entry 5).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">4.1</span> Which condition fails if a petrol station offers a student price but never checks who is a student?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>It cannot tell the groups apart: every buyer will say they are a student.</p></div></details></div>
+    <div class="q"><p><span class="qn">4.2</span> Why can a perfectly competitive firm not price discriminate?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>It has no market power: it is a price taker and sells nothing above the market price.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got4"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e5">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e5-body"><span class="entry-num">05</span><h2>The less elastic group pays more</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The firm charges the higher price to the group whose demand is less elastic, and the lower price to the group that responds more to price.</p>
+  <div class="entry-body" id="e5-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The firm charges the <b>higher price to the group whose demand is less elastic</b>, and the lower price to the group that responds more to price.</p></div>
+  <p class="reading">Textbook page 626.</p>
+
+  <p>Business travelers must be in the right place at the right time: a higher fare hardly changes how often
+  they fly. Leisure travelers can take the bus, drive to another airport, or stay home. So the airline charges
+  business travelers more.</p>
+  <p>The same logic runs through every example: senior citizens, students and coupon users respond more to
+  price, so they are offered the lower price.</p>
+
+  <div class="watch"><p><b>Watch out.</b> It is elasticity, not income, that decides. A rich buyer with many alternatives can still pay the low price; what matters is how much the quantity responds to price.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Business travelers and students.</span> Business travelers' demand is less elastic: they pay $550.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Senior citizens at a restaurant.</span> More elastic demand: they get the discount.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Buyers who clip coupons and buyers who do not.</span> Coupon users are more price-sensitive: the coupon gives them the lower price.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is why <a href="#e3">price discrimination raises profit</a> (entry 3) works, and one of <a href="#e4">the conditions</a> (entry 4).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">5.1</span> A firm sells to a group with price elasticity &minus;0.5 and a group with &minus;3. Which pays the higher price?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The group with elasticity &minus;0.5: its demand is less elastic.</p></div></details></div>
+    <div class="q"><p><span class="qn">5.2</span> Under price discrimination, who pays less: a buyer with highly elastic demand or one with inelastic demand?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The buyer with highly elastic demand (your textbook's CYU 1c: true).</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got5"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e6">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e6-body"><span class="entry-num">06</span><h2>Techniques of price discrimination</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Rules that sort buyers by how sensitive they are to price: advance-purchase restrictions, volume discounts and two-part tariffs.</p>
+  <div class="entry-body" id="e6-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Rules that sort buyers by how sensitive they are to price: <b>advance-purchase restrictions</b>, <b>volume discounts</b> and <b>two-part tariffs</b>.</p></div>
+  <p class="reading">Textbook pages 627&ndash;628.</p>
+
+  <p><b>Advance-purchase restrictions</b>: lower prices for those who buy well ahead, who are likely to shop
+  around. <b>Volume discounts</b>: a lower price on large quantities, for buyers who plan to buy a lot and are more
+  sensitive to price. <b>Two-part tariffs</b>: a fee plus a price per item, as at a warehouse club, so that the
+  first item costs much more than the next ones.</p>
+  <p>Each is a way to charge different groups different prices without asking who they are.</p>
+
+  <div class="watch"><p><b>Watch out.</b> A technique works only if it really separates the groups. A Saturday-night-stay rule works because business travelers want to be home at the weekend.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Airline fares that are lower if you book a month ahead.</span> Advance-purchase restriction.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">A printer-paper supplier that charges less per box for orders of 100 boxes.</span> Volume discount.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A warehouse club with a $60 yearly fee plus low prices on each item.</span> Two-part tariff.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> Each technique meets <a href="#e4">the conditions</a> (entry 4), and more of them bring the firm <a href="#e8">closer to perfect price discrimination</a> (entry 8).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">6.1</span> A theme park sells a season pass and a single-day ticket. Which technique is this closest to?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>A volume discount: the more days you go, the lower the price of each visit.</p></div></details></div>
+    <div class="q"><p><span class="qn">6.2</span> Why does a two-part tariff behave like a volume discount?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The fee is paid once, so the more items you buy, the lower the average price of each.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got6"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e7">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e7-body"><span class="entry-num">07</span><h2>Perfect price discrimination</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The firm charges each buyer his or her willingness to pay, the most that buyer would pay.</p>
+  <div class="entry-body" id="e7-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The firm charges <b>each buyer his or her willingness to pay</b>, the most that buyer would pay. Every buyer is left with <b>zero consumer surplus</b>.</p></div>
+  <p class="reading">Textbook page 627.</p>
+
+  <p>If Air Sunshine charges business travelers $550 and students $150, it charges each group exactly its
+  willingness to pay: nobody gets any consumer surplus, and the whole surplus is the airline's.</p>
+  <p>With a smooth demand curve, perfect price discrimination means a separate price for every buyer, each
+  paying the height of the demand curve at his or her place on it. In practice it is almost never possible:
+  buyers hide what they are willing to pay.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Perfect price discrimination does not mean the firm sells less. It sells to every buyer whose willingness to pay is at least the marginal cost.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Air Sunshine, $550 and $150.</span> Each group pays its willingness to pay: consumer surplus $0.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Five buyers who will pay $400, $300, $200, $100 and $0 for a diamond that costs $100 (textbook Problem 16).</span> The first four buy at $400, $300, $200 and $100: profit $300 + $200 + $100 + $0 = $600.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A ski lift with demand P = 140 &minus; Q and a cost of $20 a pass.</span> 120 passes, the last at $20; the firm's surplus is &frac12; &times; 120 &times; $120 = $7,200.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the extreme of <a href="#e2">price discrimination</a> (entry 2), reached by <a href="#e8">more and more prices</a> (entry 8); its revenue rule is <a href="#e10">marginal revenue equals price</a> (entry 10), and its outcome <a href="#e12">surplus under perfect price discrimination</a> (entry 12).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">7.1</span> Under perfect price discrimination, how much consumer surplus does a buyer with a willingness to pay of $90 get?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>None: the buyer is charged $90.</p></div></details></div>
+    <div class="q"><p><span class="qn">7.2</span> Why is perfect price discrimination almost never possible?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The firm would have to know each buyer's willingness to pay, and buyers can disguise it.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got7"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e8">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e8-body"><span class="entry-num">08</span><h2>More prices, closer to perfect</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The more different prices a firm charges, the more profit it makes and the closer its lowest price comes to marginal cost.</p>
+  <div class="entry-body" id="e8-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The more different prices a firm charges, the <b>more profit</b> it makes and the <b>closer its lowest price comes to marginal cost</b>.</p></div>
+  <p class="reading">Textbook page 627, Figure 63.2.</p>
+
+  <p>On the ski lift (demand P = 140 &minus; Q, a cost of $20 a pass) the best single price is $80 and earns
+  <b>$3,600</b>. The best two prices, $100 and $60, earn <b>$4,800</b>. The best three, $110, $80 and $50, earn
+  <b>$5,400</b>. A price for every skier earns <b>$7,200</b>.</p>
+  <p>The lowest price falls from $80 to $60 to $50 to $20, the marginal cost. Each new price reaches buyers the
+  higher prices left out.</p>
+
+  <div class="watch"><p><b>Watch out.</b> A new price is charged to buyers who were not buying, not to buyers who already pay more. If the low price leaked to them, profit would fall.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">One price.</span> $80 for 60 passes: profit $3,600.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Two prices.</span> $100 for 40, $60 for 40 more: 40 &times; $80 + 40 &times; $40 = $4,800.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Three prices.</span> $110, $80 and $50 for 30 passes each: 30 &times; ($90 + $60 + $30) = $5,400.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the path to <a href="#e7">perfect price discrimination</a> (entry 7), made possible by <a href="#e6">the techniques</a> (entry 6), and it raises <a href="#e9">efficiency</a> (entry 9).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">8.1</span> With three prices the ski lift's lowest price is $50. What happens to it as the number of prices grows?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>It falls toward the marginal cost, $20.</p></div></details></div>
+    <div class="q"><p><span class="qn">8.2</span> How much more does the ski lift earn from three prices than from one?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>$5,400 &minus; $3,600 = $1,800.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got8"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e9">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e9-body"><span class="entry-num">09</span><h2>Price discrimination can raise efficiency</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Compared with a single price, price discrimination can serve buyers the single price leaves out, so more units worth more than they cost are sold and total surplus rises.</p>
+  <div class="entry-body" id="e9-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Compared with a single price, price discrimination can <b>serve buyers the single price leaves out</b>, so more units worth more than they cost are sold and <b>total surplus rises</b>.</p></div>
+  <p class="reading">Textbook pages 627&ndash;629.</p>
+
+  <p>At one price of $550 Air Sunshine leaves out the students: $50,000 of surplus is never created. With two
+  prices the students fly, and total surplus rises from $850,000 to $900,000.</p>
+  <p>On the ski lift, the deadweight loss falls from <b>$1,800</b> with one price to <b>$800</b> with two, <b>$450</b>
+  with three and <b>$0</b> with perfect price discrimination. That is why policy toward monopoly aims at deadweight
+  loss, not at price discrimination as such, unless it raises serious questions of fairness.</p>
+
+  <div class="watch"><p><b>Watch out.</b> More efficient is not the same as fairer. Price discrimination moves surplus from buyers to the firm; that is an equity question, separate from efficiency.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Air Sunshine.</span> Total surplus $850,000 at $550 alone; $900,000 with two prices.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">A drug sold cheaply to price-sensitive senior citizens.</span> More people are treated: more total surplus than one high price.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">An ambulance that charges by the severity of the emergency.</span> Likely banned: a serious equity concern, whatever it does to efficiency.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It follows from <a href="#e3">the gain in profit</a> (entry 3) and <a href="#e8">adding prices</a> (entry 8), and ends in <a href="#e14">allocative efficiency</a> (entry 14).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">9.1</span> On the ski lift, how much deadweight loss do two prices remove compared with one?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>$1,800 &minus; $800 = $1,000.</p></div></details></div>
+    <div class="q"><p><span class="qn">9.2</span> Does a price-discriminating monopolist create more or less inefficiency than a single-price one?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Less: it sells to buyers the single price leaves out (your textbook's CYU 1b: false).</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got9"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e10">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e10-body"><span class="entry-num">10</span><h2>Marginal revenue equals price</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>For a perfect price discriminator, selling one more unit means charging only that buyer a lower price, so its marginal revenue equals the price of that unit: its MR curve is the demand curve.</p>
+  <div class="entry-body" id="e10-body">
+  <div class="defn"><span class="lbl">Definition</span><p>For a <b>perfect price discriminator</b>, selling one more unit means charging only that buyer a lower price, so its <b>marginal revenue equals the price of that unit</b>: its MR curve is the demand curve.</p></div>
+  <p class="reading">Not in Module 63. Your textbook's page 610 says the exception exists but never explains it.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 63 &mdash; learn it from here.</b> Your textbook's Module 61 says the gap between marginal revenue and price exists for any firm with market power &ldquo;except in the case of price discrimination as explained in Module 63&rdquo;, but Module 63 never mentions marginal revenue. Here is the explanation: no other price falls, so MR = P.</p></div>
+
+  <p>A single-price monopolist must cut the price on every unit to sell one more, so its marginal revenue is
+  below the price. On the ski lift its MR is 140 &minus; 2Q: at 60 passes the price is $80 but MR is only
+  <b>$20</b>.</p>
+  <p>A perfect price discriminator cuts nobody else's price. The 61st skier pays $79 and the others still pay what
+  they paid, so the 61st pass adds <b>$79</b> of revenue. Its MR is the price, all the way down the demand curve:
+  <b>D = MR</b>.</p>
+
+  <div class="watch"><p><b>Watch out.</b> This holds for perfect price discrimination. A firm that charges one price to each of two groups still cuts the price for the whole group when it sells one more to that group.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The ski lift's 61st pass, single price.</span> Price $79 for all 61: MR 140 &minus; 2 &times; 61 = $18.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The ski lift's 61st pass, perfect price discrimination.</span> Only the 61st skier pays $79: MR $79.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Diamonds (textbook Problem 14): the 3rd diamond.</span> Single price: revenue 3 &times; $200 &minus; 2 &times; $300 = $0. Perfect price discrimination: the 3rd buyer pays $200, so MR is $200.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It explains <a href="#e7">perfect price discrimination</a> (entry 7), and leads straight to <a href="#e11">output where price equals marginal cost</a> (entry 11).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">10.1</span> For a perfect price discriminator, what is the marginal revenue of a unit sold for $45?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>$45: no other buyer's price changes.</p></div></details></div>
+    <div class="q"><p><span class="qn">10.2</span> Why is a single-price monopolist's MR below its price?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>To sell one more it lowers the price on all the units it was already selling.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got10"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e11">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e11-body"><span class="entry-num">11</span><h2>Output where price equals marginal cost</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A perfect price discriminator produces where demand meets marginal cost: the last unit sells at a price equal to its marginal cost.</p>
+  <div class="entry-body" id="e11-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A perfect price discriminator produces where <b>demand meets marginal cost</b>: the last unit sells at a price equal to its marginal cost. That is the <b>same quantity a competitive market</b> would produce.</p></div>
+  <p class="reading">Not in Module 63 as a rule. Your textbook's page 627 states the idea.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 63 &mdash; learn it from here.</b> Your textbook says that under perfect price discrimination &ldquo;all potential consumers who are willing to purchase the good at a price equal to or above marginal cost are able to do so&rdquo;, but it never states the output rule, P = MC, and never compares the quantity with a competitive market. Your exam does both.</p></div>
+
+  <p>Every firm produces while MR is at least MC. For a perfect price discriminator MR is the price, so it keeps
+  selling until <b>P = MC</b>. On the ski lift, 140 &minus; Q = 20 gives <b>Q = 120</b> passes, the last at $20.</p>
+  <p>A competitive market would also sell 120, at P = MC = $20. The single-price monopolist sells only
+  <b>60</b>, where MR = MC. On a monopoly graph: single price at MR = MC, perfect price discrimination where D
+  crosses MC.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Do not draw the perfect price discriminator at MR = MC on the single-price MR curve. Its MR curve is the demand curve, so its output is where demand crosses MC.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The ski lift.</span> Single price 60 passes; perfect price discrimination 120; competitive market 120.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Air Sunshine.</span> Both groups will pay at least $125, so it flies all 4,000, as a competitive market would.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A monopoly graph with demand, MR and MC.</span> Single price: the quantity where MR meets MC. Perfect price discrimination: where D meets MC.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It follows from <a href="#e10">marginal revenue equals price</a> (entry 10), gives <a href="#e12">the surplus</a> (entry 12), and is why <a href="#e14">it is allocatively efficient</a> (entry 14).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">11.1</span> Demand is P = 50 &minus; Q and marginal cost is $10. How many units does a perfect price discriminator sell?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>50 &minus; Q = 10, so Q = 40.</p></div></details></div>
+    <div class="q"><p><span class="qn">11.2</span> Compared with a competitive market, does a perfect price discriminator produce more, less or the same?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The same: both produce where price equals marginal cost.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got11"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e12">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e12-body"><span class="entry-num">12</span><h2>Surplus under perfect price discrimination</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Consumer surplus is zero, producer surplus is the whole area between demand and marginal cost, and there is no deadweight loss.</p>
+  <div class="entry-body" id="e12-body">
+  <div class="defn"><span class="lbl">Definition</span><p><b>Consumer surplus is zero</b>, <b>producer surplus is the whole area between demand and marginal cost</b>, and there is <b>no deadweight loss</b>. The firm extracts all the surplus.</p></div>
+  <p class="reading">Textbook page 627.</p>
+
+  <p>Each buyer pays exactly his or her willingness to pay, so no buyer gains anything. Every unit worth at
+  least its cost is sold, so no surplus is lost. All of it goes to the firm: on the ski lift &frac12; &times; 120
+  &times; $120 = <b>$7,200</b>.</p>
+  <p>Your textbook shades that area as profit, because it assumes no fixed cost. With a fixed cost of $1,000 the
+  producer surplus is still $7,200 and the profit is $7,200 &minus; $1,000 = <b>$6,200</b>.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Do not shade consumer surplus under perfect price discrimination. The triangle between demand and MC is the firm's.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The ski lift.</span> Consumer surplus $0; producer surplus $7,200; deadweight loss $0.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Air Sunshine with two prices.</span> Consumer surplus $0; profit $900,000; no deadweight loss.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Diamonds (textbook Problem 16).</span> Consumer surplus $0; producer surplus $600.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the outcome of <a href="#e7">perfect price discrimination</a> (entry 7) at <a href="#e11">the output where P = MC</a> (entry 11); <a href="#e13">calculating the areas</a> (entry 13) measures it against one price.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">12.1</span> Under perfect price discrimination, what is consumer surplus?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Zero: every buyer pays his or her willingness to pay.</p></div></details></div>
+    <div class="q"><p><span class="qn">12.2</span> A perfect price discriminator's producer surplus is $5,000 and its fixed cost is $1,200. What is its profit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>$5,000 &minus; $1,200 = $3,800.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got12"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e13">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e13-body"><span class="entry-num">13</span><h2>Calculating the areas</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>On one graph, consumer surplus, producer surplus and deadweight loss are triangles and rectangles: compare a single price with price discrimination by computing each one.</p>
+  <div class="entry-body" id="e13-body">
+  <div class="defn"><span class="lbl">Definition</span><p>On one graph, <b>consumer surplus</b>, <b>producer surplus</b> and <b>deadweight loss</b> are triangles and rectangles: compare a single price with price discrimination by computing each one.</p></div>
+  <p class="reading">Not in Module 63. Your textbook's figures have no numbers.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 63 &mdash; learn it from here.</b> Your textbook's Figure 63.2 shades the profit for two prices, three prices and perfect price discrimination, but gives no numbers, never marks consumer surplus or deadweight loss, and never uses the words <b>producer surplus</b>. Your exam asks you to calculate all three areas.</p></div>
+
+  <p>On the ski lift at one price of $80: consumer surplus is the triangle above the price, &frac12; &times; 60
+  &times; ($140 &minus; $80) = <b>$1,800</b>; producer surplus is the rectangle ($80 &minus; $20) &times; 60 =
+  <b>$3,600</b>; deadweight loss is the triangle from 60 to 120 passes, &frac12; &times; (120 &minus; 60) &times;
+  ($80 &minus; $20) = <b>$1,800</b>.</p>
+  <p>With perfect price discrimination: consumer surplus <b>$0</b>, producer surplus &frac12; &times; 120 &times;
+  ($140 &minus; $20) = <b>$7,200</b>, deadweight loss <b>$0</b>. Total surplus rises from $5,400 to $7,200: the
+  $1,800 deadweight loss is recovered, and the firm also takes the buyers' $1,800.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Read the base and the height off the axes before multiplying: for a triangle, half of base times height; for a rectangle, base times height.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">One price of $80.</span> CS $1,800; PS $3,600; DWL $1,800; total $5,400.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Two prices, $100 and $60.</span> CS $800 + $800 = $1,600; PS $4,800; DWL &frac12; &times; 40 &times; $40 = $800.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Perfect price discrimination.</span> CS $0; PS $7,200; DWL $0; total $7,200.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It puts numbers on <a href="#e12">the surplus</a> (entry 12), and shows the deadweight loss <a href="#e14">allocative efficiency</a> (entry 14) removes.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">13.1</span> Demand is P = 50 &minus; Q and marginal cost is $10. The single-price monopolist sells 20 at $30. What is the deadweight loss?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>&frac12; &times; (40 &minus; 20) &times; ($30 &minus; $10) = $200.</p></div></details></div>
+    <div class="q"><p><span class="qn">13.2</span> In the same market, what is producer surplus under perfect price discrimination?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>&frac12; &times; 40 &times; ($50 &minus; $10) = $800.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got13"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e14">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e14-body"><span class="entry-num">14</span><h2>Perfect price discrimination is allocatively efficient</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Because the last unit sells at a price equal to its marginal cost, there is no deadweight loss: perfect price discrimination is allocatively efficient, even though consumers get no surplus.</p>
+  <div class="entry-body" id="e14-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Because the last unit sells at a price equal to its marginal cost, there is <b>no deadweight loss</b>: perfect price discrimination is <b>allocatively efficient</b>, even though consumers get <b>no surplus</b>.</p></div>
+  <p class="reading">Not in Module 63 by name. Your textbook's page 627 says it &ldquo;doesn&rsquo;t cause any inefficiency&rdquo;.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 63 &mdash; learn it from here.</b> The word <b>allocative</b> appears nowhere in your textbook. Page 627 says perfect price discrimination &ldquo;doesn&rsquo;t cause any inefficiency&rdquo;; your exam says it is <b>allocatively efficient</b>, with <b>no deadweight loss</b>, and asks it as a trap: consumer surplus is zero, yet nothing is wasted.</p></div>
+
+  <p>Allocative efficiency means every unit worth at least its cost is produced, and none worth less: the last
+  unit's price equals its marginal cost. The perfect price discriminator sells the ski lift's 120th pass for $20,
+  its marginal cost. Total surplus is <b>$7,200</b>, the most this market can create.</p>
+  <p>A competitive market also creates $7,200, but gives it all to buyers. Efficiency is about the <b>size</b> of
+  total surplus; who gets it is a question of <b>equity</b>.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Do not reason "consumer surplus falls to zero, so it must be inefficient". Efficiency asks whether surplus is lost, not who receives it.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">The ski lift under perfect price discrimination.</span> P = MC = $20 for the last pass; DWL $0: allocatively efficient.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The ski lift at one price of $80.</span> P $80 is above MC $20: DWL $1,800, allocatively inefficient.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A competitive market for the same passes.</span> Also efficient, with all $7,200 as consumer surplus.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the end point of <a href="#e9">price discrimination raising efficiency</a> (entry 9), because of <a href="#e11">output where P = MC</a> (entry 11), measured by <a href="#e13">the areas</a> (entry 13).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">14.1</span> A monopolist moves from one price to perfect price discrimination. What happens to allocative efficiency and to consumer surplus?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Allocative efficiency improves (deadweight loss falls to zero) while consumer surplus falls to zero.</p></div></details></div>
+    <div class="q"><p><span class="qn">14.2</span> Is perfect price discrimination allocatively inefficient because the firm takes all the surplus?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. No surplus is lost, so it is allocatively efficient; who gets the surplus is a question of equity.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got14"> Got it</label>
+  </div>
+</div>
+</article>
+
+
+<!-- ============ PRACTICE ============ -->
+<section class="section" id="mcq">
+  <h2>Five questions to try</h2>
+  <p>Click an option to see why it is right or wrong.</p>
+  <div class="mcq" data-key="A">
+    <p class="stem"><span class="qn">1</span> Which of the following is an example of price discrimination?</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>A museum charges students $8 and adults $15 for the same admission<span class="why" hidden>&#10003; The same good, two prices, and no cost difference.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>A first-class train ticket costs more than a second-class ticket<span class="why" hidden>&#10007; First class is a different product.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>Strawberries cost more in winter than in summer<span class="why" hidden>&#10007; Supply and demand in different seasons.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>A damaged television is sold below the usual price<span class="why" hidden>&#10007; A damaged good is a different product.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>Every customer pays the same price for a cinema ticket<span class="why" hidden>&#10007; That is a single price.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="B">
+    <p class="stem"><span class="qn">2</span> Which of the following is necessary for a firm to price discriminate?</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>The firm is perfectly competitive<span class="why" hidden>&#10007; A price taker cannot charge more than the market price.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>The firm can prevent resale between buyers<span class="why" hidden>&#10003; Otherwise the low-price buyers would resell to the others.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>All buyers have the same price elasticity of demand<span class="why" hidden>&#10007; The groups must differ.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>The firm has a horizontal demand curve<span class="why" hidden>&#10007; That is a price taker, with no market power.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>The government sets the price<span class="why" hidden>&#10007; Then the firm sets no price at all.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="C">
+    <p class="stem"><span class="qn">3</span> A monopolist practices perfect price discrimination. On a graph with demand, marginal revenue and marginal cost curves, it produces where</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>marginal revenue on the single-price MR curve equals marginal cost<span class="why" hidden>&#10007; That is the single-price monopolist.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>demand is unit elastic<span class="why" hidden>&#10007; That maximizes revenue, not profit.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>the demand curve meets the marginal cost curve<span class="why" hidden>&#10003; Its MR is the price, so it produces until P = MC.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>the demand curve meets the average total cost curve<span class="why" hidden>&#10007; That is where price equals average cost, not marginal cost.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>marginal cost is at its minimum<span class="why" hidden>&#10007; The minimum of MC has nothing to do with the output choice.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="D">
+    <p class="stem"><span class="qn">4</span> With perfect price discrimination, consumer surplus</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>is the largest it can be<span class="why" hidden>&#10007; It is the smallest: zero.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>is the same as under a single price<span class="why" hidden>&#10007; The firm takes it all.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>equals producer surplus<span class="why" hidden>&#10007; Producer surplus is the whole surplus; consumer surplus is zero.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>is zero<span class="why" hidden>&#10003; Every buyer pays his or her willingness to pay.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>is the area below demand and above marginal cost<span class="why" hidden>&#10007; That is the firm's producer surplus.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="E">
+    <p class="stem"><span class="qn">5</span> A monopolist moves from a single price to perfect price discrimination. Which is true?</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>Output falls and deadweight loss rises<span class="why" hidden>&#10007; Output rises to where P = MC.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>Consumer surplus rises<span class="why" hidden>&#10007; It falls to zero.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>The market becomes allocatively inefficient<span class="why" hidden>&#10007; Deadweight loss disappears: it becomes efficient.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>Total surplus is unchanged<span class="why" hidden>&#10007; Total surplus rises by the old deadweight loss.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>Deadweight loss falls to zero, although consumer surplus also falls to zero<span class="why" hidden>&#10003; All the surplus is created, and the firm takes it.</span></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FREE RESPONSE ============ -->
+<section class="section" id="frq">
+  <h2>A free-response question</h2>
+
+  <div class="frq">
+    <p class="stem"><b>1.</b> (7 points) A monopolist faces the demand curve P = $50 &minus; Q. Its marginal cost
+    and average total cost are constant at $10, and it has no fixed cost.</p>
+    <p><b>(a)</b> If it charges a single price, what quantity does it sell and at what price? <b>(b)</b> Calculate its
+    profit and the deadweight loss. <b>(c)</b> Now it practices perfect price discrimination. What quantity does it sell,
+    and what is the price of the last unit? <b>(d)</b> Calculate consumer surplus and producer surplus. <b>(e)</b> Is
+    the market allocatively efficient under perfect price discrimination? Explain.</p>
+    <details class="reveal"><summary>Show the mark scheme</summary><div class="ans">
+      <p><b>(a) 2 points</b> &mdash; MR = $50 &minus; 2Q = $10, so Q = <b>20</b> (1 point); the price is
+      $50 &minus; 20 = <b>$30</b> (1 point).</p>
+      <p><b>(b) 2 points</b> &mdash; profit ($30 &minus; $10) &times; 20 = <b>$400</b> (1 point);
+      deadweight loss &frac12; &times; (40 &minus; 20) &times; ($30 &minus; $10) = <b>$200</b>
+      (1 point).</p>
+      <p><b>(c) 1 point</b> &mdash; where demand meets marginal cost: Q = <b>40</b>, the last unit at
+      <b>$10</b>.</p>
+      <p><b>(d) 1 point</b> &mdash; consumer surplus <b>$0</b>; producer surplus &frac12; &times; 40 &times;
+      ($50 &minus; $10) = <b>$800</b>.</p>
+      <p><b>(e) 1 point</b> &mdash; yes: the last unit's price equals its marginal cost, so there is no deadweight loss,
+      although consumers get no surplus.</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ============ SUMMARY ============ -->
+<section class="section" id="summary">
+  <h2>One page to revise from</h2>
+  <table class="tbl">
+    <thead><tr><th>Term</th><th>In one line</th></tr></thead>
+    <tbody>
+      <tr><td>Single-price monopolist</td><td>One price for everyone; to sell more it cuts the price on every unit.</td></tr>
+      <tr><td>Price discrimination</td><td>Different prices for the same good, not explained by cost.</td></tr>
+      <tr><td>Why price discrimination raises profit</td><td>Air Sunshine: $850,000 at one price, $900,000 with two.</td></tr>
+      <tr><td>The conditions</td><td>Market power; separable groups with different elasticities; no resale.</td></tr>
+      <tr><td>The less elastic group pays more</td><td>Business travelers $550; students $150.</td></tr>
+      <tr><td>Techniques</td><td>Advance purchase, volume discounts, two-part tariffs.</td></tr>
+      <tr><td>Perfect price discrimination</td><td>Each buyer pays his or her willingness to pay: consumer surplus zero.</td></tr>
+      <tr><td>More prices, closer to perfect</td><td>More profit; the lowest price falls toward MC.</td></tr>
+      <tr><td>Price discrimination can raise efficiency</td><td>Serves buyers a single price leaves out; deadweight loss shrinks.</td></tr>
+      <tr><td>Marginal revenue equals price</td><td>Perfect price discrimination: no other price falls, so D = MR.</td></tr>
+      <tr><td>Output where P = MC</td><td>Where demand meets MC: the competitive quantity.</td></tr>
+      <tr><td>Surplus under perfect price discrimination</td><td>CS zero, PS the whole area between D and MC, DWL zero.</td></tr>
+      <tr><td>Calculating the areas</td><td>Triangles and rectangles: one price $1,800 / $3,600 / $1,800; perfect $0 / $7,200 / $0.</td></tr>
+      <tr><td>Allocatively efficient</td><td>P = MC for the last unit, no deadweight loss, although CS is zero.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section" id="getright">
+  <h2>Things to get right</h2>
+  <ul>
+    <li><b>Price discrimination is the same good at different prices,</b> not explained by cost.</li>
+    <li><b>It needs market power,</b> groups the firm can tell apart that differ in elasticity, and no resale.</li>
+    <li><b>The less elastic group pays the higher price.</b></li>
+    <li><b>A perfect price discriminator's MR is the price,</b> so it produces where demand meets MC.</li>
+    <li><b>Perfect price discrimination: consumer surplus zero,</b> producer surplus the whole area between D and MC, no deadweight loss.</li>
+    <li><b>It is allocatively efficient</b> although consumers get nothing: efficiency is about how much surplus, not who gets it.</li>
+    <li><b>Profit is producer surplus minus fixed cost.</b></li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var N = 14;
+  function $(id){ return document.getElementById(id); }
+
+  /* progress */
+  var KEY = "m63-got";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+  function paint(){
+    var o = load(), n = 0, i;
+    for (i = 1; i <= N; i++){ var b = $("got" + i); if (b){ b.checked = !!o[i]; if (o[i]) n++; } }
+    $("pnum").textContent = n + " / " + N;
+    $("pfill").style.width = (100 * n / N) + "%";
+  }
+  var boxes = document.querySelectorAll(".gotbox"), bi;
+  for (bi = 0; bi < boxes.length; bi++){
+    boxes[bi].addEventListener("change", function(){
+      var o = load(); o[this.id.replace("got", "")] = this.checked; save(o); paint();
+    });
+  }
+  $("resetBtn").addEventListener("click", function(){ save({}); paint(); });
+  paint();
+
+  function pick(secId, chipsId, rows, apply){
+    function show(k){
+      var s = null, i;
+      for (i = 0; i < rows.length; i++){ if (rows[i].k === k) s = rows[i]; }
+      if (!s) return;
+      var gs = document.querySelectorAll("#" + secId + " svg g[id^='g-']");
+      for (i = 0; i < gs.length; i++){
+        if (gs[i].id === "g-" + k) gs[i].removeAttribute("hidden");
+        else gs[i].setAttribute("hidden", "hidden");
+      }
+      var chips = document.querySelectorAll("#" + chipsId + " .chip");
+      for (i = 0; i < chips.length; i++){
+        chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-k") === k ? "true" : "false");
+      }
+      apply(s);
+    }
+    var cs = document.querySelectorAll("#" + chipsId + " .chip"), ci;
+    for (ci = 0; ci < cs.length; ci++){
+      cs[ci].addEventListener("click", function(){ show(this.getAttribute("data-k")); });
+    }
+    return show;
+  }
+
+  /* Air Sunshine */
+  var AROWS = [
+    { k: "a550", q: "2,000", rev: "$1,100,000", pr: "$850,000", cs: "$0", dw: "$50,000", ar: "$550" },
+    { k: "a150", q: "4,000", rev: "$600,000", pr: "$100,000", cs: "$800,000", dw: "$0", ar: "$150" },
+    { k: "a2", q: "4,000", rev: "$1,400,000", pr: "$900,000", cs: "$0", dw: "$0", ar: "$350" }
+  ];
+  var ACAP = {
+    a550: "One price of $550: only the 2,000 business travelers fly. Profit is area B. The students would pay $150 for a seat that costs $125, so $25 a seat of surplus, $50,000 in all, is lost: the deadweight loss.",
+    a150: "One price of $150: all 4,000 fly, but business travelers pay $400 less than they would. Each keeps that $400 as consumer surplus, and profit is only $25 a ticket.",
+    a2: "Two prices: business travelers pay $550 and students $150. Profit is B + S; nobody is left with consumer surplus, and no surplus is lost. Average revenue is $350 a ticket."
+  };
+  pick("diagram1", "aChips", AROWS, function(s){
+    $("aq").textContent = s.q;
+    $("apr").textContent = s.pr;
+    $("acs").textContent = s.cs;
+    $("adw").textContent = s.dw;
+    $("acap").textContent = ACAP[s.k] + " Revenue " + s.rev + "; average revenue " + s.ar + " a ticket.";
+  })("a550");
+
+  /* the ski lift */
+  var SROWS = [
+    { k: "one", q: "60", low: "$80", ps: "$80", pr: "$3,600", cs: "$1,800", dw: "$1,800", ts: "$5,400" },
+    { k: "two", q: "80", low: "$60", ps: "$100, $60", pr: "$4,800", cs: "$1,600", dw: "$800", ts: "$6,400" },
+    { k: "three", q: "90", low: "$50", ps: "$110, $80, $50", pr: "$5,400", cs: "$1,350", dw: "$450", ts: "$6,750" },
+    { k: "perf", q: "120", low: "$20", ps: "every buyer's own price", pr: "$7,200", cs: "$0", dw: "$0", ts: "$7,200" },
+    { k: "comp", q: "120", low: "$20", ps: "$20", pr: "$0", cs: "$7,200", dw: "$0", ts: "$7,200" }
+  ];
+  var SCAP = {
+    one: "The best single price: MR = 140 \u2212 2Q meets MC at 60 passes, sold at $80. The triangle from 60 to 120 passes is lost: those skiers would pay more than $20 but less than $80.",
+    two: "The best two prices sell 40 passes at $100 and 40 more at $60. Profit rises and the deadweight loss shrinks to the skiers between 80 and 120 passes.",
+    three: "The best three prices: $110, $80 and $50, 30 passes each. The lowest price is nearer the $20 marginal cost, profit is higher, and less surplus is lost.",
+    perf: "Perfect price discrimination: every skier pays his or her willingness to pay. MR equals the price, so the lift sells until the price equals MC, 120 passes. Consumer surplus is zero; the whole triangle is producer surplus; no deadweight loss.",
+    comp: "A competitive market would sell the same 120 passes at a price of $20 = MC. The same total surplus, but all of it consumer surplus."
+  };
+  pick("diagram2", "sChips", SROWS, function(s){
+    $("sq").textContent = s.q;
+    $("spr").textContent = s.pr;
+    $("scs").textContent = s.cs;
+    $("sdw").textContent = s.dw;
+    $("scap").textContent = SCAP[s.k] + " Prices: " + s.ps + ". Total surplus " + s.ts + ".";
+  })("one");
+
+  /* price discrimination or not? */
+  var SORT = [
+    { t: "A cinema charges students $6 and adults $12 for the same film, checking student cards at the door.", a: "pd",
+      w: "Price discrimination: the same film, two prices, and the ID keeps the groups apart." },
+    { t: "A restaurant gives senior citizens 15% off the same meals.", a: "pd",
+      w: "Price discrimination: seniors' demand is more elastic (your textbook's CYU 2b)." },
+    { t: "A food company prints discount coupons in the newspaper.", a: "pd",
+      w: "Price discrimination: price-sensitive buyers take the trouble to use coupons (CYU 2c)." },
+    { t: "An airline charges less for a round trip that includes a Saturday-night stay.", a: "pd",
+      w: "Price discrimination: the rule separates leisure travelers from business travelers." },
+    { t: "A software firm sells the same program cheaper to students who sign in with a school email.", a: "pd",
+      w: "Price discrimination: the same good, and the school email separates the groups." },
+    { t: "A store marks down damaged merchandise.", a: "not",
+      w: "Not price discrimination: a damaged item is a different, less valuable product (CYU 2a)." },
+    { t: "Air fares are higher in the summer peak season.", a: "not",
+      w: "Not price discrimination: it is supply and demand at different times (CYU 2d)." },
+    { t: "A first-class seat costs more than an economy seat on the same flight.", a: "not",
+      w: "Not price discrimination: first class is a different product, with more space and service." },
+    { t: "A courier charges more to deliver to a remote island than to the next street.", a: "not",
+      w: "Not price discrimination: the price difference reflects a difference in cost." },
+    { t: "A hotel charges more for a room with a sea view than for one facing the car park.", a: "not",
+      w: "Not price discrimination: the sea view is a different product." },
+    { t: "A wheat farmer in a perfectly competitive market tries to charge restaurants more than bakeries.", a: "fail",
+      w: "It cannot work: the farmer has no market power, and restaurants will buy from other farmers." },
+    { t: "A petrol station offers a student price but never checks who is a student.", a: "fail",
+      w: "It cannot work: the station cannot tell the groups apart, so everyone pays the student price." },
+    { t: "A publisher sells cheap textbooks to students, who resell them online to anyone.", a: "fail",
+      w: "It cannot work: resale lets every buyer get the low price." },
+    { t: "A concert sells half-price child tickets, and adults can use them at the door unchecked.", a: "fail",
+      w: "It cannot work: the low-price tickets pass to the high-price group, as if resold." },
+    { t: "A monopolist charges two groups different prices although their demand curves are identical.", a: "fail",
+      w: "It cannot work: with the same elasticity, the best price is the same for both, so no extra profit." }
+  ];
+  var sAt = 0, score = 0, done = 0, answered = false;
+  function card(){
+    answered = false;
+    $("sortStem").innerHTML = SORT[sAt].t;
+    $("sortVerdict").textContent = "";
+    $("sortVerdict").className = "verdict";
+  }
+  var opts = document.querySelectorAll("#sortWidget .opts3 button"), oi;
+  for (oi = 0; oi < opts.length; oi++){
+    opts[oi].addEventListener("click", function(){
+      if (answered) return;
+      answered = true; done++;
+      var c = SORT[sAt], ok = (this.getAttribute("data-a") === c.a);
+      if (ok) score++;
+      $("sortVerdict").innerHTML = (ok ? "\u2713 " : "\u2717 ") + c.w;
+      $("sortVerdict").className = "verdict " + (ok ? "ok" : "no");
+      $("sortScore").textContent = score + " / " + done;
+    });
+  }
+  $("sortNext").addEventListener("click", function(){ sAt = (sAt + 1) % SORT.length; card(); });
+  card();
+
+  /* the practice questions */
+  var mcqs = document.querySelectorAll(".mcq"), mi;
+  for (mi = 0; mi < mcqs.length; mi++){
+    (function(box){
+      var os = box.querySelectorAll(".opt"), j;
+      for (j = 0; j < os.length; j++){
+        os[j].addEventListener("click", function(){
+          var w = this.querySelector(".why");
+          if (w) w.hidden = !w.hidden;
+          this.classList.toggle("open");
+        });
+      }
+    })(mcqs[mi]);
+  }
+})();
+</script>
+<script id="entry-toggle-js">
+(function(){
+  var OPENKEY = "m63-got-open";
+  var arts = [].slice.call(document.querySelectorAll("article.entry"));
+  function load(){ try { return JSON.parse(localStorage.getItem(OPENKEY) || "{}") || {}; } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem(OPENKEY, JSON.stringify(o)); } catch(e){} }
+  function parts(a){ return { btn: a.querySelector(".entry-toggle"), sum: a.querySelector(".entry-sum"),
+                              body: a.querySelector(".entry-body") }; }
+  function set(a, open){
+    var p = parts(a);
+    if (!p.btn || !p.body) return;
+    if (open){ p.body.removeAttribute("hidden"); p.sum.setAttribute("hidden", "hidden"); a.classList.remove("closed"); }
+    else { p.body.setAttribute("hidden", "hidden"); p.sum.removeAttribute("hidden"); a.classList.add("closed"); }
+    p.btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function count(){
+    var n = arts.filter(function(a){ return !a.classList.contains("closed"); }).length;
+    var c = document.getElementById("entryCount");
+    if (c) c.textContent = n + " of " + arts.length + " open";
+  }
+  function remember(){
+    var o = {};
+    arts.forEach(function(a){ if (a.classList.contains("closed")) o[a.id] = 1; });
+    save(o);
+  }
+  var closed = load();
+  arts.forEach(function(a){
+    if (closed[a.id]) set(a, false);
+    var p = parts(a);
+    if (p.btn) p.btn.addEventListener("click", function(){
+      set(a, a.classList.contains("closed")); remember(); count();
+    });
+  });
+  function all(open){ arts.forEach(function(a){ set(a, open); }); remember(); count(); }
+  var ea = document.getElementById("expandAll"), ca = document.getElementById("collapseAll");
+  if (ea) ea.addEventListener("click", function(){ all(true); });
+  if (ca) ca.addEventListener("click", function(){ all(false); });
+  function openTarget(hash){
+    var m = /^#(e\d+)$/.exec(hash || "");
+    if (!m) return;
+    var a = document.getElementById(m[1]);
+    if (a && a.classList.contains("closed")){ set(a, true); remember(); count(); }
+  }
+  document.addEventListener("click", function(ev){
+    var l = ev.target.closest ? ev.target.closest('a[href^="#e"]') : null;
+    if (l) openTarget(l.getAttribute("href"));
+  }, true);
+  window.addEventListener("hashchange", function(){ openTarget(location.hash); });
+  openTarget(location.hash);
+  var rb = document.getElementById("resetBtn");
+  if (rb) rb.addEventListener("click", function(){ save({}); arts.forEach(function(a){ set(a, true); }); count(); });
+  count();
+})();
+</script>
+</main>
+<script>window.COURSE_NAV={"kicker": "4.3 Price discrimination", "title": "Module 63 · Price Discrimination", "map": [{"label": "Course", "items": [{"href": "index.html", "label": "Home", "current": false}, {"href": "spec.html", "label": "Course specification", "current": false}]}, {"label": "Unit 1 · Basic Economic Concepts", "items": [{"href": "m01-student.html", "label": "Module 1 · Student guide", "current": false}, {"href": "m01-notes.html", "label": "Module 1 · Teaching notes", "current": false}, {"href": "m01-test.html", "label": "Module 1 · Test", "current": false}, {"label": "Module 2 · Introduction to Macroeconomics", "planned": true}, {"href": "m03-student.html", "label": "Module 3 · Student guide", "current": false}, {"href": "m03-notes.html", "label": "Module 3 · Teaching notes", "current": false}, {"href": "m03-test.html", "label": "Module 3 · Test", "current": false}, {"href": "m04-student.html", "label": "Module 4 · Student guide", "current": false}, {"href": "m04-notes.html", "label": "Module 4 · Teaching notes", "current": false}, {"href": "m04-test.html", "label": "Module 4 · Test", "current": false}, {"href": "m51-student.html", "label": "Module 51 · Student guide", "current": false}, {"href": "m51-notes.html", "label": "Module 51 · Teaching notes", "current": false}, {"href": "m51-test.html", "label": "Module 51 · Test", "current": false}, {"label": "Unit 1 · Gap analysis", "planned": true}]}, {"label": "Unit 2 · Supply and Demand", "items": [{"href": "m05-student.html", "label": "Module 5 · Student guide", "current": false}, {"href": "m05-notes.html", "label": "Module 5 · Teaching notes", "current": false}, {"href": "m05-test.html", "label": "Module 5 · Test", "current": false}, {"href": "m06-student.html", "label": "Module 6 · Student guide", "current": false}, {"href": "m06-notes.html", "label": "Module 6 · Teaching notes", "current": false}, {"href": "m06-test.html", "label": "Module 6 · Test", "current": false}, {"href": "m07-student.html", "label": "Module 7 · Student guide", "current": false}, {"href": "m07-notes.html", "label": "Module 7 · Teaching notes", "current": false}, {"href": "m07-test.html", "label": "Module 7 · Test", "current": false}, {"href": "m08-student.html", "label": "Module 8 · Student guide", "current": false}, {"href": "m08-notes.html", "label": "Module 8 · Teaching notes", "current": false}, {"href": "m08-test.html", "label": "Module 8 · Test", "current": false}, {"href": "m09-student.html", "label": "Module 9 · Student guide", "current": false}, {"href": "m09-notes.html", "label": "Module 9 · Teaching notes", "current": false}, {"href": "m09-test.html", "label": "Module 9 · Test", "current": false}, {"href": "m46-student.html", "label": "Module 46 · Student guide", "current": false}, {"href": "m46-notes.html", "label": "Module 46 · Teaching notes", "current": false}, {"href": "m46-test.html", "label": "Module 46 · Test", "current": false}, {"href": "m47-student.html", "label": "Module 47 · Student guide", "current": false}, {"href": "m47-notes.html", "label": "Module 47 · Teaching notes", "current": false}, {"href": "m47-test.html", "label": "Module 47 · Test", "current": false}, {"href": "m47-lab.html", "label": "Module 47 · Lab", "current": false}, {"href": "m48-student.html", "label": "Module 48 · Student guide", "current": false}, {"href": "m48-notes.html", "label": "Module 48 · Teaching notes", "current": false}, {"href": "m48-test.html", "label": "Module 48 · Test", "current": false}, {"href": "m48-lab.html", "label": "Module 48 · Lab", "current": false}, {"href": "m49-student.html", "label": "Module 49 · Student guide", "current": false}, {"href": "m49-notes.html", "label": "Module 49 · Teaching notes", "current": false}, {"href": "m49-test.html", "label": "Module 49 · Test", "current": false}, {"href": "m49-lab.html", "label": "Module 49 · Lab", "current": false}, {"href": "m50-student.html", "label": "Module 50 · Student guide", "current": false}, {"href": "m50-notes.html", "label": "Module 50 · Teaching notes", "current": false}, {"href": "m50-test.html", "label": "Module 50 · Test", "current": false}, {"href": "m50-lab.html", "label": "Module 50 · Lab", "current": false}, {"href": "t29-student.html", "label": "Topic 2.9 · Student guide", "current": false}, {"href": "t29-notes.html", "label": "Topic 2.9 · Teaching notes", "current": false}, {"href": "t29-test.html", "label": "Topic 2.9 · Test", "current": false}, {"href": "t29-lab.html", "label": "Topic 2.9 · Lab", "current": false}, {"label": "Unit 2 · Gap analysis", "planned": true}]}, {"label": "Unit 3 · Production, Cost and Perfect Competition", "items": [{"href": "m52-student.html", "label": "Module 52 · Student guide", "current": false}, {"href": "m52-notes.html", "label": "Module 52 · Teaching notes", "current": false}, {"href": "m52-test.html", "label": "Module 52 · Test", "current": false}, {"href": "m52-lab.html", "label": "Module 52 · Lab", "current": false}, {"href": "m53-student.html", "label": "Module 53 · Student guide", "current": false}, {"href": "m53-notes.html", "label": "Module 53 · Teaching notes", "current": false}, {"href": "m53-test.html", "label": "Module 53 · Test", "current": false}, {"href": "m53-lab.html", "label": "Module 53 · Lab", "current": false}, {"href": "m54-student.html", "label": "Module 54 · Student guide", "current": false}, {"href": "m54-notes.html", "label": "Module 54 · Teaching notes", "current": false}, {"href": "m54-test.html", "label": "Module 54 · Test", "current": false}, {"href": "m54-lab.html", "label": "Module 54 · Lab", "current": false}, {"href": "m55-student.html", "label": "Module 55 · Student guide", "current": false}, {"href": "m55-notes.html", "label": "Module 55 · Teaching notes", "current": false}, {"href": "m55-test.html", "label": "Module 55 · Test", "current": false}, {"href": "m55-lab.html", "label": "Module 55 · Lab", "current": false}, {"href": "m56-student.html", "label": "Module 56 · Student guide", "current": false}, {"href": "m56-notes.html", "label": "Module 56 · Teaching notes", "current": false}, {"href": "m56-test.html", "label": "Module 56 · Test", "current": false}, {"href": "m56-lab.html", "label": "Module 56 · Lab", "current": false}, {"href": "m57-student.html", "label": "Module 57 · Student guide", "current": false}, {"href": "m57-notes.html", "label": "Module 57 · Teaching notes", "current": false}, {"href": "m57-test.html", "label": "Module 57 · Test", "current": false}, {"href": "m57-lab.html", "label": "Module 57 · Lab", "current": false}, {"href": "m58-student.html", "label": "Module 58 · Student guide", "current": false}, {"href": "m58-notes.html", "label": "Module 58 · Teaching notes", "current": false}, {"href": "m58-test.html", "label": "Module 58 · Test", "current": false}, {"href": "m58-lab.html", "label": "Module 58 · Lab", "current": false}, {"href": "m59-student.html", "label": "Module 59 · Student guide", "current": false}, {"href": "m59-notes.html", "label": "Module 59 · Teaching notes", "current": false}, {"href": "m59-test.html", "label": "Module 59 · Test", "current": false}, {"href": "m59-lab.html", "label": "Module 59 · Lab", "current": false}, {"href": "m60-student.html", "label": "Module 60 · Student guide", "current": false}, {"href": "m60-notes.html", "label": "Module 60 · Teaching notes", "current": false}, {"href": "m60-test.html", "label": "Module 60 · Test", "current": false}, {"href": "m60-lab.html", "label": "Module 60 · Lab", "current": false}, {"label": "Unit 3 · Gap analysis", "planned": true}]}, {"label": "Unit 4 · Imperfect Competition", "items": [{"href": "t41-textbook.html", "label": "Topic 4.1 · Textbook", "current": false}, {"href": "m61-student.html", "label": "Module 61 · Student guide", "current": false}, {"href": "m61-notes.html", "label": "Module 61 · Teaching notes", "current": false}, {"href": "m61-test.html", "label": "Module 61 · Test", "current": false}, {"href": "m61-lab.html", "label": "Module 61 · Lab", "current": false}, {"href": "m62-student.html", "label": "Module 62 · Student guide", "current": false}, {"href": "m62-notes.html", "label": "Module 62 · Teaching notes", "current": false}, {"href": "m62-test.html", "label": "Module 62 · Test", "current": false}, {"href": "m62-lab.html", "label": "Module 62 · Lab", "current": false}, {"href": "m63-student.html", "label": "Module 63 · Student guide", "current": true}, {"href": "m63-notes.html", "label": "Module 63 · Teaching notes", "current": false}, {"href": "m63-test.html", "label": "Module 63 · Test", "current": false}, {"href": "m63-lab.html", "label": "Module 63 · Lab", "current": false}, {"label": "Modules 67–68 · Monopolistic Competition", "planned": true}, {"label": "Modules 64–66 · Oligopoly and Game Theory", "planned": true}, {"label": "Unit 4 · Gap analysis", "planned": true}]}, {"label": "Unit 5 · Factor Markets", "items": [{"label": "Module 69 · Introduction and Factor Demand", "planned": true}, {"label": "Module 70 · The Markets for Land and Capital", "planned": true}, {"label": "Module 71 · The Market for Labor", "planned": true}, {"label": "Module 72 · The Cost-Minimising Input Combination", "planned": true}, {"label": "Module 73 · Theories of Income Distribution", "planned": true}, {"label": "Unit 5 · Gap analysis", "planned": true}]}, {"label": "Unit 6 · Market Failure and the Role of Government", "items": [{"label": "Modules 74–75 · Externalities", "planned": true}, {"label": "Module 76 · Public Goods", "planned": true}, {"label": "Module 77 · Public Policy to Promote Competition", "planned": true}, {"label": "Module 78 · Income Inequality and Income Distribution", "planned": true}, {"label": "Unit 6 · Gap analysis", "planned": true}]}, {"label": "Practice exams", "items": [{"href": "pe-units-1-2.html", "label": "Practice exam · Units 1 and 2", "current": false}]}, {"label": "Interactive", "items": [{"label": "PPC explorer", "planned": true}, {"label": "Supply and demand explorer", "planned": true}, {"label": "Elasticity and total revenue", "planned": true}, {"label": "Cost curves", "planned": true}, {"label": "Market structure comparison", "planned": true}]}], "prev": {"href": "m62-lab.html", "label": "Module 62 · Lab"}, "next": {"href": "m63-notes.html", "label": "Module 63 · Teaching notes"}, "variants": [{"href": "m63-student.html", "label": "Student", "current": true}, {"href": "m63-notes.html", "label": "Notes", "current": false}, {"href": "m63-test.html", "label": "Test", "current": false}, {"href": "m63-lab.html", "label": "Lab", "current": false}]};</script>
+<script src="assets/course.js"></script>
+</body>
+</html>

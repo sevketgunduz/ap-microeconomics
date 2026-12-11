@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price Discrimination Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#f4f5f1; --panel:#ffffff; --panel2:#f8f9f5; --ink:#1a2029; --muted:#5a636c; --rule:#d9ddd3; --grid:#e7eae2;
+  --supply:#c0441f; --supply2:#e8876a; --demand:#2451c4; --good:#12795f; --bad:#b3261e; --hl:#6f3aa8; --hlbg:#efe6f8; --slbg:#e2efe9; --sl:#0d6b5c;
+  --tint:#eaf0fc; --focus:#2451c4; --shade:rgba(192,68,31,.14); --shadeb:rgba(36,81,196,.14);
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--sans);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:0 80px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ground);border-bottom:1px solid var(--rule)}
+.topin{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font:650 18px var(--serif);margin-right:auto}
+.brand span{font:600 12px var(--sans);color:var(--muted);margin-left:8px}
+nav.jump{display:flex;gap:2px;flex-wrap:wrap}
+nav.jump a{font:600 12.5px var(--sans);color:var(--muted);text-decoration:none;padding:6px 9px;border-radius:6px}
+nav.jump a:hover{background:var(--panel);color:var(--ink)}
+.lvl{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.lvl button{font:700 12px var(--sans);border:0;background:var(--panel);color:var(--muted);padding:6px 12px;cursor:pointer}
+.lvl button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:40px;line-height:1.1} h2{font-size:27px;line-height:1.2} h3{font-size:19px}
+p{margin:0} .muted{color:var(--muted)}
+.eyebrow{font:700 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--demand)}
+.badge{display:inline-block;font:700 10.5px var(--sans);letter-spacing:.06em;padding:2px 7px;border-radius:4px;vertical-align:3px}
+.b-hl{background:var(--hlbg);color:var(--hl)} .b-sl{background:var(--slbg);color:var(--sl)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+section.step{padding-top:56px;scroll-margin-top:70px}
+.shead{display:grid;gap:8px;max-width:72ch;margin-bottom:20px}
+.shead .num{font:600 13px var(--mono);color:var(--muted)}
+.hero{padding-top:44px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero p.lead{font-size:18px;margin-top:14px;max-width:56ch}
+.goals{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.goals ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.goals li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px}
+.goals input{width:18px;height:18px;accent-color:var(--good);margin-top:3px}
+.lab{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.lab2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+svg.g{width:100%;height:auto;display:block;border-radius:8px;background:var(--panel2);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+svg .axis{stroke:var(--ink);stroke-width:1.7;fill:none} svg .axl{fill:var(--ink);font:700 12.5px var(--sans)} svg .tick{fill:var(--muted);font:11.5px var(--mono)}
+svg .guide{stroke:var(--muted);stroke-dasharray:4 4;fill:none}
+svg .s{stroke:var(--supply);stroke-width:3;fill:none;stroke-linecap:round} svg .s2{stroke:var(--supply2);stroke-width:2.2;fill:none;stroke-dasharray:7 5}
+svg .sm{stroke:var(--ink);stroke-width:3;fill:none} svg .d{stroke:var(--demand);stroke-width:3;fill:none}
+svg .ghost{stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 4;fill:none}
+svg text.ls{fill:var(--supply);font:700 13px var(--sans)} svg text.ld{fill:var(--demand);font:700 13px var(--sans)} svg text.lm{fill:var(--ink);font:700 13px var(--sans)} svg text.lg{fill:var(--muted);font:700 12px var(--sans)}
+svg .dot{fill:var(--ink)} svg .dot2{fill:var(--panel);stroke:var(--ink);stroke-width:1.8}
+svg .arrow{stroke:var(--good);stroke-width:2.4;fill:none;marker-end:url(#ah)} svg .ahead{fill:var(--good)}
+svg .bar{fill:var(--demand);opacity:.7} svg .bar.dim{fill:var(--supply);opacity:.75}
+svg .note{fill:var(--muted);font:600 11.5px var(--sans)} svg .area{fill:var(--shade)}
+.ctl{display:grid;grid-template-columns:1fr 70px;gap:2px 10px;align-items:center;font-size:14px;margin-bottom:12px}
+.ctl span{grid-column:1/-1;font-weight:600;color:var(--muted)} .ctl input{width:100%;accent-color:var(--demand)} .ctl output{font:600 13px var(--mono);text-align:right}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14.5px;margin:6px 0 0}
+.read dt{color:var(--muted)} .read dd{margin:0;font:600 13.5px var(--mono);text-align:right}
+.explain{margin-top:14px;padding:12px 14px;border-left:3px solid var(--demand);background:var(--tint);border-radius:0 8px 8px 0;font-size:14.5px}
+.btn{font:600 14px var(--sans);border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:9px 13px;border-radius:8px;cursor:pointer;text-align:left}
+.btn:hover{border-color:var(--demand)} .btn.pri{background:var(--ink);color:var(--ground);border-color:var(--ink)} .btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.flip{perspective:900px;height:170px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;border:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:6px}
+.flip .f{background:var(--panel);justify-content:space-between} .flip .f b{font:650 19px var(--serif)}
+.flip .b{background:var(--tint);transform:rotateY(180deg);font-size:14.5px;overflow:auto}
+.flip .hint{font-size:12px;color:var(--muted)}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:14px 0}
+.ev{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start}
+.ev .l{font:700 14px var(--mono);color:var(--demand);background:var(--tint);border-radius:6px;text-align:center;padding:2px 0}
+.ev[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.predict{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.fb{font-weight:600} .fb.ok{color:var(--good)} .fb.no{color:var(--bad)}
+.sorter .card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;display:grid;gap:10px}
+.sorter .card p{font-size:16.5px;font-family:var(--serif)}
+.score{font:600 14px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums}
+th{font:700 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left} tr.cur td{background:var(--tint);font-weight:700} tr.dmr td:nth-child(3){color:var(--supply)}
+.tblwrap{overflow-x:auto}
+.case{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;display:grid;gap:10px}
+.case details{border-top:1px solid var(--grid);padding-top:10px}
+.case summary,.qa summary{cursor:pointer;font-weight:700;color:var(--demand)}
+.case ol{margin:8px 0 0;padding-left:20px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.mcq{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.mcq .opts{display:grid;gap:6px}
+.mcq .opt{font:500 14.5px var(--sans)} .mcq .opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--panel))} .mcq .opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.mcq .why{font-size:14px;color:var(--muted)}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.qa{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.qa details p{margin-top:6px;padding:8px 10px;background:var(--panel2);border-radius:6px}
+.mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.mist div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font-size:14.5px}
+.mist b{display:block;color:var(--bad);font-size:13px;letter-spacing:.03em;margin-bottom:4px} .mist i{display:block;color:var(--good);font-style:normal;font-weight:600;margin-top:6px}
+.stepper{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.dots{display:flex;gap:5px} .dots i{width:9px;height:9px;border-radius:50%;background:var(--rule)} .dots i.on{background:var(--demand)}
+.pill{font:600 12.5px var(--mono);padding:3px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--rule)}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.hlonly[hidden]{display:none!important}
+@media (max-width:860px){.hero,.lab2{grid-template-columns:1fr} h1{font-size:32px} nav.jump{display:none}}
+@media (max-width:520px){.wrap,.topin{padding-inline:16px} .lab{padding:14px} h1{font-size:28px} h2{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+svg .d2{stroke:var(--demand);stroke-width:2.2;fill:none;stroke-dasharray:7 5} svg text.ld2{fill:var(--demand);font:700 12px var(--sans)} svg .spend{fill:var(--shadeb)}
+svg .dwl{fill:rgba(214,151,0,.38)} svg .gap{stroke:var(--supply);stroke-width:5;opacity:.45}
+.sorter .btn[aria-pressed="true"],.lab .btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.flip .f span:not(.hint){font-size:14.5px;color:var(--muted)}
+.ctl input[type=number]{font:15px var(--mono);padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px} @media (max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<style id="cg-css">
+.cg-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.cg-tools input{flex:1;min-width:220px;max-width:420px;font:15px var(--sans);padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink)}
+.cg-group{margin-top:22px} .cg-group h3{margin-bottom:10px}
+.cg-item{background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.cg-item summary{cursor:pointer;list-style:none;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.cg-item summary::-webkit-details-marker{display:none}
+.cg-item summary b{font:650 18px var(--serif)} .cg-item summary .cg-def{grid-column:1/-1;color:var(--muted);font-size:14.5px}
+.cg-item[open] summary .cg-def{display:none}
+.cg-body{padding:0 18px 16px;display:grid;gap:10px}
+.cg-body .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.cg-body .defn{font-weight:600}
+.cg-ex{background:var(--tint);border-radius:8px;padding:10px 12px}
+.cg-tip{border-left:3px solid var(--good);padding:6px 12px;background:var(--panel2);border-radius:0 8px 8px 0}
+.cg-rel{display:flex;gap:6px;flex-wrap:wrap} .cg-rel button{font:600 12.5px var(--sans);border:1px solid var(--rule);background:var(--panel2);color:var(--ink);border-radius:99px;padding:3px 10px;cursor:pointer}
+.cg-empty{color:var(--muted)}
+</style>
+<style id="sb-css">
+aside.sb{position:fixed;top:0;left:0;bottom:0;width:250px;overflow:auto;background:var(--panel);border-right:1px solid var(--rule);padding:16px 12px 40px;z-index:15;font-size:13.5px}
+aside.sb .home{display:block;font:700 15px var(--serif);color:var(--ink);text-decoration:none}
+aside.sb .sub{color:var(--muted);font-size:12px;margin:2px 0 14px}
+aside.sb .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 4px 6px}
+aside.sb a.it{display:grid;grid-template-columns:30px 1fr;gap:2px;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.3}
+aside.sb a.it span:first-child{font:600 11.5px var(--mono);color:var(--muted);padding-top:1px}
+aside.sb a.it:hover{background:var(--panel2)} aside.sb a.it.act{background:var(--tint);font-weight:700}
+aside.sb .links a{display:block;padding:4px 8px;color:var(--demand);font-weight:600;text-decoration:none}
+.sbbtn{display:none}
+@media (min-width:1100px){header.top,.wrap{margin-left:250px} nav.jump{display:none!important}}
+@media (max-width:1099px){aside.sb{transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25);width:84%;max-width:300px}
+ aside.sb.open{transform:none} nav.jump{display:none!important}
+ .sbbtn{display:inline-block;font:700 13px var(--sans);padding:6px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;order:-1}}
+@media (prefers-reduced-motion:reduce){aside.sb{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand">Price Discrimination Lab <span>AP Microeconomics Topic 4.3 · Hoang Ch 7, 14</span></div>
+  <nav class="jump" aria-label="Sections"><a href="#terms">Terms</a><a href="#guide">Guide</a><a href="#cases">Cases</a><a href="#quiz">Quiz</a><a href="#exam">Exam</a></nav>
+</div></header>
+<style>svg .mc{stroke:var(--supply);stroke-width:3;fill:none}svg .mr{stroke:var(--demand);stroke-width:2.2;fill:none;stroke-dasharray:7 5}.key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}.key i{display:inline-block;width:14px;height:10px;margin-right:5px;vertical-align:middle;border-radius:2px}</style>
+
+<div class="wrap">
+<section class="hero">
+  <div><p class="eyebrow">Unit 4 · Imperfect Competition · Module 63</p><h1>Why does the same seat cost $550 for one traveler and $150 for another?</h1>
+  <p class="lead">A firm with market power that can tell its buyers apart, and stop them reselling, can charge each group closer to what it will pay. Its profit rises, consumer surplus falls, and often more is sold. Push that to the limit and every buyer pays his or her own willingness to pay: the firm takes all the surplus, and the market is allocatively efficient.</p>
+  <p class="muted" style="margin-top:12px;font-size:14px">Textbooks: Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), p. 101 (Chapter 7) and p. 212 (Chapter 14), with Krugman, <i>Economics for AP</i>, Module 63, pp. 624–630. Ideas the AP course needs that Hoang does not teach are marked <span class="badge b-hl">Added for AP</span>.</p></div>
+  <div class="goals"><p class="eyebrow" style="color:var(--muted)">By the end I can…</p><ul id="goals"></ul></div>
+</section>
+
+<section class="step" id="terms"><div class="shead"><span class="num">01</span><h2>Key terms: flip the cards</h2><p class="muted">Say the definition out loud first, then click to check.</p></div><div class="cards" id="cards"></div></section>
+<section class="step" id="guide"><div class="shead"><span class="num">01b</span><h2>Concept guide: every term explained</h2><p>A fuller explanation of each term in this module, with a worked example and an exam tip. Open a term, read it, then close the page and explain it to a partner in your own words.</p></div>
+  <div class="cg-tools"><input id="cgq" type="search" placeholder="Search terms, examples…" aria-label="Search the concept guide"><button class="btn" id="cgopen">Open all</button><button class="btn" id="cgclose">Close all</button><span class="pill" id="cgcount"></span></div>
+  <div id="cgbox"></div></section>
+
+<!-- LAB SECTIONS -->
+<section class="step" id="air"><div class="shead"><span class="num"></span><h2>One fare or two: Air Sunshine</h2><p>Krugman's Figure 63.1 (p. 625). Air Sunshine flies between two cities. 2,000 business travelers will pay up to $550 a ticket, 2,000 students up to $150, and each passenger costs the airline $125. Choose how it prices.</p></div>
+  <div class="lab lab2">
+    <div><div id="airg"></div>
+      <div class="key"><span><i style="background:var(--shade)"></i>Profit</span><span><i style="background:var(--shadeb)"></i>Consumer surplus</span><span><i style="background:rgba(214,151,0,.38)"></i>Deadweight loss</span></div></div>
+    <div>
+      <div class="row" role="group" aria-label="Pricing"><button class="btn" data-air="550">One fare, $550</button><button class="btn" data-air="150">One fare, $150</button><button class="btn" data-air="two">Two fares</button></div>
+      <dl class="read" id="airread"></dl>
+      <div class="explain" id="airx"></div>
+    </div>
+  </div></section>
+
+<section class="step" id="more"><div class="shead"><span class="num"></span><h2>More prices, closer to perfect</h2><p>A ski lift with demand P = 140 − Q rides a day and a marginal cost of $20 a ride. Choose how many prices it may charge; each lower price goes only to riders the higher ones left out. The lab picks the best prices for each number.</p></div>
+  <div class="lab lab2">
+    <div><div id="skig"></div>
+      <div class="key"><span><i style="background:var(--shade)"></i>Profit</span><span><i style="background:var(--shadeb)"></i>Consumer surplus</span><span><i style="background:rgba(214,151,0,.38)"></i>Deadweight loss</span></div></div>
+    <div>
+      <label class="ctl"><span>Number of prices</span><input type="range" id="skin" min="1" max="8" step="1" value="1"><output id="skino"></output></label>
+      <div class="row" role="group" aria-label="Presets"><button class="btn" data-skp="1">One price</button><button class="btn" data-skp="3">Three prices</button><button class="btn" data-skp="0">Perfect price discrimination</button></div>
+      <dl class="read" id="skiread"></dl>
+      <div class="explain" id="skix"></div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:13px;margin-top:8px">Illustrative market, the Module 63 student guide's. With n prices the best scheme cuts the 120 rides worth more than $20 into n + 1 equal steps of width w = 120 ÷ (n + 1) and sells n of them, at 140 − w, 140 − 2w, …: profit is 7,200 × n ÷ (n + 1), consumer surplus n × w² ÷ 2 and deadweight loss w² ÷ 2.</p></section>
+
+<section class="step" id="sort"><div class="shead"><span class="num"></span><h2>Price discrimination or not?</h2><p>Each card describes two prices. Is it price discrimination, a difference that is not price discrimination (cost, quality or timing), or a scheme that cannot work?</p></div>
+  <div class="sorter"><div class="card"><span class="pill" id="pdn"></span><p id="pdq"></p>
+    <div class="row"><button class="btn" data-pd="pd">Price discrimination</button><button class="btn" data-pd="not">Not price discrimination</button><button class="btn" data-pd="fail">It cannot work</button></div>
+    <p class="fb" id="pdfb" aria-live="polite"></p><div class="row"><button class="btn pri" id="pdnext" hidden>Next card</button><span class="score" id="pdsc"></span></div></div></div></section>
+
+<section class="step" id="draw"><div class="shead"><span class="num"></span><h2>Draw the monopolist, then the perfect price discriminator</h2><p>The released papers ask for both on one graph: the single-price monopolist at MR = MC, then the perfect price discriminator where demand meets marginal cost. The ski lift again.</p></div>
+  <div class="lab lab2">
+    <div><div id="drg"></div>
+      <div class="key"><span><i style="background:var(--shade)"></i>Profit</span><span><i style="background:var(--shadeb)"></i>Consumer surplus</span><span><i style="background:rgba(214,151,0,.38)"></i>Deadweight loss</span></div></div>
+    <div><h3 id="drt"></h3><div id="drx" style="margin-top:8px"></div>
+      <div class="stepper"><button class="btn" id="drprev">← Back</button><button class="btn pri" id="drnext">Next →</button><div class="dots" id="drdots"></div></div></div>
+  </div></section>
+<!-- /LAB SECTIONS -->
+
+<section class="step" id="cases"><div class="shead"><span class="num"></span><h2>Real-world cases</h2><p>Answer in your notebook, sketch the diagram, then open the model answer.</p></div><div class="cases" id="casebox"></div></section>
+
+<section class="step" id="quiz"><div class="shead"><span class="num"></span><h2>Check yourself</h2><p>Auto-marked multiple choice in the AP format first, then quick-fire questions with model answers.</p><p class="score" id="mcqscore"></p></div><div class="quiz" id="mcqs"></div>
+  <h3 style="margin:30px 0 12px">Quick-fire checklist</h3><div class="quiz" id="qf"></div></section>
+
+<section class="step" id="mistakes"><div class="shead"><span class="num"></span><h2>Common mistakes to avoid</h2></div><div class="mist" id="mist"></div></section>
+
+<section class="step" id="exam"><div class="shead"><span class="num"></span><h2>Exam practice</h2><p>Plan each answer before opening the scoring guide.</p></div><div class="cases" id="exambox"></div></section>
+
+<footer>Price Discrimination Lab · based on the AP Microeconomics Course and Exam Description, Topic 4.3 Price Discrimination (<code>PRD-3.B.8</code>, <code>PRD-3.B.9</code>, CED p. 78), and Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), p. 101 and p. 212; the course's other text is Krugman, <i>Economics for AP</i>, Module 63, pp. 624–630. Figures used: Krugman Figures 63.1 and 63.2 and the Section 11 Review's diamond problems; Hoang Figure 7.14. The ski lift and the other numbers marked illustrative are invented for practice; the real-world cases go beyond both books and should be checked against current reporting.
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">For the teacher: where Hoang and Krugman need correcting or adding to</summary>
+<ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:4px">
+<li>Hoang p. 101 puts airline <i>surge pricing</i>, higher fares "during the summer and Christmas holiday seasons", straight after price discrimination, and Figure 7.14 lists peak and off-peak admission prices under the caption "Price discrimination". A peak price is charged to every buyer at a different time: supply and demand, not price discrimination. Krugman's own Check Your Understanding 2d (p. 629) keys summer fares as not price discrimination.</li>
+<li>Hoang says price discrimination is used "to increase their revenues" (p. 101, and the caption of Figure 7.14). The framework's word is <b>profits</b> (<code>PRD-3.B.8</code>): the extra sales are made only if the price covers marginal cost.</li>
+<li>Hoang has <i>perfect price discrimination</i> 0 times and never mentions resale; p. 212 presents price discrimination only as a risk that leaves consumers worse off. <code>PRD-3.B.9</code> is taught here from Krugman (p. 627, Figure 63.2).</li>
+<li>Krugman p. 610 says a perfect price discriminator's marginal revenue is not below price "as explained in Module 63"; Module 63 has <i>marginal revenue</i> 0 times (pp. 624–630). It never says the output is where price equals marginal cost, and never uses <i>allocative</i> (0 times in all 927 pages). The lab supplies all three.</li>
+<li>Krugman's Figure 63.2 has no numbers and the module never calculates an area on a straight-line demand curve; the exam does. The ski lift and the exam practice give the calculations.</li>
+<li>Profit equals producer surplus only when there is no fixed cost; with a fixed cost, profit is producer surplus minus the fixed cost.</li>
+<li>Vocabulary: <i>first-, second-</i> and <i>third-degree</i> price discrimination are 0 times in Krugman, Hoang, the CED and the released papers. Use <b>perfect price discrimination</b>, <b>consumer surplus</b>, <b>producer surplus</b> and <b>deadweight loss</b>. Hoang's <i>welfare loss</i> and <i>social surplus</i> are the exam's deadweight loss and total economic surplus.</li>
+<li>Old layout for comparison: <a href="m63-student.html">Module 63 student guide</a>, <a href="m63-test.html">test</a> and <a href="m63-notes.html">teaching notes</a>.</li>
+</ul></details></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ============================ DATA ============================ */
+const NS='m63lab';
+/* number formatters for the data and CONFIG blocks (the core's f0-f2 are defined after them) */
+const n0=v=>Math.round(v).toLocaleString(), n2=v=>(Math.round(v*100)/100).toLocaleString();
+const $m=v=>(v<0?'−$':'$')+Math.abs(Math.round(v*100)/100).toLocaleString(undefined,{minimumFractionDigits:(Math.round(v*100)%100===0?0:2),maximumFractionDigits:2});
+/* Krugman's Air Sunshine (Figure 63.1, p. 625) */
+const AIR={nb:2000,pb:550,ns:2000,ps:150,mc:125};
+function airAt(k){const A=AIR;
+ if(k==='550')return{q:A.nb,rev:A.nb*A.pb,cs:0,dwl:A.ns*(A.ps-A.mc)};
+ if(k==='150')return{q:A.nb+A.ns,rev:(A.nb+A.ns)*A.ps,cs:A.nb*(A.pb-A.ps),dwl:0};
+ return{q:A.nb+A.ns,rev:A.nb*A.pb+A.ns*A.ps,cs:0,dwl:0}}
+const AIRP=k=>{const r=airAt(k);return r.rev-r.q*AIR.mc};
+/* Illustrative ski lift: P = 140 − Q, MC = ATC = $20; n best prices */
+const SK={a:140,mc:20};
+const SKQ=SK.a-SK.mc;                                     /* 120 rides worth at least their cost */
+function ski(n){if(n===0)return{n:0,w:0,prices:[],Q:SKQ,profit:SKQ*SKQ/2,cs:0,dwl:0};
+ const w=SKQ/(n+1),prices=[];for(let k=1;k<=n;k++)prices.push(SK.a-k*w);
+ return{n,w,prices,Q:n*w,profit:SKQ*SKQ/2*n/(n+1),cs:n*w*w/2,dwl:w*w/2}}
+/* brute-force check of the formula for 1 to 3 prices, on whole-dollar prices */
+function bruteBest(n){let best=-1;const go=(k,hi,acc,last)=>{if(k===n){best=Math.max(best,acc);return}for(let p=hi-1;p>SK.mc;p--){const q0=SK.a-last,q1=SK.a-p;go(k+1,p,acc+(q1-q0)*(p-SK.mc),p)}};go(0,SK.a,0,SK.a);return best}
+const BRUTE=[1,2,3].map(bruteBest);                       /* 3600, 4800, 5400 */
+/* exam question: P = 90 − Q, MC = ATC = $30 */
+const EQ={a:90,mc:30};EQ.q1=(EQ.a-EQ.mc)/2;EQ.p1=EQ.a-EQ.q1;EQ.pr1=(EQ.p1-EQ.mc)*EQ.q1;EQ.cs1=EQ.q1*(EQ.a-EQ.p1)/2;EQ.dwl1=(EQ.a-EQ.mc-EQ.q1)*(EQ.p1-EQ.mc)/2;EQ.qc=EQ.a-EQ.mc;EQ.ps=EQ.qc*(EQ.a-EQ.mc)/2;
+/* Krugman's diamonds (Section 11 Review, Problems 14-16): willingness to pay 400, 300, 200, 100, 0; MC $100 */
+const DIA={w:[400,300,200,100,0],mc:100};
+DIA.single=Math.max(...DIA.w.map((p,i)=>(p-DIA.mc)*(i+1)));
+DIA.ppd=DIA.w.filter(x=>x>=DIA.mc).reduce((s,x)=>s+x-DIA.mc,0);
+/* Krugman's cinema (Section 11 Review, Problem 19): 900 students at $5, 100 professors at $10, MC $3 */
+const CIN={ns:900,ps:5,np:100,pp:10,mc:3};
+CIN.low=(CIN.ns+CIN.np)*(CIN.ps-CIN.mc);CIN.high=CIN.np*(CIN.pp-CIN.mc);CIN.pd=CIN.ns*(CIN.ps-CIN.mc)+CIN.np*(CIN.pp-CIN.mc);
+
+/* ============================ CONFIG ============================
+   GOALS [text]   TERMS [term, definition, addedForAP]
+   CASES [title, context, [questions], [model answers]]
+   MCQ   [question, [5 options], correctIndex, explanation]
+   QF    [question, answer]   MI [mistake, correction]
+   EX    [label, question, [scoring guide points]]
+================================================================== */
+const GOALS=[
+ ['Define price discrimination and tell it apart from price differences caused by cost, quality or timing'],
+ ['State the conditions a firm needs to price discriminate, and explain why the less elastic group pays more'],
+ ['Calculate the profit, consumer surplus and deadweight loss of one price, two prices and perfect price discrimination'],
+ ['Explain why a perfect price discriminator\'s marginal revenue equals price, so it produces where P = MC'],
+ ['Draw a monopoly graph showing the single-price outcome and the perfect price discriminator\'s output'],
+ ['Explain why perfect price discrimination is allocatively efficient although consumer surplus is zero']];
+const TERMS=[
+ ['Market power','The ability to raise price without losing all sales: the precondition for price discrimination.'],
+ ['Single-price monopolist','A monopolist that charges every buyer the same price; it produces where MR = MC.',1],
+ ['Price discrimination','Different prices to different buyers for the same good, not explained by a difference in cost.'],
+ ['Willingness to pay','The most a buyer would pay: the height of the demand curve.'],
+ ['Conditions for price discrimination','Market power, groups that differ, a way to tell them apart, no resale.',1],
+ ['Preventing resale','Stopping low-price buyers from selling to high-price buyers.',1],
+ ['Less elastic group','The group charged the higher price.'],
+ ['Two-part tariff','A fixed fee plus a price per unit.',1],
+ ['Perfect price discrimination','Each buyer pays his or her own willingness to pay.',1],
+ ['MR = P','Under perfect price discrimination the demand curve is the marginal revenue curve.',1],
+ ['Output where P = MC','The perfect price discriminator\'s quantity: where demand meets MC, as in competition.',1],
+ ['Producer surplus','Revenue minus marginal cost: profit when there is no fixed cost.'],
+ ['Deadweight loss','Surplus no one gets because units worth more than their cost are not produced.'],
+ ['Allocative efficiency','Every unit worth at least its marginal cost is produced: a perfect price discriminator achieves it.']];
+const CASES=[
+ ['Airline fares','Krugman (p. 626): fares are much higher if you do not stay over a Saturday night, and travelers must show ID at check-in.',
+  ['Which group pays the high fare, and why is its demand less elastic?','What does the Saturday-night rule do?','Why does the ID check matter?'],
+  ['Business travelers: they must make the meeting and their employer pays, so few alternatives and inelastic demand.','It sorts buyers: business travelers want to be home at the weekend, leisure travelers do not mind staying.','It prevents resale: students cannot buy cheap tickets and sell them to business travelers.']],
+ ['Senior discounts on a drug','Krugman (p. 629): a drug is prescribed mostly to seniors, many on fixed incomes and very sensitive to price.',
+  ['Which group should the drug company charge less?','How can this discrimination raise total surplus?','When does price discrimination become an equity concern?'],
+  ['The seniors, whose demand is more elastic.','At one high price many seniors would not buy; the low price serves them, adding units worth more than their cost.','When it charges by need rather than by elasticity, as an ambulance charging by the severity of the emergency (Krugman\'s example).']],
+ ['Krugman\'s diamonds','Section 11 Review, Problems 14–16 (pp. 634–635): five buyers will pay $400, $300, $200, $100 and $0 for a diamond; each costs $100 to supply.',
+  ['Find the single-price monopolist\'s best price and profit.','Find the perfect price discriminator\'s profit.','Which outcome is allocatively efficient?'],
+  [`Selling 2 at $300 gives ${$m(DIA.single)}; 1 at $400 or 3 at $200 gives $300.`,`$300 + $200 + $100 + $0 = ${$m(DIA.ppd)}: every diamond worth at least $100 is sold.`,'Perfect price discrimination: the $200 buyer is now served (the $100 buyer adds nothing either way), so there is no deadweight loss.']],
+ ['The Collegetown movie theater','Section 11 Review, Problem 19 (pp. 635–636): 900 students will pay $5 and 100 professors $10; each ticket costs $3.',
+  ['Profit at one price of $5 and at one price of $10?','Profit if the cinema checks student cards and charges each group its price?','What must the cinema stop to keep the scheme working?'],
+  [`$5: 1,000 × $2 = ${$m(CIN.low)}. $10: 100 × $7 = ${$m(CIN.high)}.`,`${$m(CIN.ns*(CIN.ps-CIN.mc))} + ${$m(CIN.np*(CIN.pp-CIN.mc))} = ${$m(CIN.pd)}.`,'Students reselling their tickets to professors: Krugman has the theater ask students for their ID.']]];
+const MCQ=[
+ ['Which of the following is price discrimination?',
+  ['A grocer charges less for bruised apples.','Hotels charge more on a holiday weekend when every room is booked.','A theme park charges children half price for the same rides.','A courier charges more for a heavier parcel.','A wheat farmer sells at the market price.'],2,
+  'The same rides at the same time at two prices with no cost difference. Bruised apples are a different product; holiday rates and heavier parcels reflect demand or cost.'],
+ ['A firm can price discriminate only if it',
+  ['is in a perfectly competitive market','has market power, can separate buyers with different elasticities, and can prevent resale','has constant marginal cost','charges every buyer the same price','sells a good that is easy to resell'],1,
+  'A price taker cannot charge more than the market price, and resale would undo the scheme.'],
+ ['A firm sells to two groups, one with elastic demand and one with inelastic demand. If it price discriminates, it will charge',
+  ['the same price to both','the higher price to the elastic group','the higher price to the group with more buyers','the higher price to the inelastic group','a price below marginal cost to the elastic group'],3,
+  'The inelastic group\'s quantity falls little when the price rises.'],
+ [`Air Sunshine (Krugman p. 625): 2,000 business travelers will pay $550, 2,000 students $150, and each passenger costs $125. What is its profit if it charges each group its willingness to pay?`,
+  [$m(AIRP('550')),$m(AIRP('150')),'$1,400,000',$m(AIRP('two')),'$500,000'],3,
+  `2,000 × ($550 − $125) + 2,000 × ($150 − $125) = ${$m(AIRP('two'))}. $850,000 is the best single fare; $1,400,000 is revenue.`],
+ ['A perfect price discriminator\'s marginal revenue curve is',
+  ['the demand curve','below the demand curve, as for a single-price monopolist','horizontal at the highest price','the marginal cost curve','vertical at the competitive quantity'],0,
+  'It sells each extra unit at its own price without cutting any other price, so marginal revenue equals the price.'],
+ ['Compared with a single-price monopolist with the same costs, a perfect price discriminator produces',
+  ['less, at a higher price','the same quantity','more: up to where price equals marginal cost','more: up to where price is zero','less: where marginal revenue equals average total cost'],2,
+  'Its marginal revenue is the demand price, so it sells every unit worth at least its marginal cost.'],
+ [`A ski lift faces demand P = 140 − Q and a marginal cost of $20. Under perfect price discrimination, what are consumer surplus and producer surplus?`,
+  ['$1,800 and $3,600','$0 and $7,200','$7,200 and $0','$0 and $3,600','$0 and $14,400'],1,
+  `It sells 120 rides, where 140 − Q = 20, and keeps the whole triangle: ½ × 120 × ($140 − $20) = ${$m(ski(0).profit)}. Buyers keep nothing.`],
+ ['Perfect price discrimination compared with a single-price monopoly:',
+  ['Consumer surplus rises and deadweight loss rises.','Total surplus is unchanged; it moves from buyers to the firm.','Deadweight loss falls to zero, and consumer surplus falls to zero.','Deadweight loss rises because consumer surplus is zero.','Producer surplus falls.'],2,
+  'The extra units are worth more than their cost, so total surplus rises; all of it goes to the firm.'],
+ ['Which statement about a perfect price discriminator is true?',
+  ['It is allocatively inefficient because consumers receive no surplus.','It is allocatively efficient: the last unit\'s price equals its marginal cost.','It produces where marginal revenue on the single-price MR curve equals marginal cost.','It earns zero economic profit in the long run.','It charges every buyer the competitive price.'],1,
+  'Allocative efficiency is about the size of total surplus, not who receives it. The 2022 paper\'s question 25 and the 2022 international paper\'s question 44 test exactly this.'],
+ ['A monopolist moves from one price to two prices, selling the second, lower price only to buyers it was not serving. Which is most likely?',
+  ['Output falls and deadweight loss rises.','Output rises, profit rises and deadweight loss falls.','Profit falls because some buyers pay less.','Consumer surplus of the buyers already served rises.','Nothing changes, because marginal cost is the same.'],1,
+  'The new buyers add sales above marginal cost without lowering the first price: on the ski lift profit rises from $3,600 to $4,800 and deadweight loss falls from $1,800 to $800.']];
+const QF=[
+ ['Define price discrimination in one sentence.','Charging different buyers different prices for the same good, when the difference is not explained by cost.'],
+ ['Name the four conditions.','Market power; groups with different willingness to pay or elasticity; a way to tell them apart; no resale.'],
+ ['Why can a perfectly competitive firm not price discriminate?','It has no market power: buyers asked to pay more go to another seller at the market price.'],
+ ['Which group pays more?','The group whose demand is less elastic.'],
+ [`Air Sunshine's best single fare and profit?`,`$550, flying only business travelers: ${$m(AIRP('550'))}.`],
+ [`Air Sunshine's profit with two fares?`,`${$m(AIRP('two'))}: the students add ${$m(AIRP('two')-AIRP('550'))}.`],
+ ['Is a higher summer air fare price discrimination?','No: every traveler pays it in summer. It is supply and demand at a different time.'],
+ ['Name three techniques of price discrimination from Krugman.','Advance-purchase restrictions, volume discounts, two-part tariffs.'],
+ ['What is the perfect price discriminator\'s MR curve?','The demand curve.'],
+ ['Where does a perfect price discriminator produce?','Where demand meets marginal cost: P = MC for the last unit.'],
+ ['Consumer surplus and deadweight loss under perfect price discrimination?','Both zero; all the surplus is producer surplus.'],
+ [`On the ski lift (P = 140 − Q, MC $20), the profit with 1, 2 and 3 prices?`,`${$m(ski(1).profit)}, ${$m(ski(2).profit)} and ${$m(ski(3).profit)}; the limit is ${$m(ski(0).profit)}.`]];
+const MI=[
+ ['Any two prices for the same product are price discrimination.','Only when the difference is not explained by cost, quality or timing. Summer fares, damaged goods and delivery charges are not price discrimination.'],
+ ['The richer group pays more.','The less elastic group pays more. Income matters only through elasticity.'],
+ ['Price discrimination always lowers efficiency because buyers lose surplus.','It often raises output toward P = MC and shrinks deadweight loss; consumer surplus becoming profit is a transfer, not a loss.'],
+ ['A perfect price discriminator produces where MR = MC on the single-price MR curve.','Its marginal revenue is the demand price, so it produces where demand meets marginal cost.'],
+ ['Zero consumer surplus means the market is allocatively inefficient.','Allocative efficiency depends on total surplus. Under perfect price discrimination it is as large as it can be, and deadweight loss is zero.'],
+ ['Profit always equals producer surplus.','Only with no fixed cost. Profit = producer surplus − fixed cost.']];
+const EX=[
+ ['Free response · 6 points',`A monopolist faces demand P = ${EQ.a} − Q. Its marginal cost and average total cost are constant at $${EQ.mc}. (a) With a single price, find its output, price and profit. (b) Calculate consumer surplus and deadweight loss. (c) The firm can now practice perfect price discrimination. Find its output and its profit. (d) What happens to deadweight loss? Explain.`,
+  [`(a) MR = ${EQ.a} − 2Q = ${EQ.mc}, so Q = ${n0(EQ.q1)} and P = $${n0(EQ.p1)} (1 point); profit ($${n0(EQ.p1)} − $${EQ.mc}) × ${n0(EQ.q1)} = ${$m(EQ.pr1)} (1 point).`,`(b) Consumer surplus ½ × ${n0(EQ.q1)} × ($${EQ.a} − $${n0(EQ.p1)}) = ${$m(EQ.cs1)} (1 point); deadweight loss ½ × (${n0(EQ.qc)} − ${n0(EQ.q1)}) × ($${n0(EQ.p1)} − $${EQ.mc}) = ${$m(EQ.dwl1)} (1 point).`,`(c) Q = ${n0(EQ.qc)}, where ${EQ.a} − Q = ${EQ.mc}; profit ½ × ${n0(EQ.qc)} × ($${EQ.a} − $${EQ.mc}) = ${$m(EQ.ps)} (1 point).`,'(d) It falls to zero: every unit worth at least its marginal cost is sold, because the firm sells each extra unit without cutting any other price (1 point).']],
+ ['Free response · graph · 5 points','Draw a correctly labeled graph of a monopolist with constant marginal cost equal to average total cost. (a) Label the single-price output Q<sub>M</sub> and price P<sub>M</sub>. (b) Shade the deadweight loss. (c) Label the output of a perfect price discriminator Q<sub>PD</sub>. (d) Shade the producer surplus under perfect price discrimination. (e) Is consumer surplus larger, smaller or the same under perfect price discrimination?',
+  ['(a) D, MR below D, horizontal MC = ATC; Q<sub>M</sub> where MR = MC, P<sub>M</sub> on D above it (1 point).','(b) The triangle between Q<sub>M</sub> and the quantity where D meets MC, under D and above MC (1 point).','(c) Q<sub>PD</sub> where D meets MC (1 point).','(d) The whole triangle under D and above MC from 0 to Q<sub>PD</sub> (1 point).','(e) Smaller: it is zero (1 point).']],
+ ['Free response · 3 points','A museum charges adults $20 and students $8 for the same exhibition. (a) Which group has the more elastic demand? Explain. (b) State one condition the museum needs for this pricing to work. (c) The museum says its pricing "increases revenue". Explain why the AP framework\'s word is profit.',
+  ['(a) Students: the lower price goes to the group whose quantity responds more to price (1 point).','(b) It must check student cards (to tell the groups apart) or prevent students reselling tickets to adults (1 point).','(c) A firm adds a sale only if its price covers its marginal cost; what it maximizes is profit, revenue minus cost (1 point).']],
+ ['Calculation set · 4 points',`Air Sunshine (Krugman Figure 63.1): 2,000 business travelers will pay $550, 2,000 students $150, and each passenger costs $125. (a) Profit at one fare of $550 and at one fare of $150? (b) Profit with two fares? (c) Average fare with two fares? (d) Deadweight loss at one fare of $550?`,
+  [`(a) ${$m(AIRP('550'))} and ${$m(AIRP('150'))} (1 point).`,`(b) ${$m(AIRP('two'))} (1 point).`,`(c) ($1,100,000 + $300,000) ÷ 4,000 = ${$m((AIR.nb*AIR.pb+AIR.ns*AIR.ps)/(AIR.nb+AIR.ns))} (1 point).`,`(d) 2,000 × ($150 − $125) = ${$m(AIR.ns*(AIR.ps-AIR.mc))}: students who value the flight above its cost do not fly (1 point).`]]];
+
+/* ============================ CORE (from the IB lab template) ============================ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const st={get(k,d){try{const v=localStorage.getItem(NS+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+'.'+k,JSON.stringify(v))}catch(e){}}};
+const f0=v=>Math.round(v).toLocaleString(), f1=v=>(Math.round(v*10)/10).toLocaleString(), f2=v=>(Math.round(v*100)/100).toLocaleString(), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString();
+const LC={s:'ls',s2:'ls',d:'ld',d2:'ld2',sm:'lm'};
+function Plot(o){const W=o.w||540,H=o.h||380,L=o.L||54,R=26,T=24,B=44;const sx=x=>L+x/o.xmax*(W-L-R),sy=y=>H-B-y/o.ymax*(H-T-B);const out=[];
+ return{sx,sy,
+  fn(f,cls,label,lx){let d='',pen=false;for(let i=0;i<=160;i++){const x=o.xmax*i/160,y=f(x);if(!isFinite(y)||y<0||y>o.ymax){pen=false;continue}d+=(pen?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1)+' ';pen=true}if(d)out.push(`<path class="${cls}" d="${d}"/>`);if(label){const x=lx!=null?lx:o.xmax*.86,y=f(x);if(isFinite(y)&&y>=0&&y<=o.ymax)out.push(`<text class="${LC[cls]||'lg'}" x="${sx(x)+6}" y="${sy(y)-6}">${label}</text>`)}},
+  poly(p,cls){out.push(`<polygon class="${cls}" points="${p.map(q=>sx(q[0]).toFixed(1)+','+sy(q[1]).toFixed(1)).join(' ')}"/>`)},
+  bar(x,w,h,cls,lab){out.push(`<rect class="bar ${cls||''}" x="${sx(x-w/2)}" y="${sy(h)}" width="${sx(w)-sx(0)}" height="${sy(0)-sy(h)}"/>`);if(lab!=null)out.push(`<text class="note" x="${sx(x)}" y="${sy(h)-6}" text-anchor="middle">${lab}</text>`)},
+  seg(x0,y0,x1,y1,cls){out.push(`<path class="${cls}" d="M${sx(x0)} ${sy(y0)} L${sx(x1)} ${sy(y1)}"/>`)},
+  dot(x,y,c){out.push(`<circle class="${c||'dot'}" cx="${sx(x)}" cy="${sy(y)}" r="5"/>`)},
+  guide(x,y,xl,yl){out.push(`<path class="guide" d="M${sx(0)} ${sy(y)} L${sx(x)} ${sy(y)} L${sx(x)} ${sy(0)}"/>`);if(yl)out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${yl}</text>`);if(xl)out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${xl}</text>`)},
+  xt(x,t){out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${t}</text>`)},
+  yt(y,t){out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${t}</text>`)},
+  text(x,y,t,c,a){out.push(`<text class="${c||'note'}" x="${sx(x)}" y="${sy(y)}" text-anchor="${a||'start'}">${t}</text>`)},
+  svg(aria){return `<svg class="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria||''}">${out.join('')}<path class="axis" d="M${sx(0)} ${sy(o.ymax)} L${sx(0)} ${sy(0)} L${sx(o.xmax)} ${sy(0)}"/><text class="axl" x="${sx(0)-8}" y="${T-8}">${o.yl}</text><text class="axl" x="${sx(o.xmax)}" y="${H-8}" text-anchor="end">${o.xl}</text><text class="tick" x="${sx(0)-6}" y="${sy(0)+17}" text-anchor="end">0</text></svg>`}}}
+function sorter(pre,cards,labels,attr){let i=st.get(pre+'i',0),sc=st.get(pre+'s',[0,0]);
+ const draw=()=>{i%=cards.length;$('#'+pre+'n').textContent=`Card ${i+1} of ${cards.length}`;$('#'+pre+'q').textContent=cards[i][0];$('#'+pre+'fb').textContent='';$('#'+pre+'next').hidden=true;$$(`[${attr}]`).forEach(b=>b.disabled=false);$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`};
+ $$(`[${attr}]`).forEach(b=>b.addEventListener('click',()=>{const c=cards[i],ok=b.getAttribute(attr)===c[1];sc[1]++;if(ok)sc[0]++;st.set(pre+'s',sc);const fb=$('#'+pre+'fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Correct. ':'✗ Answer: '+labels[c[1]]+'. ')+c[2];$$(`[${attr}]`).forEach(x=>x.disabled=true);$('#'+pre+'next').hidden=false;$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`}));
+ $('#'+pre+'next').addEventListener('click',()=>{i++;st.set(pre+'i',i);draw()});draw()}
+function stepper(pre,steps,draw){let k=0;const go=()=>{k=Math.max(0,Math.min(steps.length-1,k));draw(k);$('#'+pre+'t').textContent=`Step ${k+1}: ${steps[k][0]}`;$('#'+pre+'x').innerHTML=steps[k][1];$('#'+pre+'dots').innerHTML=steps.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('');$('#'+pre+'prev').disabled=k===0;$('#'+pre+'next').disabled=k===steps.length-1};
+ $('#'+pre+'next').addEventListener('click',()=>{k++;go()});$('#'+pre+'prev').addEventListener('click',()=>{k--;go()});go();return{reset(){k=0;go()}}}
+const ADDED='<span class="badge b-hl">Added for AP</span>';
+function renderGoals(){const d=st.get('goals',[]);$('#goals').innerHTML=GOALS.map((g,i)=>`<li><input type="checkbox" id="g${i}" ${d.includes(i)?'checked':''}><label for="g${i}">${g[0]}</label></li>`).join('');$$('#goals input').forEach(c=>c.addEventListener('change',()=>{const i=+c.id.slice(1);let v=st.get('goals',[]);v=c.checked?[...new Set([...v,i])]:v.filter(x=>x!==i);st.set('goals',v)}))}
+function renderCards(){$('#cards').innerHTML=TERMS.map(t=>`<button class="flip" aria-label="${t[0]}: show definition"><div class="in"><div class="f"><b>${t[0]}</b><span class="hint">${t[2]?ADDED+' ':''}Click to flip</span></div><div class="b">${t[1]}</div></div></button>`).join('');$$('#cards .flip').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')))}
+function renderMCQ(){const list=MCQ.map((q,i)=>[q,i]);
+ $('#mcqs').innerHTML=list.map(([q,i],k)=>`<div class="mcq" data-i="${i}"><p><b>${k+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="btn opt" data-j="${j}">(${String.fromCharCode(65+j)}) ${o}</button>`).join('')}</div><p class="why" hidden></p></div>`).join('');
+ const sc=()=>{const a=st.get('mcq',{});const done=list.filter(x=>a[x[1]]!=null);const ok=done.filter(x=>a[x[1]]===x[0][2]).length;$('#mcqscore').innerHTML=done.length?`Score: ${ok} / ${list.length} <button class="btn" id="mcqreset" style="margin-left:10px;padding:4px 10px">Try again</button>`:'';const r=$('#mcqreset');if(r)r.addEventListener('click',()=>{st.set('mcq',{});renderMCQ()})};
+ $$('.mcq').forEach(el=>{const i=+el.dataset.i,q=MCQ[i];const mark=j=>{el.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k===q[2])b.classList.add('ok');else if(k===j)b.classList.add('no')});const w=el.querySelector('.why');w.hidden=false;w.textContent=(j===q[2]?'✓ ':'✗ ')+q[3]};
+  const a=st.get('mcq',{});if(a[i]!=null)mark(a[i]);el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const a=st.get('mcq',{});a[i]=+b.dataset.j;st.set('mcq',a);mark(+b.dataset.j);sc()}))});sc()}
+function renderQF(){$('#qf').innerHTML=QF.map(q=>`<div class="qa"><p><b>${q[0]}</b></p><details><summary>Show answer</summary><p>${q[1]}</p></details></div>`).join('')}
+function renderStatic(){
+ $('#casebox').innerHTML=CASES.map(c=>`<article class="case"><h3>${c[0]}</h3><p>${c[1]}</p><ol>${c[2].map(q=>`<li>${q}</li>`).join('')}</ol><details><summary>Model answer</summary><ol>${c[3].map(a=>`<li>${a}</li>`).join('')}</ol></details></article>`).join('');
+ $('#mist').innerHTML=MI.map(m=>`<div><b>✗ ${m[0]}</b>${m[1]}</div>`).join('');
+ $('#exambox').innerHTML=EX.map(e=>`<article class="case"><span class="badge b-sl">${e[0]}</span><p style="font-family:var(--serif);font-size:17px">${e[1]}</p><details><summary>Scoring guide</summary><ol>${e[2].map(x=>`<li>${x}</li>`).join('')}</ol></details></article>`).join('')}
+
+/* ============================ LAB CODE ============================ */
+/* a connected line through points, drawn as segments (the core Plot has no polyline) */
+const line=(g,pts,cls)=>{for(let i=1;i<pts.length;i++)g.seg(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1],cls)};
+/* --- Air Sunshine --- */
+let AK=st.get('air','550');
+function airDraw(){
+ $$('[data-air]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.air===AK));
+ const A=AIR,r=airAt(AK),pr=AIRP(AK);
+ const g=Plot({xmax:4400,ymax:650,xl:'Tickets',yl:'Price, cost ($)',h:360});
+ [2000,4000].forEach(x=>g.xt(x,x.toLocaleString()));[150,550].forEach(y=>g.yt(y,'$'+y));
+ const pb=AK==='150'?A.ps:A.pb;
+ if(AK==='550'){g.poly([[0,A.mc],[0,A.pb],[A.nb,A.pb],[A.nb,A.mc]],'area');g.poly([[A.nb,A.mc],[A.nb,A.ps],[A.nb+A.ns,A.ps],[A.nb+A.ns,A.mc]],'dwl')}
+ else if(AK==='150'){g.poly([[0,A.ps],[0,A.pb],[A.nb,A.pb],[A.nb,A.ps]],'spend');g.poly([[0,A.mc],[0,A.ps],[A.nb+A.ns,A.ps],[A.nb+A.ns,A.mc]],'area')}
+ else{g.poly([[0,A.mc],[0,A.pb],[A.nb,A.pb],[A.nb,A.mc]],'area');g.poly([[A.nb,A.mc],[A.nb,A.ps],[A.nb+A.ns,A.ps],[A.nb+A.ns,A.mc]],'area')}
+ line(g,[[0,A.pb],[A.nb,A.pb],[A.nb,A.ps],[A.nb+A.ns,A.ps],[A.nb+A.ns,0]],'d');g.text(3000,A.ps+25,'D','ld');
+ g.fn(x=>A.mc,'mc','',null);g.text(4060,A.mc-45,'MC $125','lg');
+ $('#airg').innerHTML=g.svg('Air Sunshine: two groups of travelers and the chosen pricing');
+ $('#airread').innerHTML=`<dt>Passengers</dt><dd>${f0(r.q)}</dd><dt>Revenue</dt><dd>${$m(r.rev)}</dd><dt>Cost</dt><dd>${$m(r.q*A.mc)}</dd><dt>Profit</dt><dd>${$m(pr)}</dd><dt>Consumer surplus</dt><dd>${$m(r.cs)}</dd><dt>Deadweight loss</dt><dd>${$m(r.dwl)}</dd>`;
+ $('#airx').innerHTML=AK==='550'?`At $550 only business travelers fly. Profit is 2,000 × ($550 − $125) = <b>${$m(pr)}</b>, the best single fare. The 2,000 students would pay $150 for a seat that costs $125: that ${$m(r.dwl)} of surplus is lost.`
+  :AK==='150'?`At $150 everyone flies, but business travelers, who would pay $550, keep ${$m(r.cs)} of consumer surplus. Profit is only 4,000 × ($150 − $125) = <b>${$m(pr)}</b>.`
+  :`Business travelers pay $550 and students $150. Profit is <b>${$m(pr)}</b>: the ${$m(AIRP('550'))} of the best single fare plus ${$m(pr-AIRP('550'))} from students. The average fare is ${$m(r.rev/r.q)}. Consumer surplus is zero, and so is deadweight loss: every passenger worth more than $125 flies. It works only because ID is checked at check-in, so students cannot resell their tickets (Krugman p. 626).`}
+$$('[data-air]').forEach(b=>b.addEventListener('click',()=>{AK=b.dataset.air;st.set('air',AK);airDraw()}));
+
+/* --- more prices --- */
+let SN=st.get('skin',1);
+function skiPlot(xs,ys){const g=Plot({xmax:165,ymax:150,xl:'Rides a day',yl:'Price, cost ($)',h:360});(xs||[40,60,80,120]).forEach(x=>g.xt(x,x));(ys||[20,80,140]).forEach(y=>g.yt(y,'$'+y));return g}
+function skiDraw(){
+ $('#skino').textContent=SN===0?'perfect':SN;$('#skin').value=SN===0?8:SN;
+ const s=ski(SN),g=skiPlot();
+ if(SN===0){g.poly([[0,SK.a],[0,SK.mc],[SKQ,SK.mc]],'area')}
+ else{s.prices.forEach((p,i)=>{const q0=i*s.w,q1=(i+1)*s.w;g.poly([[q0,SK.mc],[q0,p],[q1,p],[q1,SK.mc]],'area');g.poly([[q0,SK.a-q0],[q0,p],[q1,p]],'spend')});
+  g.poly([[s.Q,SK.a-s.Q],[s.Q,SK.mc],[SKQ,SK.mc]],'dwl');
+  s.prices.forEach((p,i)=>g.seg(i*s.w,p,(i+1)*s.w,p,'sm'))}
+ g.fn(x=>SK.a-x,'d','D',128);g.fn(x=>SK.mc,'mc','MC',136);
+ $('#skig').innerHTML=g.svg('The ski lift with the chosen number of prices');
+ $('#skiread').innerHTML=`<dt>Prices</dt><dd>${SN===0?'each rider\'s own':s.prices.map(p=>$m(p)).join(', ')}</dd><dt>Rides</dt><dd>${n2(s.Q)}</dd><dt>Profit</dt><dd>${$m(s.profit)}</dd><dt>Consumer surplus</dt><dd>${$m(s.cs)}</dd><dt>Deadweight loss</dt><dd>${$m(s.dwl)}</dd><dt>Total surplus</dt><dd>${$m(s.profit+s.cs)}</dd>`;
+ $('#skix').innerHTML=SN===0?`<b>Perfect price discrimination.</b> Every rider pays his or her own willingness to pay, down to the 120th, who pays $20 = MC. Profit is the whole triangle, ½ × 120 × ($140 − $20) = <b>${$m(s.profit)}</b>; consumer surplus and deadweight loss are both zero. That is the competitive quantity, and the market is allocatively efficient.`
+  :SN===1?`<b>One price.</b> The single-price monopolist sets MR = 140 − 2Q equal to $20: 60 rides at $80. Profit ${$m(s.profit)}, consumer surplus ${$m(s.cs)}, deadweight loss ${$m(s.dwl)}. Add a second price.`
+  :`<b>${SN} prices.</b> Each new, lower price reaches riders the higher prices left out, without lowering the higher prices. Output rises to ${n2(s.Q)} rides, profit to ${$m(s.profit)}, and deadweight loss falls to ${$m(s.dwl)}. Consumer surplus is ${$m(s.cs)}: it shrinks toward zero as the steps get finer.`}
+$('#skin').addEventListener('input',e=>{SN=+e.target.value;st.set('skin',SN);skiDraw()});
+$$('[data-skp]').forEach(b=>b.addEventListener('click',()=>{SN=+b.dataset.skp;st.set('skin',SN);skiDraw()}));
+
+/* --- sorter --- */
+const SORT=[
+ ['A cinema charges students $6 and adults $12 for the same film, checking student cards at the door.','pd','Same film, same time, two prices, and the cards keep the groups apart.'],
+ ['Air Sunshine charges $550 to business travelers and $150 to students, with ID checked at check-in.','pd','Krugman\'s Figure 63.1: the less elastic business travelers pay more.'],
+ ['A drug company sells the same drug to seniors for less than to other buyers.','pd','Krugman p. 629: seniors\' demand is more elastic.'],
+ ['A food company prints discount coupons in the newspaper.','pd','Krugman\'s CYU 2c: price-sensitive buyers clip coupons.'],
+ ['A warehouse club charges a $60 yearly fee plus a price for each item.','pd','A two-part tariff: the first item costs far more than the rest.'],
+ ['Fares are lower for travelers who stay over a Saturday night.','pd','The rule sorts leisure travelers from business travelers.'],
+ ['Air fares are higher in the summer peak season.','not','Krugman\'s CYU 2d: everyone pays more in summer; it is supply and demand at a different time.'],
+ ['A shop marks down damaged sweaters.','not','Krugman\'s CYU 2a: a damaged sweater is a different, less valuable product.'],
+ ['A courier charges more to deliver to a remote island.','not','The higher price reflects a higher cost.'],
+ ['Hotel rooms cost more on a holiday weekend when the town is full.','not','Every buyer pays the holiday rate: demand is higher at that time.'],
+ ['A firm sells first-class seats with more legroom and meals at a higher price.','not','A different, costlier product.'],
+ ['A wheat farmer in a perfectly competitive market tries to charge bakeries more than restaurants.','fail','No market power: the bakeries buy from another farmer at the market price.'],
+ ['A cinema offers a student price but never checks student cards.','fail','Every adult claims to be a student: the cinema cannot tell the groups apart.'],
+ ['A gold dealer sells gold bars to collectors at a discount and to jewelers at full price.','fail','Gold is easy to resell: collectors would sell to jewelers.'],
+ ['A firm charges a higher price to the group whose demand is more elastic.','fail','That group would cut its purchases sharply; the higher price belongs to the less elastic group.']];
+
+/* --- builder: single price, then perfect price discrimination --- */
+const DM={q:(SK.a-SK.mc)/2};DM.p=SK.a-DM.q;
+const DR=[
+ ['Demand and marginal cost',`Draw demand D, P = 140 − Q, and a horizontal MC = ATC at $20. Label the axes Price and Quantity.`],
+ ['Single-price marginal revenue',`A single-price monopolist must cut the price to every rider to sell one more, so MR lies below D: MR = 140 − 2Q, with twice the slope.`],
+ ['The single-price outcome',`MR = MC at Q<sub>M</sub> = ${f0(DM.q)}; the price is read off D: P<sub>M</sub> = $${f0(DM.p)}. Profit (orange) ($${f0(DM.p)} − $20) × ${f0(DM.q)} = ${$m((DM.p-SK.mc)*DM.q)}; consumer surplus (blue) ${$m(DM.q*(SK.a-DM.p)/2)}; deadweight loss (gold) ${$m((SKQ-DM.q)*(DM.p-SK.mc)/2)}.`],
+ ['Perfect price discrimination: MR = D',`Now each rider pays his or her own willingness to pay. Selling one more ride cuts no other price, so marginal revenue is the demand price: <b>the demand curve is the MR curve</b>. The single-price MR curve no longer applies.`],
+ ['Output where P = MC',`The firm sells until the last rider's price equals MC: 140 − Q = 20, Q<sub>PD</sub> = ${f0(SKQ)}. That is the competitive quantity.`],
+ ['The surplus',`All of the triangle between D and MC is producer surplus: ½ × ${f0(SKQ)} × ($140 − $20) = ${$m(ski(0).profit)}. Consumer surplus 0, deadweight loss 0: <b>allocatively efficient</b>. Checklist: D and MC · MR below D · Q<sub>M</sub> and P<sub>M</sub> · Q<sub>PD</sub> where D meets MC · the whole triangle shaded as producer surplus.`]];
+function drDraw(k){
+ const g=skiPlot([],[20,140]);
+ if(k===2){g.poly([[0,SK.mc],[0,DM.p],[DM.q,DM.p],[DM.q,SK.mc]],'area');g.poly([[0,SK.a],[0,DM.p],[DM.q,DM.p]],'spend');g.poly([[DM.q,DM.p],[DM.q,SK.mc],[SKQ,SK.mc]],'dwl')}
+ if(k>=5)g.poly([[0,SK.a],[0,SK.mc],[SKQ,SK.mc]],'area');
+ g.fn(x=>SK.a-x,'d',k>=3?'D = MR':'D',100);g.fn(x=>SK.mc,'mc','MC = ATC',118);
+ if(k>=1&&k<=2)g.fn(x=>SK.a-2*x,'mr','MR',50);
+ if(k>=3)g.fn(x=>x<=70?SK.a-2*x:NaN,'ghost','',null);
+ if(k===2){g.guide(DM.q,DM.p,'Q<tspan baseline-shift="sub" font-size="9">M</tspan> = 60','P<tspan baseline-shift="sub" font-size="9">M</tspan>');g.dot(DM.q,DM.p)}
+ if(k>=4){g.guide(SKQ,SK.mc,'Q<tspan baseline-shift="sub" font-size="9">PD</tspan> = 120','');g.dot(SKQ,SK.mc)}
+ $('#drg').innerHTML=g.svg('Builder: single-price monopoly and perfect price discrimination')}
+
+/* ============================ INIT ============================ */
+if(BRUTE.join()!==[1,2,3].map(n=>ski(n).profit).join())console.error('ski lift: the formula does not match the search',BRUTE);
+$$('section.step').forEach(sec=>{const n=sec.querySelector('.num');const list=[...$$('section.step')].filter(x=>x.id!=='guide');if(n&&sec.id!=='guide'&&!n.dataset.fixed)n.textContent=String(list.indexOf(sec)+1).padStart(2,'0')});
+renderStatic();renderGoals();renderCards();renderMCQ();renderQF();
+airDraw();skiDraw();
+sorter('pd',SORT,{pd:'Price discrimination',not:'Not price discrimination',fail:'It cannot work'},'data-pd');
+stepper('dr',DR,drDraw);
+})();
+</script>
+<script id="cg-js">
+(function(){
+const CG={"title": "Module 63 · Price Discrimination", "intro": "Every term you need to explain why a firm with market power charges different buyers different prices for the same good, when it can, and what that does to consumer surplus, producer surplus and efficiency. Terms marked In Hoang are taught in Hoang, Wray and Chakraborty, pp. 67, 74–76, 101 and 212. Terms marked Added for AP are not in Hoang: perfect price discrimination, single price, total economic surplus, two-part tariffs and coupons occur 0 times in the book, and it never mentions resale in this context.", "groups": [{"name": "One price or many", "terms": [{"term": "Market power", "level": "Hoang", "definition": "A firm's ability to raise its price without losing all its sales.", "explanation": "Krugman p. 625 and Hoang Chapter 14. A price taker has none, so it cannot charge two prices: any buyer asked to pay more goes to another seller. Price discrimination is open only to firms with market power (PRD-3.B.8, CED p. 78).", "example": "Riverside Cinema is the only cinema in town, so it can charge adults $12 and students $6.", "exam_tip": "If the question says the market is perfectly competitive, price discrimination is impossible.", "related": ["Price discrimination", "Single-price monopolist"]}, {"term": "Single-price monopolist", "level": "Added", "definition": "A monopolist that charges every buyer the same price.", "explanation": "Krugman's margin definition, p. 624. It is the monopolist of Modules 61 and 62: to sell one more unit it must cut the price to everyone, so its marginal revenue is below the price and it produces where MR = MC. Hoang never uses the phrase.", "example": "Air Sunshine's best single fare is $550: it flies only the 2,000 business travelers and earns $850,000.", "exam_tip": "Unless a question says otherwise, a monopolist on the exam is a single-price monopolist.", "related": ["Market power", "Marginal revenue under perfect price discrimination"]}, {"term": "Price discrimination", "level": "Hoang", "definition": "Charging different buyers different prices for the same good, when the difference is not explained by a difference in cost.", "explanation": "Krugman p. 624; Hoang p. 101 and p. 212. The framework's statement (PRD-3.B.8): a firm with market power can price discriminate to increase its profits or capture additional consumer surplus under certain conditions.", "example": "Riverside Cinema charges adults $12 and students $6 for the same film: profit rises from $3,000 to $3,800.", "exam_tip": "Same good, same time, different prices, no cost difference. Check all four before you call it price discrimination.", "related": ["Conditions for price discrimination", "Not price discrimination", "Perfect price discrimination"]}, {"term": "Willingness to pay", "level": "Hoang", "definition": "The most a buyer would pay for a good: the height of the demand curve at that buyer.", "explanation": "Hoang p. 74; Krugman uses it 14 times in Module 63. Price discrimination works by charging each group closer to its willingness to pay.", "example": "Air Sunshine's business travelers will pay up to $550, its students only $150.", "exam_tip": "Under perfect price discrimination the price each buyer pays equals his or her willingness to pay.", "related": ["Consumer surplus", "Perfect price discrimination"]}, {"term": "Consumer surplus", "level": "Hoang", "definition": "Willingness to pay minus the price paid, added over all buyers: the area below demand and above the price.", "explanation": "Hoang pp. 67 and 74–76; Krugman Module 49. Price discrimination turns some of it into profit.", "example": "Glacier Ferry at one price of $80: ½ × 20 × ($120 − $80) = $400.", "exam_tip": "It is a triangle on a straight-line demand curve: remember the ½.", "related": ["Willingness to pay", "Producer surplus", "Perfect price discrimination"]}]}, {"name": "Making price discrimination work", "terms": [{"term": "Conditions for price discrimination", "level": "Added", "definition": "Market power, groups with different willingness to pay or elasticity, a way to tell them apart, and no resale between them.", "explanation": "The framework says only 'under certain conditions' (PRD-3.B.8). Krugman gives the conditions in substance on pp. 625–626 without listing them; Hoang gives only the difference in elasticity (p. 101).", "example": "If Riverside Cinema stops checking student cards, every adult buys the $6 ticket and its best response is one price of $12.", "exam_tip": "The 2013 paper asks how a price-discriminating firm keeps its scheme working: by preventing resale.", "related": ["Preventing resale", "Market power", "Price elasticity and the higher price"]}, {"term": "Preventing resale", "level": "Added", "definition": "Stopping buyers who pay the low price from selling to buyers charged the high price.", "explanation": "Krugman p. 626: airline customers must show ID at check-in, so students cannot buy cheap tickets and resell them to business travelers. Without it the low-price buyers would resell and every buyer would pay the low price. Hoang never mentions resale in this context.", "example": "ID checked at an airline check-in, student cards checked at the door, a senior discount given at the till.", "exam_tip": "Goods easy to resell (wheat, gold) are hard to price discriminate; services consumed on the spot are easy.", "related": ["Conditions for price discrimination"]}, {"term": "Price elasticity and the higher price", "level": "Hoang", "definition": "The group whose demand is less elastic is charged the higher price; the more elastic group gets the lower one.", "explanation": "Krugman p. 626; Hoang p. 101 ('charge higher prices when demand is price inelastic'). Income matters only through its effect on elasticity.", "example": "Businesses with demand elasticity −0.4 pay more for software than students at −2.5.", "exam_tip": "Explain the higher price by elasticity, not by income or by being 'able to afford it'.", "related": ["Price discrimination", "Conditions for price discrimination"]}, {"term": "Advance-purchase restriction", "level": "Added", "definition": "A lower price for buyers who buy well ahead, which sorts flexible leisure buyers from last-minute business buyers.", "explanation": "Krugman p. 627, one of his techniques (with volume discounts, two-part tariffs and perfect price discrimination as the limit). Hoang has none of them.", "example": "Air fares that are cheaper bought three weeks ahead or with a Saturday-night stay.", "exam_tip": "It is price discrimination because the same seat is sold at two prices to different kinds of traveler.", "related": ["Volume discount", "Two-part tariff", "Price discrimination"]}, {"term": "Volume discount", "level": "Added", "definition": "A lower price per unit for buyers who buy a large quantity, which separates heavy buyers from light ones.", "explanation": "Krugman p. 627: for a buyer who plans to buy a lot, the cost of the last unit is well below the average price.", "example": "A printer's price per copy falls after the first 1,000 copies.", "exam_tip": "A two-part tariff works like a volume discount: the fee spread over more units lowers the average price.", "related": ["Two-part tariff", "Advance-purchase restriction"]}, {"term": "Two-part tariff", "level": "Added", "definition": "A fixed fee plus a price for each unit bought.", "explanation": "Krugman p. 628: the fee captures some consumer surplus, and the more a buyer buys the lower the average price.", "example": "A warehouse club's $60 membership fee plus a price for each item.", "exam_tip": "Name the technique and say whose surplus the fee captures.", "related": ["Volume discount", "Consumer surplus"]}, {"term": "Not price discrimination", "level": "Added", "definition": "Different prices that reflect a difference in cost, in quality or in timing, not in the buyer.", "explanation": "Krugman's Check Your Understanding 2 (p. 629): marked-down damaged merchandise and higher summer air fares are not price discrimination (solutions, p. S-40). Hoang p. 101 puts peak-season air fares and surge pricing beside price discrimination; a peak price is set at a different time, for every buyer: supply and demand.", "example": "Summer air fares, holiday hotel rates, delivery to a remote island, a sweater with a missing button.", "exam_tip": "Ask: would the same buyer at the same moment be offered the other price? If yes for everyone, it is not price discrimination.", "related": ["Price discrimination"]}]}, {"name": "Perfect price discrimination", "terms": [{"term": "Perfect price discrimination", "level": "Added", "definition": "Charging every buyer his or her own willingness to pay.", "explanation": "Krugman p. 627 and Figure 63.2. The framework (PRD-3.B.9): the monopolist produces where price equals marginal cost, just as a competitive market would, but extracts all economic surplus and eliminates all deadweight loss. Hoang has the phrase 0 times.", "example": "Glacier Ferry, P = 120 − 2Q and MC = $40: 40 riders, the last paying $40, and $1,600 of profit.", "exam_tip": "Three results to state: Q where P = MC, consumer surplus zero, deadweight loss zero.", "related": ["Marginal revenue under perfect price discrimination", "Output where P = MC", "Allocative efficiency"]}, {"term": "Marginal revenue under perfect price discrimination", "level": "Added", "definition": "Each extra unit is sold at its own price without cutting any other, so marginal revenue equals the price: the demand curve is the MR curve.", "explanation": "Krugman p. 610 promises this 'as explained in Module 63', and Module 63 never says it: marginal revenue is 0 times in pp. 624–630. Hoang's marginal revenue is always the single-price one.", "example": "The third of five prints: $10 of marginal revenue at one price, $30 (Cho's willingness to pay) with perfect price discrimination.", "exam_tip": "On a graph, the perfect price discriminator's MR curve is the demand curve; the single-price MR curve no longer applies.", "related": ["Single-price monopolist", "Output where P = MC"]}, {"term": "Output where P = MC", "level": "Added", "definition": "A perfect price discriminator produces until the price of the last unit equals its marginal cost: where demand meets MC.", "explanation": "PRD-3.B.9's words; price equals marginal cost is 0 times in the module. It is the competitive quantity.", "example": "Glacier Ferry: 120 − 2Q = 40, so 40 riders against 20 at one price.", "exam_tip": "The 2016 paper's question 26: on a monopoly graph, find where MC crosses demand.", "related": ["Perfect price discrimination", "Allocative efficiency"]}, {"term": "Producer surplus", "level": "Hoang", "definition": "Revenue minus marginal cost, added over all units: with no fixed cost, the firm's profit.", "explanation": "Hoang pp. 67 and 74–76. Under perfect price discrimination it is the whole triangle between demand and marginal cost. Producer surplus is 0 times in Krugman's Module 63.", "example": "Glacier Ferry under perfect price discrimination: ½ × 40 × ($120 − $40) = $1,600.", "exam_tip": "With a fixed cost, profit = producer surplus − fixed cost: $1,600 − $300 = $1,300.", "related": ["Consumer surplus", "Perfect price discrimination"]}, {"term": "Deadweight loss", "level": "Hoang", "definition": "Surplus that no one receives because units worth more than their marginal cost are not produced.", "explanation": "Hoang writes welfare loss (p. 126 onward). Krugman's Module 63 has the phrase once (p. 628). A single-price monopolist creates it; perfect price discrimination removes it.", "example": "Glacier Ferry at one price: ½ × (40 − 20) × ($80 − $40) = $400. With two prices it falls to $100; with perfect price discrimination to $0.", "exam_tip": "It is the triangle between the monopoly quantity and the P = MC quantity, under demand and above MC.", "related": ["Allocative efficiency", "Perfect price discrimination"]}]}, {"name": "Efficiency and equity", "terms": [{"term": "Allocative efficiency", "level": "Hoang", "definition": "Producing every unit whose value to buyers is at least its marginal cost: P = MC for the last unit, so total surplus is as large as it can be.", "explanation": "Hoang pp. 67 and 75; PRD-3.A.5 and A.9 (CED p. 69). Krugman never uses the word allocative. A perfect price discriminator is allocatively efficient although buyers get no surplus.", "example": "Glacier Ferry: one price, 20 riders, $400 lost; perfect price discrimination, 40 riders, nothing lost.", "exam_tip": "Two released papers (2022, 2022 international) test exactly this trap: zero consumer surplus, yet allocatively efficient.", "related": ["Deadweight loss", "Total economic surplus", "Output where P = MC"]}, {"term": "Total economic surplus", "level": "Added", "definition": "Consumer surplus plus producer surplus.", "explanation": "The framework's name (21 times in the CED); Hoang writes social or community surplus, and has total economic surplus 0 times.", "example": "Glacier Ferry: $1,200 at one price ($400 + $800), $1,600 under perfect price discrimination ($0 + $1,600).", "exam_tip": "Efficiency is about the size of total surplus; who receives it is equity.", "related": ["Allocative efficiency", "Consumer surplus", "Producer surplus"]}, {"term": "Price discrimination and efficiency", "level": "Added", "definition": "Price discrimination often raises output toward the efficient level, so it can shrink deadweight loss while it moves surplus to the firm.", "explanation": "Krugman p. 628. Each extra price reaches buyers a single price leaves out.", "example": "Glacier Ferry with two prices ($80, $60): 30 riders and a deadweight loss of $100, against $400 at one price.", "exam_tip": "Separate the transfer (consumer surplus becoming profit) from the gain (deadweight loss recovered).", "related": ["Deadweight loss", "Equity and price discrimination"]}, {"term": "Equity and price discrimination", "level": "Hoang", "definition": "Whether moving consumer surplus to the firm is fair: a question about who gets the surplus, not about how much there is.", "explanation": "Hoang p. 212 presents price discrimination as a risk of market power that leaves consumers worse off. Price discrimination usually lowers consumer surplus, but the student, senior or leisure buyer charged less may be served for the first time.", "example": "Air Sunshine's two fares: students fly at $150 and business travelers keep paying $550.", "exam_tip": "On an efficiency question, do not answer with fairness.", "related": ["Price discrimination and efficiency", "Total economic surplus"]}]}]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const box=document.getElementById('cgbox'),q=document.getElementById('cgq'),cnt=document.getElementById('cgcount');
+const id=t=>'cg-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const badge=l=>l==='Added'?'<span class="badge b-hl">Added for AP</span>':'<span class="badge b-sl">In Hoang</span>';
+box.innerHTML='<p style="max-width:72ch">'+esc(CG.intro)+'</p>'+CG.groups.map(g=>`<div class="cg-group"><h3>${esc(g.name)}</h3>`+g.terms.map(t=>`<details class="cg-item" id="${id(t.term)}" data-s="${esc((t.term+' '+t.definition+' '+t.explanation+' '+t.example).toLowerCase())}"><summary><b>${esc(t.term)}</b>${badge(t.level)}<span class="cg-def">${esc(t.definition)}</span></summary><div class="cg-body"><div><span class="lbl">Definition</span><p class="defn">${esc(t.definition)}</p></div><div><span class="lbl">Explanation</span><p>${esc(t.explanation)}</p></div><div class="cg-ex"><span class="lbl">Example</span><p>${esc(t.example)}</p></div><div class="cg-tip"><span class="lbl">Exam tip</span><p>${esc(t.exam_tip)}</p></div>${(t.related||[]).length?`<div><span class="lbl">Related terms</span><div class="cg-rel">${t.related.map(r=>`<button type="button" data-go="${id(r)}">${esc(r)}</button>`).join('')}</div></div>`:''}</div></details>`).join('')+'</div>').join('')+'<p class="cg-empty" id="cgnone" hidden>No terms match your search.</p>';
+function apply(){const s=(q.value||'').trim().toLowerCase();let n=0;
+ box.querySelectorAll('.cg-item').forEach(d=>{const show=!s||d.dataset.s.includes(s);d.hidden=!show;if(show)n++;if(s&&show)d.open=true});
+ box.querySelectorAll('.cg-group').forEach(g=>{g.hidden=![...g.querySelectorAll('.cg-item')].some(d=>!d.hidden)});
+ cnt.textContent=n+' term'+(n===1?'':'s');document.getElementById('cgnone').hidden=n>0}
+q.addEventListener('input',apply);
+document.getElementById('cgopen').addEventListener('click',()=>box.querySelectorAll('.cg-item:not([hidden])').forEach(d=>d.open=true));
+document.getElementById('cgclose').addEventListener('click',()=>box.querySelectorAll('.cg-item').forEach(d=>d.open=false));
+box.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(t){q.value='';apply();t.open=true;t.scrollIntoView({block:'center'})}});
+apply();
+})();
+</script>
+<script id="sb-js">
+(function(){
+const secs=[...document.querySelectorAll('section.step[id]')];
+const sb=document.createElement('aside');sb.className='sb';sb.setAttribute('aria-label','Lesson contents');
+const title=document.querySelector('.brand').childNodes[0].textContent.trim(),sub=document.querySelector('.brand span').textContent;
+sb.innerHTML=`<a class="home" href="https://sevketgunduz.github.io/ap-microeconomics/">AP Microeconomics</a><div class="sub">${title} · ${sub}</div><p class="lbl">In this lab</p>`+
+ secs.map(s=>{const n=s.querySelector('.num'),h=s.querySelector('h2');const t=h?h.childNodes[0].textContent.replace(/[:·].*$/,'').trim():s.id;return `<a class="it" href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span><span>${t}</span></a>`}).join('')+
+ `<p class="lbl">Same module, old layout</p><div class="links"><a href="m63-student.html">Student guide</a><a href="m63-test.html">Test</a><a href="m63-notes.html">Teaching notes</a></div>`;
+document.body.appendChild(sb);
+const btn=document.createElement('button');btn.className='sbbtn';btn.type='button';btn.textContent='☰ Contents';btn.setAttribute('aria-expanded','false');
+const bar=document.querySelector('.topin');if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.addEventListener('click',()=>{sb.classList.toggle('open');btn.setAttribute('aria-expanded',sb.classList.contains('open'))});
+sb.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sb.classList.remove('open')));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sb.querySelectorAll('a.it').forEach(a=>a.classList.toggle('act',a.dataset.id===e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>io.observe(s))}
+})();
+</script>
+</body>
+</html>

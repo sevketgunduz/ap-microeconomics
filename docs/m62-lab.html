@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monopoly Policy Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#f4f5f1; --panel:#ffffff; --panel2:#f8f9f5; --ink:#1a2029; --muted:#5a636c; --rule:#d9ddd3; --grid:#e7eae2;
+  --supply:#c0441f; --supply2:#e8876a; --demand:#2451c4; --good:#12795f; --bad:#b3261e; --hl:#6f3aa8; --hlbg:#efe6f8; --slbg:#e2efe9; --sl:#0d6b5c;
+  --tint:#eaf0fc; --focus:#2451c4; --shade:rgba(192,68,31,.14); --shadeb:rgba(36,81,196,.14);
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--sans);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:0 80px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ground);border-bottom:1px solid var(--rule)}
+.topin{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font:650 18px var(--serif);margin-right:auto}
+.brand span{font:600 12px var(--sans);color:var(--muted);margin-left:8px}
+nav.jump{display:flex;gap:2px;flex-wrap:wrap}
+nav.jump a{font:600 12.5px var(--sans);color:var(--muted);text-decoration:none;padding:6px 9px;border-radius:6px}
+nav.jump a:hover{background:var(--panel);color:var(--ink)}
+.lvl{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.lvl button{font:700 12px var(--sans);border:0;background:var(--panel);color:var(--muted);padding:6px 12px;cursor:pointer}
+.lvl button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:40px;line-height:1.1} h2{font-size:27px;line-height:1.2} h3{font-size:19px}
+p{margin:0} .muted{color:var(--muted)}
+.eyebrow{font:700 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--demand)}
+.badge{display:inline-block;font:700 10.5px var(--sans);letter-spacing:.06em;padding:2px 7px;border-radius:4px;vertical-align:3px}
+.b-hl{background:var(--hlbg);color:var(--hl)} .b-sl{background:var(--slbg);color:var(--sl)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+section.step{padding-top:56px;scroll-margin-top:70px}
+.shead{display:grid;gap:8px;max-width:72ch;margin-bottom:20px}
+.shead .num{font:600 13px var(--mono);color:var(--muted)}
+.hero{padding-top:44px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero p.lead{font-size:18px;margin-top:14px;max-width:56ch}
+.goals{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.goals ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.goals li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px}
+.goals input{width:18px;height:18px;accent-color:var(--good);margin-top:3px}
+.lab{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.lab2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+svg.g{width:100%;height:auto;display:block;border-radius:8px;background:var(--panel2);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+svg .axis{stroke:var(--ink);stroke-width:1.7;fill:none} svg .axl{fill:var(--ink);font:700 12.5px var(--sans)} svg .tick{fill:var(--muted);font:11.5px var(--mono)}
+svg .guide{stroke:var(--muted);stroke-dasharray:4 4;fill:none}
+svg .s{stroke:var(--supply);stroke-width:3;fill:none;stroke-linecap:round} svg .s2{stroke:var(--supply2);stroke-width:2.2;fill:none;stroke-dasharray:7 5}
+svg .sm{stroke:var(--ink);stroke-width:3;fill:none} svg .d{stroke:var(--demand);stroke-width:3;fill:none}
+svg .ghost{stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 4;fill:none}
+svg text.ls{fill:var(--supply);font:700 13px var(--sans)} svg text.ld{fill:var(--demand);font:700 13px var(--sans)} svg text.lm{fill:var(--ink);font:700 13px var(--sans)} svg text.lg{fill:var(--muted);font:700 12px var(--sans)}
+svg .dot{fill:var(--ink)} svg .dot2{fill:var(--panel);stroke:var(--ink);stroke-width:1.8}
+svg .arrow{stroke:var(--good);stroke-width:2.4;fill:none;marker-end:url(#ah)} svg .ahead{fill:var(--good)}
+svg .bar{fill:var(--demand);opacity:.7} svg .bar.dim{fill:var(--supply);opacity:.75}
+svg .note{fill:var(--muted);font:600 11.5px var(--sans)} svg .area{fill:var(--shade)}
+.ctl{display:grid;grid-template-columns:1fr 70px;gap:2px 10px;align-items:center;font-size:14px;margin-bottom:12px}
+.ctl span{grid-column:1/-1;font-weight:600;color:var(--muted)} .ctl input{width:100%;accent-color:var(--demand)} .ctl output{font:600 13px var(--mono);text-align:right}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14.5px;margin:6px 0 0}
+.read dt{color:var(--muted)} .read dd{margin:0;font:600 13.5px var(--mono);text-align:right}
+.explain{margin-top:14px;padding:12px 14px;border-left:3px solid var(--demand);background:var(--tint);border-radius:0 8px 8px 0;font-size:14.5px}
+.btn{font:600 14px var(--sans);border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:9px 13px;border-radius:8px;cursor:pointer;text-align:left}
+.btn:hover{border-color:var(--demand)} .btn.pri{background:var(--ink);color:var(--ground);border-color:var(--ink)} .btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.flip{perspective:900px;height:170px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;border:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:6px}
+.flip .f{background:var(--panel);justify-content:space-between} .flip .f b{font:650 19px var(--serif)}
+.flip .b{background:var(--tint);transform:rotateY(180deg);font-size:14.5px;overflow:auto}
+.flip .hint{font-size:12px;color:var(--muted)}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:14px 0}
+.ev{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start}
+.ev .l{font:700 14px var(--mono);color:var(--demand);background:var(--tint);border-radius:6px;text-align:center;padding:2px 0}
+.ev[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.predict{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.fb{font-weight:600} .fb.ok{color:var(--good)} .fb.no{color:var(--bad)}
+.sorter .card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;display:grid;gap:10px}
+.sorter .card p{font-size:16.5px;font-family:var(--serif)}
+.score{font:600 14px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums}
+th{font:700 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left} tr.cur td{background:var(--tint);font-weight:700} tr.dmr td:nth-child(3){color:var(--supply)}
+.tblwrap{overflow-x:auto}
+.case{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;display:grid;gap:10px}
+.case details{border-top:1px solid var(--grid);padding-top:10px}
+.case summary,.qa summary{cursor:pointer;font-weight:700;color:var(--demand)}
+.case ol{margin:8px 0 0;padding-left:20px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.mcq{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.mcq .opts{display:grid;gap:6px}
+.mcq .opt{font:500 14.5px var(--sans)} .mcq .opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--panel))} .mcq .opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.mcq .why{font-size:14px;color:var(--muted)}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.qa{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.qa details p{margin-top:6px;padding:8px 10px;background:var(--panel2);border-radius:6px}
+.mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.mist div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font-size:14.5px}
+.mist b{display:block;color:var(--bad);font-size:13px;letter-spacing:.03em;margin-bottom:4px} .mist i{display:block;color:var(--good);font-style:normal;font-weight:600;margin-top:6px}
+.stepper{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.dots{display:flex;gap:5px} .dots i{width:9px;height:9px;border-radius:50%;background:var(--rule)} .dots i.on{background:var(--demand)}
+.pill{font:600 12.5px var(--mono);padding:3px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--rule)}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.hlonly[hidden]{display:none!important}
+@media (max-width:860px){.hero,.lab2{grid-template-columns:1fr} h1{font-size:32px} nav.jump{display:none}}
+@media (max-width:520px){.wrap,.topin{padding-inline:16px} .lab{padding:14px} h1{font-size:28px} h2{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+svg .d2{stroke:var(--demand);stroke-width:2.2;fill:none;stroke-dasharray:7 5} svg text.ld2{fill:var(--demand);font:700 12px var(--sans)} svg .spend{fill:var(--shadeb)}
+svg .dwl{fill:rgba(214,151,0,.38)} svg .gap{stroke:var(--supply);stroke-width:5;opacity:.45}
+.sorter .btn[aria-pressed="true"],.lab .btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.flip .f span:not(.hint){font-size:14.5px;color:var(--muted)}
+.ctl input[type=number]{font:15px var(--mono);padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px} @media (max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<style id="cg-css">
+.cg-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.cg-tools input{flex:1;min-width:220px;max-width:420px;font:15px var(--sans);padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink)}
+.cg-group{margin-top:22px} .cg-group h3{margin-bottom:10px}
+.cg-item{background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.cg-item summary{cursor:pointer;list-style:none;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.cg-item summary::-webkit-details-marker{display:none}
+.cg-item summary b{font:650 18px var(--serif)} .cg-item summary .cg-def{grid-column:1/-1;color:var(--muted);font-size:14.5px}
+.cg-item[open] summary .cg-def{display:none}
+.cg-body{padding:0 18px 16px;display:grid;gap:10px}
+.cg-body .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.cg-body .defn{font-weight:600}
+.cg-ex{background:var(--tint);border-radius:8px;padding:10px 12px}
+.cg-tip{border-left:3px solid var(--good);padding:6px 12px;background:var(--panel2);border-radius:0 8px 8px 0}
+.cg-rel{display:flex;gap:6px;flex-wrap:wrap} .cg-rel button{font:600 12.5px var(--sans);border:1px solid var(--rule);background:var(--panel2);color:var(--ink);border-radius:99px;padding:3px 10px;cursor:pointer}
+.cg-empty{color:var(--muted)}
+</style>
+<style id="sb-css">
+aside.sb{position:fixed;top:0;left:0;bottom:0;width:250px;overflow:auto;background:var(--panel);border-right:1px solid var(--rule);padding:16px 12px 40px;z-index:15;font-size:13.5px}
+aside.sb .home{display:block;font:700 15px var(--serif);color:var(--ink);text-decoration:none}
+aside.sb .sub{color:var(--muted);font-size:12px;margin:2px 0 14px}
+aside.sb .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 4px 6px}
+aside.sb a.it{display:grid;grid-template-columns:30px 1fr;gap:2px;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.3}
+aside.sb a.it span:first-child{font:600 11.5px var(--mono);color:var(--muted);padding-top:1px}
+aside.sb a.it:hover{background:var(--panel2)} aside.sb a.it.act{background:var(--tint);font-weight:700}
+aside.sb .links a{display:block;padding:4px 8px;color:var(--demand);font-weight:600;text-decoration:none}
+.sbbtn{display:none}
+@media (min-width:1100px){header.top,.wrap{margin-left:250px} nav.jump{display:none!important}}
+@media (max-width:1099px){aside.sb{transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25);width:84%;max-width:300px}
+ aside.sb.open{transform:none} nav.jump{display:none!important}
+ .sbbtn{display:inline-block;font:700 13px var(--sans);padding:6px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;order:-1}}
+@media (prefers-reduced-motion:reduce){aside.sb{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand">Monopoly Policy Lab <span>AP Microeconomics Topics 4.2 and 6.4 · Hoang Ch 14</span></div>
+  <nav class="jump" aria-label="Sections"><a href="#terms">Terms</a><a href="#guide">Guide</a><a href="#cases">Cases</a><a href="#quiz">Quiz</a><a href="#exam">Exam</a></nav>
+</div></header>
+<style>svg .loss{fill:rgba(214,80,60,.30)} svg .sub{fill:rgba(214,151,0,.30);stroke:rgba(214,151,0,.8);stroke-width:1}</style>
+
+<div class="wrap">
+<section class="hero">
+  <div><p class="eyebrow">Units 4 and 6 · Imperfect Competition and Market Failure · Module 62</p><h1>What does a monopoly cost society, and what can government do?</h1>
+  <p class="lead">A monopoly sells less at a higher price than a competitive industry would. Measure what that costs buyers, the firm and society; see why a price ceiling can make a monopoly produce <i>more</i>; and regulate a natural monopoly at the price that gives zero profit and at the price that gives the efficient quantity, with the subsidy the second one needs.</p>
+  <p class="muted" style="margin-top:12px;font-size:14px">Textbooks: Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), Chapter 14, pp. 198–200 and 212–216, with Krugman, <i>Economics for AP</i>, Module 62, pp. 617–623. Ideas the AP course needs that Hoang does not teach are marked <span class="badge b-hl">Added for AP</span>.</p></div>
+  <div class="goals"><p class="eyebrow" style="color:var(--muted)">By the end I can…</p><ul id="goals"></ul></div>
+</section>
+
+<section class="step" id="terms"><div class="shead"><span class="num">01</span><h2>Key terms: flip the cards</h2><p class="muted">Say the definition out loud first, then click to check.</p></div><div class="cards" id="cards"></div></section>
+<section class="step" id="guide"><div class="shead"><span class="num">01b</span><h2>Concept guide: every term explained</h2><p>A fuller explanation of each term in this module, with a worked example and an exam tip. Open a term, read it, then close the page and explain it to a partner in your own words.</p></div>
+  <div class="cg-tools"><input id="cgq" type="search" placeholder="Search terms, examples…" aria-label="Search the concept guide"><button class="btn" id="cgopen">Open all</button><button class="btn" id="cgclose">Close all</button><span class="pill" id="cgcount"></span></div>
+  <div id="cgbox"></div></section>
+
+<!-- LAB SECTIONS -->
+<section class="step" id="ceil"><div class="shead"><span class="num"></span><h2>De Beers under a price ceiling</h2><p>Krugman's De Beers market from Module 61: demand P = 1,000 − 50Q and a marginal cost of $200 a diamond, equal to average total cost. Krugman's Figure 62.1 (p. 618) and Hoang's Figure 14.23 (p. 199) shade the areas; here they have numbers. Move the ceiling and watch consumer surplus, profit and the deadweight loss.</p></div>
+  <div class="lab lab2">
+    <div id="ceg"></div>
+    <div>
+      <label class="ctl"><span>Price ceiling ($ a diamond)</span><input type="range" id="cec" min="100" max="700" step="25" value="700"><output id="ceco"></output></label>
+      <div class="row" role="group" aria-label="Preset ceilings"><button class="btn" data-cep="700">No ceiling</button><button class="btn" data-cep="400">$400</button><button class="btn" data-cep="200">$200 = MC</button><button class="btn" data-cep="150">$150</button></div>
+      <dl class="read" id="ceread"></dl>
+      <div class="explain" id="cex"></div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:13px;margin-top:8px">Blue: consumer surplus. Green: profit. Gold: deadweight loss. The four totals always add to $6,400, the surplus under perfect competition.</p></section>
+
+<section class="step" id="reg"><div class="shead"><span class="num"></span><h2>Regulating a natural monopoly</h2><p>Krugman's Figure 62.2 (p. 620) and Hoang's marginal and average cost pricing (p. 214). Valley Water (illustrative) faces demand P = 100 − Q, has a marginal cost of $20 a unit and a fixed cost of $1,200 a day, so its ATC, 20 + 1,200 ÷ Q, falls over all of demand. Choose a policy.</p></div>
+  <div class="lab lab2">
+    <div id="rgg"></div>
+    <div>
+      <div class="row" role="group" aria-label="Policy"><button class="btn" data-rgp="u">Unregulated</button><button class="btn" data-rgp="a">P = ATC</button><button class="btn" data-rgp="m">P = MC</button></div>
+      <label class="ctl" style="margin-top:10px"><span><input type="checkbox" id="rgs"> Pay a lump-sum subsidy equal to any loss</span></label>
+      <dl class="read" id="rgread"></dl>
+      <div class="explain" id="rgx"></div>
+    </div>
+  </div></section>
+
+<section class="step" id="sort"><div class="shead"><span class="num"></span><h2>What happens to the monopoly's output?</h2><p>Each card is a policy or a change in costs. Does the monopoly produce more, the same, or less? Ask first whether it changes marginal revenue or marginal cost.</p></div>
+  <div class="sorter"><div class="card"><span class="pill" id="son"></span><p id="soq"></p>
+    <div class="row"><button class="btn" data-so="up">Output rises</button><button class="btn" data-so="same">No change</button><button class="btn" data-so="down">Output falls</button></div>
+    <p class="fb" id="sofb" aria-live="polite"></p><div class="row"><button class="btn pri" id="sonext" hidden>Next card</button><span class="score" id="sosc"></span></div></div></div></section>
+
+<section class="step" id="draw"><div class="shead"><span class="num"></span><h2>Draw the regulated natural monopoly</h2><p>The released 2024 free-response question 2 (Grand Power Company) and 2016 question 1 (Kohelis Mining) ask for this graph. Build it one step at a time on Valley Water's numbers.</p></div>
+  <div class="lab lab2">
+    <div id="drg"></div>
+    <div><h3 id="drt"></h3><div id="drx" style="margin-top:8px"></div>
+      <div class="stepper"><button class="btn" id="drprev">← Back</button><button class="btn pri" id="drnext">Next →</button><div class="dots" id="drdots"></div></div></div>
+  </div></section>
+<!-- /LAB SECTIONS -->
+
+<section class="step" id="cases"><div class="shead"><span class="num"></span><h2>Real-world cases</h2><p>Answer in your notebook, sketch the diagram, then open the model answer.</p></div><div class="cases" id="casebox"></div></section>
+
+<section class="step" id="quiz"><div class="shead"><span class="num"></span><h2>Check yourself</h2><p>Auto-marked multiple choice in the AP format first, then quick-fire questions with model answers.</p><p class="score" id="mcqscore"></p></div><div class="quiz" id="mcqs"></div>
+  <h3 style="margin:30px 0 12px">Quick-fire checklist</h3><div class="quiz" id="qf"></div></section>
+
+<section class="step" id="mistakes"><div class="shead"><span class="num"></span><h2>Common mistakes to avoid</h2></div><div class="mist" id="mist"></div></section>
+
+<section class="step" id="exam"><div class="shead"><span class="num"></span><h2>Exam practice</h2><p>Plan each answer before opening the scoring guide.</p></div><div class="cases" id="exambox"></div></section>
+
+<footer>Monopoly Policy Lab · based on the AP Microeconomics Course and Exam Description, Topic 4.2 Monopoly (<code>PRD-3.B</code>, CED p. 77), Topic 6.1 Socially Efficient and Inefficient Market Outcomes (CED pp. 98–99) and Topic 6.4 Effects of Government Intervention in Different Market Structures (<code>POL-4.A.1</code>–<code>POL-4.A.6</code>, CED pp. 102–103), and Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), Chapter 14, pp. 198–200 and 212–216; the course's other text is Krugman, <i>Economics for AP</i>, Module 62, pp. 617–623. Figures used: Hoang Figure 14.23 and the Paris Métro; Krugman Figures 62.1–62.2 and the FYI on cable TV. Valley Water, Harbor Gas and the numbers marked illustrative are invented for practice; the real-world cases go beyond both books and should be checked against current reporting.
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">For the teacher: where Hoang and Krugman need correcting or adding to</summary>
+<ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:4px">
+<li>Krugman p. 620 says the average-total-cost price "illustrates the largest total surplus possible". The caption of Figure 62.2 adds the condition that matters: "without the monopoly incurring losses". At P = MC the deadweight loss is zero; the firm's loss is its fixed cost, which <code>POL-4.A.6</code> covers with a lump-sum subsidy. On Valley Water, consumer surplus plus profit less the subsidy is $2,000 at P = MC against $1,800 at P = ATC. Krugman's own Module 77 (p. 757) says so.</li>
+<li>Neither book says <b>lump-sum</b> (0 times in Krugman's 927 pages as <i>lump-sum subsidy</i>, 0 in Hoang's Chapter 14), and neither taxes or subsidizes a monopoly. The released papers ask for both (2016 free-response question 1: a lump-sum and a per-unit subsidy to Kohelis Mining).</li>
+<li>Hoang p. 214 introduces marginal cost pricing as making the monopolist "allocatively efficient" but never says that a natural monopoly then makes a loss, or who pays it.</li>
+<li>Hoang p. 214 says a fine is "a potentially large increase in the average costs of the firm, which will likely make it easier for new entrants". A one-off fine is lump-sum: it raises average total cost but not marginal cost, so the monopoly's price and output do not change, and an entrant does not pay it. Its effect on competition is through deterrence.</li>
+<li>Hoang p. 213 names the supermarket merger blocked in the UK in 2019 as Asda and Tesco; it was Asda and Sainsbury's.</li>
+<li>Vocabulary: Krugman's <i>increasing returns to scale</i> (p. 618) is the exam's <b>economies of scale</b>; Hoang's <i>welfare loss</i> is the exam's <b>deadweight loss</b>; Krugman never writes <i>allocative</i>, and the papers ask for the <b>allocatively efficient quantity</b>. <i>Public ownership</i>, <i>price regulation</i>, <i>marginal cost pricing</i> and <i>average cost pricing</i> occur 0 times on the released papers, which describe the regulated price by its result ("the maximum quantity that would allow it to earn zero economic profit").</li>
+<li>Krugman's Module 62 has no numbers (the dollar sign occurs 0 times in pp. 617–623). Every number here is computed from De Beers (Module 61) or from Valley Water.</li>
+<li>Old layout for comparison: <a href="m62-student.html">Module 62 student guide</a>, <a href="m62-test.html">test</a> and <a href="m62-notes.html">teaching notes</a>.</li>
+</ul></details></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ============================ DATA ============================ */
+const NS='m62lab';
+/* number formatters for the data and CONFIG blocks (the core's f0-f2 are defined after them) */
+const n0=v=>Math.round(v).toLocaleString(), n2=v=>(Math.round(v*100)/100).toLocaleString();
+const $m=v=>(v<0?'−$':'$')+Math.abs(Math.round(v*100)/100).toLocaleString(undefined,{minimumFractionDigits:(Math.round(v*100)%100===0?0:2),maximumFractionDigits:2});
+/* De Beers (Krugman Module 61): P = 1,000 - 50Q, MC = ATC = $200 */
+const DB={A:1000,B:50,MC:200};
+const dbP=q=>DB.A-DB.B*q, dbQ=p=>(DB.A-p)/DB.B;
+const DBQC=dbQ(DB.MC), DBQM=(DB.A-DB.MC)/(2*DB.B), DBPM=dbP(DBQM);          /* 16; 8 at $600 */
+function dbState(c){                       /* outcome under a ceiling c */
+ let q,p;
+ if(c>=DBPM){q=DBQM;p=DBPM}else if(c>=DB.MC){q=dbQ(c);p=c}else{q=0;p=c}
+ const cs=q*(DB.A-p)/2, pr=(p-DB.MC)*q, dwl=q>0?(DBQC-q)*(p-DB.MC)/2:DBQC*(DB.A-DB.MC)/2;
+ return{q,p,cs,pr,dwl,tot:cs+pr+dwl}}
+/* Valley Water (illustrative): P = 100 - Q, MC = $20, FC = $1,200 */
+const VW={A:100,MC:20,FC:1200};
+const vP=q=>VW.A-q, vATC=q=>VW.MC+VW.FC/q;
+const VQM=(VW.A-VW.MC)/2, VQE=VW.A-VW.MC;
+const VQR=((VW.A-VW.MC)+Math.sqrt((VW.A-VW.MC)**2-4*VW.FC))/2;               /* 60 */
+function vState(k){const q=k==='u'?VQM:k==='a'?VQR:VQE,p=vP(q),atc=vATC(q),pr=(p-atc)*q,cs=q*(VW.A-p)/2,dwl=(VQE-q)*(p-VW.MC)/2;return{q,p,atc,pr,cs,dwl,sub:pr<0?-pr:0}}
+const VU=vState('u'), VA=vState('a'), VM=vState('m');
+/* Harbor Gas (exam question 1): P = 80 - Q, MC = $20, FC = $500 */
+const HG={A:80,MC:20,FC:500};
+HG.qm=(HG.A-HG.MC)/2;HG.pm=HG.A-HG.qm;HG.pr=(HG.pm-HG.MC)*HG.qm-HG.FC;
+HG.qr=((HG.A-HG.MC)+Math.sqrt((HG.A-HG.MC)**2-4*HG.FC))/2;HG.prr=HG.A-HG.qr;HG.qe=HG.A-HG.MC;
+HG.dwl=(HG.qe-HG.qr)*(HG.prr-HG.MC)/2;
+/* a per-unit tax on De Beers */
+const TX=100, TQ=(DB.A-DB.MC-TX)/(2*DB.B), TP=dbP(TQ);                       /* 7 at $650 */
+const C4=dbState(400);
+
+/* ============================ CONFIG ============================
+   GOALS [text]   TERMS [term, definition, addedForAP]
+   CASES [title, context, [questions], [model answers]]
+   MCQ   [question, [5 options], correctIndex, explanation]
+   QF    [question, answer]   MI [mistake, correction]
+   EX    [label, question, [scoring guide points]]
+================================================================== */
+const GOALS=[
+ ['Compare a monopoly with a perfectly competitive industry that has the same costs'],
+ ['Calculate consumer surplus, profit and deadweight loss under monopoly'],
+ ['Explain why a monopoly is allocatively inefficient and label the allocatively efficient quantity'],
+ ['Explain why a price ceiling can raise a monopoly\'s output'],
+ ['Regulate a natural monopoly at P = ATC and at P = MC, and say what each costs'],
+ ['Tell lump-sum from per-unit taxes and subsidies by their effect on output']];
+const TERMS=[
+ ['Monopoly versus competition','Same costs: the monopoly sells less at a higher price.'],
+ ['Consumer surplus under monopoly','The triangle above the monopoly price, up to the monopoly quantity.',1],
+ ['Monopoly profit','(P − ATC) × Q: a transfer from buyers, not a loss to society.',1],
+ ['Deadweight loss','Surplus no one gets: between Q<sub>M</sub> and where demand meets MC.'],
+ ['Allocatively efficient quantity','Where demand meets marginal cost: P = MC.',1],
+ ['Market failure','The firm\'s best choice is not society\'s.'],
+ ['Natural monopoly','ATC still falling where it meets demand: one firm is cheapest.'],
+ ['Antitrust policy','Prevent or break up monopolies that are not natural.'],
+ ['Price regulation','A legal limit on the monopoly\'s price.'],
+ ['Price ceiling on a monopoly','Between MC and P<sub>M</sub> it raises output.',1],
+ ['Average cost pricing','P = ATC: zero economic profit, a small deadweight loss.'],
+ ['Marginal cost pricing','P = MC: the efficient quantity, at a loss for a natural monopoly.'],
+ ['Lump-sum subsidy','Covers a loss without changing MC or output.',1],
+ ['Per-unit tax','Raises MC: output falls, price rises.',1]];
+const CASES=[
+ ['Cable TV: regulate, deregulate, reregulate','Krugman\'s FYI (p. 621): local cable TV was regulated until Congress stopped most local regulation in 1984; prices rose sharply, and regulation of basic service returned in 1992. Companies responded by moving channels into unregulated premium packages.',
+  ['Why was cable TV regulated in the first place?','Why did prices rise after 1984?','What does the move to premium packages tell you about regulation in practice?'],
+  ['It was a natural monopoly in each town: laying a second set of cables would have doubled the fixed cost, so one firm could serve the market most cheaply.','Free to set MR = MC, each local monopoly raised its price above the regulated level and sold less.','Firms find ways round a price rule that covers only part of what they sell. That is part of the case for living with monopoly: regulation in practice is imperfect.']],
+ ['A city water utility','Valley Water (illustrative) has demand P = 100 − Q, MC $20 and a fixed cost of $1,200 a day. Unregulated it sells 40 units at $60.',
+  ['Show that it is a natural monopoly.','The council regulates it at P = ATC. Find the price, quantity and deadweight loss.','The council wants the allocatively efficient quantity instead. What must it do, and what does it cost?'],
+  ['ATC = 20 + 1,200 ÷ Q falls at every quantity: $50 at 40, $40 at 60, $35 at 80. Two firms sharing 60 units would each have ATC $60.','60 units at $40, where 100 − 60 = 40 = 20 + 1,200 ÷ 60. Deadweight loss ½ × 20 × $20 = $200.','Set P = MC = $20: 80 units. ATC is $35, so the firm loses $1,200 a day, its fixed cost; a lump-sum subsidy of $1,200 keeps it in business without changing its output.']],
+ ['Google and the European Commission','Hoang p. 214: in 2019 the European Commission fined Google €1.49 billion for breaking competition law in online advertising.',
+  ['Is the fine lump-sum or per-unit?','What does it do to Google\'s profit-maximizing price and quantity in the short run?','How, then, can a fine make a market more competitive?'],
+  ['Lump-sum: it does not depend on how much Google sells.','Nothing: it changes neither marginal revenue nor marginal cost, only total profit.','By deterrence: the threat of fines stops anti-competitive practices, such as excluding rivals, that keep entrants out. An entrant does not pay the fine, so it does not change entrants\' costs.']],
+ ['Two airlines to Alaska','Krugman CYU 1b (p. 621): the only two airlines flying to Alaska want to merge. Flights need landing slots, which are limited.',
+  ['Should the government allow the merger?','Is this market a natural monopoly?','What condition might make the merger acceptable?'],
+  ['Not as it stands: one airline would have a monopoly and would cut flights and raise fares.','No: a second airline does not duplicate a huge fixed cost; competition is possible.','Requiring the merged firm to give up landing slots to a new competitor, so that the route stays competitive (Krugman\'s answer, p. S-39).']]];
+const MCQ=[
+ ['Compared with a perfectly competitive industry with the same constant marginal cost, a profit-maximizing monopoly',
+  ['produces more at a lower price','produces less at a higher price','produces the same quantity at a higher price','is allocatively efficient','earns zero economic profit in the long run'],1,
+  'It sets MR = MC, and MR lies below demand, so it stops short of the competitive quantity and charges a higher price.'],
+ [`De Beers faces P = 1,000 − 50Q and MC = $200. It sells ${DBQM} diamonds at $${DBPM}. The deadweight loss is`,
+  [`$${n0(DBQM*(DBPM-DB.MC))}`,`$${n0(DBQC*(DB.A-DB.MC)/2)}`,`$${n0((DBQC-DBQM)*(DBPM-DB.MC)/2)}`,`$${n0((DBQC-DBQM)*(DBPM-DB.MC))}`,'$0'],2,
+  `½ × (${DBQC} − ${DBQM}) × ($${DBPM} − $${DB.MC}) = $${n0((DBQC-DBQM)*(DBPM-DB.MC)/2)}. $3,200 is the profit and $6,400 consumer surplus under competition.`],
+ ['On a monopoly graph, the allocatively efficient quantity is where',
+  ['MR = MC','MR = 0','demand meets ATC','ATC is at its minimum','demand meets MC'],4,
+  'Allocative efficiency is P = MC: the demand curve measures buyers\' marginal benefit.'],
+ ['A price ceiling set below the monopoly price but above marginal cost will',
+  ['raise the monopoly\'s output','lower the monopoly\'s output','leave output unchanged','cause a shortage, as in a competitive market','make the firm shut down'],0,
+  'Up to the quantity demanded at the ceiling, the ceiling is the firm\'s marginal revenue, which is above MC, so it sells more.'],
+ ['A natural monopoly is regulated to produce the maximum quantity at which it earns zero economic profit. The regulated price is where',
+  ['MR = MC','demand meets ATC','demand meets MC','MC meets ATC','ATC is at its minimum'],1,
+  'Zero economic profit means P = ATC; the largest such quantity is where demand crosses ATC.'],
+ ['A natural monopoly regulated at P = MC will, without help,',
+  ['earn an economic profit','earn zero economic profit','produce less than when unregulated','make an economic loss','leave a deadweight loss'],3,
+  'MC is below ATC where demand meets MC, so price is below average cost.'],
+ ['Which policy keeps a natural monopoly regulated at P = MC in business without changing its output?',
+  ['A per-unit subsidy','A per-unit tax','A lump-sum subsidy equal to its loss','A price floor at ATC','Breaking it into two firms'],2,
+  'A lump-sum subsidy changes no marginal cost or marginal revenue, only total profit.'],
+ ['A lump-sum tax is imposed on a monopoly. In the short run,',
+  ['output falls and price rises','price falls','output rises','deadweight loss rises','price and output are unchanged and profit falls'],4,
+  'The tax is a fixed cost: MR = MC at the same quantity.'],
+ [`De Beers (P = 1,000 − 50Q, MC = $200) is taxed $${TX} a diamond. It now sells`,
+  [`${DBQM} diamonds at $${DBPM}`,`${TQ} diamonds at $${TP}`,`${TQ} diamonds at $${DBPM}`,`9 diamonds at $550`,`${DBQM} diamonds at $${DBPM+TX}`],1,
+  `MC rises to $${DB.MC+TX}: 1,000 − 100Q = ${DB.MC+TX} at ${TQ}, and the price on demand is $${TP}. 9 at $550 is a per-unit subsidy.`],
+ ['Why is antitrust policy, not breaking up, the wrong answer for a natural monopoly but the right one for others?',
+  ['Natural monopolies earn no profit.','Splitting a natural monopoly raises every firm\'s average total cost; other monopolies have no such cost advantage.','Natural monopolies are allocatively efficient.','Antitrust law does not apply to utilities.','Other monopolies have higher marginal costs.'],1,
+  'A natural monopoly\'s economies of scale run over the whole market, so one firm is cheapest.']];
+const QF=[
+ ['What rule does a monopoly use to choose its output, and where does it read its price?','MR = MC; the price is on the demand curve above that quantity.'],
+ [`De Beers: consumer surplus under competition and under monopoly?`,`½ × ${DBQC} × $${DB.A-DB.MC} = $${n0(DBQC*(DB.A-DB.MC)/2)}; ½ × ${DBQM} × $${DB.A-DBPM} = $${n0(DBQM*(DB.A-DBPM)/2)}.`],
+ ['Is monopoly profit part of the deadweight loss?','No: it is a transfer from buyers to the firm and stays in total surplus.'],
+ ['Why is a monopoly allocatively inefficient?','Its price is above marginal cost, so it produces less than the quantity where demand meets MC.'],
+ [`De Beers under a $400 ceiling: quantity and deadweight loss?`,`${C4.q} diamonds; ½ × ${DBQC-C4.q} × $${400-DB.MC} = $${n0(C4.dwl)}.`],
+ ['What happens if the ceiling is below marginal cost?','The firm loses money on every unit and produces nothing.'],
+ ['What makes a monopoly natural?','Economies of scale over all of market demand: ATC still falling where it meets demand.'],
+ [`Valley Water at P = ATC: price and quantity?`,`${n0(VQR)} units at $${n0(vP(VQR))}.`],
+ [`Valley Water at P = MC: loss?`,`(${$m(vATC(VQE))} − $${VW.MC}) × ${VQE} = ${$m(-VM.pr)}, its fixed cost.`],
+ ['Which subsidy covers that loss without changing output?','A lump-sum subsidy of the same amount.'],
+ ['Lump-sum tax or per-unit tax: which changes a monopoly\'s output?','The per-unit tax: it raises marginal cost.'],
+ ['Give one argument for leaving a natural monopoly unregulated.','Regulators lack the information to set the right price, and firms find ways round the rules; regulation can do more harm than good.']];
+const MI=[
+ ['The monopoly charges the price where MR = MC.','It produces where MR = MC and charges the price on the demand curve above that quantity.'],
+ ['The deadweight loss is the consumer surplus the monopoly takes.','Most of that becomes profit, a transfer. The deadweight loss is only the surplus no one gets.'],
+ ['A binding price ceiling always cuts output.','On a monopoly a ceiling between MC and the monopoly price raises output; only below MC does it cut output, to nothing.'],
+ ['P = ATC gives the largest total surplus possible.','P = MC does: zero deadweight loss. P = ATC is the best price only if the firm must not make a loss.'],
+ ['A lump-sum subsidy makes a monopoly produce more.','It changes neither MR nor MC, so the quantity stays the same; only a per-unit subsidy changes output.'],
+ ['Breaking up a natural monopoly lowers prices.','Each smaller firm has a higher average total cost; regulate a natural monopoly instead.']];
+const EX=[
+ ['Free response · 8 points',`Harbor Gas is an unregulated natural monopoly with demand P = ${HG.A} − Q, a constant marginal cost of $${HG.MC} and a fixed cost of $${HG.FC}. (a) Identify its profit-maximizing quantity and price, and calculate its profit. (b) The city regulates it to produce the maximum quantity that allows it to earn zero economic profit. Identify the quantity and price. (c) Calculate the deadweight loss in (b). (d) The city instead wants the allocatively efficient quantity. Identify the quantity and price, and the firm's profit or loss. (e) What policy keeps the firm producing that quantity, and why does it not change the quantity?`,
+  [`(a) MR = ${HG.A} − 2Q = ${HG.MC} at ${HG.qm}; P = $${HG.pm} (1 point); profit ($${HG.pm} − $${HG.MC}) × ${HG.qm} − $${HG.FC} = $${HG.pr} (1 point).`,`(b) Where D meets ATC: ${HG.qr} units at $${HG.prr} (1 point).`,`(c) ½ × (${HG.qe} − ${HG.qr}) × ($${HG.prr} − $${HG.MC}) = $${n0(HG.dwl)} (1 point).`,`(d) ${HG.qe} units at $${HG.MC} (1 point); a loss of $${HG.FC}, its fixed cost (1 point).`,`(e) A lump-sum subsidy of $${HG.FC} (1 point); it changes neither MR nor MC (1 point).`]],
+ ['Free response · graph · 5 points','Draw a correctly labeled graph of an unregulated natural monopoly. Show (i) the profit-maximizing quantity Q<sub>M</sub> and price P<sub>M</sub>, (ii) the average total cost curve, (iii) the allocatively efficient quantity Q<sub>A</sub>, and (iv) shade the deadweight loss.',
+  ['Downward-sloping demand with MR below it (1 point).','Q<sub>M</sub> where MR = MC, P<sub>M</sub> on demand above it (1 point).','ATC downward-sloping where it meets demand, above MC (1 point).','Q<sub>A</sub> where demand meets MC (1 point).','The triangle between demand and MC from Q<sub>M</sub> to Q<sub>A</sub> shaded (1 point).']],
+ ['Free response · 4 points',`De Beers faces P = 1,000 − 50Q with MC = ATC = $200. (a) The government taxes it a lump sum of $1,000. What happens to its price, quantity and profit? (b) The government instead taxes it $${TX} a diamond. Find the new quantity and price. (c) What happens to the deadweight loss in each case?`,
+  [`(a) Price $${DBPM} and quantity ${DBQM} unchanged; profit falls from $3,200 to $2,200 (1 point).`,`(b) MC = $${DB.MC+TX}: ${TQ} diamonds at $${TP} (1 point).`,`(c) Lump-sum: unchanged at $1,600 (1 point). Per-unit: rises to ½ × ${DBQC-TQ} × $${TP-DB.MC} = $${n0((DBQC-TQ)*(TP-DB.MC)/2)} (1 point).`]],
+ ['Calculation set · 4 points',`De Beers (P = 1,000 − 50Q, MC = ATC = $200). (a) Find total surplus under competition and under monopoly. (b) A ceiling of $400 is imposed. Find the quantity and the deadweight loss. (c) Find consumer surplus and profit under the ceiling. (d) Check that the areas add up to the competitive total.`,
+  [`(a) $${n0(DBQC*(DB.A-DB.MC)/2)}; $${n0(dbState(700).cs)} + $${n0(dbState(700).pr)} = $${n0(dbState(700).cs+dbState(700).pr)}.`,`(b) ${C4.q} diamonds; ½ × ${DBQC-C4.q} × $200 = $${n0(C4.dwl)}.`,`(c) Consumer surplus ½ × ${C4.q} × $600 = $${n0(C4.cs)}; profit $200 × ${C4.q} = $${n0(C4.pr)}.`,`(d) $${n0(C4.cs)} + $${n0(C4.pr)} + $${n0(C4.dwl)} = $${n0(C4.tot)}.`]]];
+
+/* ============================ CORE (from the IB lab template) ============================ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const st={get(k,d){try{const v=localStorage.getItem(NS+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+'.'+k,JSON.stringify(v))}catch(e){}}};
+const f0=v=>Math.round(v).toLocaleString(), f1=v=>(Math.round(v*10)/10).toLocaleString(), f2=v=>(Math.round(v*100)/100).toLocaleString(), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString();
+const LC={s:'ls',s2:'ls',d:'ld',d2:'ld2',sm:'lm'};
+function Plot(o){const W=o.w||540,H=o.h||380,L=o.L||54,R=26,T=24,B=44;const sx=x=>L+x/o.xmax*(W-L-R),sy=y=>H-B-y/o.ymax*(H-T-B);const out=[];
+ return{sx,sy,
+  fn(f,cls,label,lx){let d='',pen=false;for(let i=0;i<=160;i++){const x=o.xmax*i/160,y=f(x);if(!isFinite(y)||y<0||y>o.ymax){pen=false;continue}d+=(pen?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1)+' ';pen=true}if(d)out.push(`<path class="${cls}" d="${d}"/>`);if(label){const x=lx!=null?lx:o.xmax*.86,y=f(x);if(isFinite(y)&&y>=0&&y<=o.ymax)out.push(`<text class="${LC[cls]||'lg'}" x="${sx(x)+6}" y="${sy(y)-6}">${label}</text>`)}},
+  poly(p,cls){out.push(`<polygon class="${cls}" points="${p.map(q=>sx(q[0]).toFixed(1)+','+sy(q[1]).toFixed(1)).join(' ')}"/>`)},
+  bar(x,w,h,cls,lab){out.push(`<rect class="bar ${cls||''}" x="${sx(x-w/2)}" y="${sy(h)}" width="${sx(w)-sx(0)}" height="${sy(0)-sy(h)}"/>`);if(lab!=null)out.push(`<text class="note" x="${sx(x)}" y="${sy(h)-6}" text-anchor="middle">${lab}</text>`)},
+  seg(x0,y0,x1,y1,cls){out.push(`<path class="${cls}" d="M${sx(x0)} ${sy(y0)} L${sx(x1)} ${sy(y1)}"/>`)},
+  dot(x,y,c){out.push(`<circle class="${c||'dot'}" cx="${sx(x)}" cy="${sy(y)}" r="5"/>`)},
+  guide(x,y,xl,yl){out.push(`<path class="guide" d="M${sx(0)} ${sy(y)} L${sx(x)} ${sy(y)} L${sx(x)} ${sy(0)}"/>`);if(yl)out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${yl}</text>`);if(xl)out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${xl}</text>`)},
+  xt(x,t){out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${t}</text>`)},
+  yt(y,t){out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${t}</text>`)},
+  text(x,y,t,c,a){out.push(`<text class="${c||'note'}" x="${sx(x)}" y="${sy(y)}" text-anchor="${a||'start'}">${t}</text>`)},
+  svg(aria){return `<svg class="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria||''}">${out.join('')}<path class="axis" d="M${sx(0)} ${sy(o.ymax)} L${sx(0)} ${sy(0)} L${sx(o.xmax)} ${sy(0)}"/><text class="axl" x="${sx(0)-8}" y="${T-8}">${o.yl}</text><text class="axl" x="${sx(o.xmax)}" y="${H-8}" text-anchor="end">${o.xl}</text><text class="tick" x="${sx(0)-6}" y="${sy(0)+17}" text-anchor="end">0</text></svg>`}}}
+function sorter(pre,cards,labels,attr){let i=st.get(pre+'i',0),sc=st.get(pre+'s',[0,0]);
+ const draw=()=>{i%=cards.length;$('#'+pre+'n').textContent=`Card ${i+1} of ${cards.length}`;$('#'+pre+'q').textContent=cards[i][0];$('#'+pre+'fb').textContent='';$('#'+pre+'next').hidden=true;$$(`[${attr}]`).forEach(b=>b.disabled=false);$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`};
+ $$(`[${attr}]`).forEach(b=>b.addEventListener('click',()=>{const c=cards[i],ok=b.getAttribute(attr)===c[1];sc[1]++;if(ok)sc[0]++;st.set(pre+'s',sc);const fb=$('#'+pre+'fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Correct. ':'✗ Answer: '+labels[c[1]]+'. ')+c[2];$$(`[${attr}]`).forEach(x=>x.disabled=true);$('#'+pre+'next').hidden=false;$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`}));
+ $('#'+pre+'next').addEventListener('click',()=>{i++;st.set(pre+'i',i);draw()});draw()}
+function stepper(pre,steps,draw){let k=0;const go=()=>{k=Math.max(0,Math.min(steps.length-1,k));draw(k);$('#'+pre+'t').textContent=`Step ${k+1}: ${steps[k][0]}`;$('#'+pre+'x').innerHTML=steps[k][1];$('#'+pre+'dots').innerHTML=steps.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('');$('#'+pre+'prev').disabled=k===0;$('#'+pre+'next').disabled=k===steps.length-1};
+ $('#'+pre+'next').addEventListener('click',()=>{k++;go()});$('#'+pre+'prev').addEventListener('click',()=>{k--;go()});go();return{reset(){k=0;go()}}}
+const ADDED='<span class="badge b-hl">Added for AP</span>';
+function renderGoals(){const d=st.get('goals',[]);$('#goals').innerHTML=GOALS.map((g,i)=>`<li><input type="checkbox" id="g${i}" ${d.includes(i)?'checked':''}><label for="g${i}">${g[0]}</label></li>`).join('');$$('#goals input').forEach(c=>c.addEventListener('change',()=>{const i=+c.id.slice(1);let v=st.get('goals',[]);v=c.checked?[...new Set([...v,i])]:v.filter(x=>x!==i);st.set('goals',v)}))}
+function renderCards(){$('#cards').innerHTML=TERMS.map(t=>`<button class="flip" aria-label="${t[0]}: show definition"><div class="in"><div class="f"><b>${t[0]}</b><span class="hint">${t[2]?ADDED+' ':''}Click to flip</span></div><div class="b">${t[1]}</div></div></button>`).join('');$$('#cards .flip').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')))}
+function renderMCQ(){const list=MCQ.map((q,i)=>[q,i]);
+ $('#mcqs').innerHTML=list.map(([q,i],k)=>`<div class="mcq" data-i="${i}"><p><b>${k+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="btn opt" data-j="${j}">(${String.fromCharCode(65+j)}) ${o}</button>`).join('')}</div><p class="why" hidden></p></div>`).join('');
+ const sc=()=>{const a=st.get('mcq',{});const done=list.filter(x=>a[x[1]]!=null);const ok=done.filter(x=>a[x[1]]===x[0][2]).length;$('#mcqscore').innerHTML=done.length?`Score: ${ok} / ${list.length} <button class="btn" id="mcqreset" style="margin-left:10px;padding:4px 10px">Try again</button>`:'';const r=$('#mcqreset');if(r)r.addEventListener('click',()=>{st.set('mcq',{});renderMCQ()})};
+ $$('.mcq').forEach(el=>{const i=+el.dataset.i,q=MCQ[i];const mark=j=>{el.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k===q[2])b.classList.add('ok');else if(k===j)b.classList.add('no')});const w=el.querySelector('.why');w.hidden=false;w.textContent=(j===q[2]?'✓ ':'✗ ')+q[3]};
+  const a=st.get('mcq',{});if(a[i]!=null)mark(a[i]);el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const a=st.get('mcq',{});a[i]=+b.dataset.j;st.set('mcq',a);mark(+b.dataset.j);sc()}))});sc()}
+function renderQF(){$('#qf').innerHTML=QF.map(q=>`<div class="qa"><p><b>${q[0]}</b></p><details><summary>Show answer</summary><p>${q[1]}</p></details></div>`).join('')}
+function renderStatic(){
+ $('#casebox').innerHTML=CASES.map(c=>`<article class="case"><h3>${c[0]}</h3><p>${c[1]}</p><ol>${c[2].map(q=>`<li>${q}</li>`).join('')}</ol><details><summary>Model answer</summary><ol>${c[3].map(a=>`<li>${a}</li>`).join('')}</ol></details></article>`).join('');
+ $('#mist').innerHTML=MI.map(m=>`<div><b>✗ ${m[0]}</b>${m[1]}</div>`).join('');
+ $('#exambox').innerHTML=EX.map(e=>`<article class="case"><span class="badge b-sl">${e[0]}</span><p style="font-family:var(--serif);font-size:17px">${e[1]}</p><details><summary>Scoring guide</summary><ol>${e[2].map(x=>`<li>${x}</li>`).join('')}</ol></details></article>`).join('')}
+
+/* ============================ LAB CODE ============================ */
+/* --- De Beers under a ceiling --- */
+const CE={c:st.get('cec',700)};
+function ceDraw(){
+ const c=CE.c,s=dbState(c);
+ $('#ceco').textContent=c>=DBPM?'none binding ($'+c+')':'$'+c;$('#cec').value=c;
+ const g=Plot({xmax:20,ymax:1000,xl:'Diamonds',yl:'Price, cost ($)',h:360});
+ [4,8,12,16,20].forEach(x=>g.xt(x,x));[200,400,600,800].forEach(y=>g.yt(y,'$'+y));
+ if(s.q>0){
+  g.poly([[0,DB.A],[0,s.p],[s.q,s.p]],'spend');
+  if(s.pr>0)g.poly([[0,s.p],[s.q,s.p],[s.q,DB.MC],[0,DB.MC]],'area');
+  if(s.dwl>0.5)g.poly([[s.q,dbP(s.q)],[s.q,DB.MC],[DBQC,DB.MC]],'dwl');
+ }else g.poly([[0,DB.A],[0,DB.MC],[DBQC,DB.MC]],'dwl');
+ g.fn(x=>dbP(x),'d','D',18.5);
+ g.fn(x=>x<=10?DB.A-2*DB.B*x:NaN,'d2','MR',9.2);
+ g.fn(x=>DB.MC,'s','MC = ATC',17.2);
+ if(c<DBPM&&c!==DB.MC)g.fn(x=>c,'ghost','',null),g.text(0.3,c+25,'ceiling $'+c,'note');
+ if(s.q>0){g.guide(s.q,s.p,'','');g.dot(s.q,s.p)}
+ $('#ceg').innerHTML=g.svg('De Beers with a price ceiling: consumer surplus, profit and deadweight loss');
+ $('#ceread').innerHTML=`<dt>Diamonds sold</dt><dd>${n2(s.q)}</dd><dt>Price</dt><dd>${s.q>0?$m(s.p):'–'}</dd><dt>Consumer surplus</dt><dd>${$m(s.cs)}</dd><dt>Profit</dt><dd>${$m(s.pr)}</dd><dt>Deadweight loss</dt><dd>${$m(s.dwl)}</dd><dt>Total</dt><dd>${$m(s.tot)}</dd>`;
+ let x;
+ if(c>=DBPM)x=`The ceiling does not bind: De Beers sets MR = MC at ${DBQM} diamonds and charges $${DBPM}. Of the $6,400 of surplus under competition, ${$m(s.pr)} is its profit, a <b>transfer</b> from buyers, and ${$m(s.dwl)} is the <b>deadweight loss</b>: diamonds worth more than $${DB.MC} to buyers that are never made.`;
+ else if(c>DB.MC)x=`Capped at ${$m(c)}, De Beers can sell up to ${n2(s.q)} diamonds without cutting its price, so its marginal revenue is ${$m(c)}, above MC: it sells <b>${n2(s.q)}</b>, more than ${DBQM}. Consumer surplus rises to ${$m(s.cs)} and the deadweight loss shrinks to ${$m(s.dwl)}. A ceiling on a monopoly can <b>raise</b> output.`;
+ else if(c===DB.MC)x=`A ceiling equal to marginal cost gives the <b>allocatively efficient quantity</b>, ${DBQC}: no deadweight loss, zero profit, and all the surplus goes to buyers.`;
+ else x=`Below marginal cost De Beers loses money on every diamond, so it sells <b>none</b>. Everything is lost: the deadweight loss is the whole $6,400.`;
+ $('#cex').innerHTML=x}
+$('#cec').addEventListener('input',e=>{CE.c=+e.target.value;st.set('cec',CE.c);ceDraw()});
+$$('[data-cep]').forEach(b=>b.addEventListener('click',()=>{CE.c=+b.dataset.cep;st.set('cec',CE.c);ceDraw()}));
+
+/* --- regulating Valley Water --- */
+const RG={p:st.get('rgp','u'),s:st.get('rgs',false)};
+function vBase(g){
+ [20,40,60,80,100].forEach(x=>g.xt(x,x));[20,35,40,50,60].forEach(y=>g.yt(y,'$'+y));
+ g.fn(x=>vP(x),'d','D',88);
+ g.fn(x=>x<=50?VW.A-2*x:NaN,'d2','MR',44);
+ g.fn(x=>VW.MC,'s','MC',95);
+ g.fn(x=>x>=13?vATC(x):NaN,'sm','ATC',95)}
+function rgDraw(){
+ const k=RG.p,s=vState(k);
+ $$('[data-rgp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rgp===k));$('#rgs').checked=RG.s;
+ const g=Plot({xmax:100,ymax:100,xl:'Units of water a day',yl:'Price, cost ($)',h:360});
+ g.poly([[0,VW.A],[0,s.p],[s.q,s.p]],'spend');
+ if(s.pr>0.5)g.poly([[0,s.p],[s.q,s.p],[s.q,s.atc],[0,s.atc]],'area');
+ if(s.pr<-0.5)g.poly([[0,s.atc],[s.q,s.atc],[s.q,s.p],[0,s.p]],RG.s?'sub':'loss');
+ if(s.dwl>0.5)g.poly([[s.q,s.p],[s.q,VW.MC],[VQE,VW.MC]],'dwl');
+ vBase(g);g.guide(s.q,s.p,'','');g.dot(s.q,s.p);
+ $('#rgg').innerHTML=g.svg('Valley Water, a natural monopoly, under the chosen policy');
+ $('#rgread').innerHTML=`<dt>Quantity</dt><dd>${n0(s.q)} units</dd><dt>Price</dt><dd>${$m(s.p)}</dd><dt>ATC there</dt><dd>${$m(s.atc)}</dd><dt>Economic profit</dt><dd>${$m(s.pr+(RG.s?s.sub:0))}${RG.s&&s.sub?' (after the subsidy)':''}</dd><dt>Consumer surplus</dt><dd>${$m(s.cs)}</dd><dt>Deadweight loss</dt><dd>${$m(s.dwl)}</dd><dt>CS + profit − subsidy</dt><dd>${$m(s.cs+s.pr)}</dd>`;
+ let x;
+ if(k==='u')x=`Unregulated, Valley Water sets MR = MC at ${n0(VQM)} units and charges ${$m(s.p)}. ATC there is ${$m(s.atc)}, so it earns ${$m(s.pr)}. The efficient quantity is ${VQE}, where demand meets MC, so ${$m(s.dwl)} of surplus is lost.`;
+ else if(k==='a')x=`At the price where demand meets ATC it sells ${n0(s.q)} units at ${$m(s.p)} and earns <b>zero economic profit</b>: the maximum quantity at which it covers its costs. Consumer surplus rises to ${$m(s.cs)}; a deadweight loss of ${$m(s.dwl)} remains because the price is still above MC.`;
+ else x=`At P = MC it sells the <b>allocatively efficient</b> ${VQE} units at ${$m(s.p)}: no deadweight loss. But ATC is ${$m(s.atc)}, so it loses ${$m(s.sub)}, exactly its fixed cost. `+(RG.s?`A <b>lump-sum subsidy</b> of ${$m(s.sub)} restores zero profit and, since it does not change MC, the firm still sells ${VQE}. Net of the subsidy, surplus is ${$m(s.cs+s.pr)}, more than the ${$m(VA.cs)} at P = ATC.`:`Without a subsidy it would leave the market in the long run. Tick the box.`);
+ $('#rgx').innerHTML=x}
+$$('[data-rgp]').forEach(b=>b.addEventListener('click',()=>{RG.p=b.dataset.rgp;st.set('rgp',RG.p);rgDraw()}));
+$('#rgs').addEventListener('change',e=>{RG.s=e.target.checked;st.set('rgs',RG.s);rgDraw()});
+
+/* --- sorter --- */
+const SORT=[
+ ['A price ceiling below the monopoly price but above marginal cost.','up','Up to the quantity demanded at the ceiling, the ceiling is its MR, above MC.'],
+ ['A per-unit subsidy of $100 a diamond to De Beers.','up','MC falls to $100: 9 diamonds instead of 8.'],
+ ['A natural monopoly is regulated at the price where demand meets ATC.','up','Valley Water goes from 40 units to 60.'],
+ ['A natural monopoly is regulated at P = MC and given a lump-sum subsidy.','up','Valley Water goes from 40 units to the efficient 80.'],
+ ['Antitrust breaks a monopoly that is not natural into many competing firms.','up','Competition produces where P = MC.'],
+ ['A lump-sum tax of $1,000 on De Beers.','same','Fixed cost only: MR and MC are unchanged.'],
+ ['A lump-sum subsidy to an unregulated monopoly.','same','Fixed cost only: the MR = MC quantity is unchanged.'],
+ ['The monopoly\'s rent on its headquarters rises.','same','A fixed cost: profit falls, output does not.'],
+ ['A price ceiling above the monopoly price.','same','It does not bind.'],
+ ['A one-off fine for breaking competition law.','same','A lump-sum payment: neither MR nor MC changes.'],
+ ['A per-unit tax of $100 a diamond on De Beers.','down','MC rises to $300: 7 diamonds instead of 8.'],
+ ['The monopoly\'s marginal cost rises by $50 a unit.','down','MR = MC at a smaller quantity.'],
+ ['A price floor above the monopoly price.','down','Buyers want less at the higher price.'],
+ ['A price ceiling below the monopoly\'s marginal cost.','down','Every unit loses money: it supplies nothing.'],
+ ['A natural monopoly held below ATC with no subsidy, for years.','down','It loses money and leaves in the long run.']];
+
+/* --- builder: the regulated natural monopoly --- */
+const DR=[
+ ['Axes, demand and MR','Price and cost on the vertical axis, quantity on the horizontal. Demand slopes down; <b>MR</b> starts at the same point and falls twice as fast.'],
+ ['MC and ATC',`MC is flat at $${VW.MC}. ATC falls over the whole range of demand and stays above MC: that is what makes the monopoly <b>natural</b>.`],
+ ['The unregulated monopoly',`Q<sub>M</sub> = ${n0(VQM)} where MR = MC; P<sub>M</sub> = ${$m(VU.p)} on demand above it. ATC there is ${$m(VU.atc)}: profit (${$m(VU.p)} − ${$m(VU.atc)}) × ${n0(VQM)} = ${$m(VU.pr)}, shaded green.`],
+ ['The allocatively efficient quantity',`Q<sub>A</sub> = ${VQE}, where demand meets MC. The deadweight loss is the gold triangle between demand and MC from Q<sub>M</sub> to Q<sub>A</sub>: ${$m(VU.dwl)}.`],
+ ['Regulated at zero economic profit',`Where demand meets ATC: ${n0(VQR)} units at ${$m(VA.p)}. The deadweight loss shrinks to ${$m(VA.dwl)}.`],
+ ['Regulated at P = MC, with a subsidy',`${VQE} units at $${VW.MC}; ATC ${$m(VM.atc)}; the loss (${$m(VM.atc)} − $${VW.MC}) × ${VQE} = ${$m(VM.sub)} is the shaded rectangle, and a lump-sum subsidy of that amount covers it. Checklist: D and MR · MC below a falling ATC · Q<sub>M</sub>, P<sub>M</sub> · Q<sub>A</sub> · the deadweight loss · the zero-profit point · the subsidy.`]];
+function drDraw(k){
+ const g=Plot({xmax:100,ymax:100,xl:'Quantity',yl:'Price, cost ($)',h:360});
+ [20,60,100].forEach(x=>g.xt(x,x));[20,40].forEach(y=>g.yt(y,'$'+y));
+ if(k===2)g.poly([[0,VU.p],[VQM,VU.p],[VQM,VU.atc],[0,VU.atc]],'area');
+ if(k===3)g.poly([[VQM,VU.p],[VQM,VW.MC],[VQE,VW.MC]],'dwl');
+ if(k===4)g.poly([[VQR,VA.p],[VQR,VW.MC],[VQE,VW.MC]],'dwl');
+ if(k===5)g.poly([[0,VM.atc],[VQE,VM.atc],[VQE,VW.MC],[0,VW.MC]],'sub');
+ g.fn(x=>vP(x),'d','D',88);g.fn(x=>x<=50?VW.A-2*x:NaN,'d2','MR',44);
+ if(k>=1){g.fn(x=>VW.MC,'s','MC',95);g.fn(x=>x>=13?vATC(x):NaN,'sm','ATC',95)}
+ if(k>=2){g.guide(VQM,VU.p,'Q<tspan dy="3" font-size="9">M</tspan>','P<tspan dy="3" font-size="9">M</tspan>');g.dot(VQM,VU.p)}
+ if(k>=3){g.guide(VQE,VW.MC,'Q<tspan dy="3" font-size="9">A</tspan>','');g.dot(VQE,VW.MC,'dot2')}
+ if(k>=4){g.guide(VQR,VA.p,'','');g.dot(VQR,VA.p,'dot2')}
+ $('#drg').innerHTML=g.svg('Builder: a regulated natural monopoly')}
+
+/* ============================ INIT ============================ */
+$$('section.step').forEach(sec=>{const n=sec.querySelector('.num');const list=[...$$('section.step')].filter(x=>x.id!=='guide');if(n&&sec.id!=='guide'&&!n.dataset.fixed)n.textContent=String(list.indexOf(sec)+1).padStart(2,'0')});
+renderStatic();renderGoals();renderCards();renderMCQ();renderQF();
+ceDraw();rgDraw();
+sorter('so',SORT,{up:'Output rises',same:'No change',down:'Output falls'},'data-so');
+stepper('dr',DR,drDraw);
+})();
+</script>
+<script id="cg-js">
+(function(){
+const CG={"title": "Module 62 · Monopoly and Public Policy", "intro": "Every term you need to measure what a monopoly costs society and to explain what government can do about it: break it up, own it, regulate its price, or tax and subsidize it. Terms marked In Hoang are taught in Hoang, Wray and Chakraborty, Chapter 14, pp. 198–200 and 212–216. Terms marked Added for AP are not in Hoang: lump-sum and subsidy occur 0 times in Chapter 14, and Hoang never puts a number on a monopoly's surplus.", "groups": [{"name": "What a monopoly costs society", "terms": [{"term": "Monopoly versus perfect competition", "level": "Hoang", "definition": "With the same demand and the same costs, a monopoly produces less and charges more than a perfectly competitive industry.", "explanation": "A competitive industry produces where P = MC; a monopoly where MR = MC, and MR lies below demand. Hoang p. 199 (Figure 14.23) and Krugman p. 618 (Figure 62.1) draw the comparison.", "example": "De Beers, with demand P = 1,000 − 50Q and MC = $200: competition 16 diamonds at $200, monopoly 8 at $600.", "exam_tip": "Read the monopoly price off the demand curve above the MR = MC quantity, never off MR.", "related": ["Consumer surplus under monopoly", "Deadweight loss", "Allocative efficiency"]}, {"term": "Consumer surplus under monopoly", "level": "Added", "definition": "The triangle between the demand curve and the monopoly price, up to the monopoly quantity.", "explanation": "The higher price and smaller quantity shrink it. Part of what buyers lose becomes the firm's profit; the rest is the deadweight loss. Krugman shades it in Figure 62.1 without a number.", "example": "De Beers: ½ × 16 × $800 = $6,400 under competition; ½ × 8 × $400 = $1,600 under monopoly.", "exam_tip": "Stop the triangle at the quantity actually sold.", "related": ["Monopoly profit as a transfer", "Deadweight loss"]}, {"term": "Monopoly profit as a transfer", "level": "Added", "definition": "The monopolist's profit, (P − ATC) × Q, is surplus moved from buyers to the firm. It stays inside total surplus.", "explanation": "Krugman p. 618 shows consumer surplus turned into profit. A transfer may be unfair, but it is not the inefficiency: that is the surplus no one gets.", "example": "De Beers earns ($600 − $200) × 8 = $3,200, which would have been consumer surplus under competition.", "exam_tip": "Do not count the profit as part of the deadweight loss.", "related": ["Consumer surplus under monopoly", "Deadweight loss"]}, {"term": "Deadweight loss", "level": "Hoang", "definition": "The surplus no one gets because units worth more to buyers than they cost to make are not produced: the triangle between demand and MC from the monopoly quantity to the efficient one.", "explanation": "Hoang calls it the welfare loss (pp. 198–199, 212), \"the combined loss of consumer and producer surplus\". The exam says deadweight loss.", "example": "De Beers: ½ × (16 − 8) × ($600 − $200) = $1,600. Total surplus falls from $6,400 to $4,800.", "exam_tip": "Its point is where demand meets MC, not where MR meets MC.", "related": ["Allocatively efficient quantity", "Monopoly profit as a transfer"]}, {"term": "Allocative efficiency", "level": "Hoang", "definition": "Producing the quantity at which price, buyers' marginal benefit, equals marginal cost.", "explanation": "Hoang p. 199: a monopoly's price is greater than its marginal cost, so there is \"no incentive\" to seek allocative efficiency. Krugman never uses the word allocative.", "example": "De Beers prices at $600 against an MC of $200: allocatively inefficient.", "exam_tip": "Allocative efficiency is P = MC. MR = MC is the profit-maximizing rule.", "related": ["Allocatively efficient quantity", "Market failure"]}, {"term": "Allocatively efficient quantity", "level": "Added", "definition": "The quantity at which the demand curve crosses the marginal cost curve.", "explanation": "The released papers ask students to label it, usually as Q_A. For a natural monopoly it lies where MC is below ATC, so the firm makes a loss there.", "example": "De Beers: 16 diamonds. Valley Water: 80 units, where 100 − Q = 20.", "exam_tip": "Label Q_A under the point where D meets MC.", "related": ["Allocative efficiency", "Marginal cost pricing", "Deadweight loss"]}, {"term": "Market failure", "level": "Hoang", "definition": "A market outcome that does not allocate resources efficiently. A monopoly's privately best output is less than the socially best output.", "explanation": "Hoang's Chapter 14 title is \"Market failure – market power\"; Krugman p. 618 calls monopoly power \"a source of market failure\".", "example": "De Beers chooses 8 diamonds, best for its owners; society would gain from 16.", "exam_tip": "Market failure does not mean the firm loses money.", "related": ["Allocative efficiency", "Antitrust policy"]}]}, {"name": "Natural monopoly and the structural answers", "terms": [{"term": "Natural monopoly", "level": "Hoang", "definition": "A market in which economies of scale run over the whole of demand, so one firm can supply it more cheaply than two or more.", "explanation": "Hoang p. 199 (the Paris Métro) and Krugman p. 618. Large fixed costs spread over more output make average total cost fall over every quantity buyers want.", "example": "Valley Water: fixed cost $1,200, MC $20, so ATC = 20 + 1,200 ÷ Q is $50 at 40 units, $40 at 60 and $35 at 80.", "exam_tip": "Draw ATC still falling where it meets demand, with MC below it.", "related": ["Economies of scale", "Average cost pricing", "Marginal cost pricing"]}, {"term": "Economies of scale", "level": "Hoang", "definition": "Long-run average total cost falls as output rises.", "explanation": "Krugman p. 618 says \"increasing returns to scale\"; the exam says economies of scale. In a natural monopoly they last over all of market demand.", "example": "Split Valley Water's 60 units between two firms and each has an ATC of $60, not $40.", "exam_tip": "That is why breaking up a natural monopoly raises costs.", "related": ["Natural monopoly"]}, {"term": "Antitrust policy", "level": "Hoang", "definition": "Laws and their enforcement that prevent monopolies from forming or break them up.", "explanation": "Krugman names it on p. 619 and teaches the laws in Module 77; Hoang p. 214 cites antitrust law in the Google case. It suits a monopoly that is not natural.", "example": "Blocking a merger that would give one firm the whole market.", "exam_tip": "Antitrust for a monopoly that is not natural; regulation for a natural one.", "related": ["Prevention of mergers", "Fines", "Market failure"]}, {"term": "Prevention of mergers", "level": "Hoang", "definition": "The government blocks a merger that would create a dominant firm.", "explanation": "Hoang p. 213: in 2019 the UK's Competition and Markets Authority blocked a merger of two large supermarkets for fear of higher prices. (Hoang names Asda and Tesco; the blocked merger was Asda and Sainsbury's.)", "example": "Krugman CYU 1b: the only two airlines to Alaska want to merge.", "exam_tip": "Preventing a monopoly is cheaper than undoing one.", "related": ["Antitrust policy"]}, {"term": "Nationalization", "level": "Hoang", "definition": "The government buys a private industry and runs it itself: public ownership.", "explanation": "Hoang p. 214; Krugman p. 619 calls it public ownership and warns that public firms are often less keen to keep costs down or quality up.", "example": "The Paris Métro, run by a state-owned operator (Hoang p. 199).", "exam_tip": "The exam asks about regulation, not ownership; know the trade-off.", "related": ["Natural monopoly"]}, {"term": "Fines", "level": "Hoang", "definition": "Financial penalties for breaking competition law.", "explanation": "Hoang p. 214: Google was fined €1.49 billion by the European Commission in 2019. A one-off fine is lump-sum, so it does not change the monopoly's price or output; it works by deterrence.", "example": "A fine raises the firm's total cost this year but not its marginal cost.", "exam_tip": "Treat a fine like a lump-sum tax: same quantity, less profit.", "related": ["Antitrust policy", "Lump-sum tax"]}]}, {"name": "Regulating the price", "terms": [{"term": "Price regulation", "level": "Hoang", "definition": "A legal limit on the price a monopolist may charge.", "explanation": "Krugman p. 619; Hoang p. 214 calls it a forced pricing strategy. It is the usual answer to a natural monopoly: local water, gas and electricity.", "example": "Cable TV was regulated, deregulated in 1984 and reregulated in 1992 (Krugman's FYI, p. 621).", "exam_tip": "The regulator sets the price; the firm chooses its quantity at that price.", "related": ["Price ceiling on a monopoly", "Average cost pricing", "Marginal cost pricing"]}, {"term": "Price ceiling on a monopoly", "level": "Added", "definition": "A ceiling between marginal cost and the monopoly price raises a monopoly's output: up to the quantity demanded at the ceiling, the ceiling is its marginal revenue.", "explanation": "Krugman p. 620, Figure 62.2 (a). In a competitive market a binding ceiling lowers output; on a monopoly it can raise it. Below MC the firm produces nothing.", "example": "De Beers capped at $400 sells 12 diamonds instead of 8; the deadweight loss falls to $400.", "exam_tip": "Do not carry the Unit 2 rule across to a monopoly.", "related": ["Price regulation", "Deadweight loss"]}, {"term": "Average cost pricing", "level": "Hoang", "definition": "Regulating a natural monopoly at the price where demand meets average total cost: the largest quantity with zero economic profit.", "explanation": "Hoang p. 214 (P = AR = AC); Krugman p. 620. The exam describes it as the maximum quantity that would allow the firm to earn zero economic profit. A small deadweight loss remains.", "example": "Valley Water: 60 units at $40, where 100 − 60 = 40 and 20 + 1,200 ÷ 60 = 40.", "exam_tip": "Find it where D crosses ATC, at the larger crossing.", "related": ["Marginal cost pricing", "Natural monopoly", "Price regulation"]}, {"term": "Marginal cost pricing", "level": "Hoang", "definition": "Regulating a natural monopoly at the price where demand meets marginal cost: the allocatively efficient quantity, at a loss.", "explanation": "Hoang p. 214 says it would make the monopolist allocatively efficient but not that the firm loses money. Krugman teaches it in Module 77, p. 757, with a subsidy.", "example": "Valley Water: 80 units at $20; ATC $35, so a loss of $1,200, its fixed cost.", "exam_tip": "Say who pays the loss: a lump-sum subsidy.", "related": ["Lump-sum subsidy", "Allocatively efficient quantity", "Average cost pricing"]}]}, {"name": "Taxes and subsidies on a monopoly", "terms": [{"term": "Lump-sum subsidy", "level": "Added", "definition": "A fixed payment that does not depend on output. It covers a loss without changing marginal cost, so the quantity does not change.", "explanation": "The released papers ask for it by name (2016 free-response question 1). Neither book uses the word; Krugman p. 757 says only \"a subsidy\".", "example": "Valley Water at P = MC is paid $1,200 a day and keeps selling 80 units.", "exam_tip": "Lump-sum: profit changes, quantity does not.", "related": ["Marginal cost pricing", "Per-unit subsidy", "Lump-sum tax"]}, {"term": "Lump-sum tax", "level": "Added", "definition": "A fixed tax that does not depend on output. It raises fixed cost only, so a monopoly's price and output are unchanged and its profit falls.", "explanation": "MR and MC are unchanged, so MR = MC at the same quantity.", "example": "A $1,000 tax on De Beers: still 8 diamonds at $600; profit $2,200.", "exam_tip": "The deadweight loss is unchanged too.", "related": ["Per-unit tax", "Lump-sum subsidy", "Fines"]}, {"term": "Per-unit tax", "level": "Added", "definition": "A tax on every unit sold. It raises marginal cost, so a monopoly produces less and charges more.", "explanation": "Krugman taxes only competitive markets, as excise taxes (Module 50); the exam says per-unit tax.", "example": "$100 a diamond on De Beers: MC $300, 7 diamonds at $650; deadweight loss $2,025.", "exam_tip": "Shift MC up by the tax and find the new MR = MC.", "related": ["Lump-sum tax", "Per-unit subsidy"]}, {"term": "Per-unit subsidy", "level": "Added", "definition": "A payment for every unit sold. It lowers marginal cost, so a monopoly produces more and charges less.", "explanation": "The 2016 free-response question 1 sets it beside a lump-sum subsidy: only the per-unit one changes the quantity.", "example": "$100 a diamond to De Beers: MC $100, 9 diamonds at $550.", "exam_tip": "Per-unit changes the margin; lump-sum does not.", "related": ["Lump-sum subsidy", "Per-unit tax"]}]}]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const box=document.getElementById('cgbox'),q=document.getElementById('cgq'),cnt=document.getElementById('cgcount');
+const id=t=>'cg-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const badge=l=>l==='Added'?'<span class="badge b-hl">Added for AP</span>':'<span class="badge b-sl">In Hoang</span>';
+box.innerHTML='<p style="max-width:72ch">'+esc(CG.intro)+'</p>'+CG.groups.map(g=>`<div class="cg-group"><h3>${esc(g.name)}</h3>`+g.terms.map(t=>`<details class="cg-item" id="${id(t.term)}" data-s="${esc((t.term+' '+t.definition+' '+t.explanation+' '+t.example).toLowerCase())}"><summary><b>${esc(t.term)}</b>${badge(t.level)}<span class="cg-def">${esc(t.definition)}</span></summary><div class="cg-body"><div><span class="lbl">Definition</span><p class="defn">${esc(t.definition)}</p></div><div><span class="lbl">Explanation</span><p>${esc(t.explanation)}</p></div><div class="cg-ex"><span class="lbl">Example</span><p>${esc(t.example)}</p></div><div class="cg-tip"><span class="lbl">Exam tip</span><p>${esc(t.exam_tip)}</p></div>${(t.related||[]).length?`<div><span class="lbl">Related terms</span><div class="cg-rel">${t.related.map(r=>`<button type="button" data-go="${id(r)}">${esc(r)}</button>`).join('')}</div></div>`:''}</div></details>`).join('')+'</div>').join('')+'<p class="cg-empty" id="cgnone" hidden>No terms match your search.</p>';
+function apply(){const s=(q.value||'').trim().toLowerCase();let n=0;
+ box.querySelectorAll('.cg-item').forEach(d=>{const show=!s||d.dataset.s.includes(s);d.hidden=!show;if(show)n++;if(s&&show)d.open=true});
+ box.querySelectorAll('.cg-group').forEach(g=>{g.hidden=![...g.querySelectorAll('.cg-item')].some(d=>!d.hidden)});
+ cnt.textContent=n+' term'+(n===1?'':'s');document.getElementById('cgnone').hidden=n>0}
+q.addEventListener('input',apply);
+document.getElementById('cgopen').addEventListener('click',()=>box.querySelectorAll('.cg-item:not([hidden])').forEach(d=>d.open=true));
+document.getElementById('cgclose').addEventListener('click',()=>box.querySelectorAll('.cg-item').forEach(d=>d.open=false));
+box.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(t){q.value='';apply();t.open=true;t.scrollIntoView({block:'center'})}});
+apply();
+})();
+</script>
+<script id="sb-js">
+(function(){
+const secs=[...document.querySelectorAll('section.step[id]')];
+const sb=document.createElement('aside');sb.className='sb';sb.setAttribute('aria-label','Lesson contents');
+const title=document.querySelector('.brand').childNodes[0].textContent.trim(),sub=document.querySelector('.brand span').textContent;
+sb.innerHTML=`<a class="home" href="https://sevketgunduz.github.io/ap-microeconomics/">AP Microeconomics</a><div class="sub">${title} · ${sub}</div><p class="lbl">In this lab</p>`+
+ secs.map(s=>{const n=s.querySelector('.num'),h=s.querySelector('h2');const t=h?h.childNodes[0].textContent.replace(/[:·].*$/,'').trim():s.id;return `<a class="it" href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span><span>${t}</span></a>`}).join('')+
+ `<p class="lbl">Same module, old layout</p><div class="links"><a href="m62-student.html">Student guide</a><a href="m62-test.html">Test</a><a href="m62-notes.html">Teaching notes</a></div>`;
+document.body.appendChild(sb);
+const btn=document.createElement('button');btn.className='sbbtn';btn.type='button';btn.textContent='☰ Contents';btn.setAttribute('aria-expanded','false');
+const bar=document.querySelector('.topin');if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.addEventListener('click',()=>{sb.classList.toggle('open');btn.setAttribute('aria-expanded',sb.classList.contains('open'))});
+sb.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sb.classList.remove('open')));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sb.querySelectorAll('a.it').forEach(a=>a.classList.toggle('act',a.dataset.id===e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>io.observe(s))}
+})();
+</script>
+</body>
+</html>

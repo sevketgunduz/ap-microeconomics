@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topic 4.1 Introduction to Imperfectly Competitive Markets · AP Microeconomics textbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&amp;family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+:root{--paper:#fbfaf6;--surface:#ffffff;--surface-2:#f3f1ea;--ink:#1b1f24;--ink-2:#3f4650;--ink-3:#6b737c;
+ --rule:#e2ddd0;--rule-strong:#cbc4b3;--accent:#1f5fae;--accent-soft:#e6eefa;--up:#13795b;--up-soft:#e2f3ec;
+ --down:#b3361f;--down-soft:#fbe9e4;--flag:#a26300;--flag-soft:#fbf0dc;--purple:#6b3fa8;--purple-soft:#efe8f8;
+ --serif:"Source Serif 4",Georgia,serif;--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#14171b;--surface:#1b1f25;--surface-2:#222831;
+ --ink:#e7eaee;--ink-2:#c3c9d1;--ink-3:#8f99a4;--rule:#2d343d;--rule-strong:#3c4551;--accent:#7fb0ff;--accent-soft:#1c2a40;
+ --up:#5fd4a8;--up-soft:#173329;--down:#ff8f78;--down-soft:#3a201b;--flag:#f0b85b;--flag-soft:#3a2d16;--purple:#c4a3f5;--purple-soft:#2c2340}}
+:root[data-theme=dark]{--paper:#14171b;--surface:#1b1f25;--surface-2:#222831;--ink:#e7eaee;--ink-2:#c3c9d1;--ink-3:#8f99a4;
+ --rule:#2d343d;--rule-strong:#3c4551;--accent:#7fb0ff;--accent-soft:#1c2a40;--up:#5fd4a8;--up-soft:#173329;--down:#ff8f78;
+ --down-soft:#3a201b;--flag:#f0b85b;--flag-soft:#3a2d16;--purple:#c4a3f5;--purple-soft:#2c2340}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--sans)}
+a{color:var(--accent)}
+.tb-top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+.tb-top-in{display:flex;align-items:center;gap:14px;padding:10px 22px;max-width:1240px;margin:0 auto}
+.tb-brand{font:650 17px var(--serif);margin-right:auto}
+.tb-brand span{font:600 12px var(--sans);color:var(--ink-3);margin-left:8px;letter-spacing:.04em}
+.tb-btn{font:600 13px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--rule-strong);border-radius:999px;padding:6px 13px;cursor:pointer}
+.tb-btn:hover{border-color:var(--accent);color:var(--accent)}
+a.tb-btn{text-decoration:none}
+.tb-wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:0 22px 90px}
+.tb-toc{position:sticky;top:62px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding:24px 4px 20px 0;font-size:14px}
+.tb-toc p{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px}
+.tb-toc a{display:block;color:var(--ink-2);text-decoration:none;padding:4px 8px;border-radius:6px;line-height:1.35}
+.tb-toc a.l3{padding-left:22px;font-size:13px;color:var(--ink-3)}
+.tb-toc a:hover{background:var(--surface-2)} .tb-toc a.on{background:var(--accent-soft);color:var(--accent);font-weight:650}
+main{min-width:0;max-width:780px}
+.tb-hero{padding:34px 0 10px}
+.tb-eyebrow{font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
+h1{font:650 42px/1.1 var(--serif);margin:10px 0 14px;letter-spacing:-.01em}
+.tb-lead{font-size:19px;color:var(--ink-2);margin:0 0 18px}
+.tb-meta{font:13px var(--mono);color:var(--ink-3)}
+h2{font:650 30px/1.2 var(--serif);margin:56px 0 14px;padding-top:10px;border-top:2px solid var(--ink)}
+h3{font:650 22px/1.25 var(--serif);margin:34px 0 10px}
+.tb-n{font:700 .62em var(--mono);color:var(--accent);margin-right:8px;vertical-align:.18em}
+.tb-sec,.tb-sub{scroll-margin-top:70px}
+p{margin:0 0 14px}
+.tb-obj{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px 20px;margin:16px 0}
+.tb-obj h4{margin:0 0 8px;font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.tb-obj ul{margin:0;padding-left:20px}
+.kt{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:18px 0}
+.kt-l{display:block;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.kt p{margin:0} .kt-t{color:var(--accent)} .kt-src{display:block;font-size:12.5px;color:var(--ink-3);margin-top:6px}
+.fx{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 18px;margin:18px 0;text-align:center}
+.fx-l{display:block;text-align:left;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.fx-e{font:500 21px var(--serif);padding:8px 0}
+.fx-note{font-size:14px;color:var(--ink-3);margin:4px 0 0}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px}
+.frac .fn{border-bottom:1.5px solid currentColor;padding:0 6px}.frac .fd{padding:0 6px}
+.tb-tbl{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--surface);border:1px solid var(--rule);border-radius:10px}
+caption{caption-side:top;text-align:left;font:600 13px var(--sans);color:var(--ink-3);padding:0 0 6px}
+th{font:700 12px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);background:var(--surface-2);text-align:right;padding:8px 10px;border-bottom:1px solid var(--rule-strong)}
+td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+td.hl{background:var(--flag-soft);font-weight:700}
+.tb-tbl.compare td,.tb-tbl.compare th{text-align:left}
+.bx{border-radius:12px;padding:14px 18px;margin:20px 0;border:1px solid var(--rule)}
+.bx p:last-child,.bx ul:last-child{margin-bottom:0}
+.bx-h{font:700 13px var(--sans);letter-spacing:.03em;margin:0 0 6px}
+.bx-i{display:inline-block;width:22px}
+.bx-tip{background:var(--up-soft);border-color:transparent}.bx-tip .bx-h{color:var(--up)}
+.bx-exam{background:var(--purple-soft);border-color:transparent}.bx-exam .bx-h{color:var(--purple)}
+.bx-mistake{background:var(--down-soft);border-color:transparent}.bx-mistake .bx-h{color:var(--down)}
+.bx-books{background:var(--surface-2)}.bx-books .bx-h{color:var(--ink-2)}
+.bx-think{background:var(--flag-soft);border-color:transparent}.bx-think .bx-h{color:var(--flag)}
+.se{border:2px solid var(--accent);border-radius:14px;padding:16px 20px;margin:24px 0;background:var(--surface)}
+.se-h{font:650 18px var(--serif);margin:0 0 8px}
+.se-l{display:inline-block;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--surface);background:var(--accent);border-radius:5px;padding:2px 8px;margin-right:10px;vertical-align:.15em}
+.se-steps{margin:10px 0;padding-left:22px}.se-steps li{margin:6px 0}
+.se-a{background:var(--up-soft);border-radius:8px;padding:8px 12px}
+.se-ctl{display:flex;gap:8px;flex-wrap:wrap}
+.se-ctl button,.wg button.c{font:600 13px var(--sans);color:var(--ink);background:var(--surface-2);border:1px solid var(--rule-strong);border-radius:8px;padding:6px 12px;cursor:pointer}
+.se-ctl button:hover,.wg button.c:hover{border-color:var(--accent);color:var(--accent)}
+.tb-fig{margin:22px 0;padding:12px;background:var(--surface);border:1px solid var(--rule);border-radius:12px}
+figcaption{font-size:14px;color:var(--ink-3);margin-top:6px}
+.tb-svg{width:100%;height:auto;display:block}
+.tb-svg .ax{stroke:var(--ink);stroke-width:1.6}.tb-svg .gr{stroke:var(--rule);stroke-width:1}
+.tb-svg .axl{font:700 13px var(--sans);fill:var(--ink)}.tb-svg .tk{font:12px var(--mono);fill:var(--ink-3)}
+.tb-svg .pl{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.tb-svg .tp{stroke:var(--accent)}.tb-svg .mp{stroke:var(--down)}.tb-svg .ap{stroke:var(--up)}.tb-svg .alt{stroke:var(--purple)}
+.tb-svg .ghost{stroke:var(--ink-3);stroke-dasharray:6 5;stroke-width:2}
+.tb-svg .dt{stroke:var(--surface);stroke-width:1.5}.tb-svg .dt.tp{fill:var(--accent)}.tb-svg .dt.mp{fill:var(--down)}
+.tb-svg .dt.ap{fill:var(--up)}.tb-svg .dt.alt{fill:var(--purple)}.tb-svg .dt.on{fill:var(--ink);stroke:var(--flag);stroke-width:3}
+.tb-svg .lb{font:700 13px var(--sans);stroke:none}.tb-svg .lb.tp{fill:var(--accent)}.tb-svg .lb.mp{fill:var(--down)}
+.tb-svg .lb.ap{fill:var(--up)}.tb-svg .lb.alt{fill:var(--purple)}.tb-svg .lb.ghost{fill:var(--ink-3)}
+.tb-svg .nt{font:600 12px var(--sans);fill:var(--ink-3)}.tb-svg .gd{stroke:var(--ink-3);stroke-dasharray:4 4;stroke-width:1.2}
+.tb-svg .bar{fill:var(--down);opacity:.75}.tb-svg .bar.lo{fill:var(--flag)}
+.wg{border:1px solid var(--rule-strong);border-radius:14px;padding:16px 18px;margin:24px 0;background:var(--surface)}
+.wg-h{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.wg .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.wg button.c[aria-pressed=true]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.wg input[type=range]{width:100%;accent-color:var(--accent)}
+.wg .ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.wg .ro div{background:var(--surface-2);border-radius:8px;padding:8px 10px}
+.wg .ro span{display:block;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.wg .ro b{font:650 20px var(--mono)}
+.wg .say{background:var(--accent-soft);border-radius:8px;padding:10px 14px;font-size:15px;margin:8px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.q,.frq{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:16px 0;background:var(--surface)}
+.q-stem{font-weight:600}
+.q-ops{display:grid;gap:6px}
+.q-op{display:grid;grid-template-columns:28px 1fr;gap:6px;text-align:left;font:15px var(--sans);color:var(--ink);background:var(--surface-2);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;cursor:pointer}
+.q-op .q-ltr{font:700 14px var(--mono);color:var(--ink-3)}
+.q-op.ok{background:var(--up-soft);border-color:var(--up)}.q-op.no{background:var(--down-soft);border-color:var(--down)}
+.q-why{display:block;font-size:14px;color:var(--ink-2);margin-top:4px}
+.frq details{margin-top:8px}.frq summary{cursor:pointer;color:var(--accent);font-weight:650}
+.tb-sum{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:6px 20px}
+.tb-sum li{margin:6px 0}
+.tb-align summary{cursor:pointer;font-weight:650;color:var(--ink-2)}
+.tb-align blockquote{margin:8px 0;padding:6px 14px;border-left:3px solid var(--rule-strong);color:var(--ink-2);font-size:15px}
+.tb-src{font-size:14px;color:var(--ink-3)}
+code{font:14px var(--mono);background:var(--surface-2);padding:1px 5px;border-radius:4px}
+@media(max-width:980px){.tb-wrap{grid-template-columns:1fr}.tb-toc{display:none;position:static;max-height:none}
+ body.toc-open .tb-toc{display:block}}
+@media print{.tb-top,.tb-toc,.se-ctl,.tb-btn{display:none!important}.ex-step[hidden],.se-a[hidden],.q-why[hidden]{display:block!important}
+ .tb-wrap{display:block}main{max-width:none}}
+</style>
+</head>
+<body>
+<header class="tb-top"><div class="tb-top-in">
+  <button type="button" class="tb-btn" id="tbTocBtn">Contents</button>
+  <div class="tb-brand">AP Microeconomics <span>Interactive textbook</span></div>
+  <a class="tb-btn" href="https://sevketgunduz.github.io/ap-microeconomics/">Course site</a>
+  <button type="button" class="tb-btn" id="tbTheme">Light / dark</button>
+</div></header>
+<div class="tb-wrap">
+<nav class="tb-toc" id="tbToc" aria-label="Contents of this topic"></nav>
+<main>
+<header class="tb-hero">
+<p class="tb-eyebrow">Unit 4 &middot; Imperfect Competition &middot; Topic 4.1</p>
+<h1>Introduction to Imperfectly Competitive Markets</h1>
+<p class="tb-lead">Monopoly, oligopoly, monopolistic competition and monopsony have one thing in common: their firms can affect the price. That single fact means selling more needs a lower price, and it leaves price above marginal cost.</p>
+<p class="tb-meta">Krugman Modules 57 and 61 &middot; Hoang Chapter 14 &middot; CED Topic 4.1 &middot; about 2 class periods</p>
+<div class="tb-obj"><h4>By the end of this topic you can</h4><ul><li>Classify a market by the number of firms, the product and the barriers to entry</li><li>Name the four imperfectly competitive markets, including monopsony</li><li>Explain why a firm with market power must lower its price to sell more, and why MR &lt; P</li><li>Calculate marginal revenue from the quantity effect and the price effect</li><li>Explain why price above marginal cost is allocatively inefficient</li><li>Identify the three kinds of barrier to entry and how they sustain market power</li></ul></div>
+</header>
+<section class="tb-sec" id="s4-1-1">
+<h2><span class="tb-n">4.1.1</span> Market structure</h2>
+<style>.tb-svg .qe{fill:var(--up);opacity:.35}.tb-svg .pe{fill:var(--flag);opacity:.45}.tb-svg .dwl{fill:var(--down);opacity:.22}.tb-svg .ax.z{stroke-width:1}.wg .mk{display:grid;gap:8px}.wg .mk-r{background:var(--surface-2);border-radius:10px;padding:10px 12px}.wg .mk-r p{margin:0 0 6px;font-weight:600}.wg .mk-r .row{margin:0}.wg .mk-r button.ok{background:var(--up-soft);border-color:var(--up);color:var(--up)}.wg .mk-r button.no{background:var(--down-soft);border-color:var(--down);color:var(--down)}.wg .mk-f{font-size:14px;color:var(--ink-2);margin-top:6px}</style>
+<p>Unit 3 built one model in detail: the perfectly competitive firm, a price taker that sells all it wants at the market price. Most firms are not like that. A drug company, an airline, a hair salon and a town's only employer can all affect the price they charge or pay. This topic sorts markets into types and asks what the type does to price, output and efficiency.</p><div class="tb-sub" id="s4-1-1-1">
+<h3><span class="tb-n">4.1.1.1</span> What sorts markets</h3>
+<div class="kt"><span class="kt-l">Key term</span><p><b class="kt-t">Market structure</b> the type of market a firm operates in, set by the number of firms, whether their products are the same or different, and how easily new firms can enter.</p><span class="kt-src">Krugman, Module 57, p. 567 and Figure 57.1; Hoang, p. 179</span></div>
+<div class="kt"><span class="kt-l">Key term</span><p><b class="kt-t">Market power</b> the ability of a firm to raise its price above the competitive level without losing all its sales &mdash; or, for a buyer, to push the price below it.</p><span class="kt-src">Hoang, p. 179; Krugman, p. 573</span></div>
+<p>Krugman sorts markets with two questions (Figure 57.1): <b>how many</b> producers are there, and are their products <b>identical or differentiated</b>? Hoang adds a third: how high are the <b>barriers to entry</b>? The answers fix how much market power each firm has.</p><div class="tb-tbl compare"><table><caption>Two questions, four structures (after Krugman, Figure 57.1, p. 568)</caption><thead><tr><th></th><th>Identical product</th><th>Differentiated product</th></tr></thead><tbody><tr><td><b>One</b> producer</td><td>Monopoly</td><td>Monopoly</td></tr><tr><td><b>A few</b> producers</td><td>Oligopoly</td><td>Oligopoly</td></tr><tr><td><b>Many</b> producers</td><td>Perfect competition</td><td>Monopolistic competition</td></tr></tbody></table></div>
+
+</div>
+<div class="tb-sub" id="s4-1-1-2">
+<h3><span class="tb-n">4.1.1.2</span> The benchmark: perfect competition</h3>
+<div class="kt"><span class="kt-l">Key term</span><p><b class="kt-t">Price taker</b> a firm whose actions have no effect on the market price. It can sell all it wants at that price and nothing above it.</p><span class="kt-src">Krugman, p. 568 (<i>price-taking firm</i>); Hoang, p. 179</span></div>
+<p>A perfectly competitive market has <b>many firms</b>, each with a tiny share of the market; an <b>identical</b> (standardized) product; and <b>free entry and exit</b> (Krugman, pp. 569&ndash;570; Hoang, pp. 179&ndash;181). Every firm is a price taker, and the market is <b>efficient</b>: each firm produces until price equals marginal cost (CED <code>PRD-3.A.1</code>, p. 68; Topic 3.7).</p><aside class="bx bx-books"><p class="bx-h"><span class="bx-i" aria-hidden="true">&#128214;</span>In your books</p><p>Krugman says free entry and exit is &ldquo;not strictly necessary for perfect competition&rdquo; (p. 570). The framework writes that perfectly competitive firms &ldquo;face no barriers to entry&rdquo; (<code>PRD-3.A.1</code>). On the exam, perfect competition has free entry.</p></aside>
+
+</div>
+<div class="tb-sub" id="s4-1-1-3">
+<h3><span class="tb-n">4.1.1.3</span> The imperfectly competitive markets</h3>
+<div class="kt"><span class="kt-l">Key term</span><p><b class="kt-t">Imperfectly competitive market</b> any market in which firms have market power. The framework names four: <b>monopoly, oligopoly and monopolistic competition</b> in product markets and <b>monopsony</b> in factor markets.</p><span class="kt-src">CED <code>PRD-3.B.1</code>, p. 76</span></div>
+<div class="tb-tbl compare"><table><caption>The imperfectly competitive markets of Topic 4.1</caption><thead><tr><th>Structure</th><th>Firms</th><th>Product</th><th>Entry</th><th>Example</th></tr></thead><tbody><tr><td>Monopoly</td><td>One seller</td><td>No close substitute</td><td>Blocked</td><td>A patented drug; the town's water company</td></tr><tr><td>Oligopoly</td><td>A few, interdependent</td><td>Identical or differentiated</td><td>High barriers</td><td>Airbus and Boeing; three aluminum firms</td></tr><tr><td>Monopolistic competition</td><td>Many</td><td>Differentiated</td><td>Free in the long run</td><td>Hair salons; restaurants</td></tr><tr><td>Monopsony</td><td>One <i>buyer</i> of a factor</td><td>&ndash;</td><td>&ndash;</td><td>A town's only employer</td></tr></tbody></table></div>
+<aside class="bx bx-books"><p class="bx-h"><span class="bx-i" aria-hidden="true">&#128214;</span>In your books &mdash; Monopoly is imperfect competition</p><p>Krugman's definition of <i>imperfect competition</i> begins &ldquo;When no one firm has a monopoly&rdquo; and names only oligopoly and monopolistic competition (p. 573). Hoang does the same on p. 184 but includes monopoly on p. 196. The framework lists monopoly first (<code>PRD-3.B.1</code>), and Unit 4, <i>Imperfect Competition</i>, opens with it. On the exam, a monopoly is an imperfectly competitive market.</p></aside>
+<aside class="bx bx-tip"><p class="bx-h"><span class="bx-i" aria-hidden="true">&#9733;</span>Top tip</p><p>Market power is about competitors, not size. A small town's two grocery stores are an oligopoly; a huge wheat farm is still a price taker (Krugman, p. 573). Hoang's Top tip (p. 184) makes the same point: in oligopoly the market share of the largest firms matters, not how many firms exist.</p></aside>
+
+</div>
+<div class="tb-sub" id="s4-1-1-4">
+<h3><span class="tb-n">4.1.1.4</span> Classify the market</h3>
+<div class="wg" id="wgSort"><p class="wg-h">Interactive &middot; which market structure?</p><p>Choose a structure for each market. The explanation appears when you choose.</p><div class="mk" id="mkList"></div><p class="say" id="mkScore"></p><div class="row"><button type="button" class="c" id="mkReset">Start again</button></div></div>
+
+</div>
+
+</section>
+
+<section class="tb-sec" id="s4-1-2">
+<h2><span class="tb-n">4.1.2</span> Monopsony: market power on the buying side</h2>
+<div class="kt"><span class="kt-l">Key term</span><p><b class="kt-t">Monopsony</b> a market in which there is a single buyer of a factor of production. The buyer is a <b>monopsonist</b>.</p><span class="kt-src">Krugman, Module 71, p. 701; the framework names it in <code>PRD-3.B.1</code></span></div>
+<p>Every structure in section 4.1.1 is about <i>sellers</i>. A monopsonist has market power as a <i>buyer</i>: the only mine, hospital or factory in a town is the only place local workers can sell their labor. Hoang describes the same power without the name: when one supermarket buys from many dairy farms, &ldquo;the consumer is in a position to dictate the price&rdquo; (p. 179).</p><div class="se"><p class="se-h"><span class="se-l">Solved example</span>The mirror image of lowering the price</p><div class="se-q"><p>A town's only employer pays $15 an hour to 10 workers. To attract an 11th worker it must offer $16, and it pays every worker the same wage. How much does the 11th worker add to its wage bill?</p></div><ol class="se-steps"><li class="ex-step" hidden><b>Old bill.</b> 10 &times; $15 = $150.</li><li class="ex-step" hidden><b>New bill.</b> 11 &times; $16 = $176.</li><li class="ex-step" hidden><b>The difference.</b> $176 &minus; $150 = <b>$26</b>, far more than the $16 wage: the raise goes to all 10 workers already hired.</li></ol><p class="se-a" hidden><b>Answer.</b> $26. A seller with market power must lower its price to sell more; a buyer with market power must raise the price it pays to buy more.</p><div class="se-ctl"><button type="button" class="se-next">Show the first step</button><button type="button" class="se-all">Show the whole solution</button></div></div>
+<aside class="bx bx-exam"><p class="bx-h"><span class="bx-i" aria-hidden="true">&#9998;</span>Exam tip</p><p>In Topic 4.1 you need only to <b>name</b> monopsony as an imperfectly competitive <b>factor</b> market. Topic 5.4 draws the graph and finds the wage. <i>Monopsony</i> occurs 0 times in Hoang's book, so this section comes from Krugman and the framework.</p></aside>
+
+</section>
+
+<section class="tb-sec" id="s4-1-3">
+<h2><span class="tb-n">4.1.3</span> To sell more, lower the price</h2>
+<div class="tb-sub" id="s4-1-3-1">
+<h3><span class="tb-n">4.1.3.1</span> A downward-sloping demand curve</h3>
+<p>A price taker faces a <b>horizontal</b> demand curve: at the market price it can sell as much as it likes. A firm with market power faces a <b>downward-sloping</b> demand curve: to sell more it must charge less (Krugman, Figure 61.1, p. 609; Hoang, p. 197).</p><figure class="tb-fig"><div class="two"><svg class="tb-svg" viewBox="0 0 640 380" role="img" aria-label="A price taker&#x27;s demand curve: horizontal at the market price"><line class="ax" x1="70" y1="26" x2="70" y2="328"/><line class="ax" x1="70" y1="328" x2="616" y2="328"/><text class="axl" x="62" y="16">Price ($)</text><text class="axl" x="616" y="368" text-anchor="end">Quantity (the firm's output)</text><text class="tk" x="70" y="346" text-anchor="middle">0</text><text class="tk" x="179.2" y="346" text-anchor="middle">2</text><text class="tk" x="288.4" y="346" text-anchor="middle">4</text><text class="tk" x="397.6" y="346" text-anchor="middle">6</text><text class="tk" x="506.8" y="346" text-anchor="middle">8</text><text class="tk" x="616" y="346" text-anchor="middle">10</text><text class="tk" x="62" y="332" text-anchor="end">0</text><line class="gr" x1="70" y1="328" x2="616" y2="328"/><text class="tk" x="62" y="271.6" text-anchor="end">2</text><line class="gr" x1="70" y1="267.6" x2="616" y2="267.6"/><text class="tk" x="62" y="211.2" text-anchor="end">4</text><line class="gr" x1="70" y1="207.2" x2="616" y2="207.2"/><text class="tk" x="62" y="150.8" text-anchor="end">6</text><line class="gr" x1="70" y1="146.8" x2="616" y2="146.8"/><text class="tk" x="62" y="90.4" text-anchor="end">8</text><line class="gr" x1="70" y1="86.4" x2="616" y2="86.4"/><text class="tk" x="62" y="30" text-anchor="end">10</text><line class="gr" x1="70" y1="26" x2="616" y2="26"/><polyline class="pl tp" points="70,146.8 616,146.8"/><text class="lb tp" x="622" y="136.8" text-anchor="end">D = MR = P</text><text class="nt" x="343" y="170.8" text-anchor="middle">the market price</text></svg><svg class="tb-svg" viewBox="0 0 640 380" role="img" aria-label="A firm with market power: a downward-sloping demand curve, so selling more means a lower price"><line class="ax" x1="70" y1="26" x2="70" y2="328"/><line class="ax" x1="70" y1="328" x2="616" y2="328"/><text class="axl" x="62" y="16">Price ($)</text><text class="axl" x="616" y="368" text-anchor="end">Quantity (the firm's output)</text><text class="tk" x="70" y="346" text-anchor="middle">0</text><text class="tk" x="179.2" y="346" text-anchor="middle">2</text><text class="tk" x="288.4" y="346" text-anchor="middle">4</text><text class="tk" x="397.6" y="346" text-anchor="middle">6</text><text class="tk" x="506.8" y="346" text-anchor="middle">8</text><text class="tk" x="616" y="346" text-anchor="middle">10</text><text class="tk" x="62" y="332" text-anchor="end">0</text><line class="gr" x1="70" y1="328" x2="616" y2="328"/><text class="tk" x="62" y="271.6" text-anchor="end">2</text><line class="gr" x1="70" y1="267.6" x2="616" y2="267.6"/><text class="tk" x="62" y="211.2" text-anchor="end">4</text><line class="gr" x1="70" y1="207.2" x2="616" y2="207.2"/><text class="tk" x="62" y="150.8" text-anchor="end">6</text><line class="gr" x1="70" y1="146.8" x2="616" y2="146.8"/><text class="tk" x="62" y="90.4" text-anchor="end">8</text><line class="gr" x1="70" y1="86.4" x2="616" y2="86.4"/><text class="tk" x="62" y="30" text-anchor="end">10</text><line class="gr" x1="70" y1="26" x2="616" y2="26"/><polyline class="pl tp" points="70,56.2 561.4,300.8"/><text class="lb tp" x="567.4" y="290.8" text-anchor="start">D</text><circle class="dt tp" cx="233.8" cy="137.7" r="4.2"/><circle class="dt tp" cx="397.6" cy="219.3" r="4.2"/><text class="nt" x="243.8" y="129.7" text-anchor="start">sell 3 at $6.30</text><text class="nt" x="407.6" y="211.3" text-anchor="start">sell 6 only at $3.60</text></svg></div><figcaption><b>Figure 4.1.1</b> Left: a price taker. Right: a firm with market power. Only the second must cut its price to sell more.</figcaption></figure>
+<div class="kt"><span class="kt-l">Key term</span><p><b class="kt-t">The framework's statement</b> &ldquo;In imperfectly competitive output markets and assuming all else is constant, a firm must lower price to sell additional units.&rdquo;</p><span class="kt-src">CED <code>PRD-3.B.2</code>, p. 76</span></div>
+<aside class="bx bx-mistake"><p class="bx-h"><span class="bx-i" aria-hidden="true">&#9888;</span>Common mistake</p><p><i>&ldquo;A monopoly can charge whatever price it wants.&rdquo;</i> It controls supply, not demand. Hoang's correction (p. 184): &ldquo;monopolists must lower prices if they want to sell more.&rdquo; A monopolist picks a point <b>on</b> its demand curve; it cannot pick both the price and the quantity.</p></aside>
+
+</div>
+<div class="tb-sub" id="s4-1-3-2">
+<h3><span class="tb-n">4.1.3.2</span> The quantity effect and the price effect</h3>
+<p>Krugman's De Beers sells diamonds on a demand schedule where every extra diamond means a price $50 lower (Table 61.1, p. 610). Selling one more diamond has two effects on total revenue (pp. 609&ndash;610):</p><ul><li><b>The quantity effect</b>: one more diamond is sold, at the new price. Revenue rises by that price.</li><li><b>The price effect</b>: every diamond that was already selling now sells for $50 less. Revenue falls by $50 times the number of those diamonds.</li></ul><div class="fx"><span class="fx-l">Marginal revenue with market power</span><div class="fx-e">MR = new price &minus; (price cut &times; units already sold)</div><p class="fx-note">So marginal revenue is less than the price of every unit after the first.</p></div>
+<div class="tb-tbl "><table><caption>De Beers, the first 12 diamonds (Krugman, Table 61.1, p. 610)</caption><thead><tr><th>Q</th><th>Price</th><th>Total revenue</th><th>Quantity effect</th><th>Price effect</th><th>Marginal revenue</th></tr></thead><tbody><tr><td>1</td><td>$950</td><td>$950</td><td>$950</td><td>$0</td><td>$950</td></tr><tr><td>2</td><td>$900</td><td>$1,800</td><td>$900</td><td>&minus;$50</td><td>$850</td></tr><tr><td>3</td><td>$850</td><td>$2,550</td><td>$850</td><td>&minus;$100</td><td>$750</td></tr><tr><td>4</td><td>$800</td><td>$3,200</td><td>$800</td><td>&minus;$150</td><td>$650</td></tr><tr><td>5</td><td>$750</td><td>$3,750</td><td>$750</td><td>&minus;$200</td><td>$550</td></tr><tr><td>6</td><td>$700</td><td>$4,200</td><td>$700</td><td>&minus;$250</td><td>$450</td></tr><tr><td>7</td><td>$650</td><td>$4,550</td><td>$650</td><td>&minus;$300</td><td>$350</td></tr><tr><td>8</td><td>$600</td><td>$4,800</td><td>$600</td><td>&minus;$350</td><td>$250</td></tr><tr><td>9</td><td>$550</td><td>$4,950</td><td>$550</td><td>&minus;$400</td><td>$150</td></tr><tr><td>10</td><td>$500</td><td>$5,000</td><td>$500</td><td>&minus;$450</td><td>$50</td></tr><tr><td>11</td><td>$450</td><td>$4,950</td><td>$450</td><td>&minus;$500</td><td>&minus;$50</td></tr><tr><td>12</td><td>$400</td><td>$4,800</td><td>$400</td><td>&minus;$550</td><td>&minus;$150</td></tr></tbody></table></div>
+<div class="se"><p class="se-h"><span class="se-l">Solved example</span>The 10th diamond</p><div class="se-q"><p>De Beers sells 9 diamonds at $550. To sell a 10th it must cut the price to $500. Find the quantity effect, the price effect and the marginal revenue of the 10th diamond.</p></div><ol class="se-steps"><li class="ex-step" hidden><b>Quantity effect.</b> The 10th diamond sells for <b>+$500</b>.</li><li class="ex-step" hidden><b>Price effect.</b> The first 9 each lose $50: 9 &times; $50 = <b>&minus;$450</b>.</li><li class="ex-step" hidden><b>Marginal revenue.</b> $500 &minus; $450 = <b>$50</b>. Check with total revenue: $5,000 &minus; $4,950 = $50.</li></ol><p class="se-a" hidden><b>Answer.</b> MR = $50, while the price is $500.</p><div class="se-ctl"><button type="button" class="se-next">Show the first step</button><button type="button" class="se-all">Show the whole solution</button></div></div>
+<figure class="tb-fig"><svg class="tb-svg" viewBox="0 0 640 380" role="img" aria-label="De Beers&#x27;s demand and marginal revenue curves; the 10th diamond adds $500 at the new price but cuts $450 from the first nine"><line class="ax" x1="70" y1="26" x2="70" y2="328"/><line class="ax" x1="70" y1="328" x2="616" y2="328"/><text class="axl" x="62" y="16">Price, marginal revenue ($)</text><text class="axl" x="616" y="368" text-anchor="end">Quantity of diamonds</text><text class="tk" x="70" y="346" text-anchor="middle">0</text><text class="tk" x="123.3" y="346" text-anchor="middle">2</text><text class="tk" x="176.5" y="346" text-anchor="middle">4</text><text class="tk" x="229.8" y="346" text-anchor="middle">6</text><text class="tk" x="283.1" y="346" text-anchor="middle">8</text><text class="tk" x="336.3" y="346" text-anchor="middle">10</text><text class="tk" x="389.6" y="346" text-anchor="middle">12</text><text class="tk" x="442.9" y="346" text-anchor="middle">14</text><text class="tk" x="496.1" y="346" text-anchor="middle">16</text><text class="tk" x="549.4" y="346" text-anchor="middle">18</text><text class="tk" x="602.7" y="346" text-anchor="middle">20</text><text class="tk" x="62" y="332" text-anchor="end">-400</text><line class="gr" x1="70" y1="328" x2="616" y2="328"/><text class="tk" x="62" y="288.9" text-anchor="end">-200</text><line class="gr" x1="70" y1="284.9" x2="616" y2="284.9"/><text class="tk" x="62" y="245.7" text-anchor="end">0</text><line class="gr" x1="70" y1="241.7" x2="616" y2="241.7"/><text class="tk" x="62" y="202.6" text-anchor="end">200</text><line class="gr" x1="70" y1="198.6" x2="616" y2="198.6"/><text class="tk" x="62" y="159.4" text-anchor="end">400</text><line class="gr" x1="70" y1="155.4" x2="616" y2="155.4"/><text class="tk" x="62" y="116.3" text-anchor="end">600</text><line class="gr" x1="70" y1="112.3" x2="616" y2="112.3"/><text class="tk" x="62" y="73.1" text-anchor="end">800</text><line class="gr" x1="70" y1="69.1" x2="616" y2="69.1"/><text class="tk" x="62" y="30" text-anchor="end">1000</text><line class="gr" x1="70" y1="26" x2="616" y2="26"/><polygon class="qe" points="309.7,241.7 336.3,241.7 336.3,133.9 309.7,133.9"/><polygon class="pe" points="70,133.9 309.7,133.9 309.7,123.1 70,123.1"/><line class="ax" x1="70" y1="241.7" x2="616" y2="241.7"/><polyline class="pl tp" points="70,26 602.7,241.7"/><text class="lb tp" x="608.7" y="231.7" text-anchor="end">D</text><polyline class="pl mp" points="70,26 442.9,328"/><text class="lb mp" x="448.9" y="322" text-anchor="start">MR</text><circle class="dt tp" cx="309.7" cy="123.1" r="4.2"/><circle class="dt tp" cx="336.3" cy="133.9" r="4.2"/><text class="nt" x="317.7" y="107.1" text-anchor="start">A: 9 at $550</text><text class="nt" x="346.3" y="127.9" text-anchor="start">B: 10 at $500</text><text class="nt" x="347" y="219.1" text-anchor="start">+$500</text><text class="nt" x="128.6" y="151.9" text-anchor="middle">price effect −$450</text><text class="nt" x="347" y="200.7" text-anchor="start">quantity effect</text></svg><figcaption><b>Figure 4.1.2</b> The 10th diamond: the green bar is the quantity effect (+$500), the amber strip the price effect (&minus;$450). Marginal revenue, $50, lies far below the $500 price, and the MR curve lies below the demand curve everywhere after the first unit (Krugman, Figure 61.2).</figcaption></figure>
+<aside class="bx bx-exam"><p class="bx-h"><span class="bx-i" aria-hidden="true">&#9998;</span>Exam tip &mdash; Is MR always equal to price?</p><p>Only for a price taker, which has no price effect: its MR curve <i>is</i> its horizontal demand curve (Krugman, p. 611). For every firm with market power that charges all customers one price, MR &lt; P &mdash; Krugman says the wedge exists &ldquo;for any firm that possesses market power&rdquo; (p. 610). Average revenue still equals price for both: AR = TR &divide; Q = P (Hoang, p. 187).</p></aside>
+
+</div>
+<div class="tb-sub" id="s4-1-3-3">
+<h3><span class="tb-n">4.1.3.3</span> Explore the price effect</h3>
+<div class="wg" id="wgPE"><p class="wg-h">Interactive &middot; De Beers sells one more diamond</p><div class="row">Diamonds sold: <input type="range" id="peQ" min="1" max="20" step="1" value="10"></div><div id="peG"></div><div class="ro"><div><span>Price</span><b id="peP"></b></div><div><span>Total revenue</span><b id="peTR"></b></div><div><span>Quantity effect</span><b id="peQE"></b></div><div><span>Price effect</span><b id="pePE"></b></div><div><span>Marginal revenue</span><b id="peMR"></b></div></div><p class="say" id="peSay"></p></div>
+
+</div>
+
+</section>
+
+<section class="tb-sec" id="s4-1-4">
+<h2><span class="tb-n">4.1.4</span> Price above marginal cost</h2>
+<div class="tb-sub" id="s4-1-4-1">
+<h3><span class="tb-n">4.1.4.1</span> Why P = MC is efficient</h3>
+<p>Price measures what the last buyer is willing to pay for a unit: its <b>marginal benefit</b>. Marginal cost measures what that unit uses up. When P = MC, every unit worth more to a buyer than it costs to make is produced, and no other: the market is <b>allocatively efficient</b>. A perfectly competitive firm gets there on its own, because its marginal revenue is the price (Topic 3.7; Hoang, p. 196).</p>
+</div>
+<div class="tb-sub" id="s4-1-4-2">
+<h3><span class="tb-n">4.1.4.2</span> Market power leaves P above MC</h3>
+<div class="kt"><span class="kt-l">Key term</span><p><b class="kt-t">The framework's statement</b> &ldquo;In imperfectly competitive markets, consumers and producers respond to prices that are above the marginal costs of production &hellip; (i.e., price is greater than marginal cost in an inefficient market).&rdquo;</p><span class="kt-src">CED <code>PRD-3.B.3</code>, p. 76</span></div>
+<p>A firm with market power gains from an extra unit only what it adds to revenue, MR, not the price. Since MR is below the price, the firm stops producing while price is still above marginal cost. Suppose each De Beers diamond costs $200 to produce. Topic 4.2 shows that De Beers then sells <b>8 diamonds at $600</b>; an industry of price takers would produce where P = MC: <b>16 diamonds at $200</b> (Krugman, Figure 61.3, p. 612).</p><figure class="tb-fig"><svg class="tb-svg" viewBox="0 0 640 380" role="img" aria-label="De Beers stops at 8 diamonds and charges $600, while each diamond costs $200; the shaded diamonds from 8 to 16 are worth more to buyers than they cost but are not produced"><line class="ax" x1="70" y1="26" x2="70" y2="328"/><line class="ax" x1="70" y1="328" x2="616" y2="328"/><text class="axl" x="62" y="16">Price, cost ($)</text><text class="axl" x="616" y="368" text-anchor="end">Quantity of diamonds</text><text class="tk" x="70" y="346" text-anchor="middle">0</text><text class="tk" x="123.3" y="346" text-anchor="middle">2</text><text class="tk" x="176.5" y="346" text-anchor="middle">4</text><text class="tk" x="229.8" y="346" text-anchor="middle">6</text><text class="tk" x="283.1" y="346" text-anchor="middle">8</text><text class="tk" x="336.3" y="346" text-anchor="middle">10</text><text class="tk" x="389.6" y="346" text-anchor="middle">12</text><text class="tk" x="442.9" y="346" text-anchor="middle">14</text><text class="tk" x="496.1" y="346" text-anchor="middle">16</text><text class="tk" x="549.4" y="346" text-anchor="middle">18</text><text class="tk" x="602.7" y="346" text-anchor="middle">20</text><text class="tk" x="62" y="332" text-anchor="end">0</text><line class="gr" x1="70" y1="328" x2="616" y2="328"/><text class="tk" x="62" y="271.6" text-anchor="end">200</text><line class="gr" x1="70" y1="267.6" x2="616" y2="267.6"/><text class="tk" x="62" y="211.2" text-anchor="end">400</text><line class="gr" x1="70" y1="207.2" x2="616" y2="207.2"/><text class="tk" x="62" y="150.8" text-anchor="end">600</text><line class="gr" x1="70" y1="146.8" x2="616" y2="146.8"/><text class="tk" x="62" y="90.4" text-anchor="end">800</text><line class="gr" x1="70" y1="86.4" x2="616" y2="86.4"/><text class="tk" x="62" y="30" text-anchor="end">1000</text><line class="gr" x1="70" y1="26" x2="616" y2="26"/><polygon class="dwl" points="283.1,146.8 496.1,267.6 283.1,267.6"/><polyline class="pl tp" points="70,26 602.7,328"/><text class="lb tp" x="608.7" y="318" text-anchor="end">D</text><polyline class="pl ghost" points="70,26 336.3,328"/><text class="lb ghost" x="342.3" y="320" text-anchor="start">MR</text><polyline class="pl mp" points="70,267.6 602.7,267.6"/><text class="lb mp" x="608.7" y="259.6" text-anchor="end">MC</text><line class="gd" x1="283.1" y1="328" x2="283.1" y2="146.8"/><circle class="dt on" cx="283.1" cy="146.8" r="4.2"/><circle class="dt on" cx="496.1" cy="267.6" r="4.2"/><text class="nt" x="293.1" y="140.8" text-anchor="start">Monopoly: 8 at $600</text><text class="nt" x="488.1" y="289.6" text-anchor="end">P = MC: 16 at $200</text><text class="nt" x="291.1" y="228.3" text-anchor="start">P − MC = $400</text><text class="nt" x="405.6" y="171" text-anchor="start">shaded: worth more than they cost</text></svg><figcaption><b>Figure 4.1.3</b> At 8 diamonds the price is $600 and marginal cost $200. Buyers would pay more than $200 for each of the next eight diamonds, but none of them is produced (shaded).</figcaption></figure>
+<div class="se"><p class="se-h"><span class="se-l">Solved example</span>What the gap costs</p><div class="se-q"><p>De Beers sells 8 diamonds at $600; each costs $200. (a) Is the market allocatively efficient? (b) A buyer would pay $550 for a 9th diamond. Why is it not made, and who loses?</p></div><ol class="se-steps"><li class="ex-step" hidden><b>(a)</b> No. P = $600 &gt; MC = $200: the last buyer values a diamond at three times its cost.</li><li class="ex-step" hidden><b>(b) Value against cost.</b> The 9th diamond is worth $550 to a buyer and costs $200: making it would create $350 of gains.</li><li class="ex-step" hidden><b>(b) Why not?</b> To sell it De Beers must cut the price on all 9 diamonds, so its marginal revenue is only $150, below the $200 cost. The firm loses by making it; buyer and society lose the $350.</li></ol><p class="se-a" hidden><b>Answer.</b> Inefficient: P &gt; MC, and trades worth more than they cost do not happen.</p><div class="se-ctl"><button type="button" class="se-next">Show the first step</button><button type="button" class="se-all">Show the whole solution</button></div></div>
+<aside class="bx bx-mistake"><p class="bx-h"><span class="bx-i" aria-hidden="true">&#9888;</span>Common mistake</p><p><i>&ldquo;An inefficient market means the firm is losing money.&rdquo;</i> De Beers earns ($600 &minus; $200) &times; 8 = $3,200 in profit (Krugman, p. 613). Inefficiency is about the <b>market</b>: output is too small, so the economy loses gains from trade. The firm is doing very well.</p></aside>
+<aside class="bx bx-books"><p class="bx-h"><span class="bx-i" aria-hidden="true">&#128214;</span>In your books</p><p>Krugman's Module 57 never mentions marginal cost or efficiency (<i>marginal cost</i> 0 times in pp. 567&ndash;576); both arrive in Module 61 (pp. 609&ndash;613). Hoang states P = AR &gt; MC on p. 196 and calls it allocative inefficiency on p. 199. Topic 4.2 adds the profit-maximizing rule and the deadweight loss.</p></aside>
+
+</div>
+
+</section>
+
+<section class="tb-sec" id="s4-1-5">
+<h2><span class="tb-n">4.1.5</span> Barriers to entry</h2>
+<div class="kt"><span class="kt-l">Key term</span><p><b class="kt-t">Barrier to entry</b> anything that prevents new firms from entering an industry. Without one, economic profit attracts entrants until it is gone.</p><span class="kt-src">Krugman, p. 571; Hoang, pp. 182&ndash;183</span></div>
+<p>Profit is a signal: in Topic 3.7 it drew new firms into a competitive industry until price fell to the bottom of average total cost. A barrier to entry blocks that signal, so the firms inside can keep their market power &mdash; and their profit &mdash; in the long run (CED <code>PRD-3.B.4</code>).</p><div class="tb-sub" id="s4-1-5-1">
+<h3><span class="tb-n">4.1.5.1</span> Three kinds of barrier</h3>
+<div class="tb-tbl compare"><table><caption>The same barriers under three sets of names</caption><thead><tr><th>The framework (PRD-3.B.4)</th><th>Krugman (p. 571)</th><th>Hoang's BLADE (pp. 182&ndash;183)</th><th>Example</th></tr></thead><tbody><tr><td>High fixed or start-up costs</td><td>Economies of scale; technological superiority</td><td>Economies of scale; branding</td><td>Laying gas pipes; building an aircraft plant</td></tr><tr><td>Legal barriers to entry</td><td>Government-created barriers: patents, copyrights, licences</td><td>Legal barriers</td><td>A patented drug; a taxi licence</td></tr><tr><td>Exclusive ownership of key resources</td><td>Control of a scarce resource or input</td><td>Domination of resources</td><td>De Beers and diamond mines</td></tr></tbody></table></div>
+<aside class="bx bx-tip"><p class="bx-h"><span class="bx-i" aria-hidden="true">&#9733;</span>Top tip</p><p>Learn the framework's three names; the exam uses them. Hoang's fourth barrier, anti-competitive practices such as limit pricing (p. 182), is a firm's own action and returns in Topic 4.5.</p></aside>
+
+</div>
+<div class="tb-sub" id="s4-1-5-2">
+<h3><span class="tb-n">4.1.5.2</span> How a barrier keeps market power</h3>
+<div class="se"><p class="se-h"><span class="se-l">Solved example</span>A high start-up cost</p><div class="se-q"><p>A town's only cinema earns economic profit. Building a second cinema would cost $4 million. Explain how this barrier affects (a) entry, (b) the price, and (c) profit in the long run.</p></div><ol class="se-steps"><li class="ex-step" hidden><b>(a)</b> Profit would normally draw a second cinema in, but the start-up cost is too high for the town's market to repay: no firm enters.</li><li class="ex-step" hidden><b>(b)</b> With no rival, the cinema keeps facing the whole downward-sloping market demand curve and keeps its price above marginal cost.</li><li class="ex-step" hidden><b>(c)</b> Economic profit can persist in the long run, because entry does not compete it away.</li></ol><p class="se-a" hidden><b>Answer.</b> The barrier sustains the imperfectly competitive structure, as PRD-3.B.4 says.</p><div class="se-ctl"><button type="button" class="se-next">Show the first step</button><button type="button" class="se-all">Show the whole solution</button></div></div>
+<div class="kt"><span class="kt-l">Key term</span><p><b class="kt-t">Natural monopoly</b> an industry in which economies of scale give one firm a cost advantage over the whole of the market's output, so one firm can supply it more cheaply than two.</p><span class="kt-src">Krugman, p. 571; Hoang, p. 199; CED <code>PRD-3.B.7</code> (Topic 4.2)</span></div>
+<p>A natural monopoly is the high-fixed-cost barrier at its limit: Module 56's minimum efficient scale is larger than the whole market. Gas pipes, water mains and Hoang's Paris M&eacute;tro (p. 199) are the examples.</p><aside class="bx bx-books"><p class="bx-h"><span class="bx-i" aria-hidden="true">&#128214;</span>In your books &mdash; Oligopolies sit behind high barriers</p><p>Krugman describes oligopoly as protected by &ldquo;some&mdash;albeit limited&mdash;barriers to entry&rdquo; (p. 575). The framework says <i>high</i> barriers (<code>PRD-3.C.1</code>, p. 80), and so does Hoang (p. 185). Weaker than a monopoly's, but high enough to keep the number of firms small.</p></aside>
+
+</div>
+
+</section>
+
+<section class="tb-sec" id="s4-1-6">
+<h2><span class="tb-n">4.1.6</span> Review</h2>
+<div class="tb-sub" id="s4-1-6-1">
+<h3><span class="tb-n">4.1.6.1</span> Summary</h3>
+<ul class="tb-sum"><li><b>Market structure</b> depends on the number of firms, whether products are identical or differentiated, and how high the barriers to entry are.</li><li>A <b>price taker</b> faces a horizontal demand curve and sells everything at the market price: <b>MR = P</b>.</li><li>The <b>imperfectly competitive markets</b> are monopoly, oligopoly and monopolistic competition in product markets, and <b>monopsony</b> (one buyer) in factor markets.</li><li>A firm with market power faces a <b>downward-sloping demand curve</b>: to sell more it must lower its price on every unit, so <b>MR &lt; P</b>.</li><li>It stops producing with <b>price above marginal cost</b>: units worth more to buyers than they cost are not made, so the market is <b>inefficient</b>.</li><li><b>Barriers to entry</b> &mdash; high fixed or start-up costs, legal barriers, exclusive ownership of key resources &mdash; keep entrants out and let market power and profit last.</li></ul>
+</div>
+<div class="tb-sub" id="s4-1-6-2">
+<h3><span class="tb-n">4.1.6.2</span> Key terms</h3>
+<div class="tb-tbl compare"><table><thead><tr><th>Term</th><th>Where</th></tr></thead><tbody><tr><td>Market structure, market power</td><td><a href="#s4-1-1-1">4.1.1.1</a></td></tr><tr><td>Price taker</td><td><a href="#s4-1-1-2">4.1.1.2</a></td></tr><tr><td>Imperfectly competitive market</td><td><a href="#s4-1-1-3">4.1.1.3</a></td></tr><tr><td>Monopsony</td><td><a href="#s4-1-2">4.1.2</a></td></tr><tr><td>Quantity effect, price effect</td><td><a href="#s4-1-3-2">4.1.3.2</a></td></tr><tr><td>Allocative efficiency, P = MC</td><td><a href="#s4-1-4-1">4.1.4.1</a></td></tr><tr><td>Barrier to entry</td><td><a href="#s4-1-5">4.1.5</a></td></tr><tr><td>Natural monopoly</td><td><a href="#s4-1-5-2">4.1.5.2</a></td></tr></tbody></table></div>
+
+</div>
+<div class="tb-sub" id="s4-1-6-3">
+<h3><span class="tb-n">4.1.6.3</span> Practice questions</h3>
+<p>Choose an answer to see why it is right or wrong.</p><div class="q" data-key="D"><p class="q-stem">Which of the following lists only imperfectly competitive markets?</p><div class="q-ops"><button type="button" class="q-op" data-l="A"><span class="q-ltr">A</span><span>Perfect competition, monopoly and oligopoly<span class="q-why" hidden>Perfectly competitive firms have no market power.</span></span></button><button type="button" class="q-op" data-l="B"><span class="q-ltr">B</span><span>Oligopoly and monopolistic competition only<span class="q-why" hidden>That is Krugman's p. 573 list; the framework adds monopoly and monopsony.</span></span></button><button type="button" class="q-op" data-l="C"><span class="q-ltr">C</span><span>Monopoly and monopsony only<span class="q-why" hidden>Oligopoly and monopolistic competition are imperfectly competitive too.</span></span></button><button type="button" class="q-op" data-l="D"><span class="q-ltr">D</span><span>Monopoly, oligopoly, monopolistic competition and monopsony<span class="q-why" hidden>Correct: the framework's list in PRD-3.B.1, three product markets and one factor market.</span></span></button><button type="button" class="q-op" data-l="E"><span class="q-ltr">E</span><span>Monopolistic competition and perfect competition<span class="q-why" hidden>Perfect competition is the efficient benchmark, not an imperfectly competitive market.</span></span></button></div></div>
+<div class="q" data-key="B"><p class="q-stem">A firm sells 20 units at $10 each. To sell 21 units it must lower its price to $9.80 on every unit. What is the marginal revenue of the 21st unit?</p><div class="q-ops"><button type="button" class="q-op" data-l="A"><span class="q-ltr">A</span><span>$9.80<span class="q-why" hidden>That is only the quantity effect; the first 20 units now sell for less.</span></span></button><button type="button" class="q-op" data-l="B"><span class="q-ltr">B</span><span>$5.80<span class="q-why" hidden>Correct: 21 &times; $9.80 &minus; 20 &times; $10 = $205.80 &minus; $200 = $5.80.</span></span></button><button type="button" class="q-op" data-l="C"><span class="q-ltr">C</span><span>$0.20<span class="q-why" hidden>That is the price cut on one unit.</span></span></button><button type="button" class="q-op" data-l="D"><span class="q-ltr">D</span><span>$205.80<span class="q-why" hidden>That is total revenue at 21 units.</span></span></button><button type="button" class="q-op" data-l="E"><span class="q-ltr">E</span><span>$4.00<span class="q-why" hidden>That is the price effect, 20 &times; $0.20, with the wrong sign and no quantity effect.</span></span></button></div></div>
+<div class="q" data-key="E"><p class="q-stem">Which of the following is true of a perfectly competitive firm but not of a firm with market power?</p><div class="q-ops"><button type="button" class="q-op" data-l="A"><span class="q-ltr">A</span><span>Its average revenue equals its price.<span class="q-why" hidden>AR = TR &divide; Q = P for any firm that charges one price.</span></span></button><button type="button" class="q-op" data-l="B"><span class="q-ltr">B</span><span>It maximizes profit.<span class="q-why" hidden>Every firm in these models maximizes profit.</span></span></button><button type="button" class="q-op" data-l="C"><span class="q-ltr">C</span><span>It can earn economic profit in the short run.<span class="q-why" hidden>Firms in every structure can earn short-run profit.</span></span></button><button type="button" class="q-op" data-l="D"><span class="q-ltr">D</span><span>It sells an identical or a differentiated product.<span class="q-why" hidden>That describes oligopoly, not perfect competition.</span></span></button><button type="button" class="q-op" data-l="E"><span class="q-ltr">E</span><span>Its marginal revenue equals its price at every quantity.<span class="q-why" hidden>Correct: a price taker has no price effect, so MR = P; a firm with market power has MR &lt; P.</span></span></button></div></div>
+<div class="q" data-key="A"><p class="q-stem">At the output it chooses, a firm with market power charges $40 for a good whose marginal cost is $25. Which of the following is true?</p><div class="q-ops"><button type="button" class="q-op" data-l="A"><span class="q-ltr">A</span><span>Some buyers who value the good at more than $25 do not buy it, so the market is allocatively inefficient.<span class="q-why" hidden>Correct: P &gt; MC means trades worth more than they cost are not made (PRD-3.B.3).</span></span></button><button type="button" class="q-op" data-l="B"><span class="q-ltr">B</span><span>The firm must be making an economic loss.<span class="q-why" hidden>P &gt; MC says nothing about a loss; profit depends on average total cost.</span></span></button><button type="button" class="q-op" data-l="C"><span class="q-ltr">C</span><span>The market is efficient, because the firm maximizes profit.<span class="q-why" hidden>Profit maximization by a firm with market power leaves P &gt; MC.</span></span></button><button type="button" class="q-op" data-l="D"><span class="q-ltr">D</span><span>The firm should raise its price to reach efficiency.<span class="q-why" hidden>A higher price moves output further from where P = MC.</span></span></button><button type="button" class="q-op" data-l="E"><span class="q-ltr">E</span><span>Marginal revenue equals $40.<span class="q-why" hidden>With market power, marginal revenue is below the price.</span></span></button></div></div>
+<div class="q" data-key="C"><p class="q-stem">Which of the following is a legal barrier to entry?</p><div class="q-ops"><button type="button" class="q-op" data-l="A"><span class="q-ltr">A</span><span>Economies of scale over the whole market<span class="q-why" hidden>That is a high-fixed-cost barrier.</span></span></button><button type="button" class="q-op" data-l="B"><span class="q-ltr">B</span><span>Exclusive ownership of a key mineral deposit<span class="q-why" hidden>That is exclusive ownership of a key resource.</span></span></button><button type="button" class="q-op" data-l="C"><span class="q-ltr">C</span><span>A patent on a new medicine<span class="q-why" hidden>Correct: a patent is a government-granted right to be the only seller.</span></span></button><button type="button" class="q-op" data-l="D"><span class="q-ltr">D</span><span>A differentiated product<span class="q-why" hidden>Differentiation gives some market power but does not stop entry.</span></span></button><button type="button" class="q-op" data-l="E"><span class="q-ltr">E</span><span>A large number of small sellers<span class="q-why" hidden>Many sellers means free entry, not a barrier.</span></span></button></div></div>
+<div class="q" data-key="E"><p class="q-stem">A coal company is the only employer in a mountain town. The town's labor market is best described as</p><div class="q-ops"><button type="button" class="q-op" data-l="A"><span class="q-ltr">A</span><span>perfect competition<span class="q-why" hidden>Workers have only one buyer for their labor.</span></span></button><button type="button" class="q-op" data-l="B"><span class="q-ltr">B</span><span>monopoly<span class="q-why" hidden>A monopoly is a single seller, not a single buyer.</span></span></button><button type="button" class="q-op" data-l="C"><span class="q-ltr">C</span><span>oligopoly<span class="q-why" hidden>There is one employer, not a few.</span></span></button><button type="button" class="q-op" data-l="D"><span class="q-ltr">D</span><span>monopolistic competition<span class="q-why" hidden>There is one employer, not many.</span></span></button><button type="button" class="q-op" data-l="E"><span class="q-ltr">E</span><span>monopsony<span class="q-why" hidden>Correct: a single buyer of a factor of production.</span></span></button></div></div>
+<div class="frq"><p class="q-stem">Starlight is the only cinema in a small town. It sells 100 tickets a night at $12. To sell 110 tickets it must lower the price to $11 for every ticket. Each extra viewer costs the cinema $3.</p><ol type="a"><li>Explain why Starlight must lower its price to sell more tickets.</li><li>Calculate the change in total revenue from selling 110 instead of 100 tickets.</li><li>At a price of $12, is the market allocatively efficient? Explain.</li><li>Identify one barrier to entry that could keep a second cinema out of the town.</li><li>Starlight is also the only employer of projectionists in the town. Identify the market structure of that labor market.</li></ol><details><summary>Show the scoring guide</summary><ol type="a"><li>It is the only cinema, so it faces the downward-sloping market demand curve; more viewers buy only at a lower price (1 point).</li><li>110 &times; $11 &minus; 100 &times; $12 = $1,210 &minus; $1,200 = $10 (1 point).</li><li>No: the price, $12, is above the marginal cost, $3; viewers who value a ticket between $3 and $12 are not served (1 point).</li><li>A high start-up cost of building a cinema; or a licence the town grants to one cinema (1 point).</li><li>Monopsony (1 point).</li></ol></details></div>
+
+</div>
+<div class="tb-sub" id="s4-1-6-4">
+<h3><span class="tb-n">4.1.6.4</span> How this topic matches the framework</h3>
+<details class="tb-align"><summary>For teachers: the essential knowledge, verbatim (CED, Course Framework p. 76)</summary><blockquote><b>PRD-3.B.1</b> Imperfectly competitive markets include monopoly, oligopoly, and monopolistic competition in product markets and monopsony in factor markets.</blockquote><blockquote><b>PRD-3.B.2</b> In imperfectly competitive output markets and assuming all else is constant, a firm must lower price to sell additional units.</blockquote><blockquote><b>PRD-3.B.3</b> In imperfectly competitive markets, consumers and producers respond to prices that are above the marginal costs of production and/or marginal benefits of consumption (i.e., price is greater than marginal cost in an inefficient market).</blockquote><blockquote><b>PRD-3.B.4</b> Incentives to enter an industry may be mitigated by barriers to entry. Barriers to entry--such as high fixed/start-up costs, legal barriers to entry, and exclusive ownership of key resources--can sustain imperfectly competitive market structures.</blockquote><p>Section 4.1.1 serves PRD-3.B.1; 4.1.2 supplies its monopsony, which Krugman's Module 57 and all of Hoang leave out; 4.1.3 and 4.1.4 supply PRD-3.B.2 and B.3, which Module 57 does not contain (Krugman teaches them in Module 61); 4.1.5 serves PRD-3.B.4. The suggested skill is 1.D: describe the similarities, differences and limitations of models. The profit-maximizing rule, the monopoly graph and the deadweight loss belong to Topic 4.2 (PRD-3.B.5&ndash;B.7, p. 77).</p></details><p class="tb-src"><b>Sources.</b> Krugman, <i>Economics for AP</i>, Module 57, pp. 567&ndash;576, Module 61, pp. 609&ndash;613, and Module 71, p. 701; Hoang, Wray and Chakraborty, <i>Economics</i> (Hodder 2020), Chapter 14, pp. 179&ndash;187 and 196&ndash;199. The cinema, the town employer and the practice numbers are illustrative.</p>
+</div>
+
+</section>
+
+</main>
+</div>
+<script>
+(function(){
+  var $ = function(s, c){ return (c || document).querySelector(s); };
+  var $$ = function(s, c){ return [].slice.call((c || document).querySelectorAll(s)); };
+  /* theme */
+  var root = document.documentElement;
+  try { var t = localStorage.getItem("tb-theme"); if (t) root.setAttribute("data-theme", t); } catch(e){}
+  var tg = $("#tbTheme");
+  if (tg) tg.addEventListener("click", function(){
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+    try { localStorage.setItem("tb-theme", root.getAttribute("data-theme")); } catch(e){}
+  });
+  /* contents, built from the headings */
+  var toc = $("#tbToc");
+  if (toc){
+    var heads = $$("main h2, main h3");
+    toc.innerHTML = "<p>In this topic</p>" + heads.map(function(h){
+      var box = h.closest(".tb-sec, .tb-sub, [id]");
+      return '<a class="' + (h.tagName === "H3" ? "l3" : "l2") + '" href="#' + box.id + '">' + h.textContent + "</a>";
+    }).join("");
+    if ("IntersectionObserver" in window){
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if (e.isIntersecting){
+          $$("a", toc).forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); });
+        }});
+      }, { rootMargin: "-15% 0px -75% 0px" });
+      $$("main .tb-sec, main .tb-sub").forEach(function(s){ io.observe(s); });
+    }
+  }
+  var tb = $("#tbTocBtn");
+  if (tb) tb.addEventListener("click", function(){ document.body.classList.toggle("toc-open"); });
+  /* solved examples: one step at a time */
+  $$(".se").forEach(function(se){
+    var steps = $$(".ex-step", se), ans = $(".se-a", se), next = $(".se-next", se), all = $(".se-all", se), k = 0;
+    function show(){
+      steps.forEach(function(s, i){ s.hidden = i >= k; });
+      ans.hidden = k < steps.length;
+      next.textContent = k === 0 ? "Show the first step" : k < steps.length ? "Show the next step" : "Hide the solution";
+    }
+    next.addEventListener("click", function(){ k = k >= steps.length ? 0 : k + 1; show(); });
+    all.addEventListener("click", function(){ k = steps.length; show(); });
+    show();
+  });
+  /* self-marking questions */
+  $$(".q").forEach(function(q){
+    var key = q.getAttribute("data-key");
+    $$(".q-op", q).forEach(function(b){
+      b.addEventListener("click", function(){
+        $$(".q-op", q).forEach(function(o){
+          var l = o.getAttribute("data-l");
+          o.classList.toggle("ok", l === key);
+          o.classList.toggle("no", o === b && l !== key);
+          $(".q-why", o).hidden = !(l === key || o === b);
+        });
+      });
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var D = {"cases": [["Thousands of farms grow soybeans that buyers cannot tell apart.", "pc", "Krugman CYU 1(b), p. 576"], ["Three firms produce all of a country's aluminum.", "ol", "Krugman CYU 1(a)"], ["Hundreds of fashion designers, each with a style of their own.", "mc", "Krugman CYU 1(c)"], ["The only bicycle shop in a small Alaskan town, far from any other.", "mo", "Krugman CYU 1(d)"], ["The only hospital in a remote region hires all its nurses.", "ms", "Topic 5.4 returns to it"], ["Local hair salons, each with its own look, prices and regulars.", "mc", "Hoang, p. 186"], ["Airbus and Boeing build nearly all large passenger aircraft.", "ol", "Hoang, p. 184"], ["A drug company holds the patent on the only treatment for a condition.", "mo", "Krugman, p. 572"], ["Stalls at a fruit market sell identical carrots at the same price.", "pc", "Hoang, Top tip, p. 181"], ["One supermarket chain buys the milk of every dairy farm in a region.", "ms", "Hoang, p. 179"]], "names": {"pc": "Perfect competition", "mc": "Monopolistic competition", "ol": "Oligopoly", "mo": "Monopoly", "ms": "Monopsony"}, "why": {"pc": "Many sellers of an identical product and free entry: every firm is a price taker.", "mc": "Many sellers and easy entry, but each product is a little different, so each firm has a little market power.", "ol": "A few large, interdependent sellers behind high barriers to entry.", "mo": "One seller of a product with no close substitute, protected by a barrier to entry.", "ms": "One buyer of a factor of production, here labor or milk: market power on the buying side."}};
+  var $ = function(i){ return document.getElementById(i); };
+  function money(v){ return (v < 0 ? "−$" : "$") + Math.abs(v).toLocaleString(); }
+  /* classify the market */
+  var KEY = "tb-4-1-sort", pick = {};
+  try { pick = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ pick = {}; }
+  var ORDER = ["pc", "mc", "ol", "mo", "ms"];
+  function drawSort(){
+    var right = 0, done = 0;
+    $("mkList").innerHTML = D.cases.map(function(c, i){
+      var p = pick[i], btns = ORDER.map(function(k){
+        var cls = p === k ? (k === c[1] ? "c ok" : "c no") : "c";
+        return '<button type="button" class="' + cls + '" data-i="' + i + '" data-k="' + k + '">' + D.names[k] + "</button>";
+      }).join("");
+      if (p){ done++; if (p === c[1]) right++; }
+      var fb = p ? '<p class="mk-f">' + (p === c[1] ? "Right. " : "Not quite: this is " + D.names[c[1]].toLowerCase() + ". ")
+        + D.why[c[1]] + " <i>(" + c[2] + ")</i></p>" : "";
+      return '<div class="mk-r"><p>' + (i + 1) + ". " + c[0] + '</p><div class="row">' + btns + "</div>" + fb + "</div>";
+    }).join("");
+    $("mkScore").textContent = done ? right + " of " + done + " right so far" + (done === D.cases.length ? " — all ten done." : ".")
+      : "Ten markets. Each is one of the five structures.";
+  }
+  $("mkList").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-i]"); if (!b) return;
+    pick[b.getAttribute("data-i")] = b.getAttribute("data-k");
+    try { localStorage.setItem(KEY, JSON.stringify(pick)); } catch(err){}
+    drawSort();
+  });
+  $("mkReset").addEventListener("click", function(){ pick = {}; try { localStorage.removeItem(KEY); } catch(e){} drawSort(); });
+  drawSort();
+  /* the price effect */
+  function P(q){ return 1000 - 50 * q; }
+  function pe(){
+    var q = +$("peQ").value, W = 640, H = 360, l = 66, r = 20, t = 20, b = 40, ymin = -1000, ymax = 1000;
+    function sx(x){ return l + x / 20.5 * (W - l - r); } function sy(y){ return H - b - (y - ymin) / (ymax - ymin) * (H - t - b); }
+    var s = '<line class="ax" x1="' + l + '" y1="' + t + '" x2="' + l + '" y2="' + (H - b) + '"/>'
+      + '<line class="ax" x1="' + l + '" y1="' + sy(0) + '" x2="' + (W - r) + '" y2="' + sy(0) + '"/>'
+      + '<text class="axl" x="' + (l - 6) + '" y="' + (t - 6) + '">Price, MR ($)</text>'
+      + '<text class="axl" x="' + (W - r) + '" y="' + (H - 8) + '" text-anchor="end">Diamonds</text>';
+    for (var x = 2; x <= 20; x += 2) s += '<text class="tk" x="' + sx(x) + '" y="' + (sy(0) + 16) + '" text-anchor="middle">' + x + "</text>";
+    for (var y = -1000; y <= 1000; y += 500) s += '<line class="gr" x1="' + l + '" y1="' + sy(y) + '" x2="' + (W - r) + '" y2="' + sy(y) + '"/><text class="tk" x="' + (l - 6) + '" y="' + (sy(y) + 4) + '" text-anchor="end">' + y + "</text>";
+    function rect(x0, y0, x1, y1, cls){ var a = Math.min(sy(y0), sy(y1)), h = Math.abs(sy(y0) - sy(y1));
+      if (h > 0.1 && x1 > x0) s += '<rect class="' + cls + '" x="' + sx(x0) + '" y="' + a + '" width="' + (sx(x1) - sx(x0)) + '" height="' + h + '"/>'; }
+    rect(q - 1, 0, q, P(q), "qe");
+    rect(0, P(q), q - 1, P(q - 1), "pe");
+    s += '<polyline class="pl tp" points="' + sx(0) + "," + sy(1000) + " " + sx(20) + "," + sy(0) + '"/>';
+    s += '<polyline class="pl mp" points="' + sx(0) + "," + sy(1000) + " " + sx(20) + "," + sy(-1000) + '"/>';
+    s += '<text class="lb tp" x="' + (sx(20) - 4) + '" y="' + (sy(0) - 8) + '" text-anchor="end">D</text>';
+    s += '<text class="lb mp" x="' + (sx(20) - 6) + '" y="' + (sy(-1000) + 4) + '" text-anchor="end">MR</text>';
+    s += '<circle class="dt tp" cx="' + sx(q) + '" cy="' + sy(P(q)) + '" r="5"/>';
+    var mr = P(q) - 50 * (q - 1);
+    s += '<circle class="dt mp" cx="' + sx(q - 0.5) + '" cy="' + sy(mr) + '" r="5"/>';
+    $("peG").innerHTML = '<svg class="tb-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="De Beers demand and marginal revenue">' + s + "</svg>";
+    $("peP").textContent = money(P(q)); $("peTR").textContent = money(P(q) * q);
+    $("peQE").textContent = "+" + money(P(q)); $("pePE").textContent = money(-50 * (q - 1)); $("peMR").textContent = money(mr);
+    var say = q === 1 ? "The 1st diamond has no price effect: nothing was selling before, so MR = P = " + money(P(1)) + "."
+      : "Diamond " + q + " sells for " + money(P(q)) + " (green), but the " + (q - 1) + " already selling each lose $50: " + money(-50 * (q - 1))
+        + " (amber). MR = " + money(mr) + ", " + money(P(q) - mr) + " below the price.";
+    if (mr < 0) say += " The price effect is now larger than the quantity effect, so selling more lowers total revenue.";
+    else if (mr === 50) say += " This is the 10th diamond of Krugman's example.";
+    $("peSay").textContent = say + " A price taker would earn its full price on every extra unit.";
+  }
+  $("peQ").addEventListener("input", pe); pe();
+})();
+</script>
+</body>
+</html>

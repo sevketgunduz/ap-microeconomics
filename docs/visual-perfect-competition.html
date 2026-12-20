@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Perfect competition, in pictures: AP Microeconomics</title><style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#1b2430;--mute:#5a6776;--line:#d6dee8;--navy:#173a5e;--accent:#2f6da8;
+--mc:#c0392b;--atc:#2f6da8;--avc:#2e8b57;--price:#1b2430;--gain:#2e8b57;--loss:#d9822b;--lrs:#7b4fb0;--soft:#eef3f9;
+--m57:#7b4fb0;--m58:#2f6da8;--m59:#2e8b57;--m60:#c27a1a;--hoang:#7a8794;--shadow:0 1px 3px rgba(20,40,70,.12)}
+html[data-theme=dark]{--bg:#10161d;--card:#18212b;--ink:#e6edf4;--mute:#9db0c2;--line:#2c3a49;--navy:#8fb8e6;--accent:#6aa7e0;
+--mc:#ff7b6b;--atc:#6aa7e0;--avc:#58c88a;--price:#e6edf4;--gain:#58c88a;--loss:#f0a04b;--lrs:#b48ae6;--soft:#1f2b38;
+--m57:#b48ae6;--m58:#6aa7e0;--m59:#58c88a;--m60:#f0b45a;--hoang:#9db0c2;--shadow:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,Calibri,Arial,sans-serif}
+header.top{background:linear-gradient(135deg,#173a5e,#2f6da8);color:#fff;padding:22px 20px 16px}
+header.top h1{margin:0;font-size:clamp(24px,4vw,36px);letter-spacing:-.5px}
+header.top p{margin:4px 0 0;opacity:.92;font-size:15px}
+header.top .toplinks a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media print{header.top .toplinks{display:none}}
+nav.bar{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:4px;
+overflow-x:auto;padding:6px 12px;box-shadow:var(--shadow)}
+nav.bar a{flex:none;text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:16px;font-size:14px;border:1px solid transparent}
+nav.bar a:hover{background:var(--soft)}
+nav.bar a.on{background:var(--navy);color:var(--card)}
+nav.bar button{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:4px 12px;cursor:pointer}
+main{max-width:1120px;margin:0 auto;padding:14px 14px 60px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px;margin:18px 0;box-shadow:var(--shadow);scroll-margin-top:56px}
+section.card.flash{animation:flash 1.4s}
+@keyframes flash{0%{box-shadow:0 0 0 4px var(--accent)}100%{box-shadow:var(--shadow)}}
+h2{margin:0 0 2px;font-size:24px;color:var(--navy)}
+h3{margin:16px 0 6px;font-size:17px;color:var(--navy)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:2px 9px;color:#fff;vertical-align:middle;margin-right:6px}
+.tag.m57{background:var(--m57)}.tag.m58{background:var(--m58)}.tag.m59{background:var(--m59)}.tag.m60{background:var(--m60)}.tag.hoang{background:var(--hoang)}
+.lead{color:var(--mute);margin:2px 0 12px}
+.term{border-bottom:2px dotted var(--accent);cursor:help;white-space:nowrap}
+.term:hover,.term:focus{background:var(--soft);outline:none}
+.wy{display:inline-block;min-width:16px;height:16px;line-height:15px;margin:0 3px 0 5px;border:1.5px solid var(--accent);border-radius:50%;color:var(--accent);font-size:11px;font-weight:700;text-align:center;cursor:help;vertical-align:1px;font-style:normal}
+.wy:hover,.wy:focus{background:var(--accent);color:#fff;outline:none}
+#tip{position:fixed;z-index:99;max-width:350px;background:#1b2430;color:#fff;border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.35;
+box-shadow:0 6px 24px rgba(0,0,0,.35);pointer-events:none}
+#tip b{display:block;margin-bottom:2px;color:#9fd0ff}#tip .ex{display:block;margin-top:6px;padding-top:5px;border-top:1px solid #3a4756;color:#ffe3a0}#tip .ex i{font-style:normal;font-weight:700;color:#ffc857}#tip em{display:block;margin-top:5px;color:#b9c6d4;font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:820px){.grid2,.grid3,.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:inherit}
+/* graph vocabulary: the same colour means the same thing everywhere */
+.ax{fill:none;stroke:var(--mute);stroke-width:1.4}
+.tk{font-size:10.5px;fill:var(--mute)}.al{font-size:11px;fill:var(--mute)}
+.mc{fill:none;stroke:var(--mc);stroke-width:2.6;stroke-linejoin:round}
+.atc{fill:none;stroke:var(--atc);stroke-width:2.4;stroke-linejoin:round}
+.avc{fill:none;stroke:var(--avc);stroke-width:2.4;stroke-linejoin:round}
+.dl{fill:none;stroke:var(--price);stroke-width:2.6}
+.gd{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:4 4}
+.ghost{fill:none;stroke:var(--mute);stroke-width:1.6;stroke-dasharray:6 4;opacity:.7}
+.lrs{fill:none;stroke:var(--lrs);stroke-width:2.6;stroke-dasharray:7 4}
+.gain{fill:var(--gain);fill-opacity:.32;stroke:var(--gain);stroke-width:1}
+.lossa{fill:var(--loss);fill-opacity:.38;stroke:var(--loss);stroke-width:1}
+.pt{fill:var(--price);stroke:var(--card);stroke-width:1.5}
+.pt.k{fill:var(--accent)}
+.hit{fill:none;stroke:transparent;stroke-width:14;cursor:help}
+.mcl{font-size:12px;font-weight:700;fill:var(--mc)}.atcl{font-size:12px;font-weight:700;fill:var(--atc)}.avcl{font-size:12px;font-weight:700;fill:var(--avc)}
+.dll{font-size:12px;font-weight:700;fill:var(--price)}.lrsl{font-size:12px;font-weight:700;fill:var(--lrs)}
+.note{font-size:11.5px;fill:var(--mute)}.big{font-size:13px;font-weight:700;fill:var(--ink)}
+.gnl{fill:var(--gain);font-size:13px;font-weight:700}.lsl{fill:var(--loss);font-size:13px;font-weight:700}
+/* concept map */
+.cmap .edge{stroke:var(--mute);stroke-width:1.5;fill:none}.cmap .arrowhead{fill:var(--mute)}
+.cmap .elab{font-size:11px;fill:var(--mute);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.cmap .node{cursor:pointer}.cmap .node rect{fill:var(--card);stroke-width:2.4}
+.cmap .node text{font-size:13px;font-weight:600;fill:var(--ink)}
+.cmap .node.m57 rect{stroke:var(--m57)}.cmap .node.m58 rect{stroke:var(--m58)}.cmap .node.m59 rect{stroke:var(--m59)}.cmap .node.m60 rect{stroke:var(--m60)}
+.cmap .node.hoang rect{stroke:var(--hoang);stroke-dasharray:5 3}
+.cmap .node:hover rect,.cmap .node:focus rect{fill:var(--soft)}.cmap .node:focus{outline:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend span i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:8px 0}
+.ctl label{font-weight:600}
+input[type=range]{flex:1 1 260px;min-width:180px;accent-color:var(--accent);height:28px}
+.val{font-size:22px;font-weight:800;color:var(--navy);min-width:70px}
+button.btn,.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 14px;font:inherit;cursor:pointer}
+button.btn:hover,.chip:hover{background:var(--soft)}
+button.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.on{background:var(--navy);color:var(--card);border-color:var(--navy)}
+.track{height:10px;border-radius:5px;margin:-2px 0 4px}
+.zones{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.kpi small{display:block;color:var(--mute);font-size:12px}.kpi b{font-size:21px;color:var(--navy)}
+.kpi.good b{color:var(--gain)}.kpi.bad b{color:var(--loss)}
+.badge{display:inline-block;font-weight:800;border-radius:10px;padding:6px 12px;color:#fff;font-size:15px}
+.badge.profit,.badge.zero{background:var(--gain)}.badge.loss{background:var(--loss)}.badge.shut,.badge.indiff{background:var(--mc)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media(max-width:820px){.four{grid-template-columns:1fr 1fr}}
+.four div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);font-size:14px}
+.four h4{margin:0 0 3px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.formula{font:600 15px "Cambria Math","Segoe UI",serif}
+/* decision tree */
+.dt rect,.dt polygon{fill:var(--card);stroke:var(--line);stroke-width:2;transition:all .25s}
+.dt text{font-size:12.5px;fill:var(--ink);font-weight:600}
+.dt .on rect,.dt .on polygon{stroke-width:3.5}
+.dt .qn.on polygon{fill:var(--soft);stroke:var(--accent)}.dt .step.on rect{fill:var(--soft);stroke:var(--accent)}
+.dt .res.good.on rect{fill:var(--gain);stroke:var(--gain)}.dt .res.mid.on rect{fill:var(--loss);stroke:var(--loss)}.dt .res.bad.on rect{fill:var(--mc);stroke:var(--mc)}
+.dt .res.on text{fill:#fff}
+.dt .res.off,.dt .qn.off{opacity:.45}
+.dt .link{stroke:var(--line);stroke-width:2.5;fill:none}.dt .link.on{stroke:var(--accent);stroke-width:4}
+.dt .yn{font-size:12px;font-weight:800;fill:var(--mute)}
+/* structures */
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+@media(max-width:700px){.sgrid{grid-template-columns:1fr 1fr}}
+.dotbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:200px}
+.dotbox circle,.dotbox rect,.dotbox polygon{transition:all .3s}
+.attr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+@media(max-width:600px){.attr{grid-template-columns:1fr 1fr}}
+.attr div{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card)}
+.attr small{display:block;color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}.attr b{color:var(--navy)}
+.meter{display:flex;gap:4px;margin-top:4px}.meter i{flex:1;height:10px;border-radius:3px;background:var(--line)}.meter i.on{background:var(--mc)}
+/* traits */
+.trait{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:var(--bg)}
+.trait svg{height:70px;width:auto;margin:0 auto 4px}.trait b{display:block}.trait span{font-size:13.5px;color:var(--mute)}
+/* lights */
+.lights{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+@media(max-width:700px){.lights{grid-template-columns:1fr 1fr}}
+.light{border:2px solid var(--line);border-radius:10px;padding:7px 9px;font-size:13.5px;background:var(--card);transition:all .3s}
+.light i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--line);margin-right:6px;vertical-align:-1px}
+.light.on{border-color:var(--gain)}.light.on i{background:var(--gain)}
+.arrowmsg{font-weight:800;padding:6px 12px;border-radius:10px;display:inline-block}
+.arrowmsg.up{background:var(--gain);color:#fff}.arrowmsg.down{background:var(--loss);color:#fff}.arrowmsg.flat{background:var(--accent);color:#fff}
+/* practice */
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--card)}
+.q .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.opt:hover{background:var(--soft)}.opt.right{background:var(--gain);color:#fff;border-color:var(--gain)}.opt.wrong{background:var(--mc);color:#fff;border-color:var(--mc)}
+.why{margin-top:6px;font-size:14px;color:var(--mute);display:none}.q.done .why{display:block}
+.score{font-weight:800;color:var(--navy)}
+.flip{perspective:700px;height:112px}.flip>div{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flip.on>div{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--card);font-size:14.5px}
+.flip .f{font-weight:700;color:var(--navy)}.flip .b{transform:rotateY(180deg);background:var(--soft)}
+table.dec{border-collapse:collapse;width:100%;font-size:14px}
+table.dec th,table.dec td{border:1px solid var(--line);padding:6px 9px;text-align:left}table.dec th{background:var(--soft);color:var(--navy)}
+details.about{margin-top:10px;font-size:14px}details.about summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.kd{font-size:13px;color:var(--mute)}
+.sub{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{nav.bar,.ctl,#tip,button.btn,.chip,input{display:none!important}header.top{background:none;color:#000}section.card{break-inside:avoid;box-shadow:none}
+.flip{height:auto}.flip>div{transform:none!important}.flip .f,.flip .b{position:static;backface-visibility:visible;transform:none}.why{display:block}}
+</style></head><body>
+<header class="top">
+  <h1>Perfect competition, in pictures</h1>
+  <p>AP Microeconomics · Unit 3, Topics 3.5&ndash;3.7 · Krugman Modules 57&ndash;60 · Hoang, Wray &amp; Chakraborty, Ch. 14</p>
+  <p class="toplinks"><a href="https://sevketgunduz.github.io/ap-microeconomics/">Course site</a> · <a href="visual_perfect_competition_handout.pdf">Printable handout (PDF)</a></p>
+  <p class="sub" style="color:#dbe8f6">Hover or tap any <span class="term" style="border-color:#fff" tabindex="0" data-term="price taker">dotted term</span> for its meaning and the page in each book. Everything with a slider is live.</p>
+</header>
+<nav class="bar" id="nav">
+  <a href="#sec-map">Map</a><a href="#sec-struct">Structures</a><a href="#sec-taker">Price taker</a><a href="#sec-lab">Profit lab</a>
+  <a href="#sec-market">Market &amp; firm</a><a href="#sec-types">Three industries</a><a href="#sec-eff">Efficiency</a><a href="#sec-words">Word decoder</a><a href="#sec-practice">Practice</a>
+  <button id="theme" type="button" aria-label="Switch light or dark">◐ Theme</button>
+</nav>
+<main>
+
+<section class="card" id="sec-map">
+  <h2>The whole topic on one map</h2>
+  <p class="lead">Click a box to jump to it. Colour shows the module.</p>
+  <svg class="cmap" viewBox="0 0 940 700" role="img" aria-label="Concept map of perfect competition"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs><line class="edge" x1="386.0" y1="59.0" x2="200.0" y2="105.5" marker-end="url(#arr)"/><line class="edge" x1="432.7" y1="59.0" x2="350.9" y2="105.0" marker-end="url(#arr)"/><line class="edge" x1="491.0" y1="59.0" x2="537.0" y2="105.0" marker-end="url(#arr)"/><line class="edge" x1="542.3" y1="59.0" x2="700.8" y2="105.0" marker-end="url(#arr)"/><line class="edge" x1="132.3" y1="149.0" x2="185.5" y2="199.0" marker-end="url(#arr)"/><text class="elab" x="172.9" y="172.0" text-anchor="middle">none can move the price</text><line class="edge" x1="287.7" y1="149.0" x2="234.5" y2="199.0" marker-end="url(#arr)"/><line class="edge" x1="210.0" y1="243.0" x2="210.0" y2="283.0" marker-end="url(#arr)"/><text class="elab" x="196.0" y="261.0" text-anchor="middle">so demand is flat</text><line class="edge" x1="210.0" y1="327.0" x2="210.0" y2="369.0" marker-end="url(#arr)"/><text class="elab" x="196.0" y="346.0" text-anchor="middle">profit rule</text><line class="edge" x1="193.6" y1="413.0" x2="128.0" y2="497.0" marker-end="url(#arr)"/><text class="elab" x="156.6" y="440.4" text-anchor="middle">P vs ATC</text><line class="edge" x1="231.3" y1="413.0" x2="316.6" y2="497.0" marker-end="url(#arr)"/><text class="elab" x="275.2" y="440.4" text-anchor="middle">P vs AVC</text><line class="edge" x1="570.1" y1="149.0" x2="689.0" y2="397.0" marker-end="url(#arr)"/><text class="elab" x="643.5" y="271.0" text-anchor="middle">lets firms move</text><line class="edge" x1="213.0" y1="502.5" x2="570.0" y2="442.0" marker-end="url(#arr)"/><line class="edge" x1="415.6" y1="499.0" x2="617.2" y2="443.0" marker-end="url(#arr)"/><line class="edge" x1="700.0" y1="441.0" x2="700.0" y2="477.0" marker-end="url(#arr)"/><line class="edge" x1="700.0" y1="521.0" x2="700.0" y2="557.0" marker-end="url(#arr)"/><text class="elab" x="686.0" y="537.0" text-anchor="middle">until profit is zero</text><line class="edge" x1="700.0" y1="601.0" x2="700.0" y2="637.0" marker-end="url(#arr)"/><g class="node m57" tabindex="0" role="link" data-go="sec-struct" data-term="perfect competition" aria-label="Perfect competition"><rect x="360.0" y="20.0" width="220" height="36" rx="9"/><text x="470" y="42" text-anchor="middle">Perfect competition</text></g><g class="node m57" tabindex="0" role="link" data-go="sec-taker" data-term="market share" aria-label="Many small firms"><rect x="25.0" y="110.0" width="170" height="36" rx="9"/><text x="110" y="132" text-anchor="middle">Many small firms</text></g><g class="node m57" tabindex="0" role="link" data-go="sec-taker" data-term="identical product" aria-label="Identical product"><rect x="225.0" y="110.0" width="170" height="36" rx="9"/><text x="310" y="132" text-anchor="middle">Identical product</text></g><g class="node m57" tabindex="0" role="link" data-go="sec-market" data-term="free entry and exit" aria-label="Free entry and exit"><rect x="475.0" y="110.0" width="170" height="36" rx="9"/><text x="560" y="132" text-anchor="middle">Free entry and exit</text></g><g class="node hoang" tabindex="0" role="link" data-go="sec-taker" data-term="perfect information" aria-label="Perfect information"><rect x="685.0" y="110.0" width="190" height="36" rx="9"/><text x="780" y="132" text-anchor="middle">Perfect information</text></g><g class="node m58" tabindex="0" role="link" data-go="sec-taker" data-term="price taker" aria-label="Price taker"><rect x="115.0" y="204.0" width="190" height="36" rx="9"/><text x="210" y="226" text-anchor="middle">Price taker</text></g><g class="node m58" tabindex="0" role="link" data-go="sec-lab" data-term="perfectly elastic" aria-label="D = MR = P  (flat line)"><rect x="100.0" y="288.0" width="220" height="36" rx="9"/><text x="210" y="310" text-anchor="middle">D = MR = P  (flat line)</text></g><g class="node m58" tabindex="0" role="link" data-go="sec-lab" data-term="profit-maximizing rule" aria-label="Produce where MR = MC"><rect x="100.0" y="374.0" width="220" height="36" rx="9"/><text x="210" y="396" text-anchor="middle">Produce where MR = MC</text></g><g class="node m59" tabindex="0" role="link" data-go="sec-lab" data-term="economic profit" aria-label="Profit = (P − ATC) × Q"><rect x="10.0" y="502.0" width="200" height="36" rx="9"/><text x="110" y="524" text-anchor="middle">Profit = (P − ATC) × Q</text></g><g class="node m59" tabindex="0" role="link" data-go="sec-lab" data-term="shut-down price" aria-label="P < min AVC: shut down"><rect x="230.0" y="502.0" width="220" height="36" rx="9"/><text x="340" y="524" text-anchor="middle">P < min AVC: shut down</text></g><g class="node m60" tabindex="0" role="link" data-go="sec-market" data-term="entry" aria-label="Profit: entry · Loss: exit"><rect x="575.0" y="402.0" width="250" height="36" rx="9"/><text x="700" y="424" text-anchor="middle">Profit: entry · Loss: exit</text></g><g class="node m60" tabindex="0" role="link" data-go="sec-market" data-term="long-run industry supply curve" aria-label="Supply shifts, price moves"><rect x="575.0" y="482.0" width="250" height="36" rx="9"/><text x="700" y="504" text-anchor="middle">Supply shifts, price moves</text></g><g class="node m60" tabindex="0" role="link" data-go="sec-market" data-term="zero economic profit" aria-label="P = MC = min ATC, zero profit"><rect x="565.0" y="562.0" width="270" height="36" rx="9"/><text x="700" y="584" text-anchor="middle">P = MC = min ATC, zero profit</text></g><g class="node m60" tabindex="0" role="link" data-go="sec-eff" data-term="allocative efficiency" aria-label="Allocative + productive efficiency"><rect x="565.0" y="642.0" width="270" height="36" rx="9"/><text x="700" y="664" text-anchor="middle">Allocative + productive efficiency</text></g></svg>
+  <div class="legend"><span><i style="background:var(--m57)"></i>Module 57 structures</span><span><i style="background:var(--m58)"></i>Module 58 the price taker</span>
+  <span><i style="background:var(--m59)"></i>Module 59 profit, loss, shut-down</span><span><i style="background:var(--m60)"></i>Module 60 the long run</span>
+  <span><i style="background:var(--hoang)"></i>Hoang only (dashed)</span></div>
+</section>
+
+<section class="card" id="sec-struct">
+  <h2><span class="tag m57">Module 57</span>Four market structures</h2>
+  <p class="lead">Two questions sort every market into a <span class="term" tabindex="0" data-term="market structure">market structure</span>: how many sellers, and is the product the same? Pick one.</p>
+  <div class="sgrid" id="sbtns"></div>
+  <div class="grid2">
+    <div class="dotbox"><svg id="sdots" viewBox="0 0 400 220" role="img" aria-label="Firms in the market"></svg></div>
+    <div id="sinfo"></div>
+  </div>
+  <p class="sub">This page goes deep on the first one. <span class="term" tabindex="0" data-term="imperfect competition">imperfect competition</span> covers the other three, which you meet in Unit 4.</p>
+</section>
+
+<section class="card" id="sec-taker">
+  <h2><span class="tag m58">Module 58</span>Meet the price taker</h2>
+  <p class="lead">Four conditions, one result: no firm can move the price.<span class="wy" tabindex="0" data-why="pt-nomove" aria-label="Why? No single farm can move the price">?</span></p>
+  <div class="grid4" id="traits"></div>
+  <h3>How small is one farm? Move the slider.</h3>
+  <div class="ctl"><label for="nfarm">Farms in the industry</label><input type="range" id="nfarm" min="1" max="250" value="250"><span class="val" id="nfarmv"></span></div>
+  <div class="grid2">
+    <div class="panel"><svg id="dotgrid" viewBox="0 0 440 200" role="img" aria-label="Dot grid of farms"></svg></div>
+    <div class="panel"><svg id="doublegraph" viewBox="0 0 440 200" role="img" aria-label="What happens to price if our farm doubles output"></svg></div>
+  </div>
+  <p class="sub">The market sells 1,000 bushels at $14 (Module 60's long-run equilibrium). One farm doubles its output.<span class="wy" tabindex="0" data-why="double" aria-label="Why? The price effect of doubling one farm's output">?</span></p>
+  <h3>What a flat demand line means for revenue</h3>
+  <div class="grid3">
+    <div class="panel"><b><span class="term" tabindex="0" data-term="total revenue">total revenue</span></b><br><span class="formula">TR = P × Q</span><br><span class="sub">Each bushel adds the price.</span></div>
+    <div class="panel"><b><span class="term" tabindex="0" data-term="marginal revenue">marginal revenue</span></b><br><span class="formula">MR = P</span><br><span class="sub">Extra bushel, extra revenue of exactly P.</span><span class="wy" tabindex="0" data-why="mr-p" aria-label="Why? MR = P for a price taker">?</span></div>
+    <div class="panel"><b><span class="term" tabindex="0" data-term="average revenue">average revenue</span></b><br><span class="formula">AR = P</span><br><span class="sub">So D = MR = AR = P: one flat line.</span><span class="wy" tabindex="0" data-why="flat-d" aria-label="Why? The firm's demand curve is horizontal">?</span></div>
+  </div>
+</section>
+
+<section class="card" id="sec-lab">
+  <h2><span class="tag m58">58</span><span class="tag m59">59</span>Profit lab: set the price</h2>
+  <p class="lead">Drag the price. The graph, the numbers and the decision tree all follow.</p>
+  <div class="ctl"><label for="price">Market price</label><input type="range" id="price" min="2" max="24" step="0.5" value="18"><span class="val" id="pricev"></span></div>
+  <div id="track" class="track"></div>
+  <div class="zones" style="margin:0 14px"><span style="width:36.4%"><span class="term" tabindex="0" data-term="shut down">shut down</span> (below <span class="term" tabindex="0" data-term="shut-down price">$10</span>)<span class="wy" tabindex="0" data-why="shut-below-10" aria-label="Why? Shut down below $10">?</span></span><span style="width:18.2%;text-align:center">loss, produce<span class="wy" tabindex="0" data-why="loss-produce" aria-label="Why? Keep producing at a loss between $10 and $14">?</span></span><span style="width:45.4%;text-align:right">profit (above <span class="term" tabindex="0" data-term="break-even price">$14</span>)<span class="wy" tabindex="0" data-why="profit-above-14" aria-label="Why? Profit above $14">?</span></span></div>
+  <div class="grid2" style="margin-top:8px">
+    <div class="panel"><svg id="firmg" viewBox="0 0 440 330" role="img" aria-label="One farm's cost curves and the price line"></svg>
+      <p class="sub" style="margin:4px 0 0">Curves: <span class="term" tabindex="0" data-term="marginal cost">MC</span> · <span class="term" tabindex="0" data-term="average total cost">ATC</span> · <span class="term" tabindex="0" data-term="average variable cost">AVC</span>. Hover a curve or a dot.<span class="wy" tabindex="0" data-why="mc-cuts" aria-label="Why? MC cuts ATC and AVC at their lowest points">?</span></p></div>
+    <div>
+      <div class="cards" id="kpis"></div>
+      <div id="verdict" style="margin:6px 0"></div>
+      <div class="panel"><svg id="profbars" viewBox="0 0 440 170" role="img" aria-label="Profit at each output"></svg></div>
+    </div>
+  </div>
+  <p class="sub">The $14 <span class="term" tabindex="0" data-term="fixed cost">fixed cost</span> is a <span class="term" tabindex="0" data-term="sunk cost">sunk cost</span> in the short run: the farm pays it whatever it does, so it never decides whether to produce.<span class="wy" tabindex="0" data-why="sunk" aria-label="Why? Fixed cost cannot decide whether to produce">?</span></p>
+  <h3>Follow the decision</h3>
+  <div class="panel"><svg class="dt" id="dtree" viewBox="0 0 900 300" role="img" aria-label="Decision tree"></svg></div>
+  <h3>The same idea, four ways</h3>
+  <div class="four" id="fourways"></div>
+</section>
+
+<section class="card" id="sec-market">
+  <h2><span class="tag m60">Module 60</span>Market and firm, side by side</h2>
+  <p class="lead">Add or remove farms. Profit pulls farms in, loss pushes them out, and the market finds its own balance.<span class="wy" tabindex="0" data-why="entry-exit" aria-label="Why? Profit attracts entry; loss drives exit">?</span> The market supply curve adds up every farm's <span class="term" tabindex="0" data-term="short-run supply curve">short-run supply curve</span>.<span class="wy" tabindex="0" data-why="supply-sum" aria-label="Why? Market supply adds up the farms">?</span></p>
+  <div class="ctl"><label for="farms">Farms</label><input type="range" id="farms" min="50" max="400" step="1" value="100"><span class="val" id="farmsv"></span></div>
+  <div class="ctl">
+    <button class="chip" id="p100" type="button">100 farms</button><button class="chip" id="p167" type="button">167 farms</button><button class="chip" id="p250" type="button">250 farms</button>
+    <span style="flex:1"></span>
+    <button class="chip on" id="d1" type="button">Demand D₁</button><button class="chip" id="d2" type="button">Demand rises to D₂</button>
+    <button class="btn pri" id="adjust" type="button">▶ Let the market adjust</button>
+  </div>
+  <div class="grid2">
+    <div class="panel"><svg id="mkt" viewBox="0 0 440 330" role="img" aria-label="Market supply and demand"></svg></div>
+    <div class="panel"><svg id="mfirm" viewBox="0 0 440 330" role="img" aria-label="One farm"></svg></div>
+  </div>
+  <div class="cards" id="mkpis"></div>
+  <div id="mmsg" style="margin:4px 0"></div>
+  <div class="lights" id="lights"></div>
+</section>
+
+<section class="card" id="sec-types">
+  <h2><span class="tag m60">Module 60</span>Three kinds of industry</h2>
+  <p class="lead">Demand rises. Entry brings the price down, but how far depends on what entry does to input prices.<span class="wy" tabindex="0" data-why="types-inputs" aria-label="Why? How far the price falls depends on input prices">?</span> A schematic, so no scale.</p>
+  <div class="ctl" id="typebtns"></div>
+  <div class="ctl"><button class="btn" id="tback" type="button">◀ Back</button><button class="btn pri" id="tnext" type="button">Next ▶</button><span id="tstep" class="sub"></span></div>
+  <div class="grid2"><div class="panel"><svg id="typeg" viewBox="0 0 440 330" role="img" aria-label="Long-run supply"></svg></div><div id="typeinfo"></div></div>
+</section>
+
+<section class="card" id="sec-eff">
+  <h2><span class="tag m60">Module 60</span>Why economists like it: efficiency</h2>
+  <p class="lead">Slide the quantity. Only at the equilibrium is no gain from trade wasted.<span class="wy" tabindex="0" data-why="eff-only-eq" aria-label="Why? Only the equilibrium wastes no gain">?</span></p>
+  <div class="ctl"><label for="qeff">Market quantity</label><input type="range" id="qeff" min="750" max="1250" step="10" value="1000"><span class="val" id="qeffv"></span></div>
+  <div class="grid2">
+    <div class="panel"><svg id="effg" viewBox="0 0 440 330" role="img" aria-label="Demand, supply and wasted gain"></svg></div>
+    <div><div class="cards" id="ekpis" style="grid-template-columns:1fr 1fr"></div><div id="emsg"></div>
+      <div class="grid2" style="margin-top:8px"><div class="light on" id="e1"><i></i><span class="term" tabindex="0" data-term="allocative efficiency">Allocative</span>: P = MC<span class="wy" tabindex="0" data-why="alloc" aria-label="Why? P = MC means allocative efficiency">?</span></div><div class="light" id="e2"><i></i><span class="term" tabindex="0" data-term="productive efficiency">Productive</span>: P = min ATC (long run)<span class="wy" tabindex="0" data-why="prod" aria-label="Why? Productive efficiency is P = minimum ATC">?</span></div></div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:12px">Demand shows the <span class="term" tabindex="0" data-term="marginal benefit">marginal benefit</span> of the last unit and supply its <span class="term" tabindex="0" data-term="marginal cost">marginal cost</span>. The price is a <span class="term" tabindex="0" data-term="price signal">price signal</span>: it tells producers what buyers value and buyers what units cost, and rewards both for acting on it.<span class="wy" tabindex="0" data-why="price-signal" aria-label="Why? Prices carry information">?</span> In the long run every firm also produces at <span class="term" tabindex="0" data-term="efficient scale">efficient scale</span>, the lowest point of its ATC.<span class="wy" tabindex="0" data-why="prod" aria-label="Why? Productive efficiency is P = minimum ATC">?</span></p>
+</section>
+
+<section class="card" id="sec-words">
+  <h2>Two books, one exam: word decoder</h2>
+  <p class="lead">Krugman, Hoang and the AP exam sometimes use different words for the same thing. Use the exam's.</p>
+  <table class="dec"><tr><th>Idea</th><th>Krugman says</th><th>Hoang says</th><th>Write on the exam</th></tr>
+  <tr><td>MR = MC</td><td>optimal output rule</td><td>MC = MR, profit maximization</td><td><b><span class="term" tabindex="0" data-term="profit-maximizing rule">profit-maximizing rule</span></b><span class="wy" tabindex="0" data-why="p-mc" aria-label="Why? Produce where MC reaches P">?</span></td></tr>
+  <tr><td>Profit above normal</td><td>profit</td><td><span class="term" tabindex="0" data-term="abnormal profit">abnormal profit</span></td><td><b><span class="term" tabindex="0" data-term="economic profit">economic profit</span></b></td></tr>
+  <tr><td>Revenue just covers all costs</td><td>break even</td><td>normal profit</td><td><b><span class="term" tabindex="0" data-term="zero economic profit">zero economic profit</span></b></td></tr>
+  <tr><td>Cost per unit</td><td>ATC</td><td>SRAC / LRAC</td><td><b>ATC</b></td></tr>
+  <tr><td>Flat demand for one firm</td><td>horizontal demand curve</td><td>D = AR = MR, perfectly price elastic</td><td><b>D = MR = P</b>, perfectly elastic</td></tr>
+  <tr><td>Firm leaves the industry</td><td>shut down (p. 586, long run)</td><td>exit</td><td><b>exit</b> (long run). Shut-down is the short run.<span class="wy" tabindex="0" data-why="shut-vs-exit" aria-label="Why? Shut down is short run; exit is long run">?</span></td></tr>
+  <tr><td>P = MC</td><td>not named (allocative is 0 times in the book)</td><td>allocative efficiency</td><td><b>allocative efficiency</b><span class="wy" tabindex="0" data-why="alloc" aria-label="Why? P = MC means allocative efficiency">?</span></td></tr>
+  </table>
+</section>
+
+<section class="card" id="sec-practice">
+  <h2>Check yourself</h2>
+  <h3>1. Read the graph: what happens at this price?</h3>
+  <p class="lead">Same farm, six prices. Pick one, then see the answer on the graph.</p>
+  <div id="spot"></div>
+  <h3>2. Quick questions <span class="score" id="mscore"></span></h3>
+  <div id="mcq"></div>
+  <h3>3. Flip to test your memory</h3>
+  <div class="grid4" id="cards"></div>
+  <h3>4. Draw it from memory</h3>
+  <p class="lead">Sketch each graph on paper first, then tick what you got right and reveal the answer.</p>
+  <div class="grid3" id="draw"></div>
+</section>
+
+<section class="card" id="sec-about">
+  <h2>Why this page looks the way it does</h2>
+  <details class="about" open><summary>The learning ideas behind the design</summary>
+  <table class="dec" style="margin-top:8px"><tr><th>Technique</th><th>Where you see it</th></tr>
+  <tr><td><b>Dual coding</b>: words and pictures together</td><td>Every idea has a graph, a number and a sentence (see <i>The same idea, four ways</i>)</td></tr>
+  <tr><td><b>Concept map</b></td><td>The map at the top; boxes link to the working sections</td></tr>
+  <tr><td><b>Signalling</b>: colour with one meaning</td><td>Red MC, blue ATC, green AVC, purple LRS; green fill is profit, orange is loss</td></tr>
+  <tr><td><b>Segmenting and learner control</b></td><td>Sliders and buttons let you move at your own pace</td></tr>
+  <tr><td><b>Words next to the picture</b> (spatial contiguity)</td><td>Labels sit on the curves; definitions pop up where the word is</td></tr>
+  <tr><td><b>Multiple representations</b></td><td>Graph, table, formula and words for the same decision</td></tr>
+  <tr><td><b>Retrieval practice</b></td><td>Read-the-graph, questions, flash cards, draw from memory</td></tr></table>
+  <p class="kd">Sources: Mayer &amp; Moreno (2002) on multimedia learning; Emory Rollins Teaching and Learning Center on dual coding; Central Michigan University on dual coding; tutor2u on visuals in economics teaching.</p>
+  </details>
+  <p class="kd">Numbers come from Krugman's farm (Table 58.2, fixed cost $14) and the blueberry-market lines of Modules 58&ndash;60: market demand P = 22 − Q ÷ 125, marginal cost plotted halfway between quantities, as in the book.</p>
+</section>
+
+</main>
+<div id="tip" hidden></div>
+<script>
+
+const FC=14, VC=[0,16,22,30,42,58,78,102], TC=VC.map(v=>v+FC);
+const MCu=VC.map((v,i)=>i?v-VC[i-1]:null);
+function tcAt(q){const i=Math.min(Math.floor(q),6),f=q-i;return TC[i]+(TC[i+1]-TC[i])*f;}
+function farmQ(p){return p<10?0:(p+2)/4;}
+function eqP(n,shift){return Math.max((2750+shift-n/2)/(n/4+125),10);}
+function firmAt(p){const q=farmQ(p);return {q:q,profit:q?p*q-tcAt(q):-FC};}
+function best(p){let b=-Infinity,qs=[];for(let q=1;q<=7;q++){const v=p*q-TC[q];
+  if(v>b+1e-9){b=v;qs=[q];}else if(Math.abs(v-b)<1e-9)qs.push(q);}return {profit:b,qs:qs};}
+function verdict(p){const b=best(p).profit;if(b>1e-9)return 'profit';if(Math.abs(b)<=1e-9)return 'zero';
+  if(b>-FC+1e-9)return 'loss';if(Math.abs(b+FC)<=1e-9)return 'indiff';return 'shut';}
+function dwl(Q){return 3*(Q-1000)*(Q-1000)/250;}
+function gain(Q){return 24*(Q-750)-3*(Q*Q-750*750)/250;}
+
+const GLOSS={"market structure": ["How an industry is organised: how many firms, whether the product is identical or different, how easy it is to enter.", "Krugman p. 567 · Hoang p. 179", "Wheat farming (thousands of sellers, identical grain) and De Beers (one seller) sit at opposite ends."], "perfect competition": ["Many small firms sell an identical product and entry is free. Every firm is a price taker.", "Krugman pp. 568-570 · Hoang p. 179", "Wheat farms: thousands sell the same grain and any farmer can start or stop growing it."], "perfectly competitive market": ["A market in which every buyer and seller is a price taker.", "Krugman p. 568", "In a wheat market, if you refuse the going price the buyer simply goes to the next farmer."], "price taker": ["A firm whose own output is too small to change the market price. It takes the price as given and can sell any amount at that price.", "Krugman p. 568 · Hoang p. 179", "A blueberry farm among 250 farms: if it asks $15 when the market price is $14, buyers go elsewhere, so it sells at $14."], "price maker": ["A firm with market power that can choose its price (monopoly, for example). The opposite of a price taker.", "Hoang p. 182", "De Beers sets the price of its diamonds; a wheat farmer cannot."], "market power": ["The ability of a firm to push its price above the perfectly competitive level.", "Hoang p. 179", "A town's only water company can raise its price and keep most customers; a farm cannot."], "market share": ["A firm's output as a fraction of the whole industry's output. In perfect competition it is tiny.", "Krugman p. 569", "One farm out of 250 identical farms supplies 1 ÷ 250 = 0.4% of the market."], "identical product": ["Also called standardized or homogeneous. Buyers see no difference between one firm's product and another's, so no firm can charge more.", "Krugman p. 569 · Hoang p. 181", "A bushel of blueberries of the same grade is the same whichever farm grew it, so buyers do not care which one they buy."], "free entry and exit": ["New firms can enter, and existing firms can leave, without obstacles. It lets the number of firms adjust to profit and loss.", "Krugman p. 570 · Hoang p. 180", "A new farmer can plant blueberries next season; a farmer who keeps losing money can sell the land."], "perfect information": ["Buyers and sellers know the product and the prices. Hoang lists it as a characteristic; Krugman's two necessary conditions do not.", "Hoang p. 180", "Every buyer can see that the going price is $14 at every farm, so none pays $15."], "imperfect competition": ["Any market that is not perfect competition. The AP course counts monopoly in it; Krugman p. 573 leaves monopoly out.", "Krugman p. 573 · Hoang p. 196", "Restaurants (monopolistic competition), cereal makers (oligopoly) and De Beers (monopoly)."], "monopoly": ["One firm supplies the whole market and entry is blocked. A price maker.", "Krugman Module 57 · Hoang p. 182", "De Beers, or a town's only water company."], "oligopoly": ["A few large firms share the market. Each must watch its rivals.", "Krugman Module 57", "Airlines and breakfast cereal: a few firms, and if one cuts its price the others react."], "monopolistic competition": ["Many firms sell differentiated products, so each has a little market power. Entry is free.", "Krugman Module 57", "Restaurants in a town: many, each with a different menu, so each can set some price of its own."], "total revenue": ["TR = P × Q. What the firm collects from sales.", "Krugman p. 584", "At $18 and 5 bushels: TR = $18 × 5 = $90."], "marginal revenue": ["The extra revenue from selling one more unit. For a price taker it equals the price: MR = P.", "Krugman pp. 584-585 · Hoang p. 192", "At $18 the 5th bushel adds $18 to revenue, and so does the 6th: MR = $18."], "average revenue": ["Revenue per unit, TR ÷ Q. It is the price, so AR = P = MR for a price taker.", "Krugman p. 586 · Hoang p. 192", "$90 ÷ 5 bushels = $18 per bushel, which is the price."], "marginal cost": ["The extra cost of producing one more unit. MC cuts both ATC and AVC at their lowest points.", "Module 55 · Hoang p. 193", "Going from 4 to 5 bushels lifts total cost from $56 to $72, so the 5th bushel's marginal cost is $16."], "average total cost": ["ATC = total cost ÷ Q. Its lowest point is the break-even price.", "Module 55 · Hoang p. 193 (SRAC)", "At 4 bushels total cost is $56, so ATC = $56 ÷ 4 = $14, the lowest of any output."], "average variable cost": ["AVC = variable cost ÷ Q. Its lowest point is the shut-down price.", "Module 55 · Hoang p. 193 (SRAVC)", "At 3 bushels variable cost is $30, so AVC = $30 ÷ 3 = $10, the lowest of any output."], "fixed cost": ["A cost that does not change with output (rent, equipment). In the short run it is paid even if the firm produces nothing.", "Module 55", "The farm's $14 (rent, equipment) is the same at 0 bushels and at 7."], "sunk cost": ["A cost already paid and not recoverable. It is ignored when deciding whether to produce. The CED writes fixed costs (sunk costs).", "Krugman p. 594", "The $14 is owed whether the farm grows 0 or 5 bushels, so it should not change the decision."], "economic profit": ["Total revenue minus all costs, explicit and implicit. Profit = (P − ATC) × Q.", "Module 52 · Hoang p. 193 (abnormal profit)", "At $18 and 5 bushels: TR $90 − TC $72 = $18."], "abnormal profit": ["Hoang's name for positive economic profit: more than the firm could earn in its next best use of its resources.", "Hoang p. 193", "Hoang's name for that same $18: more than the farm would earn in its next best use."], "zero economic profit": ["Revenue just covers every cost, implicit costs included. The firm earns what it could elsewhere (Hoang: normal profit). Krugman often says break even; the AP exam says zero economic profit.", "Krugman p. 592 · Hoang p. 194", "At $14 and 4 bushels TR $56 = TC $56. The owner still earns what she could earn elsewhere."], "profit-maximizing rule": ["Produce the quantity where MR = MC. For a price taker, where P = MC. Krugman calls it the optimal output rule.", "Krugman p. 585 · Hoang p. 192", "At $18 the 5th bushel costs $16 (grow it) and the 6th costs $20 (do not), so Q* = 5."], "break-even price": ["The price equal to minimum ATC. At this price a firm earns zero economic profit.", "Krugman p. 592", "$14, the lowest point of ATC, reached at 4 bushels."], "shut-down price": ["The price equal to minimum AVC. Below it a firm loses less by producing nothing.", "Krugman p. 593", "$10, the lowest point of AVC, reached at 3 bushels. At $9 producing loses $17, which is more than the $14 fixed cost."], "shut down": ["Produce zero output in the short run. The firm still pays its fixed cost, so it loses exactly that. Not the same as exit.", "Krugman p. 593", "At $8 the farm grows nothing and loses its $14, instead of losing $20 by growing 3 bushels."], "exit": ["Leave the industry for good in the long run, when losses are expected to continue.", "Krugman p. 570 · Hoang p. 181", "After years of losses the farm sells its land and leaves; it no longer pays the $14."], "entry": ["New firms join the industry in the long run when profit is available. It shifts supply right and pushes the price down.", "Krugman p. 570 · Hoang p. 194", "At $18 each farm earns $18, so new farms plant berries: the market grows from 100 farms toward 250."], "short-run supply curve": ["A firm's MC curve above minimum AVC; zero output below it. The industry curve adds up all the firms' curves.", "Krugman pp. 593-595", "At $16 the farm supplies 4.5 bushels and at $20 it supplies 5.5; below $10 it supplies none."], "long-run industry supply curve": ["LRS. It joins the long-run equilibrium prices after entry and exit have run their course. It is flatter than the short-run supply curve.", "Krugman pp. 603-604", "After demand rises, the new long-run equilibrium Z lies on LRS; joining X and Z traces the curve."], "constant-cost industry": ["Entry does not change input prices, so the LRS is horizontal.", "Krugman Module 60", "Blueberries, if extra farms do not raise land rents or wages: the price returns to $14."], "increasing-cost industry": ["Entry bids up input prices, so the LRS slopes upward.", "Krugman Module 60", "Farming near a growing city: more farms bid up land rents, so the price ends higher than before."], "decreasing-cost industry": ["Entry lowers input costs, so the LRS slopes downward.", "Krugman Module 60", "A growing tech cluster where suppliers become cheaper as the industry grows, so the price may end lower."], "allocative efficiency": ["P = MC: the price equals both the buyer's marginal benefit for the last unit and the marginal cost of making it, so no gain from trade is wasted. A competitive market has it in the short and the long run.", "Hoang p. 195 · AP exam term", "At 1,000 bushels the last one is worth $14 to a buyer and costs $14 to grow. At 900 it is worth $14.80 but costs $12.40, so $120 of gain is lost."], "productive efficiency": ["Producing at minimum ATC, so no resources are wasted. A competitive market has it in the long run only.", "Hoang p. 196 · AP exam term", "At the long-run equilibrium each farm grows 4 bushels at an ATC of $14, the lowest possible; at 5 bushels ATC is $14.40."], "perfectly elastic": ["Any price rise above the market price loses every sale. The demand a price taker faces is perfectly elastic.", "Hoang p. 193 (ATL 14.3)", "If a farm asks $14.50 when the market price is $14, the quantity demanded from it falls to zero."], "gain from trade": ["What buyers are willing to pay minus what it costs to make: the total economic surplus. Output away from the efficient quantity wastes some of it (deadweight loss).", "Module 49", "At 1,000 bushels the area between demand and supply (from 750) is $750; at 900 bushels only $630 is gained."], "marginal benefit": ["The extra value a buyer gets from one more unit. The demand curve shows it, so the price a buyer will pay for the last unit is its marginal benefit.", "AP exam term · Krugman Module 1 (marginal analysis)", "At 900 bushels the 900th is worth $14.80 to the marginal buyer; that is the height of demand at 900."], "efficient scale": ["The output at which a firm's average total cost is lowest. In long-run perfect competition every firm produces there.", "AP exam term (neither book uses the phrase) · Hoang p. 196", "At 4 bushels ATC is $14, the lowest. A farm growing 5 bushels has an ATC of $14.40, so 4 bushels is its efficient scale."], "price signal": ["The price tells producers what buyers value and tells buyers what a unit costs to make, and rewards each side for acting on that information. In an efficient market price equals marginal cost.", "AP exam idea", "At $18 farms earn a profit and grow more; at $9 they lose money and cut back. The price told them which way to move."]};
+const WHY={"struct-pt": ["Many sellers and an identical product make each firm a price taker", "With many sellers each firm supplies a tiny share of the market, so what it produces barely moves the price. With an identical product buyers have no reason to pay one seller more than another. Together, neither one seller nor one buyer can set the price."], "pt-nomove": ["No single farm can move the price", "Each farm is 1 of 250 identical farms. Even if it doubles its output, that adds only 4 bushels to the 1,000 sold, which lowers the price by about $0.03. And a farm that asks more than the market price sells nothing, because buyers can get the same berries elsewhere."], "double": ["The price effect of doubling one farm's output", "Doubling adds 1,000 ÷ n bushels to a market that sells 1,000. Market demand falls $1 for every 125 extra bushels, so the price falls by (1,000 ÷ n) ÷ 125 = $8 ÷ n. With 250 farms that is $0.032, about 0.2% of $14."], "mr-p": ["MR = P for a price taker", "The farm can sell every extra bushel at the market price without lowering it, so one more bushel adds exactly the price to total revenue. At $18 the 5th bushel adds $18, and so does the 6th."], "flat-d": ["The firm's demand curve is horizontal", "Above the market price the firm sells nothing, because buyers go to identical sellers. At the market price it can sell as much as it can grow. A curve that is zero above P and unlimited at P is horizontal (perfectly elastic). Since MR = P and AR = P as well, D = MR = AR = P is one line."], "p-mc": ["Produce where MC reaches P", "Grow another bushel only if it adds at least as much to revenue as to cost. A bushel adds P to revenue, so keep growing while MC ≤ P. At $18 the 5th bushel costs $16 (it adds $2 of profit) and the 6th costs $20 (it would lose $2), so the best output is 5."], "rect": ["Profit or loss is a rectangle", "Each bushel earns P − ATC (price minus cost per bushel). Multiply by the Q* bushels sold and you get (P − ATC) × Q*, the area of a rectangle P − ATC tall and Q* wide."], "mc-cuts": ["MC cuts ATC and AVC at their lowest points", "When the next bushel costs less than the average so far it pulls the average down; when it costs more it pulls the average up. So the average stops falling exactly where MC crosses it: at AVC's lowest point ($10 at 3 bushels) and at ATC's lowest point ($14 at 4 bushels)."], "shut-below-10": ["Shut down below $10", "AVC is at least $10 at every output. Below $10 each bushel brings in less than its variable cost, so producing adds to the loss, while shutting down loses only the $14 fixed cost. At $9 the best output (3 bushels) loses $17, worse than $14."], "loss-produce": ["Keep producing at a loss between $10 and $14", "When P is at least AVC, revenue covers all the variable cost and part of the fixed cost, so producing loses less than the fixed cost the farm owes anyway. At $12, producing 4 bushels loses $8; shutting down loses $14."], "profit-above-14": ["Profit above $14", "ATC is lowest at $14. At a higher price the output where MC = P lies beyond that lowest point, where MC (which equals P) is above ATC. So P > ATC at that output and every bushel earns a profit."], "v-profit": ["Profit at Q*", "At Q* the price is above ATC, so each bushel earns more than it costs. Profit = (P − ATC) × Q*. At $18: ($18 − $14.40) × 5 = $18."], "v-zero": ["Zero economic profit at $14", "At $14 and 4 bushels, TR = $56 and TC = $56, so P = ATC. Every cost is covered, including the owner's own time and money (implicit costs), but nothing extra is earned."], "v-indiff": ["Indifferent at $10", "At $10 and 3 bushels, TR = $30, exactly the total variable cost, so revenue covers variable cost and the farm loses just the $14 fixed cost. Shutting down loses the same $14."], "sunk": ["Fixed cost cannot decide whether to produce", "It is $14 at every output, including zero, so it appears in both choices and cancels when you compare them. Only the extra revenue and the extra variable cost can change the answer."], "entry-exit": ["Profit attracts entry; loss drives exit", "An owner compares her earnings with her next best use of the same resources. Economic profit means she would earn less elsewhere, so outsiders join; economic loss means she would earn more elsewhere, so owners leave. Entry lowers the price and exit raises it, so the movement stops only when profit is zero."], "lr-zero": ["Zero profit is the only resting point", "Any profit invites entry, which pushes the price down; any loss prompts exit, which pushes it up. Only at P = minimum ATC is profit zero, so only there does nobody want to join or leave."], "supply-sum": ["Market supply adds up the farms", "At each price every farm supplies the quantity on its own supply curve, so the market quantity is the number of farms times that quantity. More farms means more at every price: the curve shifts right."], "types-inputs": ["How far the price falls depends on input prices", "The price after entry equals the new lowest ATC. If extra farms do not change input prices, cost curves stay put and the price returns to its old level (constant cost). If they bid up scarce inputs every farm's costs rise, so the price stays higher (increasing cost). If they make inputs cheaper, costs and the price fall (decreasing cost)."], "eff-only-eq": ["Only the equilibrium wastes no gain", "Demand shows what the last unit is worth to a buyer and supply what it costs to make. Below 1,000 bushels the worth is above the cost, so a unit that would add value is not made; above 1,000 the cost is above the worth, so units are made that destroy value. At 900 the 900th is worth $14.80 and costs $12.40, and $120 of gain is lost."], "alloc": ["P = MC means allocative efficiency", "The price equals what the last unit is worth to the buyer (its marginal benefit), and a price taker produces until MC equals that price. So the last unit costs exactly what it is worth: no unit worth more than it costs is left unmade, and none that costs more is made."], "prod": ["Productive efficiency is P = minimum ATC", "At the lowest point of ATC each bushel is produced at the lowest cost per bushel the farm can reach: $14 at 4 bushels, against $14.40 at 5. Entry and exit push the price to that point in the long run, so every firm ends up producing there (at efficient scale)."], "price-signal": ["Prices carry information", "A buyer pays the price and a producer receives it, so it tells each side what the other side's last unit is worth or costs. If the price is above marginal cost firms gain by producing more; if it is below, they lose by continuing, so they cut back. That is how a price makes people act on what it tells them."], "shut-vs-exit": ["Shut down is short run; exit is long run", "In the short run some inputs are fixed: the rent is owed whether or not the farm grows anything, so shutting down still costs $14 and the test is P against AVC. In the long run nothing is fixed: a farm that leaves pays nothing, so the test is P against ATC."]};
+const $=id=>document.getElementById(id);
+const money=v=>(v<0?'−$':'$')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:(Math.abs(v)%1?2:0),maximumFractionDigits:2});
+const term=(k,t)=>`<span class="term" tabindex="0" data-term="${k}">${t||k}</span>`;
+const why=k=>`<span class="wy" tabindex="0" data-why="${k}" aria-label="Why? ${WHY[k][0]}">?</span>`;
+/* ---------- tooltips ---------- */
+const tip=$('tip');
+function showTip(t){
+  let html='';
+  if(t.dataset.term){const g=GLOSS[t.dataset.term];if(!g)return;html=`<b>${t.dataset.term}</b>${g[0]}${g[2]?`<span class="ex"><i>Example</i> ${g[2]}</span>`:''}<em>${g[1]}</em>`}
+  else if(t.dataset.why){const w=WHY[t.dataset.why];if(!w)return;html=`<b>Why? ${w[0]}</b>${w[1]}`}
+  else html=t.dataset.tip;
+  tip.innerHTML=html;tip.hidden=false;
+  const r=t.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  let x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),y=r.bottom+8;
+  if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function hideTip(){tip.hidden=true}
+document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-term],[data-tip],[data-why]');t?showTip(t):hideTip()});
+document.addEventListener('focusin',e=>{const t=e.target.closest('[data-term],[data-tip],[data-why]');t?showTip(t):hideTip()});
+document.addEventListener('focusout',hideTip);document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-term],[data-tip],[data-why]');if(t&&matchMedia('(hover:none)').matches)showTip(t);else if(!t)hideTip()});
+/* ---------- plotting helper ---------- */
+class Plot{
+  constructor(w,h,xmax,ymax,o={}){this.w=w;this.h=h;this.xmax=xmax;this.ymax=ymax;this.ox=o.ox??0;this.oy=o.oy??0;this.L=o.L??46;this.R=o.R??18;this.T=o.T??14;this.B=o.B??36;this.s=[]}
+  X(v){return this.L+(v-this.ox)/(this.xmax-this.ox)*(this.w-this.L-this.R)}
+  Y(v){return this.h-this.B-(v-this.oy)/(this.ymax-this.oy)*(this.h-this.T-this.B)}
+  add(s){this.s.push(s);return this}
+  pts(p){return p.map(a=>this.X(a[0]).toFixed(1)+','+this.Y(a[1]).toFixed(1)).join(' ')}
+  line(p,cls,tipText){
+    if(tipText)this.add(`<polyline class="hit" points="${this.pts(p)}" data-tip="${tipText}"/>`);
+    return this.add(`<polyline class="${cls}" points="${this.pts(p)}"/>`)}
+  poly(p,cls){return this.add(`<polygon class="${cls}" points="${this.pts(p)}"/>`)}
+  rect(x0,y0,x1,y1,cls,tipText){const xa=this.X(Math.min(x0,x1)),xb=this.X(Math.max(x0,x1)),ya=this.Y(Math.max(y0,y1)),yb=this.Y(Math.min(y0,y1));
+    return this.add(`<rect class="${cls}" x="${xa.toFixed(1)}" y="${ya.toFixed(1)}" width="${(xb-xa).toFixed(1)}" height="${(yb-ya).toFixed(1)}"${tipText?` data-tip="${tipText}"`:''}/>`)}
+  text(x,y,s,cls,dx=0,dy=0,anchor='start',tipText){return this.add(`<text class="${cls}" x="${(this.X(x)+dx).toFixed(1)}" y="${(this.Y(y)+dy).toFixed(1)}" text-anchor="${anchor}"${tipText?` data-tip="${tipText}"`:''}>${s}</text>`)}
+  dot(x,y,cls='pt',tipText){return this.add(`<circle class="${cls}" cx="${this.X(x).toFixed(1)}" cy="${this.Y(y).toFixed(1)}" r="5"${tipText?` data-tip="${tipText}"`:''}/>`)}
+  guide(x,y){return this.line([[0,y],[x,y],[x,0]],'gd')}
+  axes(xl,yl){this.add(`<polyline class="ax" points="${this.L},${this.T} ${this.L},${this.h-this.B} ${this.w-this.R},${this.h-this.B}"/>`);
+    this.add(`<text class="al" x="${this.w-4}" y="${this.h-4}" text-anchor="end">${xl}</text><text class="al" x="4" y="12">${yl}</text>`);return this}
+  yt(v,s){return this.text(this.ox,v,s||v,'tk',-5,4,'end')}
+  xt(v,s){return this.text(v,this.oy,s||v,'tk',0,14,'middle')}
+  out(el){el.innerHTML=this.s.join('')}
+}
+/* firm curves shared by the lab and the market section */
+const MCP=[[.5,16],[1.5,6],[2.5,8],[3.5,12],[4.5,16],[5.5,20],[6.5,24]];
+const ATCP=[2,3,4,5,6,7].map(q=>[q,TC[q]/q]),AVCP=[1,2,3,4,5,6,7].map(q=>[q,VC[q]/q]);
+const atcAt=q=>tcAt(q)/q;
+const TIPS={mc:'Marginal cost: cost of one more bushel. It cuts ATC and AVC at their lowest points.',atc:'Average total cost. Its lowest point, $14 at 4 bushels, is the break-even price.',avc:'Average variable cost. Its lowest point, $10 at 3 bushels, is the shut-down price.'};
+function firmCurves(p,withAvc=true){
+  p.line(MCP,'mc',TIPS.mc);p.line(ATCP,'atc',TIPS.atc);if(withAvc)p.line(AVCP,'avc',TIPS.avc);
+  p.text(6.5,24,'MC','mcl',5,4);p.text(7,TC[7]/7,'ATC','atcl',4,-4);if(withAvc)p.text(7,VC[7]/7,'AVC','avcl',4,12);
+  for(let q=1;q<=7;q++)p.xt(q);
+}
+/* ---------- theme, nav ---------- */
+const root=document.documentElement;
+try{const th=localStorage.getItem('pcvis-theme');if(th)root.dataset.theme=th}catch(e){}
+$('theme').onclick=()=>{const d=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=d;try{localStorage.setItem('pcvis-theme',d)}catch(e){}};
+const navLinks=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('section.card').forEach(s=>io.observe(s));
+document.querySelectorAll('.cmap .node').forEach(n=>{const go=()=>{const t=$(n.dataset.go);t.scrollIntoView({behavior:'smooth'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')};
+  n.addEventListener('click',go);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+
+/* ---------- 1. structures ---------- */
+const STR=[
+ {id:'pc',key:'perfect competition',name:'Perfect competition',firms:'Many',prod:'Identical',entry:'Free',power:1,ex:'Wheat farms (Krugman p. 568), market-stall vegetables (Hoang p. 181)',note:'Price taker'},
+ {id:'mc',key:'monopolistic competition',name:'Monopolistic competition',firms:'Many',prod:'Differentiated',entry:'Free',power:2,ex:'Restaurants, gas stations (Krugman Module 57)',note:'Some market power'},
+ {id:'ol',key:'oligopoly',name:'Oligopoly',firms:'Few',prod:'Either',entry:'Restricted',power:3,ex:'Breakfast cereal, airlines (Krugman Module 57)',note:'Rivals react to each other'},
+ {id:'mo',key:'monopoly',name:'Monopoly',firms:'One',prod:'One product',entry:'Blocked',power:4,ex:'De Beers (Krugman p. 570)',note:'Price maker'}];
+let sel='pc';
+function drawStruct(){
+  $('sbtns').innerHTML=STR.map(s=>`<button class="chip ${s.id===sel?'on':''}" data-s="${s.id}" type="button">${s.name}</button>`).join('');
+  $('sbtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=b.dataset.s;drawStruct()});
+  const s=STR.find(x=>x.id===sel);let g='';
+  const tri=(x,y,r)=>`<polygon points="${x},${y-r} ${x+r*.95},${y+r*.7} ${x-r*.95},${y+r*.7}" fill="var(--m58)"/>`;
+  if(s.id==='pc'){for(let i=0;i<48;i++){const x=40+(i%12)*28,y=40+Math.floor(i/12)*34;g+=`<circle cx="${x}" cy="${y}" r="7" fill="var(--m58)"/>`}}
+  if(s.id==='mc'){for(let i=0;i<24;i++){const x=40+(i%8)*45,y=45+Math.floor(i/8)*55,k=i%3;
+     g+=k===0?`<circle cx="${x}" cy="${y}" r="9" fill="var(--m58)"/>`:k===1?`<rect x="${x-8}" y="${y-8}" width="16" height="16" fill="var(--avc)"/>`:tri(x,y,10).replace('var(--m58)','var(--loss)')}}
+  if(s.id==='ol'){[[110,80],[290,80],[110,160],[290,160]].forEach(a=>g+=`<circle cx="${a[0]}" cy="${a[1]}" r="32" fill="var(--m58)"/>`)}
+  if(s.id==='mo'){g+=`<circle cx="200" cy="110" r="68" fill="var(--m58)"/><text x="200" y="116" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">1 firm</text>`}
+  g+=`<text x="200" y="212" text-anchor="middle" class="note">each shape is one firm</text>`;
+  $('sdots').innerHTML=g;
+  const bar=Array.from({length:4},(_,i)=>`<i class="${i<s.power?'on':''}"></i>`).join('');
+  $('sinfo').innerHTML=`<h3 style="margin-top:0">${term(s.key,s.name)}</h3><div class="attr"><div><small>Firms</small><b>${s.firms}</b></div><div><small>Product</small><b>${s.prod}</b></div>
+   <div><small>Entry</small><b>${s.entry}</b></div><div><small>Market power</small><b>${['','None','Some','Considerable','Most'][s.power]}</b><div class="meter">${bar}</div></div></div>
+   <p style="margin:10px 0 2px"><b>${s.note}.</b> ${s.id==='pc'?term('perfectly competitive market')+': every buyer and seller is a '+term('price taker')+'. That follows from the first two rows.'+why('struct-pt'):s.id==='mo'?term('price maker')+'.':term('market power')+' grows as firms get fewer.'}</p><p class="sub">e.g. ${s.ex}</p>`;
+}
+drawStruct();
+
+/* ---------- 2. price taker ---------- */
+const TRAITS=[
+ ['Many small firms','No firm has a big '+term('market share')+'.','<circle cx="14" cy="20" r="6"/><circle cx="38" cy="20" r="6"/><circle cx="62" cy="20" r="6"/><circle cx="86" cy="20" r="6"/><circle cx="26" cy="46" r="6"/><circle cx="50" cy="46" r="6"/><circle cx="74" cy="46" r="6"/>'],
+ ['Identical product','Buyers see no difference, so no one pays extra.','<rect x="12" y="12" width="22" height="22"/><rect x="44" y="12" width="22" height="22"/><rect x="76" y="12" width="22" height="22"/><rect x="28" y="42" width="22" height="22"/><rect x="60" y="42" width="22" height="22"/>'],
+ ['Free entry and exit','Firms can join or leave. Profit draws new firms.','<path d="M10 56V14h30v42" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="M48 35h44M80 24l14 11-14 11" fill="none" stroke="var(--avc)" stroke-width="5"/>'],
+ ['Perfect information','Everyone knows the prices. (Hoang adds this.)','<circle cx="50" cy="35" r="22" fill="none" stroke="var(--accent)" stroke-width="4"/><circle cx="50" cy="35" r="8"/>']];
+$('traits').innerHTML=TRAITS.map(t=>`<div class="trait"><svg viewBox="0 0 100 70" fill="var(--accent)">${t[2]}</svg><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+function drawFarms(){
+  const n=+$('nfarm').value;$('nfarmv').textContent=n;
+  let g='';const cols=25,rows=10;
+  for(let i=0;i<250;i++){const x=16+(i%cols)*16.5,y=18+Math.floor(i/cols)*17,on=i<n,me=i===0;
+    g+=`<circle cx="${x}" cy="${y}" r="${me?6.5:5}" fill="${me?'var(--mc)':on?'var(--m58)':'var(--line)'}" ${me?'stroke="var(--ink)" stroke-width="2"':''}/>`}
+  g+=`<text x="16" y="196" class="note">Red dot = our farm. Grey = farms that are not in this market.</text>`;
+  $('dotgrid').innerHTML=g;
+  const dP=8/n,pct=dP/14*100;                 // doubling adds (1000/n) bushels; slope 1/125 per bushel
+  const frac=Math.min(dP/8,1);
+  let s=`<text x="20" y="18" class="big">If our farm doubles its output…</text>
+   <rect x="20" y="40" width="400" height="26" rx="6" fill="var(--line)"/><rect x="20" y="40" width="${Math.max(2,400*frac)}" height="26" rx="6" fill="var(--mc)"/>
+   <text x="24" y="58" fill="${frac>.15?'#fff':'var(--ink)'}" font-size="14" font-weight="700">price falls by $${dP.toFixed(dP<1?3:2)}</text>
+   <text x="20" y="96" class="note">scale: 0 … $8 (what one farm alone would cause)</text>
+   <text x="20" y="130" class="big">${pct.toFixed(pct<1?2:0)}% of the $14 price</text>
+   <text x="20" y="158" font-size="14" font-weight="700" fill="${n>=100?'var(--gain)':'var(--loss)'}">${n>=100?'So small it is ignored: a price taker.':n>=10?'Noticeable: the firm has some power.':'Large: this firm is a price maker.'}</text>`;
+  $('doublegraph').innerHTML=s;
+}
+$('nfarm').oninput=drawFarms;drawFarms();
+
+/* ---------- 3. profit lab ---------- */
+function drawLab(){
+  const P=+$('price').value;$('pricev').textContent='$'+P;
+  const b=best(P),v=verdict(P),qs=b.qs,q=Math.max(...qs);
+  const shut=(v==='shut'),prof=shut?-FC:b.profit,Qs=shut?0:q;
+  // graph
+  const p=new Plot(440,330,7.6,26).axes('Bushels','Price, cost ($)');
+  if(!shut&&Math.abs(prof)>1e-9){const a=atcAt(q);p.rect(0,P,q,a,prof>0?'gain':'lossa',prof>0?'Profit = (P − ATC) × Q':'Loss = (ATC − P) × Q')}
+  firmCurves(p);
+  p.line([[0,P],[7.6,P]],'dl');p.text(.1,P,'D = MR = P','dll',0,-6);
+  p.dot(3,10,'pt k','Minimum AVC: $10 at 3 bushels. This is the shut-down price: below it the farm loses less by producing nothing.');p.dot(4,14,'pt k','Minimum ATC: $14 at 4 bushels. This is the break-even price: at $14 the farm earns zero economic profit.');
+  p.text(3,10,'shut-down','note',10,18);p.text(4,14,'break-even','note',8,16);
+  if(!shut){qs.forEach(k=>{p.line([[k,0],[k,P]],'gd');p.dot(k,P,'pt',`Q* = ${k}: here MC ≈ P`)});p.text(q,0,'Q*'+(qs.length>1?'':''),'big',0,28,'middle')}
+  p.yt(P,P%1?P.toFixed(1):P);
+  if(!shut){const a=atcAt(q);p.text(q,P,prof>0?'profit':prof<0?'loss':'zero profit',prof>0?'gnl':'lsl',-6,prof>0?-12:20,'end')}
+  p.out($('firmg'));
+  // kpis
+  const tr=P*Qs,tcv=Qs?TC[Qs]:FC;
+  $('kpis').innerHTML=[['Q* (bushels)',Qs?(qs.length>1?qs.join(' or '):Qs):'0',''],['Total revenue',money(tr),''],['Total cost',money(tcv),''],['Profit',money(prof),prof>0?'good':prof<0?'bad':'']]
+    .map(k=>`<div class="kpi ${k[2]}"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('');
+  const txt={profit:'Produce: economic profit',zero:'Produce: zero economic profit',loss:'Produce: a loss, but smaller than the fixed cost',indiff:'Lose $14 either way: produce or shut down',shut:'Shut down: lose only the fixed cost'};
+  $('verdict').innerHTML=`<span class="badge ${v}">${txt[v]}</span>`+({profit:why('v-profit'),zero:why('v-zero'),loss:why('loss-produce'),indiff:why('v-indiff'),shut:why('shut-below-10')}[v]||'');
+  // profit bars q=0..7
+  const vals=[...Array(8).keys()].map(k=>k?P*k-TC[k]:-FC),mx=Math.max(...vals.map(Math.abs),1);
+  let g=`<text x="4" y="14" class="big">Profit at each output</text><line x1="30" x2="430" y1="92" y2="92" stroke="var(--mute)"/>`;
+  vals.forEach((val,k)=>{const x=40+k*49,h=Math.abs(val)/mx*58,isB=(k===0?shut:qs.includes(k)),col=val>=0?'var(--gain)':'var(--loss)';
+    g+=`<rect x="${x}" y="${val>=0?92-h:92}" width="34" height="${Math.max(h,1)}" rx="3" fill="${col}" ${isB?'stroke="var(--ink)" stroke-width="3"':'opacity=".55"'} data-tip="Output ${k}: profit ${money(val)}${k===0?' (shut down: the fixed cost)':''}"/>
+     <text x="${x+17}" y="${val>=0?92-h-4:92+h+13}" text-anchor="middle" class="tk">${money(val).replace('.00','')}</text><text x="${x+17}" y="162" text-anchor="middle" class="tk">${k}</text>`});
+  g+=`<text x="430" y="14" text-anchor="end" class="al">bushels produced (0 = shut down)</text>`;
+  $('profbars').innerHTML=g;
+  // decision tree
+  const yes1=(v==='profit'||v==='zero'),yes2=(v==='loss'||v==='indiff');
+  const nd=(id,cls,x,y,w,h,t1,t2,on,tm)=>`<g class="${cls} ${on?'on':'off'}" id="${id}"${tm?` data-term="${tm}" tabindex="0"`:''}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/><text x="${x+w/2}" y="${y+h/2-(t2?3:-5)}" text-anchor="middle">${t1}</text>${t2?`<text x="${x+w/2}" y="${y+h/2+14}" text-anchor="middle" style="font-weight:500">${t2}</text>`:''}</g>`;
+  const diam=(id,x,y,t1,t2,on,tm)=>`<g class="qn ${on?'on':'off'}" id="${id}"${tm?` data-term="${tm}" tabindex="0"`:''}><polygon points="${x},${y} ${x+105},${y-44} ${x+210},${y} ${x+105},${y+44}"/><text x="${x+105}" y="${y-3}" text-anchor="middle">${t1}</text><text x="${x+105}" y="${y+14}" text-anchor="middle" style="font-weight:500">${t2}</text></g>`;
+  const L=(d,on)=>`<path class="link ${on?'on':''}" d="${d}"/>`;
+  $('dtree').innerHTML=`
+   ${nd('t0','step',20,77,150,56,'1. Find Q*','where MR = MC',true,'profit-maximizing rule')}
+   ${L('M170 105H230',true)}
+   ${diam('t1',230,105,'2. Is P ≥ ATC?','TR ≥ TC',true,'break-even price')}
+   <text class="yn" x="470" y="97">YES</text>${L('M440 105H520',yes1)}
+   ${nd('r1','res good',520,77,200,56,'Produce Q*','profit or zero profit',yes1,'economic profit')}
+   ${L('M335 149V191',!yes1)}<text class="yn" x="346" y="176">NO</text>
+   ${diam('t2',230,235,'3. Is P ≥ AVC?','TR ≥ TVC',!yes1,'shut-down price')}
+   <text class="yn" x="470" y="227">YES</text>${L('M440 235H520',yes2)}
+   ${nd('r2','res mid',520,207,200,56,'Produce Q* at a loss','loss < fixed cost',yes2,'fixed cost')}
+   ${nd('r3','res bad',740,207,150,56,'Shut down','lose the fixed cost',v==='shut','shut down')}
+   ${L('M335 279V292H815V263',v==='shut')}<text class="yn" x="560" y="288">NO</text>`;  // four ways
+  const a=Qs?atcAt(Qs):0;let w;
+  if(shut)w=`At $${P} every bushel's revenue falls short of what it costs to grow. Revenue can't even cover the variable cost, so growing nothing loses only the fixed $14.`;
+  else{const m=MCu[Qs],nx=Qs<7?MCu[Qs+1]:null;w=`Each bushel sells for $${P}. Grow while the next bushel costs no more than $${P}: bushel ${Qs} costs $${m}${nx!==null?`, bushel ${Qs+1} costs $${nx}`:''}. Stop at ${qs.length>1?qs.join(' or '):Qs}.`}
+  const pic=shut?'No shaded box: nothing is produced.':prof>0?'Green box: height P − ATC, width Q*.':prof<0?'Orange box: height ATC − P, width Q*.':'No box: the price line touches the bottom of ATC.';
+  const num=shut?`TR $0 − TC $${FC} = ${money(-FC)}`:`TR ${Qs} × $${P} = ${money(tr)}; TC ${money(tcv)}; profit ${money(prof)}`;
+  const fo=shut?`loss = fixed cost = $${FC}`:`(P − ATC) × Q* = ($${P} − $${a.toFixed(2)}) × ${Qs}`;
+  $('fourways').innerHTML=`<div><h4>Picture ${shut?'':why('rect')}</h4>${pic}</div><div><h4>Numbers</h4>${num}</div><div><h4>Formula</h4><span class="formula">${fo}</span></div><div><h4>Words ${shut?why('shut-below-10'):why('p-mc')}</h4>${w}</div>`;
+}
+$('price').oninput=drawLab;
+(function(){const lo=2,hi=24,a=(10-lo)/(hi-lo)*100,b2=(14-lo)/(hi-lo)*100;
+ $('track').style.background=`linear-gradient(90deg,var(--mc) 0 ${a}%,var(--loss) ${a}% ${b2}%,var(--gain) ${b2}% 100%)`;
+ $('track').style.marginLeft='14px';$('track').style.marginRight='14px'})();
+drawLab();
+
+/* ---------- 4. market and firm ---------- */
+let farms=100,shift=0,timer=null;
+function drawMarket(){
+  const n=farms;$('farmsv').textContent=n;$('farms').value=n;
+  const P=eqP(n,shift),f=firmAt(P),qf=f.q,pr=f.profit,Q=n*qf;
+  const m=new Plot(440,330,2000,26).axes('Market bushels','Price ($)');
+  [250,500,1000,1500,2000].filter(x=>Math.abs(x-Q)>130).forEach(x=>m.xt(x,x.toLocaleString('en-US')));m.yt(10);
+  if(shift){m.line([[0,22],[2000,22-2000/125]],'ghost','D₁, the old demand');m.text(1900,22-1900/125,'D₁','dll',4,-8)}
+  m.line([[0,22+shift/125],[2000,22+shift/125-2000/125]],'dl','Market demand');m.text(1900,22+shift/125-1900/125,shift?'D₂':'D','dll',4,-8);
+  const sp=[[3*n,10],[Math.min(6.5*n,2000),Math.min(10+4*(Math.min(6.5*n,2000)/n-3),24)]];
+  m.line(sp,'mc','Industry supply: every farm\'s supply curve added together');m.text(sp[1][0],sp[1][1],'S','mcl',6,4);
+  m.line([[0,14],[2000,14]],'lrs','Long-run price: the minimum of ATC');m.text(30,14,'$14','lrsl',0,-5);
+  m.guide(Q,P);m.dot(Q,P,'pt');m.yt(P,P.toFixed(2).replace(/\.?0+$/,''));
+  m.text(Q,0,Math.round(Q).toLocaleString('en-US'),'big',0,28,'middle');m.out($('mkt'));
+  const g=new Plot(440,330,7.6,26).axes('Bushels (one farm)','Price, cost ($)');
+  if(Math.abs(pr)>1e-6){const a=atcAt(qf);g.rect(0,P,qf,a,pr>0?'gain':'lossa',pr>0?'Profit per farm':'Loss per farm')}
+  firmCurves(g,true);g.line([[0,P],[7.6,P]],'dl');g.text(.1,P,'D = MR = P','dll',0,-6);
+  g.guide(qf,P);g.dot(qf,P);g.yt(P,+P.toFixed(2));g.out($('mfirm'));
+  const zeroP=Math.abs(P-14)<.05;
+  $('mkpis').innerHTML=[['Market price',money(+P.toFixed(2)),''],['Bushels per farm',qf.toFixed(2).replace(/\.?0+$/,''),''],['Profit per farm',money(+pr.toFixed(2)),pr>.05?'good':pr<-.05?'bad':''],['Market bushels',Math.round(Q).toLocaleString('en-US'),'']]
+    .map(k=>`<div class="kpi ${k[2]}"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('');
+  $('mmsg').innerHTML=zeroP?`<span class="arrowmsg flat">Balanced: zero economic profit, so no firm wants to enter or leave</span>${why('lr-zero')}`:pr>0?`<span class="arrowmsg up">Profit ▶ firms ${term('entry','enter')}, supply shifts right, price falls</span>${why('entry-exit')}`:`<span class="arrowmsg down">Loss ▶ firms ${term('exit')}, supply shifts left, price rises</span>${why('entry-exit')}`;
+  const L=(on,t)=>`<div class="light ${on?'on':''}"><i></i>${t}</div>`;
+  $('lights').innerHTML=L(true,'Profit-maximizing: P = MC')+L(true,term('allocative efficiency','Allocative')+': P = MC')+L(zeroP,term('productive efficiency','Productive')+': P = min ATC')+L(zeroP,term('zero economic profit'));
+  ['p100','p167','p250'].forEach((id,i)=>$(id).classList.toggle('on',n===[100,167,250][i]&&shift===0));
+  $('d1').classList.toggle('on',!shift);$('d2').classList.toggle('on',!!shift);
+}
+function stopAdj(){if(timer){clearInterval(timer);timer=null;$('adjust').textContent='▶ Let the market adjust'}}
+$('farms').oninput=e=>{stopAdj();farms=+e.target.value;drawMarket()};
+[['p100',100],['p167',167],['p250',250]].forEach(([id,n])=>$(id).onclick=()=>{stopAdj();shift=0;farms=n;drawMarket()});
+$('d1').onclick=()=>{stopAdj();shift=0;drawMarket()};$('d2').onclick=()=>{stopAdj();shift=250;drawMarket()};
+$('adjust').onclick=()=>{if(timer){stopAdj();return}
+  $('adjust').textContent='❚❚ Pause';
+  timer=setInterval(()=>{const target=Math.round((1000+shift)/4),d=target-farms;
+    if(Math.abs(d)<1){stopAdj();return}farms+=Math.sign(d)*Math.max(1,Math.ceil(Math.abs(d)/9));drawMarket()},260)};
+drawMarket();
+
+/* ---------- 5. three kinds of industry ---------- */
+const TYPES={
+ c:{name:'Constant cost',term:'constant-cost industry',lrs:(q)=>10,c:-2,why:'Entry does not change input prices, so the long-run price returns to where it started.'},
+ i:{name:'Increasing cost',term:'increasing-cost industry',lrs:(q)=>4+.6*q,c:4/3,why:'New firms bid up the price of scarce inputs, so costs rise and the new price stays above the old one.'},
+ d:{name:'Decreasing cost',term:'decreasing-cost industry',lrs:(q)=>13-.3*q,c:-16/3,why:'Entry lowers input costs (a bigger supplier network), so the new price ends below the old one.'}};
+let ty='c',tstep=0;
+function drawTypes(){
+  $('typebtns').innerHTML=Object.entries(TYPES).map(([k,t])=>`<button class="chip ${k===ty?'on':''}" data-k="${k}" type="button">${t.name}</button>`).join('');
+  $('typebtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{ty=b.dataset.k;drawTypes()});
+  const T=TYPES[ty],p=new Plot(440,330,22,26,{L:30}).axes('Quantity','Price');
+  const D1=q=>22-1.2*q,D2=q=>28-1.2*q,S1=q=>2+.8*q,S2=q=>T.c+.8*q;
+  p.line([[0,22],[18,D1(18)]],tstep>=1?'ghost':'dl');p.text(18,D1(18),'D₁','dll',4,4);
+  p.line([[0,2],[20,S1(20)]],'mc');p.text(20,S1(20),'S₁','mcl',4,2);
+  p.dot(10,10,'pt');p.text(10,10,'X','big',-16,-8);
+  if(tstep>=1){p.line([[10/6,26],[22,D2(22)]],'dl');p.text(22,D2(22),'D₂','dll',-6,-8,'end');
+     p.dot(13,S1(13),'pt');p.text(13,S1(13),'Y','big',-16,-8)}
+  if(tstep>=2){let zq2;if(ty==='c')zq2=15;else if(ty==='i')zq2=24/1.8;else zq2=15/.9;
+    const zP=ty==='c'?10:T.lrs(zq2);
+    const s0=Math.max(0,-T.c/.8),s1=Math.min(22,(26-T.c)/.8);p.line([[s0,T.c+.8*s0],[s1,T.c+.8*s1]],'ghost');p.text(zq2+3,T.c+.8*(zq2+3),'S₂','mcl',4,0);
+    const pts=[[3,T.lrs(3)],[20,T.lrs(20)]];
+    p.line(pts,'lrs');p.text(pts[1][0],pts[1][1],'LRS','lrsl',6,4);
+    p.dot(zq2,zP,'pt k');p.text(zq2,zP,'Z','big',10,-8);p.guide(zq2,zP)}
+  p.out($('typeg'));
+  const steps=['Start: long-run equilibrium at X.','Demand rises to D₂. The short-run price rises to Y: farms make a profit.','Entry shifts supply right to S₂. The market settles at Z, a point on the long-run supply curve.'];
+  $('tstep').textContent='Step '+(tstep+1)+' of 3';
+  $('typeinfo').innerHTML=`<h3 style="margin-top:0">${term(T.term,T.name)}</h3><p><b>${steps[tstep]}</b></p>${tstep===2?`<p>${T.why}${why('types-inputs')}</p><p class="sub">${ty==='c'?'Z is at the same price as X: the extra output comes from extra firms.':ty==='i'?'Z is above X but below Y.':'Z is below X.'}</p>`:''}<p class="sub">The long-run supply curve ${term('long-run industry supply curve','(LRS)')} is flatter than the short-run supply curve.</p>`;
+}
+$('tnext').onclick=()=>{tstep=Math.min(2,tstep+1);drawTypes()};$('tback').onclick=()=>{tstep=Math.max(0,tstep-1);drawTypes()};drawTypes();
+
+/* ---------- 6. efficiency ---------- */
+function drawEff(){
+  const Q=+$('qeff').value;$('qeffv').textContent=Q.toLocaleString('en-US');
+  const Dq=q=>22-q/125,Sq=q=>q/62.5-2;
+  const p=new Plot(440,330,1400,24,{ox:600,oy:6}).axes('Market bushels','Price ($)');
+  [750,1000,1250].forEach(x=>p.xt(x,x.toLocaleString('en-US')));[10,14,18].forEach(y=>p.yt(y));
+  p.poly([[750,Dq(750)],[Math.min(Q,1000),Dq(Math.min(Q,1000))],[Math.min(Q,1000),Sq(Math.min(Q,1000))],[750,10]],'gain');
+  if(Q>1000)p.poly([[1000,14],[Q,Dq(Q)],[Q,Sq(Q)]],'lossa');
+  if(Q<1000)p.poly([[Q,Dq(Q)],[1000,14],[Q,Sq(Q)]],'lossa');
+  p.line([[600,Dq(600)],[1400,Dq(1400)]],'dl','Demand = what the last unit is worth to buyers (marginal benefit)');p.text(1400,Dq(1400),'D','dll',-4,16,'end');
+  p.line([[750,10],[1400,Sq(1400)]],'mc','Supply = what the last unit costs to make (marginal cost)');p.text(1400,Sq(1400),'S','mcl',-4,-8,'end');
+  p.line([[Q,6],[Q,Dq(Q)]],'gd');p.dot(1000,14,'pt k');p.text(1000,14,'P = MC','note',10,22);
+  p.text(750,10,'S starts at $10 (shut-down price)','note',6,20);p.out($('effg'));
+  const g=gain(Q),d=dwl(Q);
+  $('ekpis').innerHTML=`<div class="kpi good"><small>${term('gain from trade')}</small><b>${money(Math.round(g))}</b></div><div class="kpi ${d>0?'bad':'good'}"><small>Gain wasted</small><b>${money(Math.round(d))}</b></div>`;
+  $('emsg').innerHTML=(Q===1000?'<span class="arrowmsg flat">Efficient: the last unit is worth exactly what it costs</span>':Q<1000?`<span class="arrowmsg down">Too little: buyers value these units above their cost</span>`:`<span class="arrowmsg down">Too much: these units cost more than they are worth</span>`)+why('eff-only-eq');
+  $('e1').classList.toggle('on',Q===1000);$('e2').classList.toggle('on',Q===1000);
+}
+$('qeff').oninput=drawEff;drawEff();
+
+/* ---------- 7. practice ---------- */
+const SPOT=[18,8,14,11,20,9];
+const OPTS=[['profit','Profit'],['zero','Zero economic profit'],['loss','Loss: keep producing'],['shut','Loss: shut down']];
+function spotKey(P){const v=verdict(P);return v==='indiff'?'shut':v}
+$('spot').innerHTML=SPOT.map((P,i)=>`<div class="q" id="sp${i}"><div class="grid2"><div class="panel"><svg id="spg${i}" viewBox="0 0 440 330"></svg></div>
+  <div><b>Price = $${P}</b><div class="opts">${OPTS.map(o=>`<button class="opt" data-i="${i}" data-k="${o[0]}" type="button">${o[1]}</button>`).join('')}</div><div class="why" id="spw${i}"></div></div></div></div>`).join('');
+function spotGraph(i,reveal){
+  const P=SPOT[i],b=best(P),q=Math.max(...b.qs),v=verdict(P),shut=(v==='shut'),p=new Plot(440,330,7.6,26).axes('Bushels','Price, cost ($)');
+  if(reveal&&!shut&&Math.abs(b.profit)>1e-9)p.rect(0,P,q,atcAt(q),b.profit>0?'gain':'lossa');
+  firmCurves(p);p.line([[0,P],[7.6,P]],'dl');p.text(.1,P,'D = MR','dll',0,-6);p.yt(P);
+  if(reveal&&!shut){p.guide(q,P);p.dot(q,P)}p.out($('spg'+i));
+}
+SPOT.forEach((_,i)=>spotGraph(i,false));
+document.querySelectorAll('.opt[data-i]').forEach(btn=>btn.onclick=()=>{
+  const i=+btn.dataset.i,box=$('sp'+i);if(box.classList.contains('done'))return;
+  const P=SPOT[i],key=spotKey(P),ok=btn.dataset.k===key,b=best(P),v=verdict(P);
+  box.classList.add('done');box.querySelectorAll('.opt').forEach(o=>{if(o.dataset.k===key)o.classList.add('right');else if(o===btn)o.classList.add('wrong')});
+  const q=Math.max(...b.qs);
+  $('spw'+i).innerHTML=(ok?'✔ ':'✘ ')+(v==='shut'?`Even the best output loses ${money(-b.profit)}, more than the $14 fixed cost, so produce nothing and lose $14.`:
+    v==='indiff'?`Producing loses $14, the same as shutting down.`:`Best output ${b.qs.join(' or ')}: TR ${money(P*q)} − TC ${money(TC[q])} = <b>${money(b.profit)}</b>.${v==='loss'?' That is a loss, but less than the fixed cost of $14, so keep producing.':''}`);
+  spotGraph(i,true)});
+const MCQ=[["A perfectly competitive firm sells 40 units at $9. Its marginal revenue is", ["$360", "$40", "$9", "$4.44", "zero"], 2, "A price taker's marginal revenue is the market price."], ["The demand curve facing one perfectly competitive firm is", ["horizontal at the market price", "the same as the market demand curve", "downward sloping", "vertical", "upward sloping"], 0, "The firm can sell any amount at the market price and nothing above it."], ["A firm sells 100 units at $12 and its average total cost is $9.50. Its economic profit is", ["$2.50", "$1,200", "$950", "$250", "−$250"], 3, "(12 − 9.50) × 100 = $250."], ["Total cost is lowest per unit at 25 units, where total cost is $200. The break-even price is", ["$200", "$8", "$25", "$175", "$5,000"], 1, "Minimum ATC = $200 ÷ 25 = $8."], ["At its best output a firm has total revenue $700, total variable cost $600 and fixed cost $250. In the short run it should", ["shut down and lose nothing", "shut down and lose $250", "produce and earn $100", "produce and lose $250", "produce and lose $150"], 4, "TR covers TVC, so it produces: 700 − 600 − 250 = −$150, better than −$250."], ["Price is $7, minimum AVC is $8 and minimum ATC is $11. The firm", ["shuts down and loses its fixed cost", "produces at a loss", "earns zero economic profit", "shuts down and has no costs", "raises its price to $8"], 0, "Below minimum AVC, producing loses more than the fixed cost."], ["Firms in a perfectly competitive industry are making economic losses. In the long run", ["firms enter and the price falls", "firms exit and the price rises", "firms exit and the price falls", "demand rises", "each remaining firm keeps losing"], 1, "Exit shifts supply left until P = minimum ATC."], ["Demand rises in a constant-cost industry in long-run equilibrium. In the new long run,", ["price and number of firms are both higher", "price is higher and each firm produces more", "price is lower", "there are fewer firms", "price is unchanged and there are more firms"], 4, "Entry brings the price back to minimum ATC; the extra output comes from new firms."], ["In a short-run competitive equilibrium with economic profits, the market is", ["productively but not allocatively efficient", "both", "allocatively but not productively efficient", "neither", "efficient only if price equals ATC"], 2, "P = MC holds, but the price is above minimum ATC."], ["In long-run competitive equilibrium,", ["P = MR = MC = minimum ATC", "P is above MC", "P = minimum AVC", "economic profit is positive", "each firm produces where ATC is falling"], 0, "Both efficiencies and zero economic profit."]];
+let mscore=0,mdone=0;
+$('mcq').innerHTML=MCQ.map((m,i)=>`<div class="q" id="mq${i}"><b>${i+1}. ${m[0]}</b><div class="opts">${m[1].map((o,j)=>`<button class="opt" data-q="${i}" data-j="${j}" type="button">${'ABCDE'[j]}. ${o}</button>`).join('')}</div><div class="why">${m[3]}</div></div>`).join('');
+document.querySelectorAll('.opt[data-q]').forEach(btn=>btn.onclick=()=>{
+  const i=+btn.dataset.q,box=$('mq'+i);if(box.classList.contains('done'))return;box.classList.add('done');mdone++;
+  const ok=+btn.dataset.j===MCQ[i][2];if(ok)mscore++;box.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.j===MCQ[i][2])o.classList.add('right');else if(o===btn)o.classList.add('wrong')});
+  $('mscore').textContent=`  ${mscore} / ${mdone} right`});
+const CARDS=[['Price taker: what is MR?','MR = P. Every unit sells for the market price.'],['Profit-maximizing rule','Produce where MR = MC, so P = MC for a price taker.'],['Profit formula','(P − ATC) × Q*. Positive is profit, negative is loss.'],
+ ['Shut down when…','P < minimum AVC (TR < TVC). You then lose only the fixed cost.'],['Firm supply curve','MC above minimum AVC; zero below it.'],['Long-run equilibrium','P = MC = min ATC. Zero economic profit. No entry, no exit.'],
+ ['Profit in the short run leads to…','Entry: supply shifts right, the price falls to min ATC.'],['Two efficiencies','Allocative: P = MC. Productive: P = min ATC (long run).']];
+$('cards').innerHTML=CARDS.map(c=>`<div class="flip" tabindex="0" role="button"><div><span class="f">${c[0]}</span><span class="b">${c[1]}</span></div></div>`).join('');
+document.querySelectorAll('.flip').forEach(f=>{const t=()=>f.classList.toggle('on');f.onclick=t;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+const DRAW=[
+ ['Market and firm, side by side','A market with S and D; a firm graph with a flat D = MR line at the market price, MC, ATC, AVC.',['Two graphs, same price on both','Firm line is horizontal','MC cuts ATC and AVC at their minimums','Q* where MR = MC']],
+ ['A profit, a loss and a shut-down','Three price lines on the firm graph: above, between and below the two minimums.',['Profit box (P above ATC)','Loss box but still produce (between AVC and ATC)','No production below minimum AVC','Marked $14 and $10']],
+ ['Entry and the long run','Profit: S shifts right, price falls until it touches minimum ATC.',['S₁ and S₂ on the market graph','Price falls from P₁ to P₂','Firm ends at P = MC = min ATC','Zero profit labelled']]];
+$('draw').innerHTML=DRAW.map((d,i)=>`<div class="q" style="margin:0"><b>${d[0]}</b><p class="sub">${d[1]}</p>${d[2].map((c,j)=>`<label style="display:block;font-size:14px"><input type="checkbox"> ${c}</label>`).join('')}</div>`).join('');
+</script></body></html>

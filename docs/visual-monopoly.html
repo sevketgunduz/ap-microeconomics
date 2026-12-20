@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monopoly, in pictures: AP Microeconomics</title><style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#1b2430;--mute:#5a6776;--line:#d6dee8;--navy:#173a5e;--accent:#2f6da8;
+--mc:#c0392b;--atc:#2f6da8;--avc:#2e8b57;--price:#1b2430;--gain:#2e8b57;--loss:#d9822b;--lrs:#7b4fb0;--soft:#eef3f9;
+--m57:#7b4fb0;--m58:#2f6da8;--m59:#2e8b57;--m60:#c27a1a;--hoang:#7a8794;--shadow:0 1px 3px rgba(20,40,70,.12)}
+html[data-theme=dark]{--bg:#10161d;--card:#18212b;--ink:#e6edf4;--mute:#9db0c2;--line:#2c3a49;--navy:#8fb8e6;--accent:#6aa7e0;
+--mc:#ff7b6b;--atc:#6aa7e0;--avc:#58c88a;--price:#e6edf4;--gain:#58c88a;--loss:#f0a04b;--lrs:#b48ae6;--soft:#1f2b38;
+--m57:#b48ae6;--m58:#6aa7e0;--m59:#58c88a;--m60:#f0b45a;--hoang:#9db0c2;--shadow:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,Calibri,Arial,sans-serif}
+header.top{background:linear-gradient(135deg,#173a5e,#2f6da8);color:#fff;padding:22px 20px 16px}
+header.top h1{margin:0;font-size:clamp(24px,4vw,36px);letter-spacing:-.5px}
+header.top p{margin:4px 0 0;opacity:.92;font-size:15px}
+header.top .toplinks a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media print{header.top .toplinks{display:none}}
+nav.bar{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:4px;
+overflow-x:auto;padding:6px 12px;box-shadow:var(--shadow)}
+nav.bar a{flex:none;text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:16px;font-size:14px;border:1px solid transparent}
+nav.bar a:hover{background:var(--soft)}
+nav.bar a.on{background:var(--navy);color:var(--card)}
+nav.bar button{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:4px 12px;cursor:pointer}
+main{max-width:1120px;margin:0 auto;padding:14px 14px 60px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px;margin:18px 0;box-shadow:var(--shadow);scroll-margin-top:56px}
+section.card.flash{animation:flash 1.4s}
+@keyframes flash{0%{box-shadow:0 0 0 4px var(--accent)}100%{box-shadow:var(--shadow)}}
+h2{margin:0 0 2px;font-size:24px;color:var(--navy)}
+h3{margin:16px 0 6px;font-size:17px;color:var(--navy)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:2px 9px;color:#fff;vertical-align:middle;margin-right:6px}
+.tag.m57{background:var(--m57)}.tag.m58{background:var(--m58)}.tag.m59{background:var(--m59)}.tag.m60{background:var(--m60)}.tag.hoang{background:var(--hoang)}
+.lead{color:var(--mute);margin:2px 0 12px}
+.term{border-bottom:2px dotted var(--accent);cursor:help;white-space:nowrap}
+.term:hover,.term:focus{background:var(--soft);outline:none}
+.wy{display:inline-block;min-width:16px;height:16px;line-height:15px;margin:0 3px 0 5px;border:1.5px solid var(--accent);border-radius:50%;color:var(--accent);font-size:11px;font-weight:700;text-align:center;cursor:help;vertical-align:1px;font-style:normal}
+.wy:hover,.wy:focus{background:var(--accent);color:#fff;outline:none}
+#tip{position:fixed;z-index:99;max-width:350px;background:#1b2430;color:#fff;border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.35;
+box-shadow:0 6px 24px rgba(0,0,0,.35);pointer-events:none}
+#tip b{display:block;margin-bottom:2px;color:#9fd0ff}#tip .ex{display:block;margin-top:6px;padding-top:5px;border-top:1px solid #3a4756;color:#ffe3a0}#tip .ex i{font-style:normal;font-weight:700;color:#ffc857}#tip em{display:block;margin-top:5px;color:#b9c6d4;font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:820px){.grid2,.grid3,.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:inherit}
+/* graph vocabulary: the same colour means the same thing everywhere */
+.ax{fill:none;stroke:var(--mute);stroke-width:1.4}
+.tk{font-size:10.5px;fill:var(--mute)}.al{font-size:11px;fill:var(--mute)}
+.mc{fill:none;stroke:var(--mc);stroke-width:2.6;stroke-linejoin:round}
+.atc{fill:none;stroke:var(--atc);stroke-width:2.4;stroke-linejoin:round}
+.avc{fill:none;stroke:var(--avc);stroke-width:2.4;stroke-linejoin:round}
+.dl{fill:none;stroke:var(--price);stroke-width:2.6}
+.gd{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:4 4}
+.ghost{fill:none;stroke:var(--mute);stroke-width:1.6;stroke-dasharray:6 4;opacity:.7}
+.lrs{fill:none;stroke:var(--lrs);stroke-width:2.6;stroke-dasharray:7 4}
+.gain{fill:var(--gain);fill-opacity:.32;stroke:var(--gain);stroke-width:1}
+.lossa{fill:var(--loss);fill-opacity:.38;stroke:var(--loss);stroke-width:1}
+.pt{fill:var(--price);stroke:var(--card);stroke-width:1.5}
+.pt.k{fill:var(--accent)}
+.hit{fill:none;stroke:transparent;stroke-width:14;cursor:help}
+.mcl{font-size:12px;font-weight:700;fill:var(--mc)}.atcl{font-size:12px;font-weight:700;fill:var(--atc)}.avcl{font-size:12px;font-weight:700;fill:var(--avc)}
+.dll{font-size:12px;font-weight:700;fill:var(--price)}.lrsl{font-size:12px;font-weight:700;fill:var(--lrs)}
+.note{font-size:11.5px;fill:var(--mute)}.big{font-size:13px;font-weight:700;fill:var(--ink)}
+.gnl{fill:var(--gain);font-size:13px;font-weight:700}.lsl{fill:var(--loss);font-size:13px;font-weight:700}
+/* concept map */
+.cmap .edge{stroke:var(--mute);stroke-width:1.5;fill:none}.cmap .arrowhead{fill:var(--mute)}
+.cmap .elab{font-size:11px;fill:var(--mute);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.cmap .node{cursor:pointer}.cmap .node rect{fill:var(--card);stroke-width:2.4}
+.cmap .node text{font-size:13px;font-weight:600;fill:var(--ink)}
+.cmap .node.m57 rect{stroke:var(--m57)}.cmap .node.m58 rect{stroke:var(--m58)}.cmap .node.m59 rect{stroke:var(--m59)}.cmap .node.m60 rect{stroke:var(--m60)}
+.cmap .node.hoang rect{stroke:var(--hoang);stroke-dasharray:5 3}
+.cmap .node:hover rect,.cmap .node:focus rect{fill:var(--soft)}.cmap .node:focus{outline:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend span i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:8px 0}
+.ctl label{font-weight:600}
+input[type=range]{flex:1 1 260px;min-width:180px;accent-color:var(--accent);height:28px}
+.val{font-size:22px;font-weight:800;color:var(--navy);min-width:70px}
+button.btn,.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 14px;font:inherit;cursor:pointer}
+button.btn:hover,.chip:hover{background:var(--soft)}
+button.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.on{background:var(--navy);color:var(--card);border-color:var(--navy)}
+.track{height:10px;border-radius:5px;margin:-2px 0 4px}
+.zones{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.kpi small{display:block;color:var(--mute);font-size:12px}.kpi b{font-size:21px;color:var(--navy)}
+.kpi.good b{color:var(--gain)}.kpi.bad b{color:var(--loss)}
+.badge{display:inline-block;font-weight:800;border-radius:10px;padding:6px 12px;color:#fff;font-size:15px}
+.badge.profit,.badge.zero{background:var(--gain)}.badge.loss{background:var(--loss)}.badge.shut,.badge.indiff{background:var(--mc)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media(max-width:820px){.four{grid-template-columns:1fr 1fr}}
+.four div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);font-size:14px}
+.four h4{margin:0 0 3px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.formula{font:600 15px "Cambria Math","Segoe UI",serif}
+/* decision tree */
+.dt rect,.dt polygon{fill:var(--card);stroke:var(--line);stroke-width:2;transition:all .25s}
+.dt text{font-size:12.5px;fill:var(--ink);font-weight:600}
+.dt .on rect,.dt .on polygon{stroke-width:3.5}
+.dt .qn.on polygon{fill:var(--soft);stroke:var(--accent)}.dt .step.on rect{fill:var(--soft);stroke:var(--accent)}
+.dt .res.good.on rect{fill:var(--gain);stroke:var(--gain)}.dt .res.mid.on rect{fill:var(--loss);stroke:var(--loss)}.dt .res.bad.on rect{fill:var(--mc);stroke:var(--mc)}
+.dt .res.on text{fill:#fff}
+.dt .res.off,.dt .qn.off{opacity:.45}
+.dt .link{stroke:var(--line);stroke-width:2.5;fill:none}.dt .link.on{stroke:var(--accent);stroke-width:4}
+.dt .yn{font-size:12px;font-weight:800;fill:var(--mute)}
+/* structures */
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+@media(max-width:700px){.sgrid{grid-template-columns:1fr 1fr}}
+.dotbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:200px}
+.dotbox circle,.dotbox rect,.dotbox polygon{transition:all .3s}
+.attr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+@media(max-width:600px){.attr{grid-template-columns:1fr 1fr}}
+.attr div{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card)}
+.attr small{display:block;color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}.attr b{color:var(--navy)}
+.meter{display:flex;gap:4px;margin-top:4px}.meter i{flex:1;height:10px;border-radius:3px;background:var(--line)}.meter i.on{background:var(--mc)}
+/* traits */
+.trait{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:var(--bg)}
+.trait svg{height:70px;width:auto;margin:0 auto 4px}.trait b{display:block}.trait span{font-size:13.5px;color:var(--mute)}
+/* lights */
+.lights{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+@media(max-width:700px){.lights{grid-template-columns:1fr 1fr}}
+.light{border:2px solid var(--line);border-radius:10px;padding:7px 9px;font-size:13.5px;background:var(--card);transition:all .3s}
+.light i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--line);margin-right:6px;vertical-align:-1px}
+.light.on{border-color:var(--gain)}.light.on i{background:var(--gain)}
+.arrowmsg{font-weight:800;padding:6px 12px;border-radius:10px;display:inline-block}
+.arrowmsg.up{background:var(--gain);color:#fff}.arrowmsg.down{background:var(--loss);color:#fff}.arrowmsg.flat{background:var(--accent);color:#fff}
+/* practice */
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--card)}
+.q .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.opt:hover{background:var(--soft)}.opt.right{background:var(--gain);color:#fff;border-color:var(--gain)}.opt.wrong{background:var(--mc);color:#fff;border-color:var(--mc)}
+.why{margin-top:6px;font-size:14px;color:var(--mute);display:none}.q.done .why{display:block}
+.score{font-weight:800;color:var(--navy)}
+.flip{perspective:700px;height:112px}.flip>div{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flip.on>div{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--card);font-size:14.5px}
+.flip .f{font-weight:700;color:var(--navy)}.flip .b{transform:rotateY(180deg);background:var(--soft)}
+table.dec{border-collapse:collapse;width:100%;font-size:14px}
+table.dec th,table.dec td{border:1px solid var(--line);padding:6px 9px;text-align:left}table.dec th{background:var(--soft);color:var(--navy)}
+details.about{margin-top:10px;font-size:14px}details.about summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.kd{font-size:13px;color:var(--mute)}
+.sub{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{nav.bar,.ctl,#tip,button.btn,.chip,input{display:none!important}header.top{background:none;color:#000}section.card{break-inside:avoid;box-shadow:none}
+.flip{height:auto}.flip>div{transform:none!important}.flip .f,.flip .b{position:static;backface-visibility:visible;transform:none}.why{display:block}}
+
+.csf{fill:var(--atc);fill-opacity:.22;stroke:var(--atc);stroke-width:1}
+.dwlf{fill:var(--mute);fill-opacity:.38;stroke:var(--mute);stroke-width:1}
+.qe{fill:var(--gain);fill-opacity:.45;stroke:var(--gain)}.pe{fill:var(--loss);fill-opacity:.5;stroke:var(--loss)}
+#mrkpis{grid-template-columns:repeat(5,1fr)}@media(max-width:700px){#mrkpis{grid-template-columns:repeat(2,1fr)}}.mr{fill:none;stroke:var(--lrs);stroke-width:2.4}.pt.mrs{fill:var(--lrs)}.mrpt{fill:var(--card);stroke:var(--lrs);stroke-width:2.2}.mrl{font-size:12px;font-weight:700;fill:var(--lrs)}
+.mc2{fill:none;stroke:var(--mc);stroke-width:2.2;stroke-dasharray:7 4}
+.cap{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-dasharray:3 3}
+.trl{fill:none;stroke:var(--accent);stroke-width:2.6}
+.panel svg .big,.panel svg .mcl,.panel svg .atcl,.panel svg .mrl,.panel svg .dll,.panel svg .note{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.zonee{fill:var(--gain);fill-opacity:.08}.zonei{fill:var(--loss);fill-opacity:.1}
+.barr{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
+.barr svg{height:60px;width:auto;margin:0 0 4px}.barr b{display:block}.barr span{font-size:13.5px;color:var(--mute)}
+.slip{border:1px solid var(--line);border-left:5px solid var(--loss);border-radius:10px;padding:8px 12px;background:var(--card);font-size:14px}
+.ok{color:var(--gain);font-weight:800}.no{color:var(--mc);font-weight:800}.mid{color:var(--loss);font-weight:800}
+table.cmp td:first-child{font-weight:600}
+.legendbar span{display:inline-block;margin-right:14px;font-size:13px;color:var(--mute)}.legendbar i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style></head><body>
+<header class="top">
+  <h1>Monopoly, in pictures</h1>
+  <p>AP Microeconomics · Unit 4, Topics 4.2&ndash;4.3 (with 4.1 and 6.4) · Krugman Modules 57, 61&ndash;63 · Hoang, Wray &amp; Chakraborty, Ch. 14</p>
+  <p class="toplinks"><a href="https://sevketgunduz.github.io/ap-microeconomics/">Course site</a> · <a href="visual_monopoly_handout.pdf">Printable handout (PDF)</a></p>
+  <p class="sub" style="color:#dbe8f6">Hover or tap any <span class="term" style="border-color:#fff" tabindex="0" data-term="monopolist">dotted term</span> for its meaning, an example and the page in each book. Hover a <span class="wy" style="border-color:#fff;color:#fff" tabindex="0" data-why="needs-barriers">?</span> for the reason behind a claim. Everything with a slider or button is live.</p>
+</header>
+<nav class="bar" id="nav">
+  <a href="#sec-map">Map</a><a href="#sec-barr">Barriers</a><a href="#sec-mr">Why MR &lt; P</a><a href="#sec-lab">Monopoly lab</a>
+  <a href="#sec-welf">Welfare</a><a href="#sec-nat">Natural monopoly</a><a href="#sec-tax">Taxes</a><a href="#sec-pd">Price discrimination</a>
+  <a href="#sec-cmp">Compare</a><a href="#sec-words">Words &amp; slips</a><a href="#sec-practice">Practice</a>
+  <button id="theme" type="button" aria-label="Switch light or dark">◐ Theme</button>
+</nav>
+<main>
+
+<section class="card" id="sec-map">
+  <h2>The whole topic on one map</h2>
+  <p class="lead">Click a box to jump to it. Colour shows the module.</p>
+  <svg class="cmap" viewBox="0 0 940 690" role="img" aria-label="Concept map of monopoly"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs><line class="edge" x1="388.0" y1="59.0" x2="239.8" y2="97.0" marker-end="url(#arr)"/><text class="elab" x="299.9" y="76.0" text-anchor="middle">exists because of</text><line class="edge" x1="470.0" y1="59.0" x2="470.0" y2="97.0" marker-end="url(#arr)"/><line class="edge" x1="554.5" y1="59.0" x2="707.4" y2="97.0" marker-end="url(#arr)"/><text class="elab" x="645.0" y="76.0" text-anchor="middle">special case</text><line class="edge" x1="150.0" y1="141.0" x2="150.0" y2="182.0" marker-end="url(#arr)"/><text class="elab" x="158.0" y="159.5" text-anchor="middle">Hoang's list</text><line class="edge" x1="470.0" y1="141.0" x2="470.0" y2="182.0" marker-end="url(#arr)"/><text class="elab" x="478.0" y="159.5" text-anchor="middle">so</text><line class="edge" x1="470.0" y1="226.0" x2="470.0" y2="267.0" marker-end="url(#arr)"/><line class="edge" x1="470.0" y1="311.0" x2="470.0" y2="352.0" marker-end="url(#arr)"/><text class="elab" x="478.0" y="329.5" text-anchor="middle">read up to demand</text><line class="edge" x1="327.0" y1="375.0" x2="270.0" y2="375.0" marker-end="url(#arr)"/><text class="elab" x="298.5" y="367.0" text-anchor="middle">P vs ATC</text><line class="edge" x1="150.0" y1="396.0" x2="150.0" y2="437.0" marker-end="url(#arr)"/><line class="edge" x1="470.0" y1="396.0" x2="470.0" y2="437.0" marker-end="url(#arr)"/><text class="elab" x="478.0" y="414.5" text-anchor="middle">P > MC</text><line class="edge" x1="800.0" y1="141.0" x2="800.0" y2="182.0" marker-end="url(#arr)"/><line class="edge" x1="800.0" y1="226.0" x2="800.0" y2="267.0" marker-end="url(#arr)"/><text class="elab" x="808.0" y="244.5" text-anchor="middle">at P = MC</text><line class="edge" x1="551.5" y1="439.0" x2="710.7" y2="398.0" marker-end="url(#arr)"/><text class="elab" x="645.1" y="416.5" text-anchor="middle">if not natural</text><line class="edge" x1="470.0" y1="481.0" x2="470.0" y2="532.0" marker-end="url(#arr)"/><text class="elab" x="478.0" y="504.5" text-anchor="middle">capture it as profit</text><line class="edge" x1="470.0" y1="576.0" x2="470.0" y2="622.0" marker-end="url(#arr)"/><g class="node m58" tabindex="0" role="link" data-go="sec-barr" data-term="monopolist" aria-label="Monopoly: the only seller"><rect x="320.0" y="20.0" width="300" height="36" rx="9"/><text x="470" y="42" text-anchor="middle">Monopoly: the only seller</text></g><g class="node m57" tabindex="0" role="link" data-go="sec-barr" data-term="barrier to entry" aria-label="Barriers to entry"><rect x="45.0" y="102.0" width="210" height="36" rx="9"/><text x="150" y="124" text-anchor="middle">Barriers to entry</text></g><g class="node m58" tabindex="0" role="link" data-go="sec-mr" data-term="monopolist's demand curve" aria-label="Faces the market demand"><rect x="325.0" y="102.0" width="290" height="36" rx="9"/><text x="470" y="124" text-anchor="middle">Faces the market demand</text></g><g class="node m59" tabindex="0" role="link" data-go="sec-nat" data-term="natural monopoly" aria-label="Natural monopoly"><rect x="700.0" y="102.0" width="200" height="36" rx="9"/><text x="800" y="124" text-anchor="middle">Natural monopoly</text></g><g class="node hoang" tabindex="0" role="link" data-go="sec-barr" data-term="BLADE barriers" aria-label="BLADE: Hoang's list"><rect x="35.0" y="187.0" width="230" height="36" rx="9"/><text x="150" y="209" text-anchor="middle">BLADE: Hoang's list</text></g><g class="node m58" tabindex="0" role="link" data-go="sec-mr" data-term="marginal revenue" aria-label="Must cut price to sell more: MR < P"><rect x="320.0" y="187.0" width="300" height="36" rx="9"/><text x="470" y="209" text-anchor="middle">Must cut price to sell more: MR < P</text></g><g class="node m59" tabindex="0" role="link" data-go="sec-nat" data-term="price regulation" aria-label="Regulate the price"><rect x="695.0" y="187.0" width="210" height="36" rx="9"/><text x="800" y="209" text-anchor="middle">Regulate the price</text></g><g class="node m58" tabindex="0" role="link" data-go="sec-lab" data-term="profit-maximizing rule" aria-label="Produce where MR = MC"><rect x="355.0" y="272.0" width="230" height="36" rx="9"/><text x="470" y="294" text-anchor="middle">Produce where MR = MC</text></g><g class="node m59" tabindex="0" role="link" data-go="sec-nat" data-term="lump-sum subsidy" aria-label="P = MC needs a lump-sum subsidy"><rect x="675.0" y="272.0" width="250" height="36" rx="9"/><text x="800" y="294" text-anchor="middle">P = MC needs a lump-sum subsidy</text></g><g class="node m58" tabindex="0" role="link" data-go="sec-lab" data-term="economic profit" aria-label="Profit = (P − ATC) × Q"><rect x="35.0" y="357.0" width="230" height="36" rx="9"/><text x="150" y="379" text-anchor="middle">Profit = (P − ATC) × Q</text></g><g class="node m58" tabindex="0" role="link" data-go="sec-lab" data-term="monopoly price" aria-label="Price from demand: P > MC"><rect x="330.0" y="357.0" width="280" height="36" rx="9"/><text x="470" y="379" text-anchor="middle">Price from demand: P > MC</text></g><g class="node m59" tabindex="0" role="link" data-go="sec-nat" data-term="antitrust policy" aria-label="Antitrust: block or break up"><rect x="685.0" y="357.0" width="230" height="36" rx="9"/><text x="800" y="379" text-anchor="middle">Antitrust: block or break up</text></g><g class="node m58" tabindex="0" role="link" data-go="sec-lab" data-term="barrier to entry" aria-label="Barriers keep the profit"><rect x="30.0" y="442.0" width="240" height="36" rx="9"/><text x="150" y="464" text-anchor="middle">Barriers keep the profit</text></g><g class="node m59" tabindex="0" role="link" data-go="sec-welf" data-term="deadweight loss" aria-label="Too little output: deadweight loss"><rect x="325.0" y="442.0" width="290" height="36" rx="9"/><text x="470" y="464" text-anchor="middle">Too little output: deadweight loss</text></g><g class="node m60" tabindex="0" role="link" data-go="sec-pd" data-term="price discrimination" aria-label="Price discrimination: more profit"><rect x="320.0" y="537.0" width="300" height="36" rx="9"/><text x="470" y="559" text-anchor="middle">Price discrimination: more profit</text></g><g class="node m60" tabindex="0" role="link" data-go="sec-pd" data-term="perfect price discrimination" aria-label="Perfect: P = MC, no DWL, no consumer surplus"><rect x="295.0" y="627.0" width="350" height="36" rx="9"/><text x="470" y="649" text-anchor="middle">Perfect: P = MC, no DWL, no consumer surplus</text></g></svg>
+  <div class="legend"><span><i style="background:var(--m57)"></i>Module 57 barriers to entry</span><span><i style="background:var(--m58)"></i>Module 61 the monopolist's choice</span>
+  <span><i style="background:var(--m59)"></i>Module 62 welfare and policy</span><span><i style="background:var(--m60)"></i>Module 63 price discrimination</span>
+  <span><i style="background:var(--hoang)"></i>Hoang only (dashed)</span></div>
+</section>
+
+<section class="card" id="sec-barr">
+  <h2><span class="tag m57">Module 57</span><span class="tag m58">61</span>One seller, and a wall around it</h2>
+  <p class="lead">A <span class="term" tabindex="0" data-term="monopolist">monopolist</span> is the only seller of a good with no close substitutes. It lasts only behind a <span class="term" tabindex="0" data-term="barrier to entry">barrier to entry</span>.<span class="wy" tabindex="0" data-why="needs-barriers" aria-label="Why? A monopoly exists because of barriers to entry">?</span></p>
+  <div class="grid4" id="barriers"></div>
+  <p class="sub">Hoang groups the same ideas as <span class="term" tabindex="0" data-term="BLADE barriers">BLADE barriers</span>; Krugman's four are in the cards above, and a <span class="term" tabindex="0" data-term="network externality">network externality</span> can work like a fifth (Microsoft, p. 572). Patents are the commonest <span class="term" tabindex="0" data-term="government-created barrier">government-created barrier</span>: a <span class="term" tabindex="0" data-term="patent">patent</span> lasts 16 to 20 years.</p>
+  <h3>The big difference: whose demand curve?</h3>
+  <div class="grid2">
+    <div class="panel"><svg id="dcmp1" viewBox="0 0 440 250" role="img" aria-label="Demand facing a price taker"></svg></div>
+    <div class="panel"><svg id="dcmp2" viewBox="0 0 440 250" role="img" aria-label="Demand facing a monopolist"></svg></div>
+  </div>
+  <p class="sub">The monopolist is a <span class="term" tabindex="0" data-term="price maker">price maker</span> with <span class="term" tabindex="0" data-term="market power">market power</span>: its demand is the <span class="term" tabindex="0" data-term="monopolist's demand curve">market demand curve</span>.<span class="wy" tabindex="0" data-why="dem-market" aria-label="Why? The monopolist faces the market demand curve">?</span> To sell more, it must lower its price.<span class="wy" tabindex="0" data-why="cut-price" aria-label="Why? To sell more, it must lower the price">?</span></p>
+</section>
+
+<section class="card" id="sec-mr">
+  <h2><span class="tag m58">Module 61</span>Why marginal revenue is below price</h2>
+  <p class="lead">De Beers (Krugman Table 61.1): P = $1,000 − $50 × Q. Slide to sell one more diamond and watch the two effects.<span class="wy" tabindex="0" data-why="mr-below" aria-label="Why? Marginal revenue is below the price">?</span></p>
+  <div class="ctl"><label for="qmr">Sell diamond number</label><input type="range" id="qmr" min="1" max="20" step="1" value="9"><span class="val" id="qmrv"></span></div>
+  <div class="grid2">
+    <div class="panel"><svg id="mrg" viewBox="0 0 440 330" role="img" aria-label="Quantity effect and price effect on the demand curve"></svg></div>
+    <div class="panel"><svg id="trg" viewBox="0 0 440 330" role="img" aria-label="Total revenue hill"></svg></div>
+  </div>
+  <div class="cards" id="mrkpis"></div>
+  <div id="mrmsg"></div>
+  <p class="sub" id="mrnote"></p>
+  <div class="grid3" style="margin-top:10px">
+    <div class="panel"><b><span class="term" tabindex="0" data-term="quantity effect">quantity effect</span></b><br><span class="sub">The new diamond adds its own price (green).</span></div>
+    <div class="panel"><b><span class="term" tabindex="0" data-term="price effect">price effect</span></b><br><span class="sub">Every earlier diamond now sells for $50 less (orange).</span></div>
+    <div class="panel"><b><span class="term" tabindex="0" data-term="marginal revenue">marginal revenue</span></b><br><span class="formula">MR = 1,000 − 100Q</span><br><span class="sub">Twice as steep as demand.<span class="wy" tabindex="0" data-why="mr-twice" aria-label="Why? The MR line is twice as steep as demand">?</span></span></div>
+  </div>
+  <p class="sub"><span class="term" tabindex="0" data-term="total revenue">Total revenue</span> is a hill: it peaks at the <span class="term" tabindex="0" data-term="revenue-maximizing quantity">revenue-maximizing quantity</span>, 10 diamonds, where MR = 0.<span class="wy" tabindex="0" data-why="rev-max" aria-label="Why? Total revenue peaks where MR = 0">?</span> A profit-maximizing monopolist stays in the <span class="term" tabindex="0" data-term="elastic range">elastic range</span>.<span class="wy" tabindex="0" data-why="elastic" aria-label="Why? A monopolist never produces on the inelastic part of demand">?</span></p>
+</section>
+
+<section class="card" id="sec-lab">
+  <h2><span class="tag m58">Module 61</span>Monopoly lab: choose the output, read the price</h2>
+  <p class="lead">Change the cost. Q* is where MR = MC; the price is read off demand above it.<span class="wy" tabindex="0" data-why="mr-mc" aria-label="Why? Produce where MR = MC">?</span></p>
+  <div class="ctl"><label for="cmc">Marginal cost</label><input type="range" id="cmc" min="0" max="800" step="100" value="200"><span class="val" id="cmcv"></span></div>
+  <div class="ctl"><label for="cfc">Fixed cost</label><input type="range" id="cfc" min="0" max="4000" step="400" value="0"><span class="val" id="cfcv"></span></div>
+  <div class="ctl"><button class="chip on" id="showcs" type="button">Show consumer surplus</button><button class="chip on" id="showdwl" type="button">Show deadweight loss</button><button class="chip" id="showpc" type="button">Show the competitive outcome</button></div>
+  <div class="grid2">
+    <div class="panel"><svg id="labg" viewBox="0 0 440 340" role="img" aria-label="Monopoly graph"></svg>
+      <p class="sub" style="margin:4px 0 0">Curves: demand · <span class="term" tabindex="0" data-term="marginal revenue">MR</span> · <span class="term" tabindex="0" data-term="marginal cost">MC</span> · <span class="term" tabindex="0" data-term="average total cost">ATC</span>. Hover a curve, a point or an area.</p></div>
+    <div>
+      <div class="cards" id="labkpis"></div>
+      <div id="labverdict" style="margin:6px 0"></div>
+      <div class="four" id="labfour" style="grid-template-columns:1fr 1fr"></div>
+    </div>
+  </div>
+  <h3>Follow the decision</h3>
+  <div class="panel"><svg class="dt" id="mtree" viewBox="0 0 900 300" role="img" aria-label="Monopoly decision steps"></svg></div>
+  <h3>Why the profit lasts</h3>
+  <div class="grid2">
+    <div class="panel"><b>Perfect competition</b><br><span class="sub">Profit → firms enter → supply shifts right → price falls to minimum ATC → zero economic profit.</span></div>
+    <div class="panel"><b>Monopoly</b><br><span class="sub">Profit → entry blocked by barriers → no new supply → price stays above ATC → <span class="term" tabindex="0" data-term="economic profit">economic profit</span> can last.<span class="wy" tabindex="0" data-why="keeps-profit" aria-label="Why? Monopoly profit can last in the long run">?</span></span></div>
+  </div>
+</section>
+
+<section class="card" id="sec-welf">
+  <h2><span class="tag m59">Module 62</span>What monopoly costs buyers and society</h2>
+  <p class="lead">Same market, same costs. Move the price cap from no cap ($600 and above) down to $200 (competition).<span class="wy" tabindex="0" data-why="less-output" aria-label="Why? A monopoly produces less and charges more than a competitive industry">?</span></p>
+  <div class="ctl"><label for="pcap">Price cap</label><input type="range" id="pcap" min="200" max="650" step="50" value="650"><span class="val" id="pcapv"></span></div>
+  <div class="grid2">
+    <div class="panel"><svg id="welg" viewBox="0 0 440 330" role="img" aria-label="Welfare under monopoly and a price cap"></svg></div>
+    <div>
+      <div class="cards" id="welkpis"></div>
+      <div class="panel"><svg id="welbar" viewBox="0 0 440 120" role="img" aria-label="Where the $6,400 of surplus goes"></svg></div>
+      <div id="welmsg" style="margin-top:6px"></div>
+    </div>
+  </div>
+  <p class="sub"><span class="term" tabindex="0" data-term="consumer surplus">Consumer surplus</span> (blue), <span class="term" tabindex="0" data-term="producer surplus">producer surplus</span> (green, the profit here) and <span class="term" tabindex="0" data-term="deadweight loss">deadweight loss</span> (grey). A <span class="term" tabindex="0" data-term="price ceiling">price ceiling</span> below $600 raises output.<span class="wy" tabindex="0" data-why="cap-raises" aria-label="Why? A price ceiling can raise a monopolist's output">?</span> The single-price monopoly lacks <span class="term" tabindex="0" data-term="allocative efficiency">allocative efficiency</span><span class="wy" tabindex="0" data-why="ineff" aria-label="Why? A single-price monopoly is allocatively inefficient">?</span> and usually <span class="term" tabindex="0" data-term="productive efficiency">productive efficiency</span> too.</p>
+</section>
+
+<section class="card" id="sec-nat">
+  <h2><span class="tag m59">Module 62</span>Natural monopoly and regulation</h2>
+  <p class="lead">Valley Water (composed): demand P = $100 − Q, marginal cost $20, <span class="term" tabindex="0" data-term="fixed cost">fixed cost</span> $1,200. ATC falls at every quantity buyers want: a <span class="term" tabindex="0" data-term="natural monopoly">natural monopoly</span>.<span class="wy" tabindex="0" data-why="natural" aria-label="Why? Why one firm is cheapest in a natural monopoly">?</span></p>
+  <div class="ctl" id="natbtns"></div>
+  <div class="grid2">
+    <div class="panel"><svg id="natg" viewBox="0 0 440 340" role="img" aria-label="Natural monopoly graph"></svg></div>
+    <div><div class="cards" id="natkpis"></div><div id="natmsg"></div>
+      <div class="panel" style="margin-top:8px"><svg id="natsplit" viewBox="0 0 440 150" role="img" aria-label="ATC with one, two or four firms"></svg></div></div>
+  </div>
+  <p class="sub">Tools: <span class="term" tabindex="0" data-term="price regulation">price regulation</span>, <span class="term" tabindex="0" data-term="public ownership">public ownership</span>, or for a monopoly that is not natural, <span class="term" tabindex="0" data-term="antitrust policy">antitrust policy</span>. The regulator's two prices are the <span class="term" tabindex="0" data-term="fair-return price">fair-return price</span> (P = ATC) and the <span class="term" tabindex="0" data-term="allocatively efficient quantity">allocatively efficient quantity</span> (P = MC), which needs a <span class="term" tabindex="0" data-term="lump-sum subsidy">lump-sum subsidy</span>.<span class="wy" tabindex="0" data-why="mc-sub" aria-label="Why? At P = MC a natural monopoly needs a lump-sum subsidy">?</span></p>
+</section>
+
+<section class="card" id="sec-tax">
+  <h2><span class="tag m59">Module 62</span>Taxes and subsidies on a monopoly</h2>
+  <p class="lead">Back to De Beers. Does the policy change marginal cost? That decides everything.<span class="wy" tabindex="0" data-why="lump-vs-unit" aria-label="Why? Lump-sum taxes leave output alone; per-unit taxes do not">?</span></p>
+  <div class="ctl" id="taxbtns"></div>
+  <div class="grid2">
+    <div class="panel"><svg id="taxg" viewBox="0 0 440 330" role="img" aria-label="Monopoly with a tax or subsidy"></svg></div>
+    <div><div class="cards" id="taxkpis"></div><div id="taxmsg"></div></div>
+  </div>
+  <p class="sub"><span class="term" tabindex="0" data-term="lump-sum tax">Lump-sum tax</span> and lump-sum subsidy: fixed cost only. <span class="term" tabindex="0" data-term="per-unit tax">Per-unit tax</span> and <span class="term" tabindex="0" data-term="per-unit subsidy">per-unit subsidy</span>: marginal cost moves.</p>
+</section>
+
+<section class="card" id="sec-pd">
+  <h2><span class="tag m60">Module 63</span>Price discrimination</h2>
+  <p class="lead">A <span class="term" tabindex="0" data-term="single-price monopolist">single-price monopolist</span> charges everyone the same. <span class="term" tabindex="0" data-term="price discrimination">Price discrimination</span> charges different buyers different prices for the same good.<span class="wy" tabindex="0" data-why="pd-profit" aria-label="Why? Price discrimination raises profit">?</span></p>
+  <div class="grid3">
+    <div class="barr"><b>1. Market power</b><span>A price taker cannot choose prices at all.</span></div>
+    <div class="barr"><b>2. Tell buyers apart</b><span>Groups with different price elasticities, by age, timing or how they buy.</span></div>
+    <div class="barr"><b>3. No <span class="term" tabindex="0" data-term="resale">resale</span></b><span>Cheap buyers must not be able to sell to the others.<span class="wy" tabindex="0" data-why="pd-conditions" aria-label="Why? The three conditions">?</span></span></div>
+  </div>
+  <h3>Air Sunshine (Krugman p. 625)</h3>
+  <div class="cards" id="airkpis"></div>
+  <p class="sub">Business travellers' <span class="term" tabindex="0" data-term="willingness to pay">willingness to pay</span> is $550, students' $150; a seat costs $125. The less elastic group pays more.<span class="wy" tabindex="0" data-why="elastic-group" aria-label="Why? The less elastic group pays the higher price">?</span> Airlines sort them with <span class="term" tabindex="0" data-term="price discrimination techniques">price discrimination techniques</span>.</p>
+  <h3>A ski lift: from one price to <span class="term" tabindex="0" data-term="perfect price discrimination">perfect price discrimination</span></h3>
+  <p class="lead">Demand P = $140 − Q rides, marginal cost $20 (composed). Add prices.</p>
+  <div class="ctl" id="pdbtns"></div>
+  <div class="grid2">
+    <div class="panel"><svg id="pdg" viewBox="0 0 440 330" role="img" aria-label="Price discrimination steps"></svg></div>
+    <div><div class="cards" id="pdkpis"></div><div id="pdmsg"></div></div>
+  </div>
+</section>
+
+<section class="card" id="sec-cmp">
+  <h2>Three outcomes side by side</h2>
+  <p class="lead">Same demand, same costs. Hover a ? for the reason.</p>
+  <table class="dec cmp"><tr><th></th><th>Perfect competition (long run)</th><th>Single-price monopoly</th><th>Perfect price discrimination</th></tr>
+  <tr><td>Quantity</td><td>Where P = MC</td><td>Less: where MR = MC<span class="wy" tabindex="0" data-why="less-output" aria-label="Why? A monopoly produces less and charges more than a competitive industry">?</span></td><td>Where P = MC<span class="wy" tabindex="0" data-why="ppd-pmc" aria-label="Why? Perfect price discrimination produces where P = MC">?</span></td></tr>
+  <tr><td>Price against MC</td><td>P = MC</td><td>P &gt; MC<span class="wy" tabindex="0" data-why="p-gt-mc" aria-label="Why? Price is above marginal cost">?</span></td><td>Last unit: P = MC; others pay more</td></tr>
+  <tr><td>Long-run profit</td><td>Zero</td><td>Can be positive<span class="wy" tabindex="0" data-why="keeps-profit" aria-label="Why? Monopoly profit can last in the long run">?</span></td><td>Takes all the surplus</td></tr>
+  <tr><td>Consumer surplus</td><td>Largest</td><td>Smaller<span class="wy" tabindex="0" data-why="cs-split" aria-label="Why? Where the consumer surplus goes">?</span></td><td>Zero<span class="wy" tabindex="0" data-why="ppd-eff" aria-label="Why? No deadweight loss, but no consumer surplus">?</span></td></tr>
+  <tr><td>Deadweight loss</td><td><span class="ok">None</span></td><td><span class="no">Yes</span><span class="wy" tabindex="0" data-why="dwl" aria-label="Why? Monopoly causes deadweight loss">?</span></td><td><span class="ok">None</span></td></tr>
+  <tr><td>Allocatively efficient?</td><td><span class="ok">Yes</span></td><td><span class="no">No</span><span class="wy" tabindex="0" data-why="ineff" aria-label="Why? A single-price monopoly is allocatively inefficient">?</span></td><td><span class="ok">Yes</span></td></tr>
+  <tr><td>Productively efficient?</td><td><span class="ok">Yes</span></td><td><span class="no">Usually not</span></td><td><span class="mid">Not necessarily</span></td></tr>
+  </table>
+</section>
+
+<section class="card" id="sec-words">
+  <h2>Two books, one exam: word decoder</h2>
+  <p class="lead">Use the exam's words.</p>
+  <table class="dec"><tr><th>Idea</th><th>Krugman says</th><th>Hoang says</th><th>Write on the exam</th></tr>
+  <tr><td>MR = MC</td><td>optimal output rule</td><td>MC = MR, profit maximization</td><td><b><span class="term" tabindex="0" data-term="profit-maximizing rule">profit-maximizing rule</span></b><span class="wy" tabindex="0" data-why="mr-mc" aria-label="Why? Produce where MR = MC">?</span></td></tr>
+  <tr><td>Profit above normal</td><td>profit</td><td><span class="term" tabindex="0" data-term="abnormal profit">abnormal profit</span></td><td><b>economic profit</b></td></tr>
+  <tr><td>Surplus that nobody gets</td><td>deadweight loss</td><td>welfare loss</td><td><b>deadweight loss</b></td></tr>
+  <tr><td>Demand facing a monopolist</td><td>monopolist's demand curve</td><td>AR = D</td><td><b>demand</b> (D = AR); MR below it</td></tr>
+  <tr><td>Natural monopoly</td><td>increasing returns to scale (p. 618)</td><td>only one firm can operate profitably (p. 199)</td><td><b>economies of scale</b> over the whole market demand</td></tr>
+  <tr><td>Regulating at P = ATC</td><td>price regulation (Fig. 62.2)</td><td>&ndash;</td><td><b>zero economic profit</b> quantity</td></tr>
+  <tr><td>Regulating at P = MC</td><td>marginal cost pricing (p. 757)</td><td>&ndash;</td><td><b>allocatively efficient quantity</b>, with a <b>lump-sum subsidy</b><span class="wy" tabindex="0" data-why="mc-best" aria-label="Why? P = MC gives the largest total surplus">?</span></td></tr>
+  <tr><td>Types of price discrimination</td><td>two prices, three prices, perfect</td><td>&ndash;</td><td><b>perfect price discrimination</b> (first/second/third degree are not on the exam)</td></tr>
+  </table>
+  <h3>Spot the slip: what the books get wrong</h3>
+  <div class="grid2">
+    <div class="slip"><b>Hoang p. 183:</b> "Monopolists enjoy price inelastic demand." A profit-maximizing monopolist produces on the elastic part.<span class="wy" tabindex="0" data-why="slip-inelastic" aria-label="Why? Monopolists do not choose inelastic demand">?</span></div>
+    <div class="slip"><b>Hoang p. 196:</b> P &gt; MC lets the firm "enjoy abnormal profit." Profit needs P &gt; ATC.<span class="wy" tabindex="0" data-why="slip-pmc" aria-label="Why? P > MC is not what makes a profit">?</span></div>
+    <div class="slip"><b>Krugman p. 620:</b> the ATC price gives "the largest total surplus possible." P = MC with a lump-sum subsidy gives more.<span class="wy" tabindex="0" data-why="mc-best" aria-label="Why? P = MC gives the largest total surplus">?</span></div>
+    <div class="slip"><b>A common belief:</b> "a monopoly always makes a profit." Not so: if ATC is above the price at every quantity it makes a loss (Krugman p. 616, FRQ 1; Hoang Fig. 14.21, p. 198).<span class="wy" tabindex="0" data-why="loss-produce" aria-label="Why? A monopoly at a loss can keep producing">?</span></div>
+  </div>
+</section>
+
+<section class="card" id="sec-practice">
+  <h2>Check yourself</h2>
+  <h3>1. Find the quantity</h3>
+  <p class="lead">Valley Water's graph, four marked quantities. Pick one for each question.</p>
+  <div class="grid2"><div class="panel"><svg id="spotg" viewBox="0 0 440 340" role="img" aria-label="Natural monopoly graph with four marked quantities"></svg></div><div id="spot"></div></div>
+  <h3>2. Quick questions <span class="score" id="mscore"></span></h3>
+  <div id="mcq"></div>
+  <h3>3. Flip to test your memory</h3>
+  <div class="grid4" id="cards"></div>
+  <h3>4. Draw it from memory</h3>
+  <p class="lead">Sketch each graph on paper first, then tick what you got right.</p>
+  <div class="grid3" id="draw"></div>
+</section>
+
+<section class="card" id="sec-about">
+  <h2>Why this page looks the way it does</h2>
+  <details class="about"><summary>The learning ideas behind the design</summary>
+  <table class="dec" style="margin-top:8px"><tr><th>Technique</th><th>Where you see it</th></tr>
+  <tr><td><b>Dual coding</b>: words and pictures together</td><td>Every idea has a graph, a number and a sentence</td></tr>
+  <tr><td><b>Concept map</b></td><td>The map at the top; boxes link to the working sections</td></tr>
+  <tr><td><b>Signalling</b>: colour with one meaning</td><td>Black demand, purple MR, red MC, blue ATC; blue area consumer surplus, green profit, orange loss, grey deadweight loss</td></tr>
+  <tr><td><b>Segmenting and learner control</b></td><td>Sliders and buttons let you move at your own pace</td></tr>
+  <tr><td><b>Words next to the picture</b></td><td>Labels on the curves; definitions and reasons pop up where the word is</td></tr>
+  <tr><td><b>Multiple representations</b></td><td>Graph, table, formula and words for the same decision</td></tr>
+  <tr><td><b>Retrieval practice</b></td><td>Find-the-quantity, questions, flash cards, draw from memory</td></tr></table>
+  <p class="kd">Sources: Mayer &amp; Moreno (2002) on multimedia learning; Emory Rollins Teaching and Learning Center and Central Michigan University on dual coding; tutor2u on visuals in economics teaching.</p>
+  </details>
+  <p class="kd">Numbers: De Beers from Krugman Table 61.1 and Figure 61.3 (P = 1,000 − 50Q, MC = ATC = $200, no fixed cost); Air Sunshine from Krugman p. 625; Valley Water and the ski lift are composed straight-line markets, as in this course's Module 62 and 63 guides.</p>
+</section>
+
+</main>
+<div id="tip" hidden></div>
+<script>
+
+const Pd=q=>1000-50*q, MRd=q=>1000-100*q, TRd=q=>q*Pd(q);
+function mono(c,f=0){const Q=(1000-c)/100,P=(1000+c)/2,Qc=(1000-c)/50;
+  return {Q,P,Qc,profit:(P-c)*Q-f,cs:Q*(1000-P)/2,dwl:(Qc-Q)*(P-c)/2,atc:c+f/Q,csC:Qc*(1000-c)/2};}
+function cap(pc){if(pc>=600){const m=mono(200);return {Q:m.Q,P:m.P,profit:m.profit,cs:m.cs,dwl:m.dwl,binding:false}}
+  const Q=(1000-pc)/50;return {Q,P:pc,profit:(pc-200)*Q,cs:Q*(1000-pc)/2,dwl:(16-Q)*(pc-200)/2,binding:true};}
+const TAXMC={none:200,lt:200,ut:300,us:100,ls:200};
+function taxCase(k){const m=mono(TAXMC[k]),Q=m.Q,P=m.P;let profit=(P-200)*Q,gov=0;
+  if(k==='lt'){profit-=1000;gov=1000} if(k==='ls'){profit+=1000;gov=-1000}
+  if(k==='ut'){profit-=100*Q;gov=100*Q} if(k==='us'){profit+=100*Q;gov=-100*Q}
+  return {Q,P,profit,gov,cs:Q*(1000-P)/2,dwl:(16-Q)*(P-200)/2};}
+const VQ={un:40,atc:60,mc:80}, Pv=q=>100-q, ATCv=q=>20+1200/q;
+function valley(m){const Q=VQ[m],P=Pv(Q),profit=(P-20)*Q-1200;
+  return {Q,P,atc:ATCv(Q),profit,sub:m==='mc'?1200:0,cs:Q*(100-P)/2,dwl:(80-Q)*(P-20)/2,total:Q*(100-P)/2+profit};}
+function ski(k){if(k===0)return {Q:120,profit:7200,cs:0,dwl:0,prices:[]};
+  const w=120/(k+1);let profit=0,prices=[];for(let j=1;j<=k;j++){const p=140-j*w;prices.push(p);profit+=(p-20)*w}
+  const Q=k*w;return {Q,profit,cs:k*w*w/2,dwl:(120-Q)*(120-Q)/2,prices};}
+
+const GLOSS={"monopolist": ["A firm that is the only producer of a good that has no close substitutes. The industry it controls is a monopoly.", "Krugman p. 571 · Hoang p. 182", "De Beers once controlled most of the world's diamond mines; a town's only water company."], "barrier to entry": ["Something that prevents other firms from entering an industry. A monopoly can only keep an economic profit behind one.", "Krugman p. 571 · Hoang p. 182", "If anyone could open a diamond mine, De Beers's $3,200 profit would draw rivals and shrink."], "control of a scarce resource": ["Owning an input the industry cannot do without, so rivals cannot produce.", "Krugman p. 571", "Cecil Rhodes made De Beers a monopolist by buying up the mines (Krugman p. 571)."], "economies of scale": ["Average total cost falls as output rises, so a big firm has a cost advantage over any newcomer.", "Krugman p. 571 · Hoang p. 183", "Laying gas pipes costs the same however much gas is sold, so the firm with more customers has lower cost per unit."], "technological superiority": ["A lasting technical lead over rivals. Usually not a barrier in the long term, because rivals catch up.", "Krugman p. 572", "Intel led in computer chips from the 1970s to the 1990s, until AMD caught up."], "network externality": ["A good is worth more to each user the more other people use it, so the biggest network keeps winning customers.", "Krugman p. 572", "An operating system or a social app: the more people use it, the more useful it is to the next user."], "government-created barrier": ["A legal right to be the only seller: a patent, a copyright or a licence.", "Krugman p. 572 · Hoang p. 182 (legal barriers)", "Merck had the sole legal right to sell the drug Propecia in the United States."], "patent": ["The sole right to make, use or sell an invention for a limited time, in most countries 16 to 20 years.", "Krugman p. 572", "A new medicine: only the inventing firm may sell it until the patent runs out, then cheaper copies appear."], "BLADE barriers": ["Hoang's list of barriers: Branding, Legal barriers, Anti-competitive practices, Dominance of resources, Economies of scale.", "Hoang pp. 182-183", "Branding (loyalty to a long-time market leader), Legal (licences, patents), Anti-competitive (limit pricing: a price too low for an entrant), Dominance of resources (De Beers), Economies of scale (railway tracks)."], "market power": ["The ability of a firm to raise its price above the competitive level without losing all its customers.", "Krugman p. 624 · Hoang p. 179", "De Beers charges $600 though a diamond costs $200 to produce; a wheat farmer cannot charge above the market price."], "price maker": ["A firm that chooses its price, because it faces a downward-sloping demand curve. The opposite of a price taker.", "Hoang p. 182", "De Beers picks $600 and sells 8; it could pick $500 and sell 10."], "monopolist's demand curve": ["The market demand curve. It slopes down, so to sell more the monopolist must lower its price.", "Krugman pp. 608-609", "To sell 9 diamonds instead of 8, De Beers must cut its price from $600 to $550."], "quantity effect": ["Selling one more unit adds the price of that unit to total revenue.", "Krugman pp. 609-611", "The 9th diamond sells for $550, adding $550."], "price effect": ["To sell that extra unit the price falls on every unit sold before, which subtracts from total revenue.", "Krugman pp. 609-611", "The first 8 diamonds now sell for $50 less each: 8 × −$50 = −$400."], "marginal revenue": ["The change in total revenue from selling one more unit: quantity effect plus price effect. For a monopolist it is below the price.", "Krugman pp. 610-611 · Hoang p. 197", "9th diamond: $550 − $400 = $150. Total revenue goes from $4,800 to $4,950. The formula 1,000 − 100Q gives $100 at exactly 9 and $150 at 8.5, the midpoint of the step."], "total revenue": ["TR = P × Q. For a monopolist it rises, peaks where MR = 0, then falls: a hill.", "Krugman pp. 611-612", "8 diamonds at $600: TR = $4,800. It is highest, $5,000, at 10 diamonds."], "revenue-maximizing quantity": ["The quantity where MR = 0 and total revenue is highest. Demand is unit elastic there.", "AP exam term · Krugman Fig. 61.2(b), p. 611", "10 diamonds at $500 give $5,000; 9 or 11 give only $4,950."], "elastic range": ["The upper part of a straight-line demand curve, where MR is positive. A profit-maximizing monopolist always produces here.", "Krugman p. 613 · Hoang p. 197", "Between $1,000 and $500 (0 to 10 diamonds) De Beers's demand is elastic; it produces 8."], "profit-maximizing rule": ["Produce the quantity where marginal revenue equals marginal cost. Krugman calls it the optimal output rule.", "Krugman pp. 612-613 · Hoang p. 196", "The 8th diamond adds $250 of revenue and $200 of cost (keep it); the 9th adds $150 and costs $200 (drop it)."], "monopoly price": ["The price on the demand curve directly above the quantity where MR = MC.", "Krugman pp. 612-613", "At 8 diamonds buyers will pay $600, so that is the price, not the $200 marginal revenue there."], "economic profit": ["Total revenue minus all costs, implicit ones included: (P − ATC) × Q.", "Krugman pp. 613-615 · Hoang p. 196 (abnormal profit)", "($600 − $200) × 8 = $3,200 for De Beers."], "abnormal profit": ["Hoang's name for positive economic profit.", "Hoang p. 196", "Hoang would call De Beers's $3,200 abnormal profit."], "monopoly loss": ["ATC above the price at the profit-maximizing quantity. In the short run the firm still produces if P ≥ AVC.", "Krugman p. 615 · Hoang p. 198", "With a fixed cost of $4,000 De Beers would lose $800, but it still produces because shutting down loses $4,000."], "marginal cost": ["The extra cost of producing one more unit.", "Module 55", "Each extra diamond costs De Beers $200 to produce."], "average total cost": ["Total cost ÷ quantity. With a fixed cost it falls as the fixed cost is spread over more units.", "Module 55", "Valley Water: $20 + $1,200 ÷ 40 = $50 a unit at 40 units, but $35 at 80."], "fixed cost": ["A cost that does not change with output; paid even at zero output in the short run.", "Module 55", "Valley Water's $1,200 of pipes is paid whether it supplies 1 unit or 80."], "consumer surplus": ["What buyers would have been willing to pay minus what they paid: the area under demand and above the price.", "Krugman p. 618", "Under monopoly: ½ × 8 × ($1,000 − $600) = $1,600; under competition $6,400."], "producer surplus": ["Price minus marginal cost on every unit sold. With no fixed cost it equals the monopoly's profit.", "Krugman p. 618", "De Beers: ($600 − $200) × 8 = $3,200, the same as its profit."], "deadweight loss": ["Surplus that nobody gets because worthwhile units are not produced. Hoang calls it welfare loss.", "Krugman p. 618 · Hoang p. 199", "½ × (16 − 8) × ($600 − $200) = $1,600: diamonds 9 to 16 are worth more than $200 to buyers but are not made."], "allocative efficiency": ["Price equals marginal cost: the last unit is worth to buyers exactly what it costs. A single-price monopoly does not have it.", "AP exam term · Hoang p. 199", "At 16 diamonds the last is worth $200 and costs $200. The monopolist stops at 8, where the last is worth $600."], "productive efficiency": ["Producing at the lowest possible average total cost. A monopoly has no incentive to do so.", "AP exam term · Hoang p. 198", "A monopoly with a U-shaped ATC rarely produces at the bottom of it, because MR = MC is somewhere else."], "natural monopoly": ["Economies of scale over the whole quantity the market demands, so one firm can supply it more cheaply than two or more.", "Krugman pp. 571, 618-619 · Hoang p. 199", "Valley Water: one firm serving 80 customers has ATC $35; two firms with 40 each have ATC $50."], "antitrust policy": ["Government policy to prevent or break up monopolies and make markets more competitive.", "Krugman p. 619", "Breaking up a firm that bought all its rivals, or blocking a merger that would create a monopoly."], "price regulation": ["A limit on the price a monopolist may charge.", "Krugman p. 619", "A state commission sets the price a water or power company may charge."], "public ownership": ["The good is supplied by the government or by a firm the government owns.", "Krugman p. 619", "A city-owned water utility or a state-owned railway (Hoang's Paris Métro, p. 199)."], "price ceiling": ["A legal maximum price. Set below the monopoly price, it becomes the firm's marginal revenue and can raise output.", "Krugman p. 620", "A $400 cap on diamonds: De Beers sells 12 at $400 instead of 8 at $600."], "fair-return price": ["The regulated price where demand meets ATC: the firm earns zero economic profit. The exam describes it as the zero-economic-profit quantity.", "Krugman p. 620, Fig. 62.2(b)", "Valley Water at $40: 60 units, ATC $40, zero economic profit."], "allocatively efficient quantity": ["The quantity where price (demand) equals marginal cost. For a natural monopoly it causes a loss.", "AP exam term · Krugman p. 757 (marginal cost pricing)", "Valley Water at $20: 80 units, where demand meets MC; it loses $1,200."], "lump-sum subsidy": ["A fixed payment that does not depend on output, so it changes no marginal cost. The tool that keeps a natural monopoly open at P = MC.", "AP exam term (0 times in Krugman)", "Pay Valley Water $1,200 a year whatever it supplies; it can then charge $20 and break even."], "lump-sum tax": ["A fixed tax that does not depend on output. It lowers profit but not marginal cost, so price and quantity do not change.", "AP exam term", "A $1,000 licence fee on De Beers: still 8 diamonds at $600, profit falls to $2,200."], "per-unit tax": ["A tax on every unit sold. It raises marginal cost, so a monopolist produces less and charges more.", "AP exam term · Krugman Module 50 (excise tax)", "A $100 tax per diamond: MC becomes $300, so De Beers sells 7 at $650."], "per-unit subsidy": ["A payment for every unit produced. It lowers marginal cost, so output rises and price falls.", "AP exam term", "$100 per diamond: MC becomes $100, so De Beers sells 9 at $550."], "single-price monopolist": ["A monopolist that charges every buyer the same price.", "Krugman p. 624", "De Beers selling every diamond at $600."], "price discrimination": ["Charging different prices to different buyers for the same good, when the difference is not due to cost.", "Krugman p. 624 · Hoang p. 101", "Air Sunshine: $550 for business travellers, $150 for students, same seat, same cost."], "perfect price discrimination": ["Charging each buyer the most that buyer is willing to pay.", "Krugman p. 627", "The ski lift charges each skier exactly their maximum: profit $7,200, consumer surplus $0."], "willingness to pay": ["The highest price a buyer would pay for a unit; the height of the demand curve for that buyer.", "Krugman p. 627", "A business traveller will pay up to $550 for the flight; a student up to $150."], "resale": ["Buying at the low price and selling to someone who would pay the high one. It must be prevented for price discrimination to work.", "Krugman p. 626", "If students could resell $150 tickets to business travellers, nobody would pay $550."], "price discrimination techniques": ["Advance-purchase rules, volume discounts and two-part tariffs: ways to make buyers sort themselves into groups.", "Krugman pp. 627-628", "Saturday-night-stay rules for cheap flights; 'buy two, get the second half price'; a club fee plus a low price per visit."]};
+const WHY={"needs-barriers": ["A monopoly exists because of barriers to entry", "A monopoly that makes a profit attracts attention. If others could enter, they would add output, the price would fall and the profit would shrink. Only if something keeps them out can one firm stay the only seller."], "dem-market": ["The monopolist faces the market demand curve", "It is the only seller, so every buyer in the market is its buyer. Market demand slopes down, so the monopolist's demand slopes down too, unlike the flat demand a price taker faces."], "cut-price": ["To sell more, it must lower the price", "Moving to a larger quantity on a downward-sloping demand curve means moving to a lower price. De Beers sells 8 at $600 but 9 only at $550."], "mr-below": ["Marginal revenue is below the price", "Selling one more unit adds its price (quantity effect) but lowers the price on all the earlier units (price effect). The 9th diamond adds $550 but loses $50 on each of 8, so MR = $550 − $400 = $150, below the $550 price."], "mr-twice": ["The MR line is twice as steep as demand", "TR = 1,000Q − 50Q², so MR = 1,000 − 100Q. Demand falls $50 per diamond, MR $100 per diamond: twice the slope, so MR hits zero at 10 diamonds, half of demand's 20."], "mr-mid": ["The step value sits at the midpoint of the step", "The formula MR = 1,000 − 100Q gives the slope of total revenue at one exact quantity. Going from 5 to 6 diamonds is a whole step, and over it the slope falls from $500 to $400; the change in revenue, $450, is the average over the step. On a straight-line demand curve that average is exactly the formula's value at the midpoint: 1,000 − 100 × 5.5 = $450. So the table's MR of the 6th diamond is plotted at 5.5, and the formula's $400 belongs at 6."], "rev-max": ["Total revenue peaks where MR = 0", "While MR is positive each extra diamond adds to revenue; once it is negative each extra diamond takes away. So revenue is highest where MR crosses zero: 10 diamonds and $5,000, against $4,950 at 9 or 11."], "elastic": ["A monopolist never produces on the inelastic part of demand", "Marginal cost is positive, so MR = MC needs MR above zero. MR is positive only on the upper half of a straight-line demand curve, which is the elastic part. On the inelastic part a price rise would raise revenue and cut costs at the same time."], "mr-mc": ["Produce where MR = MC", "Make another unit only if it adds at least as much to revenue as to cost. The 8th diamond adds $250 and costs $200 (+$50); the 9th adds $150 and costs $200 (−$50). So 8 is best."], "price-from-d": ["The price comes from the demand curve", "MR = MC picks the quantity. The price is the most buyers will pay for that quantity, which is the height of demand above it: $600 at 8 diamonds. MR is not a price anyone pays."], "p-gt-mc": ["Price is above marginal cost", "After the first unit price is always above MR. At the chosen quantity MR = MC, so P > MR = MC: $600 > $200."], "profit-rect": ["Profit is a rectangle", "Each diamond earns P − ATC; times Q diamonds gives (P − ATC) × Q, a rectangle P − ATC tall and Q wide: ($600 − $200) × 8 = $3,200."], "loss-produce": ["A monopoly at a loss can keep producing", "In the short run the fixed cost is owed anyway. If the price covers average variable cost the firm loses less by producing: with a $4,000 fixed cost De Beers loses $800 by producing and $4,000 by shutting down. In the long run it leaves if the loss continues."], "keeps-profit": ["Monopoly profit can last in the long run", "In perfect competition profit draws entrants until it is gone. A monopoly's barriers block entry, so supply does not grow, the price stays above ATC and the profit stays."], "less-output": ["A monopoly produces less and charges more than a competitive industry", "A competitive industry expands until P = MC: 16 diamonds at $200. The monopolist stops where MR = MC, and MR is below price, so it stops sooner: 8 diamonds at $600."], "cs-split": ["Where the consumer surplus goes", "Under competition buyers get $6,400. Under monopoly they keep $1,600; $3,200 becomes the firm's profit; and $1,600 goes to nobody, because diamonds 9 to 16 are never made."], "dwl": ["Monopoly causes deadweight loss", "Diamonds 9 to 16 are worth between $600 and $200 to buyers and cost only $200 to make, so making them would help both sides. The monopolist does not make them, because selling them would mean cutting the price on the first 8."], "ineff": ["A single-price monopoly is allocatively inefficient", "Price shows what the last unit is worth to buyers and P > MC, so the last unit is worth more than it costs. Society would gain from more output."], "cap-raises": ["A price ceiling can raise a monopolist's output", "With a $400 cap the firm can sell each extra diamond at $400 without cutting its price, up to the 12 buyers want at $400. So MR becomes $400, above MC of $200, and it produces 12 instead of 8."], "natural": ["Why one firm is cheapest in a natural monopoly", "ATC = $20 + $1,200 ÷ Q falls at every quantity buyers want, because the fixed cost is spread over more units. One firm serving 80 customers has ATC $35; two firms with 40 each have ATC $50."], "atc-reg": ["Price = ATC gives zero economic profit", "At 60 units buyers pay $40 and ATC = $20 + $1,200 ÷ 60 = $40, so revenue just covers every cost, implicit ones included."], "mc-sub": ["At P = MC a natural monopoly needs a lump-sum subsidy", "At $20 the price covers marginal cost but none of the $1,200 fixed cost, so the firm loses $1,200. A lump-sum subsidy of $1,200 covers it without changing marginal cost, so output stays at 80. A per-unit subsidy would lower marginal cost and change the quantity."], "mc-best": ["P = MC gives the largest total surplus", "Consumer surplus plus profit, less any subsidy: $1,200 unregulated, $1,800 at P = ATC, $2,000 at P = MC. Krugman p. 620 says the ATC price gives the largest total surplus possible; it is the largest without a subsidy."], "lump-vs-unit": ["Lump-sum taxes leave output alone; per-unit taxes do not", "A lump-sum tax changes only fixed cost, so MR and MC still cross at 8 diamonds and the price stays $600. A per-unit tax adds to every unit's cost, so MC rises to $300 and MR = MC at 7 diamonds, sold at $650."], "pd-profit": ["Price discrimination raises profit", "The firm can sell extra units to low-value buyers without cutting the price for high-value ones. Air Sunshine earns $850,000 selling only to business travellers at $550, and $900,000 when it also sells to students at $150."], "pd-conditions": ["The three conditions", "Market power, or the firm cannot set prices at all; a way to tell buyers apart, or it cannot charge them differently; and no resale, or low-price buyers would sell to high-price ones."], "elastic-group": ["The less elastic group pays the higher price", "Business travellers have few alternatives and their employer pays, so a high price loses few of them. Students can drive, take the bus or stay home, so only a low price keeps them."], "ppd-pmc": ["Perfect price discrimination produces where P = MC", "Each unit is sold at its own price without lowering the others, so MR = P and the demand curve is the MR curve. The firm sells while price covers MC and stops where demand meets MC: 120 rides, where 140 − Q = 20, just as a competitive market would."], "ppd-eff": ["No deadweight loss, but no consumer surplus", "Every ride worth at least its $20 cost is sold, so no gain is wasted. But each skier pays their maximum, so the whole $7,200 of surplus goes to the firm."], "slip-inelastic": ["Monopolists do not choose inelastic demand", "Hoang p. 183 says monopolists enjoy price-inelastic demand and raise revenue by charging more. If demand were inelastic at the chosen price, a higher price would raise revenue and lower cost, so the firm would raise it. The profit-maximizing point is always on the elastic part (Hoang's own p. 197)."], "slip-pmc": ["P > MC is not what makes a profit", "Hoang p. 196 links P > MC to abnormal profit. Profit depends on P against ATC. A monopoly with P > MC can still make zero profit or a loss when its ATC is high (Hoang's Figures 14.20-14.21)."]};
+const $=id=>document.getElementById(id);
+const money=v=>(v<0?'−$':'$')+Math.abs(Math.round(v*100)/100).toLocaleString('en-US',{minimumFractionDigits:(Math.abs(v)%1?2:0),maximumFractionDigits:2});
+const term=(k,t)=>`<span class="term" tabindex="0" data-term="${k}">${t||k}</span>`;
+const why=k=>`<span class="wy" tabindex="0" data-why="${k}" aria-label="Why? ${WHY[k][0]}">?</span>`;
+const kpis=(el,rows)=>{$(el).innerHTML=rows.map(k=>`<div class="kpi ${k[2]||''}"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('')};
+const num=v=>(+v.toFixed(2)).toLocaleString('en-US');
+/* ---------- tooltips ---------- */
+const tip=$('tip');
+function showTip(t){
+  let html='';
+  if(t.dataset.term){const g=GLOSS[t.dataset.term];if(!g)return;html=`<b>${t.dataset.term}</b>${g[0]}${g[2]?`<span class="ex"><i>Example</i> ${g[2]}</span>`:''}<em>${g[1]}</em>`}
+  else if(t.dataset.why){const w=WHY[t.dataset.why];if(!w)return;html=`<b>Why? ${w[0]}</b>${w[1]}`}
+  else html=t.dataset.tip;
+  tip.innerHTML=html;tip.hidden=false;
+  const r=t.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  let x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),y=r.bottom+8;
+  if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function hideTip(){tip.hidden=true}
+document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-term],[data-tip],[data-why]');t?showTip(t):hideTip()});
+document.addEventListener('focusin',e=>{const t=e.target.closest('[data-term],[data-tip],[data-why]');t?showTip(t):hideTip()});
+document.addEventListener('focusout',hideTip);document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-term],[data-tip],[data-why]');if(t&&matchMedia('(hover:none)').matches)showTip(t);else if(!t)hideTip()});
+/* ---------- plotting helper ---------- */
+class Plot{
+  constructor(w,h,xmax,ymax,o={}){this.w=w;this.h=h;this.xmax=xmax;this.ymax=ymax;this.ox=o.ox??0;this.oy=o.oy??0;this.L=o.L??46;this.R=o.R??18;this.T=o.T??14;this.B=o.B??36;this.s=[]}
+  X(v){return this.L+(v-this.ox)/(this.xmax-this.ox)*(this.w-this.L-this.R)}
+  Y(v){return this.h-this.B-(v-this.oy)/(this.ymax-this.oy)*(this.h-this.T-this.B)}
+  add(s){this.s.push(s);return this}
+  pts(p){return p.map(a=>this.X(a[0]).toFixed(1)+','+this.Y(a[1]).toFixed(1)).join(' ')}
+  line(p,cls,tipText){
+    if(tipText)this.add(`<polyline class="hit" points="${this.pts(p)}" data-tip="${tipText}"/>`);
+    return this.add(`<polyline class="${cls}" points="${this.pts(p)}"/>`)}
+  poly(p,cls){return this.add(`<polygon class="${cls}" points="${this.pts(p)}"/>`)}
+  rect(x0,y0,x1,y1,cls,tipText){const xa=this.X(Math.min(x0,x1)),xb=this.X(Math.max(x0,x1)),ya=this.Y(Math.max(y0,y1)),yb=this.Y(Math.min(y0,y1));
+    return this.add(`<rect class="${cls}" x="${xa.toFixed(1)}" y="${ya.toFixed(1)}" width="${(xb-xa).toFixed(1)}" height="${(yb-ya).toFixed(1)}"${tipText?` data-tip="${tipText}"`:''}/>`)}
+  text(x,y,s,cls,dx=0,dy=0,anchor='start',tipText){return this.add(`<text class="${cls}" x="${(this.X(x)+dx).toFixed(1)}" y="${(this.Y(y)+dy).toFixed(1)}" text-anchor="${anchor}"${tipText?` data-tip="${tipText}"`:''}>${s}</text>`)}
+  dot(x,y,cls='pt',tipText){return this.add(`<circle class="${cls}" cx="${this.X(x).toFixed(1)}" cy="${this.Y(y).toFixed(1)}" r="5"${tipText?` data-tip="${tipText}"`:''}/>`)}
+  guide(x,y){return this.line([[0,y],[x,y],[x,0]],'gd')}
+  axes(xl,yl){this.add(`<polyline class="ax" points="${this.L},${this.T} ${this.L},${this.h-this.B} ${this.w-this.R},${this.h-this.B}"/>`);
+    this.add(`<text class="al" x="${this.w-4}" y="${this.h-4}" text-anchor="end">${xl}</text><text class="al" x="4" y="12">${yl}</text>`);return this}
+  yt(v,s){return this.text(this.ox,v,s||v,'tk',-5,4,'end')}
+  xt(v,s){return this.text(v,this.oy,s||v,'tk',0,14,'middle')}
+  out(el){el.innerHTML=this.s.join('')}
+}
+/* ---------- theme, nav ---------- */
+const root=document.documentElement;
+try{const th=localStorage.getItem('monovis-theme');if(th)root.dataset.theme=th}catch(e){}
+$('theme').onclick=()=>{const d=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=d;try{localStorage.setItem('monovis-theme',d)}catch(e){}};
+const navLinks=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('section.card').forEach(s=>io.observe(s));
+document.querySelectorAll('.cmap .node').forEach(n=>{const go=()=>{const t=$(n.dataset.go);t.scrollIntoView({behavior:'smooth'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')};
+  n.addEventListener('click',go);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+
+
+/* ---------- 1. barriers ---------- */
+const BARR=[
+ ['Control of a scarce resource','De Beers bought up the diamond mines.','control of a scarce resource','<path d="M50 8L80 30L50 62L20 30Z" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="M20 30H80M38 30L50 62L62 30M38 30L50 8L62 30" fill="none" stroke="var(--accent)" stroke-width="2"/>'],
+ ['Economies of scale','High fixed (start-up) costs: one gas network is cheaper than two.','economies of scale','<path d="M10 12C30 50 55 58 92 60" fill="none" stroke="var(--atc)" stroke-width="5"/><path d="M10 64H94M10 64V6" stroke="var(--mute)" stroke-width="2"/>'],
+ ['Technological superiority','Intel led in chips for decades. A network effect can do the same.','technological superiority','<rect x="26" y="14" width="48" height="40" rx="5" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="M36 54V64M50 54V64M64 54V64M36 4V14M50 4V14M64 4V14" stroke="var(--accent)" stroke-width="3"/>'],
+ ['Government-created barriers','Patents, copyrights and licences.','government-created barrier','<rect x="22" y="10" width="56" height="50" rx="4" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="M32 24H68M32 34H68M32 44H54" stroke="var(--accent)" stroke-width="3"/>']];
+$('barriers').innerHTML=BARR.map(b=>`<div class="barr"><svg viewBox="0 0 100 70">${b[3]}</svg><b>${term(b[2],b[0])}</b><span>${b[1]}</span></div>`).join('');
+(function(){
+ const a=new Plot(440,250,10,10,{B:30}).axes('Quantity (one firm)','Price');a.line([[0,6],[10,6]],'dl','A price taker: it can sell any amount at the market price');a.text(9.8,6,'D = MR = P','dll',0,-8,'end');
+ a.text(5,9,'Price taker: flat demand','big',0,0,'middle');a.out($('dcmp1'));
+ const b=new Plot(440,250,10,10,{B:30}).axes('Quantity (whole market)','Price');b.line([[0,9.5],[9.5,0]],'dl','The market demand curve: more is sold only at a lower price');b.text(9,0.5,'D','dll',6,-4);
+ b.dot(3,6.5,'pt');b.dot(5,4.5,'pt');b.line([[3,6.5],[3,0]],'gd');b.line([[5,4.5],[5,0]],'gd');b.text(3,6.5,'sell less, higher price','note',8,-6);b.text(5,4.5,'sell more, lower price','note',8,-6);
+ b.text(5,9,'Monopolist: market demand','big',0,0,'middle');b.out($('dcmp2'));
+})();
+
+/* ---------- 2. MR ---------- */
+function drawMR(){
+ const q=+$('qmr').value;$('qmrv').textContent=q;
+ const p=new Plot(440,330,21,1100).axes('Diamonds','Price, revenue ($)');
+ [200,400,600,800,1000].forEach(v=>p.yt(v));[5,10,15,20].forEach(v=>p.xt(v));
+ if(q>1)p.rect(0,Pd(q-1),q-1,Pd(q),'pe',`Price effect: ${q-1} earlier diamonds × −$50 = ${money(-50*(q-1))}`);
+ p.rect(q-1,0,q,Pd(q),'qe',`Quantity effect: diamond ${q} sells for ${money(Pd(q))}`);
+ p.line([[0,1000],[20,0]],'dl','Demand: P = 1,000 − 50Q');p.text(19.5,25,'D','dll',4,-6);
+ p.line([[0,1000],[10,0]],'mr','Marginal revenue: MR = 1,000 − 100Q (negative beyond 10)');p.text(7.2,280,'MR','mrl',6,0);
+ p.dot(q,Pd(q),'pt k',`Diamond ${q}: price ${money(Pd(q))}`);
+ p.add(`<circle class="mrpt" cx="${p.X(q).toFixed(1)}" cy="${p.Y(Math.max(MRd(q),0)).toFixed(1)}" r="4.5"${MRd(q)>=0?'':' visibility="hidden"'} data-tip="Formula MR at exactly ${q} diamonds: ${money(MRd(q))}"/>`);
+ if(MRd(q-0.5)>=0)p.dot(q-0.5,MRd(q-0.5),'pt mrs',`Marginal revenue of diamond ${q} (from ${q-1} to ${q}): ${money(MRd(q-0.5))}, plotted at the midpoint ${q-0.5}`);
+ p.out($('mrg'));
+ const t=new Plot(440,330,21,5600).axes('Diamonds','Total revenue ($)');
+ t.add(`<rect class="zonee" x="${t.X(0)}" y="${t.T}" width="${t.X(10)-t.X(0)}" height="${t.h-t.T-t.B}"/><rect class="zonei" x="${t.X(10)}" y="${t.T}" width="${t.X(20)-t.X(10)}" height="${t.h-t.T-t.B}"/>`);
+ const pts=[];for(let x=0;x<=20;x+=.5)pts.push([x,TRd(x)]);t.line(pts,'trl','Total revenue = P × Q: a hill');
+ [1000,2000,3000,4000,5000].forEach(v=>t.yt(v,v.toLocaleString('en-US')));[5,10,15,20].forEach(v=>t.xt(v));
+ t.text(5,5350,'elastic: MR > 0','note',0,0,'middle');t.text(15,5350,'inelastic: MR < 0','note',0,0,'middle');
+ t.dot(10,5000,'pt','Top of the hill: 10 diamonds, $5,000, MR = 0');t.dot(q,TRd(q),'pt k',`${q} diamonds: total revenue ${money(TRd(q))}`);t.out($('trg'));
+ const mr=MRd(q-0.5),qe=Pd(q),pe=-50*(q-1);
+ kpis('mrkpis',[['Price of diamond '+q,money(Pd(q))],['Quantity effect',money(qe),'good'],['Price effect',money(pe),pe<0?'bad':''],['MR of diamond '+q+' (from '+(q-1)+' to '+q+')',money(qe+pe),qe+pe>=0?'':'bad'],['Formula MR at exactly '+q,money(MRd(q)),MRd(q)>=0?'':'bad']]);
+ $('mrnote').innerHTML=`<b>Two marginal revenues, both right.</b> The step from ${q-1} to ${q} diamonds changes revenue by <b>${money(qe+pe)}</b> (filled purple dot). The formula 1,000 − 100Q gives <b>${money(MRd(q))}</b> at exactly ${q} (hollow dot). The step value equals the formula at the midpoint: 1,000 − 100 × ${q-0.5} = ${money(MRd(q-0.5))}.${why('mr-mid')}`;
+ $('mrmsg').innerHTML=qe+pe>0?`<span class="arrowmsg up">Revenue rises from ${money(TRd(q-1))} to ${money(TRd(q))}, but by less than the price</span>${why('mr-below')}`:
+   `<span class="arrowmsg down">Revenue falls: the price cut on earlier diamonds outweighs the new sale</span>${why('elastic')}`;
+}
+$('qmr').oninput=drawMR;drawMR();
+
+/* ---------- 3. lab ---------- */
+let show={cs:true,dwl:true,pc:false};
+function drawLab(){
+ const c=+$('cmc').value,f=+$('cfc').value;$('cmcv').textContent='$'+c;$('cfcv').textContent='$'+f.toLocaleString('en-US');
+ const m=mono(c,f),Q=m.Q,P=m.P;
+ const p=new Plot(440,340,21,1100).axes('Diamonds','Price, cost ($)');
+ [200,400,600,800,1000].forEach(v=>p.yt(v));[5,10,15,20].filter(v=>Math.abs(v-(1000-c)/100)>=1.5).forEach(v=>p.xt(v));
+ if(show.cs)p.poly([[0,1000],[Q,P],[0,P]],'csf');
+ if(m.profit!==0){const top=Math.max(P,m.atc),bot=Math.min(P,m.atc);p.rect(0,bot,Q,top,m.profit>0?'gain':'lossa',m.profit>0?`Profit = (${money(P)} − ${money(m.atc)}) × ${num(Q)} = ${money(m.profit)}`:`Loss = (${money(m.atc)} − ${money(P)}) × ${num(Q)} = ${money(-m.profit)}`)}
+ if(show.dwl)p.poly([[Q,P],[m.Qc,c],[Q,c]],'dwlf');
+ if(show.dwl)p.add(`<polygon class="hit" points="${p.pts([[Q,P],[m.Qc,c],[Q,c]])}" data-tip="Deadweight loss = ½ × (${num(m.Qc)} − ${num(Q)}) × (${money(P)} − ${money(c)}) = ${money(m.dwl)}"/>`);
+ p.line([[0,1000],[20,0]],'dl','Demand: what buyers will pay');p.text(18,100,'D','dll',6,-4);
+ p.line([[0,1000],[10,0]],'mr','Marginal revenue: below demand, twice as steep');p.text(7.2,280,'MR','mrl',6,0);
+ p.line([[0,c],[21,c]],'mc','Marginal cost: each diamond costs '+money(c));p.text(0.3,c,'MC','mcl',0,-6,'start');
+ if(f>0){const pts=[];for(let x=Math.max(.4,f/(1100-c));x<=20.5;x+=.25)pts.push([x,c+f/x]);p.line(pts,'atc','Average total cost = MC + fixed cost ÷ Q');p.text(20.5,c+f/20.5,'ATC','atcl',-4,-8,'end')}
+ p.guide(Q,P);p.line([[Q,P],[Q,c]],'gd');
+ p.dot(Q,c,'pt k',`A: MR = MC at ${num(Q)} diamonds`);p.text(Q,c,'A','big',c<150?7:-7,c<150?-8:18,c<150?'start':'end');
+ p.dot(Q,P,'pt',`B: the price, read off demand: ${money(P)}`);p.text(Q,P,'B','big',6,-8);
+ if(show.pc){p.dot(m.Qc,c,'pt k',`C: the competitive outcome, P = MC: ${num(m.Qc)} diamonds at ${money(c)}`);p.text(m.Qc,c,'C','big',6,-8)}
+ if(![200,400,600,800,1000].includes(P))p.yt(P,P);p.text(Q,0,'Q* = '+num(Q),'big',0,30,'middle');p.out($('labg'));
+ kpis('labkpis',[['Q* (MR = MC)',num(Q)],['Price',money(P)],['Profit',money(m.profit),m.profit>0?'good':m.profit<0?'bad':''],['Deadweight loss',money(m.dwl),'bad']]);
+ const v=m.profit>0?'profit':m.profit===0?'zero':'loss';
+ const txt={profit:'Economic profit: P > ATC',zero:'Zero economic profit: P = ATC',loss:'A loss, but keep producing: P covers AVC'};
+ $('labverdict').innerHTML=`<span class="badge ${v}">${txt[v]}</span>`+(v==='loss'?why('loss-produce'):why('profit-rect'));
+ $('labfour').innerHTML=`<div><h4>Picture ${why('price-from-d')}</h4>Point A is where MR meets MC; go straight up to demand for the price, B.</div>
+  <div><h4>Numbers</h4>TR ${num(Q)} × ${money(P)} = ${money(P*Q)}; TC ${money(c*Q+f)}; profit ${money(m.profit)}</div>
+  <div><h4>Formula</h4><span class="formula">(P − ATC) × Q = (${money(P)} − ${money(m.atc)}) × ${num(Q)}</span></div>
+  <div><h4>Compare ${why('p-gt-mc')}</h4>P ${money(P)} &gt; MC ${money(c)}. Competition would sell ${num(m.Qc)} at ${money(c)}; consumer surplus ${money(m.cs)} instead of ${money(m.csC)}.</div>`;
+ const loss=m.profit<0;
+ const nd=(id,cls,x,y,w,h,t1,t2,on,tm)=>`<g class="${cls} ${on?'on':'off'}" id="${id}"${tm?` data-term="${tm}" tabindex="0"`:''}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/><text x="${x+w/2}" y="${y+h/2-(t2?3:-5)}" text-anchor="middle">${t1}</text>${t2?`<text x="${x+w/2}" y="${y+h/2+14}" text-anchor="middle" style="font-weight:500">${t2}</text>`:''}</g>`;
+ const L=(d,on)=>`<path class="link ${on?'on':''}" d="${d}"/>`;
+ $('mtree').innerHTML=`${nd('m1','step',10,40,190,60,'1. Find Q*','where MR = MC',true,'profit-maximizing rule')}${L('M200 70H240',true)}
+  ${nd('m2','step',240,40,200,60,'2. Go up to demand','that height is P',true,'monopoly price')}${L('M440 70H480',true)}
+  ${nd('m3','step',480,40,190,60,'3. Compare P and ATC','at Q*',true,'average total cost')}
+  ${L('M670 70H700V40H720',!loss)}${L('M670 70H700V150H720',loss)}
+  ${nd('r1','res good',720,10,170,60,'Profit','(P − ATC) × Q',!loss,'economic profit')}
+  ${nd('r2','res mid',720,120,170,60,'Loss','produce if P ≥ AVC',loss,'monopoly loss')}
+  ${nd('r3','step',720,225,170,60,'Barriers block entry','the profit can last',!loss,'barrier to entry')}${L('M890 40H897V255H890',!loss)}`;
+}
+['cmc','cfc'].forEach(id=>$(id).oninput=drawLab);
+[['showcs','cs'],['showdwl','dwl'],['showpc','pc']].forEach(([id,k])=>$(id).onclick=()=>{show[k]=!show[k];$(id).classList.toggle('on',show[k]);drawLab()});
+drawLab();
+
+/* ---------- 4. welfare ---------- */
+function drawWel(){
+ const pc=+$('pcap').value,r=cap(pc);$('pcapv').textContent=pc>=650?'no cap':'$'+pc;
+ const p=new Plot(440,330,21,1100).axes('Diamonds','Price, cost ($)');
+ [200,400,600,800,1000].forEach(v=>p.yt(v));[5,10,15,20].forEach(v=>p.xt(v));
+ p.poly([[0,1000],[r.Q,r.P],[0,r.P]],'csf');p.rect(0,200,r.Q,r.P,'gain',`Profit (producer surplus) = (${money(r.P)} − $200) × ${num(r.Q)} = ${money(r.profit)}`);
+ if(r.dwl>0)p.poly([[r.Q,Pd(r.Q)],[16,200],[r.Q,200]],'dwlf');
+ p.line([[0,1000],[20,0]],'dl','Demand');p.text(18,100,'D','dll',6,-4);
+ p.line([[0,1000],[10,0]],'mr','Marginal revenue without a cap');p.text(7.2,280,'MR','mrl',6,0);
+ p.line([[0,200],[21,200]],'mc','Marginal cost = ATC = $200');p.text(20.6,200,'MC = ATC','mcl',0,-6,'end');
+ if(pc<650)p.line([[0,pc],[21,pc]],'cap',pc<600?'The cap: each diamond up to '+num(r.Q)+' sells at '+money(pc)+', so MR = '+money(pc):'The cap is above $600, so it does not bind');
+ if(pc<650)p.text(0.4,pc,'cap '+money(pc),'note',0,-6);
+ p.dot(r.Q,r.P,'pt');p.guide(r.Q,r.P);if(![5,10,15,20].includes(r.Q))p.text(r.Q,0,num(r.Q),'big',0,30,'middle');p.out($('welg'));
+ kpis('welkpis',[['Diamonds',num(r.Q)],['Consumer surplus',money(r.cs)],['Profit',money(r.profit),'good'],['Deadweight loss',money(r.dwl),r.dwl>0?'bad':'good']]);
+ const W=400,k=W/6400;let x=20,g='';
+ [['csf',r.cs,'Consumer surplus'],['gain',r.profit,'Profit'],['dwlf',r.dwl,'Deadweight loss']].forEach(([cls,v,l])=>{if(v>0){g+=`<rect class="${cls}" x="${x}" y="30" width="${v*k}" height="40" data-tip="${l}: ${money(v)}"/>`;if(v*k>60)g+=`<text class="big" x="${x+v*k/2}" y="55" text-anchor="middle">${money(v)}</text>`;x+=v*k}});
+ g=`<text class="big" x="20" y="18">Where the $6,400 of competitive surplus goes</text>`+g+`<text class="note" x="20" y="92">blue: consumer surplus · green: profit · grey: deadweight loss</text>`;
+ $('welbar').innerHTML=g;
+ $('welmsg').innerHTML=pc>=600?`<span class="arrowmsg down">Monopoly: 8 diamonds at $600</span>${why('cs-split')}${why('dwl')}`:pc===200?`<span class="arrowmsg flat">A cap at marginal cost: the competitive outcome, no deadweight loss</span>`:`<span class="arrowmsg up">The cap raises output to ${num(r.Q)} and shrinks the deadweight loss</span>${why('cap-raises')}`;
+}
+$('pcap').oninput=drawWel;drawWel();
+
+/* ---------- 5. natural monopoly ---------- */
+let nm='un';
+const NM={un:['Unregulated (MR = MC)',''],atc:['Regulated at P = ATC','atc-reg'],mc:['Regulated at P = MC','mc-sub']};
+function drawNat(){
+ $('natbtns').innerHTML=Object.entries(NM).map(([k,v])=>`<button class="chip ${k===nm?'on':''}" data-k="${k}" type="button">${v[0]}</button>`).join('');
+ $('natbtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{nm=b.dataset.k;drawNat()});
+ const r=valley(nm),p=new Plot(440,340,105,115).axes('Units of water','Price, cost ($)');
+ [20,40,60,80,100].forEach(v=>{p.yt(v);p.xt(v)});
+ p.poly([[0,100],[r.Q,r.P],[0,r.P]],'csf');
+ if(Math.abs(r.profit)>1e-9){const top=Math.max(r.P,r.atc),bot=Math.min(r.P,r.atc);p.rect(0,bot,r.Q,top,r.profit>0?'gain':'lossa',r.profit>0?`Profit = (${money(r.P)} − ${money(r.atc)}) × ${r.Q} = ${money(r.profit)}`:`Loss = (${money(r.atc)} − ${money(r.P)}) × ${r.Q} = ${money(-r.profit)}: the fixed cost`)}
+ if(r.dwl>0)p.poly([[r.Q,r.P],[80,20],[r.Q,20]],'dwlf');
+ p.line([[0,100],[100,0]],'dl','Demand: P = 100 − Q');p.text(98,4,'D','dll',4,-6);
+ p.line([[0,100],[50,0]],'mr','Marginal revenue: MR = 100 − 2Q');p.text(50,0,'MR','mrl',4,-8);
+ p.line([[0,20],[105,20]],'mc','Marginal cost: $20 a unit');p.text(104,20,'MC','mcl',0,-6,'end');
+ const pts=[];for(let x=1200/95;x<=104;x+=1)pts.push([x,ATCv(x)]);p.line(pts,'atc','ATC = $20 + $1,200 ÷ Q: falling at every quantity buyers want');p.text(104,ATCv(104),'ATC','atcl',0,-8,'end');
+ p.guide(r.Q,r.P);p.dot(r.Q,r.P,'pt');p.out($('natg'));
+ kpis('natkpis',[['Units',r.Q],['Price',money(r.P)],['ATC',money(r.atc)],['Profit',money(r.profit),r.profit>0?'good':r.profit<0?'bad':''],['Subsidy needed',money(r.sub),r.sub?'bad':''],['Consumer surplus',money(r.cs)],['Deadweight loss',money(r.dwl),r.dwl?'bad':'good'],['Total surplus',money(r.total)]]);
+ $('natmsg').innerHTML=nm==='un'?`<span class="arrowmsg down">MR = MC: 40 units at $60, profit $400, deadweight loss $800</span>`:nm==='atc'?`<span class="arrowmsg flat">P = ATC: 60 units at $40, zero economic profit</span>${why('atc-reg')}`:`<span class="arrowmsg up">P = MC: 80 units at $20; a $1,200 lump-sum subsidy covers the loss</span>${why('mc-sub')}${why('mc-best')}`;
+ let g=`<text class="big" x="10" y="16">Same 80 customers, more firms: higher cost per unit</text>`;
+ [[1,80],[2,40],[4,20]].forEach(([n,q],i)=>{const a=ATCv(q),w=a*3.2;g+=`<text class="tk" x="10" y="${52+i*34}">${n} firm${n>1?'s':''}, ${q} each</text><rect x="120" y="${38+i*34}" width="${w}" height="20" rx="4" fill="var(--atc)" opacity=".75" data-tip="ATC = $20 + $1,200 ÷ ${q} = ${money(a)}"/><text class="big" x="${126+w}" y="${53+i*34}">ATC ${money(a)}</text>`});
+ $('natsplit').innerHTML=g;
+}
+drawNat();
+
+/* ---------- 6. taxes ---------- */
+let tk='none';
+const TK={none:'No policy',lt:'Lump-sum tax $1,000',ut:'Per-unit tax $100',us:'Per-unit subsidy $100',ls:'Lump-sum subsidy $1,000'};
+function drawTax(){
+ $('taxbtns').innerHTML=Object.entries(TK).map(([k,v])=>`<button class="chip ${k===tk?'on':''}" data-k="${k}" type="button">${v}</button>`).join('');
+ $('taxbtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{tk=b.dataset.k;drawTax()});
+ const r=taxCase(tk),c=TAXMC[tk],p=new Plot(440,330,21,1100).axes('Diamonds','Price, cost ($)');
+ [200,400,600,800,1000].forEach(v=>p.yt(v));[5,10,15,20].forEach(v=>p.xt(v));
+ p.line([[0,1000],[20,0]],'dl','Demand');p.text(19.5,25,'D','dll',4,-6);
+ p.line([[0,1000],[10,0]],'mr','Marginal revenue');p.text(7.2,280,'MR','mrl',6,0);
+ p.line([[0,200],[21,200]],c===200?'mc':'ghost','Marginal cost of production: $200');p.text(20.6,200,c===200?'MC':'MC before','mcl',0,c<200?-6:c===200?-6:16,'end');
+ if(c!==200){p.line([[0,c],[21,c]],'mc2',`Marginal cost the firm now faces: ${money(c)}`);p.text(c<200?12.5:20.6,c,'MC after','mcl',0,c<200?16:-6,'end')}
+ p.dot(r.Q,c,'pt k','MR = MC');p.dot(r.Q,r.P,'pt');p.guide(r.Q,r.P);if(r.P!==600)p.yt(r.P,r.P);if(![5,10,15,20].includes(r.Q))p.text(r.Q,0,num(r.Q),'big',0,30,'middle');p.out($('taxg'));
+ kpis('taxkpis',[['Diamonds',num(r.Q)],['Price buyers pay',money(r.P)],['Firm keeps per diamond',money(r.P-(c-200))],['Profit',money(r.profit),'good'],[r.gov>=0?'Government revenue':'Government cost',money(Math.abs(r.gov))],['Consumer surplus',money(r.cs)],['Deadweight loss',money(r.dwl),'bad']]);
+ $('taxmsg').innerHTML=(tk==='lt'||tk==='ls')?`<span class="arrowmsg flat">Marginal cost unchanged: still 8 diamonds at $600; only profit changes</span>${why('lump-vs-unit')}`:tk==='none'?'':`<span class="arrowmsg ${tk==='ut'?'down':'up'}">Marginal cost moves to ${money(c)}: ${num(r.Q)} diamonds at ${money(r.P)}</span>${why('lump-vs-unit')}`;
+}
+drawTax();
+
+/* ---------- 7. price discrimination ---------- */
+kpis('airkpis',[['One price, $550: profit','$850,000'],['One price, $150: profit','$100,000'],['$550 and $150: profit','$900,000','good'],['Average fare','$350']]);
+let pk=1;
+const PK=[[1,'One price'],[2,'Two prices'],[3,'Three prices'],[0,'Perfect']];
+function drawPD(){
+ $('pdbtns').innerHTML=PK.map(([k,l])=>`<button class="chip ${k===pk?'on':''}" data-k="${k}" type="button">${l}</button>`).join('');
+ $('pdbtns').querySelectorAll('button').forEach(b=>b.onclick=()=>{pk=+b.dataset.k;drawPD()});
+ const r=ski(pk),p=new Plot(440,330,145,150).axes('Rides','Price ($)');
+ [20,60,100,140].forEach(v=>p.yt(v));[30,60,90,120].forEach(v=>p.xt(v));
+ if(pk===0){p.poly([[0,140],[120,20],[0,20]],'gain')}
+ else{const w=120/(pk+1);r.prices.forEach((pr,j)=>{const x0=j*w,x1=(j+1)*w;p.rect(x0,20,x1,pr,'gain',`Block ${j+1}: ${num(w)} rides at ${money(pr)}: profit ${money((pr-20)*w)}`);p.poly([[x0,140-x0],[x1,140-x1],[x0,140-x1]],'csf')});
+   p.poly([[r.Q,140-r.Q],[120,20],[r.Q,20]],'dwlf')}
+ p.line([[0,140],[140,0]],'dl','Demand: each rider\'s willingness to pay');p.text(136,6,'D','dll',4,-6);
+ p.line([[0,20],[145,20]],'mc','Marginal cost: $20 a ride');p.text(144,20,'MC','mcl',0,-6,'end');
+ p.dot(120,20,'pt k','Where demand meets MC: 120 rides, the competitive quantity');p.out($('pdg'));
+ kpis('pdkpis',[['Rides',num(r.Q)],['Profit',money(r.profit),'good'],['Consumer surplus',money(r.cs)],['Deadweight loss',money(r.dwl),r.dwl?'bad':'good']]);
+ $('pdmsg').innerHTML=pk===0?`<span class="arrowmsg up">Each rider pays their maximum: 120 rides, no deadweight loss, no consumer surplus</span>${why('ppd-pmc')}${why('ppd-eff')}`:
+   `<span class="arrowmsg ${pk===1?'down':'up'}">${pk===1?'One price, $80: 60 rides':'Prices '+r.prices.map(money).join(', ')+': '+num(r.Q)+' rides'}</span>${pk>1?why('pd-profit'):''}`;
+}
+drawPD();
+
+/* ---------- 8. practice ---------- */
+(function(){const p=new Plot(440,340,105,115).axes('Units of water','Price, cost ($)');
+ p.line([[0,100],[100,0]],'dl');p.text(98,4,'D','dll',4,-6);p.line([[0,100],[50,0]],'mr');p.text(50,0,'MR','mrl',4,-8);
+ p.line([[0,20],[105,20]],'mc');p.text(104,20,'MC','mcl',0,-6,'end');
+ const pts=[];for(let x=1200/95;x<=104;x+=1)pts.push([x,ATCv(x)]);p.line(pts,'atc');p.text(104,ATCv(104),'ATC','atcl',0,-8,'end');
+ [[40,'Q₁'],[50,'Q₂'],[60,'Q₃'],[80,'Q₄']].forEach(([q,l])=>{p.line([[q,0],[q,105]],'gd');p.text(q,0,l,'big',0,28,'middle')});p.out($('spotg'))})();
+const SPOTQ=[['The profit-maximizing quantity',0,'Q₁ = 40, where MR = MC.'],['The revenue-maximizing quantity',1,'Q₂ = 50, where MR = 0.'],['The quantity with zero economic profit',2,'Q₃ = 60, where demand meets ATC.'],['The allocatively efficient quantity',3,'Q₄ = 80, where demand meets MC.']];
+$('spot').innerHTML=SPOTQ.map((s,i)=>`<div class="q" id="sq${i}"><b>${s[0]}</b><div class="opts">${['Q₁','Q₂','Q₃','Q₄'].map((o,j)=>`<button class="opt" data-s="${i}" data-j="${j}" type="button">${o}</button>`).join('')}</div><div class="why">${s[2]}</div></div>`).join('');
+document.querySelectorAll('.opt[data-s]').forEach(btn=>btn.onclick=()=>{const i=+btn.dataset.s,box=$('sq'+i);if(box.classList.contains('done'))return;box.classList.add('done');
+ box.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.j===SPOTQ[i][1])o.classList.add('right');else if(o===btn)o.classList.add('wrong')})});
+const MCQ=[["A monopolist can sell 8 diamonds at $600 or 9 at $550. The marginal revenue of the 9th diamond is", ["$550", "$150", "$50", "$4,950", "−$50"], 1, "Total revenue rises from $4,800 to $4,950: $150."], ["Because a single-price monopolist faces a downward-sloping demand curve,", ["its marginal revenue is below the price after the first unit", "its marginal revenue equals the price", "it can sell any amount at the market price", "its total revenue always rises with output", "its marginal cost is below average cost"], 0, "To sell one more it must cut the price on every earlier unit, so MR < P."], ["Demand is P = 1,000 − 50Q and marginal cost is a constant $200. The profit-maximizing monopolist charges", ["$200", "$400", "$500", "$600", "$800"], 3, "MR = 1,000 − 100Q = 200 at Q = 8; demand at 8 is $600."], ["A monopolist sells 8 units at $600 with an average total cost of $450. Its economic profit is", ["$150", "$4,800", "$1,200", "$3,600", "−$1,200"], 2, "($600 − $450) × 8 = $1,200."], ["A profit-maximizing monopolist with positive marginal cost produces where demand is", ["inelastic", "perfectly inelastic", "unit elastic", "vertical", "elastic"], 4, "MR = MC > 0 needs MR > 0, which happens only on the elastic part of demand."], ["Demand is P = 1,000 − 50Q, MC = ATC = $200. The deadweight loss of the single-price monopoly is", ["$1,600", "$3,200", "$6,400", "$800", "$4,800"], 0, "½ × (16 − 8) × ($600 − $200) = $1,600."], ["A lump-sum tax on a profit-maximizing monopolist will", ["raise its price and cut its output", "leave its price and output unchanged and reduce its profit", "raise its marginal cost", "remove the deadweight loss", "make it shut down at once"], 1, "A lump-sum tax changes fixed cost only, so MR and MC still cross at the same quantity."], ["Regulators require a natural monopoly to charge a price equal to marginal cost. To stay in business the firm needs", ["a per-unit tax", "a price floor", "nothing, because it earns a profit", "a higher marginal revenue", "a lump-sum subsidy"], 4, "At P = MC the price does not cover the fixed cost, so the firm makes a loss; a lump-sum subsidy covers it without changing MC."], ["Which is NOT needed for price discrimination?", ["The firm has market power", "Buyers can be sorted into groups", "Buyers cannot resell the good", "The firm faces a perfectly elastic demand curve", "The groups differ in price elasticity of demand"], 3, "A firm facing perfectly elastic demand is a price taker and cannot set prices at all."], ["Compared with a single-price monopoly, perfect price discrimination", ["raises consumer surplus", "lowers output", "leaves consumer surplus at zero and removes the deadweight loss", "raises the deadweight loss", "sets price equal to MR below MC"], 2, "Each buyer pays their maximum, so the firm produces where P = MC and takes all the surplus."]];
+let mscore=0,mdone=0;
+$('mcq').innerHTML=MCQ.map((m,i)=>`<div class="q" id="mq${i}"><b>${i+1}. ${m[0]}</b><div class="opts">${m[1].map((o,j)=>`<button class="opt" data-q="${i}" data-j="${j}" type="button">${'ABCDE'[j]}. ${o}</button>`).join('')}</div><div class="why">${m[3]}</div></div>`).join('');
+document.querySelectorAll('.opt[data-q]').forEach(btn=>btn.onclick=()=>{
+ const i=+btn.dataset.q,box=$('mq'+i);if(box.classList.contains('done'))return;box.classList.add('done');mdone++;
+ const ok=+btn.dataset.j===MCQ[i][2];if(ok)mscore++;box.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.j===MCQ[i][2])o.classList.add('right');else if(o===btn)o.classList.add('wrong')});
+ $('mscore').textContent=`  ${mscore} / ${mdone} right`});
+const CARDS=[['Monopolist: is MR above or below P?','Below, after the first unit: selling more means cutting the price on every unit.'],['Profit-maximizing rule','MR = MC, then read the price off demand.'],['Revenue-maximizing quantity','Where MR = 0 (demand unit elastic).'],
+ ['Why deadweight loss?','Units worth more than MC are not produced because P > MC.'],['Natural monopoly','Economies of scale over the whole market demand: ATC falls throughout.'],['Regulate at P = MC','Allocatively efficient, but the natural monopoly needs a lump-sum subsidy.'],
+ ['Lump-sum vs per-unit tax','Lump-sum: same Q and P, less profit. Per-unit: MC up, Q down, P up.'],['Perfect price discrimination','Q where P = MC; no deadweight loss; consumer surplus zero.']];
+$('cards').innerHTML=CARDS.map(c=>`<div class="flip" tabindex="0" role="button"><div><span class="f">${c[0]}</span><span class="b">${c[1]}</span></div></div>`).join('');
+document.querySelectorAll('.flip').forEach(f=>{const t=()=>f.classList.toggle('on');f.onclick=t;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+const DRAW=[
+ ['The monopoly graph','D, MR twice as steep, MC, ATC; Q* and P*; profit and deadweight loss.',['MR below D, reaching zero at half of D\'s quantity','Q* where MR = MC; P* up on demand','Profit rectangle (P − ATC) × Q*','Deadweight loss triangle between Q* and where D meets MC']],
+ ['A regulated natural monopoly','D, MR, falling ATC, MC below it.',['ATC falls across all of demand (not U-shaped)','MC below ATC','P = ATC: zero profit','P = MC: allocatively efficient, a loss covered by a lump-sum subsidy']],
+ ['Perfect price discrimination','D, MC; output where they cross.',['Q where D meets MC','All surplus is profit','Consumer surplus zero','No deadweight loss']]];
+$('draw').innerHTML=DRAW.map(d=>`<div class="q" style="margin:0"><b>${d[0]}</b><p class="sub">${d[1]}</p>${d[2].map(c=>`<label style="display:block;font-size:14px"><input type="checkbox"> ${c}</label>`).join('')}</div>`).join('');
+</script></body></html>

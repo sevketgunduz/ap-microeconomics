@@ -1,0 +1,1808 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 68 · Product Differentiation and Advertising · AP Microeconomics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/course.css">
+<style>.page .bar{position:static;background:none;backdrop-filter:none}.page .bar-in{max-width:none;padding-inline:0}.page .wrap{max-width:none;padding-inline:0;padding-block:0 24px}.page .masthead{padding-block:10px 24px}</style></head>
+<body>
+<main class="page">
+<style>
+
+
+:root{
+  --paper:#f3f5f8;
+  --surface:#ffffff;
+  --surface-2:#eef1f6;
+  --ink:#15181f;
+  --ink-2:#4d5566;
+  --ink-3:#737c8e;
+  --rule:#d6dae2;
+  --rule-strong:#b3bac7;
+  --accent:#1d4e89;
+  --accent-soft:#e6edf7;
+  --down:#a3372a;
+  --down-soft:#fbeeeb;
+  --up:#1a6b55;
+  --up-soft:#e6f2ee;
+  --flag:#7a5310;
+  --flag-soft:#f8f0e0;
+  --shadow:0 1px 2px rgba(21,24,31,.06), 0 8px 24px rgba(21,24,31,.05);
+  --serif:"IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1218;
+    --surface:#171b23;
+    --surface-2:#1e232d;
+    --ink:#e8ebf1;
+    --ink-2:#a3adc0;
+    --ink-3:#7e8799;
+    --rule:#2c323d;
+    --rule-strong:#3c4351;
+    --accent:#7dabe2;
+    --accent-soft:#1a2634;
+    --down:#e5907f;
+    --down-soft:#2a1d1a;
+    --up:#6cc4a7;
+    --up-soft:#16291f;
+    --flag:#d8b169;
+    --flag-soft:#2a2418;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1218;
+  --surface:#171b23;
+  --surface-2:#1e232d;
+  --ink:#e8ebf1;
+  --ink-2:#a3adc0;
+  --ink-3:#7e8799;
+  --rule:#2c323d;
+  --rule-strong:#3c4351;
+  --accent:#7dabe2;
+  --accent-soft:#1a2634;
+  --down:#e5907f;
+  --down-soft:#2a1d1a;
+  --up:#6cc4a7;
+  --up-soft:#16291f;
+  --flag:#d8b169;
+  --flag-soft:#2a2418;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  margin:0;
+}
+.wrap{max-width:820px;margin:0 auto;padding-inline:18px;padding-block:0 72px}
+
+/* ---------- sticky bar ---------- */
+.bar{
+  position:sticky;
+  top:env(safe-area-inset-top, 0px);
+  z-index:40;
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.bar-in{
+  max-width:820px;margin:0 auto;padding-inline:18px;
+  display:flex;align-items:center;gap:14px;min-height:50px;flex-wrap:wrap;
+}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.progress{flex:1 1 140px;min-width:120px;display:flex;align-items:center;gap:9px}
+.progress-track{flex:1;height:5px;border-radius:3px;background:var(--rule);overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.progress-num{font-family:var(--mono);font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar button{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+  background:none;border:1px solid var(--rule-strong);color:var(--ink-2);
+  padding:5px 10px;border-radius:4px;cursor:pointer;
+}
+.bar button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- masthead ---------- */
+.masthead{padding-block:40px 28px;border-bottom:2px solid var(--ink)}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 12px;
+}
+h1{
+  font-family:var(--serif);font-weight:700;font-size:clamp(30px,6.4vw,44px);
+  line-height:1.1;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em;
+}
+.standfirst{font-size:17.5px;color:var(--ink-2);margin:0;max-width:62ch}
+.source-line{
+  font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin-top:18px;
+  display:flex;gap:6px 18px;flex-wrap:wrap;
+}
+
+h2{
+  font-family:var(--serif);font-weight:600;font-size:clamp(21px,3.8vw,26px);
+  line-height:1.25;margin:0 0 10px;text-wrap:balance;
+}
+h3{font-family:var(--sans);font-weight:600;font-size:16px;margin:26px 0 8px;letter-spacing:.01em}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+.section{padding-block:34px 4px}
+
+.kicker{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 8px;
+}
+
+/* ---------- entries ---------- */
+.entry{padding-block:34px 10px;border-top:1px solid var(--rule)}
+.entry-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.entry-num{
+  font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+.entry h2{margin:0;flex:1 1 auto;min-width:0}
+.mark{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 8px;border-radius:3px;white-space:nowrap;
+}
+.mark.exam{background:var(--accent-soft);color:var(--accent)}
+.mark.bg{background:var(--surface-2);color:var(--ink-3)}
+.defn{
+  background:var(--surface);border-left:3px solid var(--accent);
+  padding:14px 16px;border-radius:0 5px 5px 0;margin:14px 0 16px;box-shadow:var(--shadow);
+}
+.defn p{margin:0}
+.defn .lbl{
+  display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:5px;
+}
+.reading{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin:-6px 0 16px}
+
+.watch{
+  background:var(--down-soft);border:1px solid color-mix(in srgb, var(--down) 28%, transparent);
+  border-radius:5px;padding:13px 16px;margin:18px 0;
+}
+.watch p{margin:0;font-size:15.3px}
+.watch b{color:var(--down)}
+
+.notinbook{
+  background:var(--flag-soft);border:1px dashed color-mix(in srgb, var(--flag) 48%, transparent);
+  border-radius:5px;padding:13px 16px;margin:16px 0;
+}
+.notinbook p{margin:0;font-size:15.3px}
+.notinbook b{color:var(--flag)}
+
+.examples{margin:18px 0;display:flex;flex-direction:column;gap:12px}
+.ex{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.ex-n{
+  font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink-3);
+  border:1px solid var(--rule-strong);border-radius:3px;padding:1px 6px;margin-top:3px;white-space:nowrap;
+}
+.ex p{margin:0;font-size:15.3px}
+.ex .who{font-weight:600;color:var(--ink)}
+
+.connects{font-size:15.3px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px;margin-top:6px}
+.connects b{color:var(--ink)}
+
+/* ---------- check yourself ---------- */
+.check{margin:20px 0 6px;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:14px 16px}
+.check > .lbl{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);display:block;margin-bottom:10px;
+}
+.q{margin-bottom:12px}
+.q:last-child{margin-bottom:0}
+.q > p{margin:0 0 7px;font-size:15.3px}
+.q .qn{font-family:var(--mono);font-weight:600;color:var(--accent);font-size:13.5px;margin-right:4px}
+details.reveal{border-top:1px dashed var(--rule)}
+details.reveal > summary{
+  list-style:none;cursor:pointer;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);padding:7px 0 0;
+}
+details.reveal > summary::-webkit-details-marker{display:none}
+details.reveal > summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details.reveal[open] > summary::before{content:"▾ "}
+details.reveal > summary:hover{text-decoration:underline}
+details.reveal .ans{font-size:15.3px;color:var(--ink-2);padding:6px 0 4px}
+details.reveal .ans p{margin:0 0 8px}
+details.reveal .ans p:last-child{margin:0}
+
+.got{
+  display:flex;align-items:center;gap:8px;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);
+  cursor:pointer;user-select:none;
+}
+.got input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--rule);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:420px}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);background:var(--surface-2);font-weight:600;
+}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.tight td,.tight th{padding:8px 12px;font-size:14.5px}
+
+/* ---------- widgets ---------- */
+.widget{
+  background:var(--surface);border:1px solid var(--rule-strong);border-radius:8px;
+  padding:18px;margin:26px 0;box-shadow:var(--shadow);
+}
+.widget-title{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 4px;
+}
+.widget h3{margin-top:0}
+.widget-note{font-size:14.5px;color:var(--ink-2);margin:12px 0 0}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+  border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink-2);
+  border-radius:16px;padding:5px 13px;cursor:pointer;transition:all .15s;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"],
+:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#0f1218}
+
+.cyclefig{width:100%;height:auto;display:block;overflow:visible}
+.figcap{font-size:14.5px;color:var(--ink-2);margin:10px 0 0;min-height:3em}
+.figcap b{color:var(--ink)}
+
+.svg-dim{opacity:.22;transition:opacity .2s}
+.svg-lit{opacity:1;transition:opacity .2s}
+
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0}
+.field label{
+  display:block;font-family:var(--mono);font-size:11px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:5px;
+}
+.field input[type=number]{
+  width:100%;font-family:var(--mono);font-size:16px;padding:8px 10px;
+  border:1px solid var(--rule-strong);border-radius:5px;background:var(--paper);color:var(--ink);
+}
+.field input[type=range]{width:100%;accent-color:var(--accent)}
+.field input:focus-visible,.chip:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-top:6px}
+.ro{background:var(--surface-2);padding:12px 14px}
+.ro .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:3px}
+.ro .v{font-family:var(--mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ro .v.hl{color:var(--accent)}
+
+/* ---------- quiz ---------- */
+.mcq{border-top:1px solid var(--rule);padding-top:18px;margin-top:18px}
+.mcq:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.mcq .stem{font-size:15.6px;margin:0 0 12px}
+.mcq .stem .qn{font-family:var(--mono);font-weight:600;color:var(--accent);margin-right:6px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{
+  display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+  font-family:var(--sans);font-size:15.2px;line-height:1.5;color:var(--ink);
+  background:var(--surface);border:1px solid var(--rule);border-radius:6px;
+  padding:10px 13px;cursor:pointer;transition:border-color .15s,background .15s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt .ltr{font-family:var(--mono);font-weight:600;color:var(--ink-3);flex:0 0 auto}
+.opt .why{display:block;font-size:14.3px;color:var(--ink-2);margin-top:6px}
+.opt[data-state="right"]{border-color:var(--up);background:var(--up-soft)}
+.opt[data-state="right"] .ltr{color:var(--up)}
+.opt[data-state="wrong"]{border-color:var(--down);background:var(--down-soft)}
+.opt[data-state="wrong"] .ltr{color:var(--down)}
+.opt[disabled]{cursor:default}
+.score{
+  font-family:var(--mono);font-size:13px;color:var(--ink-2);
+  border:1px solid var(--rule-strong);border-radius:6px;padding:11px 14px;margin-top:20px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;
+}
+.score b{color:var(--ink);font-size:15px}
+
+.frq{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:15px 17px;margin:16px 0}
+.frq .stem{margin:0 0 6px;font-size:15.6px}
+.frq .pts{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.rubric{margin:8px 0 0;padding:0;list-style:none}
+.rubric li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:7px 0;border-top:1px dotted var(--rule);font-size:15.2px}
+.rubric li .pt{font-family:var(--mono);font-size:11.5px;color:var(--up);white-space:nowrap;padding-top:3px}
+
+.closing{background:var(--accent-soft);border-radius:8px;padding:20px 22px;margin-top:28px}
+.closing h2{margin-top:0}
+.closing ol{margin:0;padding-left:20px}
+.closing li{margin-bottom:10px;font-size:15.5px}
+.closing li:last-child{margin-bottom:0}
+
+.toc{columns:2 220px;column-gap:26px;margin:16px 0 0;padding:0;list-style:none}
+.toc li{break-inside:avoid;padding:3px 0;font-size:15px}
+.toc a{text-decoration:none;color:var(--ink)}
+.toc a:hover{color:var(--accent);text-decoration:underline}
+.toc .n{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin-right:7px;font-variant-numeric:tabular-nums}
+.toc .m{font-size:11px;color:var(--ink-3);margin-left:5px}
+
+.footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:12px;color:var(--ink-3);line-height:1.8}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  .bar,.got,.chips{display:none}
+  body{background:#fff}
+  details.reveal > *{display:block!important}
+  .entry{break-inside:avoid-page}
+}
+@media (max-width:520px){
+  .toc{columns:1}
+  .ro .v{font-size:19px}
+}
+
+/* ---------- Module 3 supplement ---------- */
+.mark.flag{background:var(--flag-soft);color:var(--flag)}
+.ppc-wrap{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:720px){.ppc-wrap{grid-template-columns:1fr 210px}}
+.ppc-svg{width:100%;height:auto;display:block;background:var(--surface);
+  border:1px solid var(--rule);border-radius:6px;cursor:crosshair;touch-action:none}
+.ppc-side{display:flex;flex-direction:column;gap:10px}
+.status{font-family:var(--mono);font-size:12.5px;padding:9px 11px;border-radius:5px;
+  border:1px solid var(--rule-strong);background:var(--surface-2);line-height:1.45}
+.status[data-s="on"]{border-color:color-mix(in srgb,var(--up) 45%,transparent);background:var(--up-soft);color:var(--up)}
+.status[data-s="in"]{border-color:var(--rule-strong);color:var(--ink-2)}
+.status[data-s="out"]{border-color:color-mix(in srgb,var(--down) 45%,transparent);background:var(--down-soft);color:var(--down)}
+.ppc-legend{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);line-height:1.6}
+.ppc-legend b{color:var(--ink-2);font-weight:600}
+.chips.tight{gap:6px}
+.tbl{overflow-x:auto;max-width:100%}
+.sumtable{width:100%;border-collapse:collapse;font-size:14.5px;margin:16px 0}
+.sumtable th,.sumtable td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.sumtable th{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.sumtable td.mk{font-family:var(--mono);font-size:12px;white-space:nowrap;color:var(--accent)}
+.sumtable td.mk.bgm{color:var(--ink-3)}
+.sumtable td.mk.flagm{color:var(--flag)}
+.final{background:var(--surface);border:1px solid var(--rule);border-radius:6px;
+  padding:18px 20px;margin:22px 0;box-shadow:var(--shadow)}
+.final ol{margin:0;padding-left:20px}
+.final li{margin:0 0 9px}
+.final li:last-child{margin-bottom:0}
+
+/* ---------- PPC explorer svg ---------- */
+.ppc-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.ppc-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.ppc-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.ppc-svg .al{font-family:var(--sans);font-size:12px;font-weight:600;fill:var(--ink-2)}
+.ppc-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ppc-svg .ghost{fill:none;stroke:var(--rule-strong);stroke-width:1.8;stroke-dasharray:6 5}
+.ppc-svg .cl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.ppc-svg .drop{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:3 3}
+.ppc-svg .pt{stroke:var(--surface);stroke-width:2}
+.ppc-svg .pt-on{fill:var(--up)}
+.ppc-svg .pt-in{fill:var(--ink-3)}
+.ppc-svg .pt-out{fill:var(--down)}
+
+
+/* ---------- Module 4 supplement ---------- */
+.two-panel{width:100%;height:auto;display:block;background:var(--surface);
+  border:1px solid var(--rule);border-radius:6px}
+.ca-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+@media (min-width:640px){.ca-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ca-grid .field{display:flex;flex-direction:column;gap:5px}
+.ca-grid .field span{font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-3)}
+.ca-grid .field b{color:var(--ink-2);font-weight:600;text-transform:none;letter-spacing:0}
+.ca-grid input{font-family:var(--mono);font-size:15px;padding:7px 9px;width:100%;
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);border-radius:5px}
+.ca-grid input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.catab{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 14px}
+.catab th,.catab td{border-bottom:1px solid var(--rule);padding:7px 9px;text-align:left}
+.catab th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600}
+.catab td.v{font-family:var(--mono);color:var(--ink)}
+.catab td.win{font-family:var(--mono);color:var(--up);font-weight:600}
+.dealrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:0 0 12px}
+.dealrow .field{display:flex;flex-direction:column;gap:5px;min-width:190px;flex:1}
+.dealrow .field span{font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-3)}
+.dealrow input{font-family:var(--mono);font-size:16px;padding:8px 10px;
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);border-radius:5px}
+.line-svg{width:100%;height:auto;display:block;margin:6px 0 2px}
+.line-svg g[hidden]{display:none}
+.line-svg .band{fill:var(--up-soft);stroke:none}
+.line-svg .axl{stroke:var(--ink);stroke-width:1.6}
+.line-svg .tk{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tlb{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg .edge{stroke:var(--up);stroke-width:2}
+.line-svg .edgel{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--up)}
+.line-svg .prop{stroke:var(--accent);stroke-width:2.4}
+.line-svg .propbad{stroke:var(--down);stroke-width:2.4}
+.line-svg .propl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.line-svg .propl.bad{fill:var(--down)}
+.two-panel .ax{stroke:var(--ink);stroke-width:1.6}
+.two-panel .tick{stroke:var(--ink-3);stroke-width:1.1}
+.two-panel .tl{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.two-panel .al{font-family:var(--sans);font-size:11.5px;font-weight:600;fill:var(--ink-2)}
+.two-panel .ph{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--ink-2)}
+.two-panel .curve{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round}
+.two-panel .slope{font-family:var(--mono);font-size:11px;fill:var(--accent)}
+.two-panel .drop{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:3 3}
+.two-panel .pt{stroke:var(--surface);stroke-width:2}
+.two-panel .pt-on{fill:var(--ink-2)}
+.two-panel .pt-out{fill:var(--up)}
+.two-panel .ptl{font-family:var(--mono);font-size:11px;fill:var(--ink-2)}
+.two-panel .ptl.good{fill:var(--up);font-weight:600}
+
+
+/* The inherited stylesheet styles .curve, .ax, .tick, .tl, .cl, .pt and .ptl only under .ppc-svg and
+   .two-panel, and its .line-svg .axl rule is for an axis LINE - so give the figure's own classes rules
+   under .line-svg. Without these the curves, axes and ticks have stroke:none and do not render. */
+.line-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.line-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg text.axl{stroke:none;font-family:var(--mono);font-size:12px;fill:var(--ink-2)}
+.line-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+.line-svg .cl{font-family:var(--mono);font-size:13px;font-weight:600;fill:var(--accent)}
+.line-svg .pt{stroke:var(--surface);stroke-width:2}
+.line-svg .pt-on{fill:var(--ink-2)}
+.line-svg .ptl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--ink-2)}
+/* Module 8 price-control figure */
+.pc-line{stroke:var(--down);stroke-width:2.2;stroke-dasharray:7 4}
+.pc-lab{font-family:var(--mono);font-size:12px;fill:var(--down)}
+.pc-gap{stroke:var(--ink-2);stroke-width:1.4}
+.pc-gl{font-family:var(--mono);font-size:11.5px;fill:var(--ink-2)}
+.pc-dwl{fill:var(--flag-soft);stroke:var(--flag);stroke-width:1}
+.pc-dl{font-family:var(--mono);font-size:11.5px;fill:var(--flag)}
+
+/* Module 9 quota figure */
+.qt-line{stroke:var(--down);stroke-width:2.2;stroke-dasharray:7 4}
+.qt-lab{font-family:var(--mono);font-size:12px;fill:var(--down)}
+.qt-rent{fill:var(--up-soft);stroke:var(--up);stroke-width:1}
+.qt-rl{font-family:var(--mono);font-size:11.5px;fill:var(--up)}
+
+/* Module 46: the base figure classes, the calculator and the sorter */
+.line-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.line-svg text.axl{stroke:none;font-family:var(--mono);font-size:12px;fill:var(--ink-2)}
+.line-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.line-svg .cl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.line-svg .pt{stroke:var(--surface);stroke-width:2}
+.line-svg .pt-on{fill:var(--ink-2)}
+.line-svg .ptl{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--ink-2)}
+.formula{font-family:var(--mono);font-size:13.5px;background:var(--surface-2);border-left:3px solid var(--accent);
+  padding:9px 12px;margin:10px 0;border-radius:0 6px 6px 0;line-height:1.5}
+.calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.calc-grid label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.calc-grid input{font-family:var(--mono);font-size:14px;padding:6px 8px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);color:var(--ink)}
+.two-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.way{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.way h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.way .big{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--accent)}
+.way .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+.way.mid .big{color:var(--up)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two-ways{grid-template-columns:1fr}}
+
+/* Module 47: the revenue bars and the elasticity zones */
+.line-svg .trbar{fill:var(--accent);opacity:.45}
+.line-svg .trbar.peak{fill:var(--up);opacity:.85}
+.line-svg .zone{font-family:var(--mono);font-size:11.5px;fill:var(--ink-3);text-anchor:middle}
+.line-svg .zone.unit{fill:var(--up);font-weight:600}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.case{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.case h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.case .big{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--accent)}
+.case .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+.case.up .big{color:var(--up)}
+.case.down .big{color:var(--down)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.cases{grid-template-columns:1fr}}
+
+/* Module 48: the two-panel supply figure and the identifier */
+.line-svg .curve.sup{stroke:var(--up)}
+.line-svg .cl.sup{fill:var(--up)}
+.line-svg .zone{font-family:var(--mono);font-size:11.5px;fill:var(--ink-3);text-anchor:middle}
+.ident-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.ident-grid label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.ident-grid input{font-family:var(--mono);font-size:14px;padding:6px 8px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);color:var(--ink)}
+.verdictbox{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;background:var(--surface-2);margin-top:12px}
+.verdictbox .big{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--accent);margin:0}
+.verdictbox .what{font-size:14px;margin:6px 0 0}
+.verdictbox .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:4px 0 0}
+.verdictbox.pos .big{color:var(--up)}
+.verdictbox.neg .big{color:var(--down)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.ident-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Module 49: the surplus blocks and the price line */
+.line-svg .cs-block{fill:var(--accent);opacity:.28;stroke:var(--accent);stroke-width:.8}
+.line-svg .ps-block{fill:var(--up);opacity:.28;stroke:var(--up);stroke-width:.8}
+.line-svg .pline{stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:6 4}
+.line-svg g[hidden]{display:none}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+
+/* Module 50: the surplus, revenue, cost and deadweight-loss areas */
+.line-svg .cs-area{fill:var(--accent);opacity:.26;stroke:var(--accent);stroke-width:.8}
+.line-svg .ps-area{fill:var(--up);opacity:.26;stroke:var(--up);stroke-width:.8}
+.line-svg .rev-area{fill:var(--ink-3);opacity:.30;stroke:var(--ink-2);stroke-width:.8}
+.line-svg .cost-area{fill:var(--amber-rule,#c98a1e);opacity:.30;stroke:var(--amber-rule,#c98a1e);stroke-width:.8}
+.line-svg .dwl-area{fill:var(--down);opacity:.42;stroke:var(--down);stroke-width:.8}
+.line-svg .qline{stroke:var(--ink-3);stroke-width:1.1;stroke-dasharray:4 3}
+.inc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.inc{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.inc h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.inc .big{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--accent);margin:0}
+.inc .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+@media (max-width:620px){.inc-grid{grid-template-columns:1fr}}
+
+/* Topic 2.9: the gain-from-trade triangle and the world-price line */
+.line-svg .gain-area{fill:var(--up);opacity:.38;stroke:var(--up);stroke-width:.8}
+.line-svg .wline{stroke:var(--accent);stroke-width:1.8;stroke-dasharray:7 4}
+
+/* Module 68: advertising on the salon's graph, and the commercials */
+.line-svg .curve.d{stroke:var(--accent)}
+.line-svg .curve.mr{stroke:var(--ink-3);stroke-width:2;stroke-dasharray:7 4}
+.line-svg .curve.mc{stroke:var(--down)}
+.line-svg .curve.atc{stroke:var(--up);stroke-width:2.6}
+.line-svg .curve.old{stroke:var(--ink-3);stroke-width:1.5;stroke-dasharray:2 4;opacity:.75}
+.line-svg .cl.d{fill:var(--accent)}
+.line-svg .cl.mr{fill:var(--ink-3)}
+.line-svg .cl.mc{fill:var(--down)}
+.line-svg .cl.atc{fill:var(--up)}
+.line-svg .prof-area{fill:var(--up);opacity:.3;stroke:var(--up);stroke-width:.8}
+.line-svg .bar-run{fill:var(--up);opacity:.55;stroke:var(--up);stroke-width:1}
+.line-svg .bar-not{fill:var(--ink-3);opacity:.25;stroke:var(--ink-3);stroke-width:1}
+.line-svg .pt-e{fill:var(--ink)}
+.mark.bgm{background:var(--surface-2);color:var(--ink-3)}
+.tblscroll{overflow-x:auto;margin:10px 0}
+.tblscroll .tbl{margin:0}
+/* the inherited rule darkens the pressed chip's text in light mode too, unless data-theme is set */
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .chip[aria-pressed="true"]{color:#fff}}
+</style>
+<style id="entry-toggle-css">
+/* collapsible term entries: build/collapsible.py */
+:where(button.entry-toggle){padding:0;margin:0}
+button.entry-toggle{font:inherit;color:inherit;background:none;border:0;width:100%;text-align:left;cursor:pointer}
+button.entry-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;font-family:var(--mono);font-size:15px;color:var(--ink-3);padding-left:8px}
+.entry.closed button.entry-toggle::after{content:"\25B8"}
+.entry-sum{margin:2px 0 0;color:var(--ink-2);font-size:.97em}
+.entry-sum .entry-sum-l{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:8px}
+.entry-body[hidden],.entry-sum[hidden]{display:none!important}
+.entry.closed{padding-bottom:14px}
+.entry-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 18px}
+.entry-tools button{font:600 13px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--rule-strong);border-radius:999px;padding:6px 14px;cursor:pointer}
+.entry-tools button:hover{border-color:var(--accent);color:var(--accent)}
+.entry-tools .entry-count{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:4px}
+@media print{.entry-body[hidden]{display:block!important}.entry-sum,.entry-tools{display:none!important}button.entry-toggle::after{content:none}}
+</style>
+
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="bar-title">Micro &middot; Module 68</span>
+    <span class="progress">
+      <span class="progress-track"><span class="progress-fill" id="pfill"></span></span>
+      <span class="progress-num" id="pnum">0 / 17</span>
+    </span>
+    <button type="button" id="resetBtn">Reset progress</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<p class="eyebrow">AP Microeconomics &middot; Unit 4 &middot; Student guide</p>
+  <h1>Product Differentiation and Advertising</h1>
+  <p class="standfirst">Seventeen terms about how firms make their products different, and why they pay to tell you
+  so. See what a successful campaign does to a firm's demand curve, price and profit; decide how many
+  advertisements are worth buying; and find out why the profit does not last.</p>
+  <div class="source-line">
+    <span>Krugman pp. 668&ndash;673</span><span>&middot;</span>
+    <span>17 terms</span><span>&middot;</span><span>Topic 4.4</span><span>&middot;</span><span>1&ndash;2 periods</span>
+  </div>
+<section class="section" id="howto">
+  <h2>How to use this guide</h2>
+  <p>Entries 1 to 8 are about products that differ; entries 9 to 13 are about advertising, and they matter most for
+  the exam; entries 14 to 17 ask what advertising and brand names do for buyers and for society.</p>
+  <ul>
+    <li><b>&#9733; Exam</b> means the exam can test it. <b>&#9675; Background</b> helps you understand but is not tested by name.</li>
+    <li><b>&#9733; &#9873;</b> means it is examinable <b>and Module 68 does not teach it</b>. Entries
+      6, 10, 11 and 13 carry the flag.</li>
+    <li>Every entry ends with two <b>Check yourself</b> questions. Answer them before opening the
+      answer, then tick <b>Got it</b>.</li>
+  </ul>
+  <div class="flag">
+    <p><b>The one picture.</b> Successful advertising shifts the firm's demand curve to the right and makes it less
+    price elastic. Price, quantity and profit rise. Then rivals answer, demand shifts back to the left, and
+    economic profit is zero again.</p>
+  </div>
+  <div class="notinbook"><p><b>&#9873; Your textbook has no graph here.</b> Module 68 explains advertising in words and
+  never uses the word <b>demand</b>. This guide draws it on one invented firm, Snip &amp; Style, the hair salon of
+  Module 67. Its fixed cost is $100 a day and its marginal cost is 2Q.</p></div>
+</section>
+
+<!-- ============ THE CAMPAIGN ============ -->
+<section class="section" id="diagram1">
+  <h2>What a campaign does: Snip &amp; Style</h2>
+  <p>The salon starts in long-run equilibrium. Then it pays $25 a day for a campaign. Follow the three steps. The dotted
+  lines show where demand and ATC were before.</p>
+  <div class="tblscroll"><table class="tbl">
+    <tbody>
+      <tr><th></th><th>Before</th><th>It works</th><th>Long run</th></tr>
+      <tr><td>Demand for Snip &amp; Style</td><td>P = 40 &minus; 3Q</td><td>P = 60 &minus; 4Q</td><td>P = 50 &minus; 4Q</td></tr>
+      <tr><td>Fixed cost a day</td><td>$100</td><td>$125</td><td>$125</td></tr>
+      <tr><td>Haircuts (MR = MC)</td><td>5</td><td>6</td><td>5</td></tr>
+      <tr><td>Price</td><td>$25</td><td>$36</td><td>$30</td></tr>
+      <tr><td>Marginal cost</td><td>$10</td><td>$12</td><td>$10</td></tr>
+      <tr><td>Average total cost</td><td>$25</td><td>$26.83</td><td>$30</td></tr>
+      <tr><td>Economic profit</td><td>$0</td><td>$55</td><td>$0</td></tr>
+    </tbody>
+  </table></div>
+  <div class="widget">
+    <div class="widget-title">Before, during and after</div>
+    <div class="chips" id="aChips">
+      <button type="button" class="chip" aria-pressed="true" data-k="before">Before the campaign</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="ad">The campaign works</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="rivals">Rivals answer: the long run</button>
+    </div>
+    <svg class="line-svg" viewBox="0 0 680 400" role="img"
+         aria-label="Snip and Style before a campaign, 5 haircuts at $25 with demand tangent to average total cost; when the campaign works, 6 haircuts at $36 with a profit rectangle; and in the long run, 5 haircuts at $30 with demand tangent to a higher average total cost curve; marginal cost never moves">
+      <line class="ax" x1="80" y1="25" x2="80" y2="350"></line>
+      <line class="ax" x1="80" y1="350" x2="640" y2="350"></line>
+      <text class="axl" x="16" y="18" text-anchor="start">Price, cost, MR of a haircut</text>
+      <text class="axl" x="640" y="392" text-anchor="end">Haircuts a day</text>
+      <line class="tick" x1="76" y1="301.5" x2="80" y2="301.5"></line>
+      <text class="tl" x="70" y="305.5" text-anchor="end">$10</text>
+      <line class="tick" x1="76" y1="228.8" x2="80" y2="228.8"></line>
+      <text class="tl" x="70" y="232.8" text-anchor="end">$25</text>
+      <line class="tick" x1="76" y1="204.6" x2="80" y2="204.6"></line>
+      <text class="tl" x="70" y="208.6" text-anchor="end">$30</text>
+      <line class="tick" x1="76" y1="175.5" x2="80" y2="175.5"></line>
+      <text class="tl" x="70" y="179.5" text-anchor="end">$36</text>
+      <line class="tick" x1="76" y1="59.2" x2="80" y2="59.2"></line>
+      <text class="tl" x="70" y="63.2" text-anchor="end">$60</text>
+      <line class="tick" x1="242.5" y1="350" x2="242.5" y2="354"></line>
+      <text class="tl" x="242.5" y="368" text-anchor="middle">5</text>
+      <line class="tick" x1="275" y1="350" x2="275" y2="354"></line>
+      <text class="tl" x="275" y="368" text-anchor="middle">6</text>
+      <line class="tick" x1="405" y1="350" x2="405" y2="354"></line>
+      <text class="tl" x="405" y="368" text-anchor="middle">10</text>
+      <line class="tick" x1="600" y1="350" x2="600" y2="354"></line>
+      <text class="tl" x="600" y="368" text-anchor="middle">16</text>
+      <g id="g-before">
+      <polyline class="curve atc" points="145,98 161.2,144 177.5,173.9 193.8,194.6 210,209.5 226.2,220.5 242.5,228.8 258.8,235.2 275,240.2 291.2,243.9 307.5,246.8 323.8,249 340,250.7 356.2,251.8 372.5,252.5 388.8,252.9 405,253.1 421.2,253 437.5,252.6 453.8,252.1 470,251.5 486.2,250.7 502.5,249.7 518.8,248.7 535,247.5 551.2,246.3 567.5,245 583.8,243.6 600,242.2"></polyline>
+      <polyline class="curve d" points="80,156.2 513.3,350"></polyline>
+      <polyline class="curve mr" points="80,156.2 296.7,350"></polyline>
+        <line class="qline" x1="242.5" y1="350" x2="242.5" y2="228.8"></line>
+        <line class="qline" x1="80" y1="228.8" x2="242.5" y2="228.8"></line>
+        <text class="cl d" x="421.8" y="300.4">D</text>
+        <text class="cl mr" x="286.4" y="329.5">MR</text>
+        <text class="cl atc" x="604" y="246.2">ATC</text>
+        <circle class="pt pt-e" cx="242.5" cy="228.8" r="5.5"></circle>
+        <circle class="pt pt-e" cx="242.5" cy="301.5" r="5.5"></circle>
+        <text class="ptl" x="262" y="219.2">P = ATC = $25</text>
+      </g>
+      <g id="g-ad" hidden="hidden">
+        <polygon class="prof-area" points="80,175.5 275,175.5 275,220 80,220"></polygon>
+      <polyline class="curve old" points="80,156.2 513.3,350"></polyline>
+      <polyline class="curve old" points="145,98 161.2,144 177.5,173.9 193.8,194.6 210,209.5 226.2,220.5 242.5,228.8 258.8,235.2 275,240.2 291.2,243.9 307.5,246.8 323.8,249 340,250.7 356.2,251.8 372.5,252.5 388.8,252.9 405,253.1 421.2,253 437.5,252.6 453.8,252.1 470,251.5 486.2,250.7 502.5,249.7 518.8,248.7 535,247.5 551.2,246.3 567.5,245 583.8,243.6 600,242.2"></polyline>
+      <polyline class="curve atc" points="161.2,95.6 177.5,133.5 193.8,160 210,179.2 226.2,193.6 242.5,204.6 258.8,213.2 275,220 291.2,225.3 307.5,229.5 323.8,232.9 340,235.5 356.2,237.5 372.5,239.1 388.8,240.2 405,241 421.2,241.4 437.5,241.6 453.8,241.6 470,241.4 486.2,241 502.5,240.4 518.8,239.7 535,238.9 551.2,238 567.5,236.9 583.8,235.8 600,234.6"></polyline>
+      <polyline class="curve d" points="80,59.2 567.5,350"></polyline>
+      <polyline class="curve mr" points="80,59.2 323.8,350"></polyline>
+        <line class="qline" x1="275" y1="350" x2="275" y2="175.5"></line>
+        <line class="qline" x1="80" y1="175.5" x2="275" y2="175.5"></line>
+        <line class="qline" x1="80" y1="220" x2="275" y2="220"></line>
+        <circle class="pt pt-e" cx="275" cy="220" r="5.5"></circle>
+        <text class="cl d" x="500.4" y="300.4">D</text>
+        <text class="cl mr" x="317.6" y="329.5">MR</text>
+        <text class="cl atc" x="604" y="238.6">ATC</text>
+        <circle class="pt pt-e" cx="275" cy="175.5" r="5.5"></circle>
+        <circle class="pt pt-e" cx="275" cy="291.8" r="5.5"></circle>
+        <text class="ptl" x="89.8" y="204.6">Profit $55</text>
+      </g>
+      <g id="g-rivals" hidden="hidden">
+      <polyline class="curve old" points="80,156.2 513.3,350"></polyline>
+      <polyline class="curve old" points="145,98 161.2,144 177.5,173.9 193.8,194.6 210,209.5 226.2,220.5 242.5,228.8 258.8,235.2 275,240.2 291.2,243.9 307.5,246.8 323.8,249 340,250.7 356.2,251.8 372.5,252.5 388.8,252.9 405,253.1 421.2,253 437.5,252.6 453.8,252.1 470,251.5 486.2,250.7 502.5,249.7 518.8,248.7 535,247.5 551.2,246.3 567.5,245 583.8,243.6 600,242.2"></polyline>
+      <polyline class="curve atc" points="161.2,95.6 177.5,133.5 193.8,160 210,179.2 226.2,193.6 242.5,204.6 258.8,213.2 275,220 291.2,225.3 307.5,229.5 323.8,232.9 340,235.5 356.2,237.5 372.5,239.1 388.8,240.2 405,241 421.2,241.4 437.5,241.6 453.8,241.6 470,241.4 486.2,241 502.5,240.4 518.8,239.7 535,238.9 551.2,238 567.5,236.9 583.8,235.8 600,234.6"></polyline>
+      <polyline class="curve d" points="80,107.7 486.2,350"></polyline>
+      <polyline class="curve mr" points="80,107.7 283.1,350"></polyline>
+        <line class="qline" x1="242.5" y1="350" x2="242.5" y2="204.6"></line>
+        <line class="qline" x1="80" y1="204.6" x2="242.5" y2="204.6"></line>
+        <text class="cl d" x="419.1" y="300.4">D</text>
+        <text class="cl mr" x="276.9" y="329.5">MR</text>
+        <text class="cl atc" x="604" y="238.6">ATC</text>
+        <circle class="pt pt-e" cx="242.5" cy="204.6" r="5.5"></circle>
+        <circle class="pt pt-e" cx="242.5" cy="301.5" r="5.5"></circle>
+        <text class="ptl" x="262" y="194.9">P = ATC = $30</text>
+      </g>
+      <polyline class="curve mc" points="80,350 600,194.9"></polyline>
+      <text class="cl mc" x="604" y="190.9">MC</text>
+    </svg>
+    <div class="readouts">
+      <div class="ro"><span class="k">Quantity, price</span><span class="v" id="aqp">5 at $25</span></div>
+      <div class="ro"><span class="k">Average total cost</span><span class="v" id="aat">$25</span></div>
+      <div class="ro"><span class="k">Elasticity at $25</span><span class="v" id="ael">1.67</span></div>
+      <div class="ro"><span class="k">Economic profit</span><span class="v hl" id="apr">$0</span></div>
+    </div>
+    <p class="figcap" id="acap"></p>
+  </div>
+</section>
+
+<!-- ============ THE COMMERCIALS ============ -->
+<section class="section" id="diagram2">
+  <h2>How many commercials?</h2>
+  <p>These are your textbook's numbers (page 673). Each bar is the extra revenue from one more commercial. The line is the
+  cost of one. Change the cost and see how many are worth running.</p>
+  <div class="widget">
+    <div class="widget-title">What does one commercial cost?</div>
+    <div class="chips" id="bChips">
+      <button type="button" class="chip" aria-pressed="true" data-k="c1">$1,000 each (your textbook)</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="c3">$3,000 each</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="c5">$5,000 each</button>
+    </div>
+    <svg class="line-svg" viewBox="0 0 680 400" role="img"
+         aria-label="Bars for the extra revenue of commercials 1 to 6: $10,000, $8,000, $6,000, $4,000, $2,000 and $500, with a horizontal line at the cost of one commercial; the bars above the line are the commercials to run">
+      <line class="ax" x1="80" y1="25" x2="80" y2="350"></line>
+      <line class="ax" x1="80" y1="350" x2="640" y2="350"></line>
+      <text class="axl" x="16" y="18" text-anchor="start">Extra revenue from this commercial</text>
+      <text class="axl" x="640" y="392" text-anchor="end">Commercial number</text>
+      <line class="tick" x1="76" y1="321.4" x2="80" y2="321.4"></line>
+      <text class="tl" x="70" y="325.4" text-anchor="end">$1,000</text>
+      <line class="tick" x1="76" y1="264.1" x2="80" y2="264.1"></line>
+      <text class="tl" x="70" y="268.1" text-anchor="end">$3,000</text>
+      <line class="tick" x1="76" y1="206.8" x2="80" y2="206.8"></line>
+      <text class="tl" x="70" y="210.8" text-anchor="end">$5,000</text>
+      <line class="tick" x1="76" y1="63.6" x2="80" y2="63.6"></line>
+      <text class="tl" x="70" y="67.6" text-anchor="end">$10,000</text>
+      <text class="tl" x="154.3" y="368" text-anchor="middle">1</text>
+      <text class="tl" x="228.6" y="368" text-anchor="middle">2</text>
+      <text class="tl" x="302.9" y="368" text-anchor="middle">3</text>
+      <text class="tl" x="377.1" y="368" text-anchor="middle">4</text>
+      <text class="tl" x="451.4" y="368" text-anchor="middle">5</text>
+      <text class="tl" x="525.7" y="368" text-anchor="middle">6</text>
+      <g id="g-c1">
+        <polygon class="bar-run" points="132,63.6 176.6,63.6 176.6,350 132,350"></polygon>
+        <polygon class="bar-run" points="206.3,120.9 250.9,120.9 250.9,350 206.3,350"></polygon>
+        <polygon class="bar-run" points="280.6,178.2 325.1,178.2 325.1,350 280.6,350"></polygon>
+        <polygon class="bar-run" points="354.9,235.5 399.4,235.5 399.4,350 354.9,350"></polygon>
+        <polygon class="bar-run" points="429.1,292.7 473.7,292.7 473.7,350 429.1,350"></polygon>
+        <polygon class="bar-not" points="503.4,335.7 548,335.7 548,350 503.4,350"></polygon>
+      <polyline class="curve mc" points="80,321.4 600,321.4"></polyline>
+        <text class="cl mc" x="604" y="325.4">cost</text>
+        <text class="ptl" x="154.3" y="56.6" text-anchor="middle">$10,000</text>
+        <text class="ptl" x="228.6" y="113.9" text-anchor="middle">$8,000</text>
+        <text class="ptl" x="302.9" y="171.2" text-anchor="middle">$6,000</text>
+        <text class="ptl" x="377.1" y="228.5" text-anchor="middle">$4,000</text>
+        <text class="ptl" x="451.4" y="285.7" text-anchor="middle">$2,000</text>
+        <text class="ptl" x="525.7" y="314.4" text-anchor="middle">$500</text>
+      </g>
+      <g id="g-c3" hidden="hidden">
+        <polygon class="bar-run" points="132,63.6 176.6,63.6 176.6,350 132,350"></polygon>
+        <polygon class="bar-run" points="206.3,120.9 250.9,120.9 250.9,350 206.3,350"></polygon>
+        <polygon class="bar-run" points="280.6,178.2 325.1,178.2 325.1,350 280.6,350"></polygon>
+        <polygon class="bar-run" points="354.9,235.5 399.4,235.5 399.4,350 354.9,350"></polygon>
+        <polygon class="bar-not" points="429.1,292.7 473.7,292.7 473.7,350 429.1,350"></polygon>
+        <polygon class="bar-not" points="503.4,335.7 548,335.7 548,350 503.4,350"></polygon>
+      <polyline class="curve mc" points="80,264.1 600,264.1"></polyline>
+        <text class="cl mc" x="604" y="268.1">cost</text>
+        <text class="ptl" x="154.3" y="56.6" text-anchor="middle">$10,000</text>
+        <text class="ptl" x="228.6" y="113.9" text-anchor="middle">$8,000</text>
+        <text class="ptl" x="302.9" y="171.2" text-anchor="middle">$6,000</text>
+        <text class="ptl" x="377.1" y="228.5" text-anchor="middle">$4,000</text>
+        <text class="ptl" x="451.4" y="285.7" text-anchor="middle">$2,000</text>
+        <text class="ptl" x="525.7" y="328.7" text-anchor="middle">$500</text>
+      </g>
+      <g id="g-c5" hidden="hidden">
+        <polygon class="bar-run" points="132,63.6 176.6,63.6 176.6,350 132,350"></polygon>
+        <polygon class="bar-run" points="206.3,120.9 250.9,120.9 250.9,350 206.3,350"></polygon>
+        <polygon class="bar-run" points="280.6,178.2 325.1,178.2 325.1,350 280.6,350"></polygon>
+        <polygon class="bar-not" points="354.9,235.5 399.4,235.5 399.4,350 354.9,350"></polygon>
+        <polygon class="bar-not" points="429.1,292.7 473.7,292.7 473.7,350 429.1,350"></polygon>
+        <polygon class="bar-not" points="503.4,335.7 548,335.7 548,350 503.4,350"></polygon>
+      <polyline class="curve mc" points="80,206.8 600,206.8"></polyline>
+        <text class="cl mc" x="604" y="210.8">cost</text>
+        <text class="ptl" x="154.3" y="56.6" text-anchor="middle">$10,000</text>
+        <text class="ptl" x="228.6" y="113.9" text-anchor="middle">$8,000</text>
+        <text class="ptl" x="302.9" y="171.2" text-anchor="middle">$6,000</text>
+        <text class="ptl" x="377.1" y="228.5" text-anchor="middle">$4,000</text>
+        <text class="ptl" x="451.4" y="285.7" text-anchor="middle">$2,000</text>
+        <text class="ptl" x="525.7" y="328.7" text-anchor="middle">$500</text>
+      </g>
+    </svg>
+    <div class="readouts">
+      <div class="ro"><span class="k">Commercials to run</span><span class="v hl" id="bn">5</span></div>
+      <div class="ro"><span class="k">The last one adds</span><span class="v" id="bl">$2,000</span></div>
+      <div class="ro"><span class="k">The next would add</span><span class="v" id="bx">$500</span></div>
+      <div class="ro"><span class="k">Revenue less commercials</span><span class="v" id="bt">$45,000</span></div>
+    </div>
+    <p class="figcap" id="bcap"></p>
+  </div>
+</section>
+
+<!-- ============ THE DRILL ============ -->
+<section class="section" id="sorter">
+  <h2>Style, location or quality?</h2>
+  <p>Fifteen products. What is the main way in which each one is different?</p>
+  <div class="widget sorter" id="sortWidget">
+    <div class="widget-title">Which form of differentiation is it?</div>
+    <p class="stem" id="sortStem"></p>
+    <div class="opts3">
+      <button type="button" data-a="style">Style or type</button>
+      <button type="button" data-a="place">Location</button>
+      <button type="button" data-a="quality">Quality</button>
+    </div>
+    <p class="verdict" id="sortVerdict"></p>
+    <div class="chips">
+      <button type="button" class="chip" id="sortNext">Next case</button>
+      <span class="progress-num" id="sortScore">0 / 0</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE ENTRIES ============ -->
+<section class="section" id="entries">
+  <h2>The seventeen terms</h2>
+</section>
+
+<div class="entry-tools" id="entryTools"><button type="button" id="expandAll">Expand all</button><button type="button" id="collapseAll">Collapse all</button><span class="entry-count" id="entryCount"></span></div>
+
+<article class="entry" id="e1">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e1-body"><span class="entry-num">01</span><h2>Product differentiation</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Making a product different from rivals' products, or making it seem different to buyers.</p>
+  <div class="entry-body" id="e1-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Making a product <b>different</b> from rivals' products, or making it <b>seem</b> different to buyers.</p></div>
+  <p class="reading">Textbook page 668.</p>
+
+  <p>Buyers do not all want the same thing, and they will pay a little more for what suits them. A firm that
+  suits one group better than its rivals do has found a <b>market niche</b>.</p>
+  <p>In monopolistic competition there are too many firms to agree on a high price together. Differentiation is
+  how each one gets some market power. This guide uses <b>Snip &amp; Style</b>, the invented hair salon of
+  Module 67.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The difference does not have to be real. If buyers <em>believe</em> that two products differ, they behave as if they do.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Fast food.</span> Hamburgers, pizza and Chinese food in one food court, from your textbook.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Snip &amp; Style.</span> Its own stylists, its own street and its own name.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Not wheat.</span> One farmer's wheat is the same as the next farmer's, and buyers know it.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It takes three forms: <a href="#e2">style or type</a> (entry 2), <a href="#e3">location</a> (entry 3) and <a href="#e4">quality</a> (entry 4); it makes rivals <a href="#e5">imperfect substitutes</a> (entry 5).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">1.1</span> Two salons give the same haircut, but most people in town believe that one is better. Are the products differentiated?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Yes. What matters is how buyers see them.</p></div></details></div>
+    <div class="q"><p><span class="qn">1.2</span> Why can firms in monopolistic competition not simply agree to keep prices high?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>There are too many of them, and new firms can enter freely.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got1"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e2">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e2-body"><span class="entry-num">02</span><h2>Differentiation by style or type</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Offering a different kind of the product for buyers with different tastes.</p>
+  <div class="entry-body" id="e2-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Offering a <b>different kind</b> of the product for buyers with different tastes.</p></div>
+  <p class="reading">Textbook pages 668&ndash;669.</p>
+
+  <p>Each shopper in a food court arrives wanting something: pizza today, Chinese food tomorrow. The stalls
+  sell different types of the same thing, a quick lunch.</p>
+  <p>Price still matters. Your textbook says that if Wonderful Wok charged $15 for an egg roll, everybody would
+  go elsewhere.</p>
+
+  <div class="watch"><p><b>Watch out.</b> A different style is not a better quality. A minivan is not better than a sports car; it suits a different driver.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Cars.</span> Sedans, minivans and sports cars. Ford sold one style; General Motors offered many, and overtook it.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Books.</span> Mysteries and romances; and among mysteries, detective stories and police stories.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Hair salons.</span> One for classic cuts, one for children, one for bright colors.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is one form of <a href="#e1">product differentiation</a> (entry 1).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">2.1</span> A shop sells only sportswear and its neighbor only business suits. How are they differentiated?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>By style or type.</p></div></details></div>
+    <div class="q"><p><span class="qn">2.2</span> Why did General Motors overtake Ford by the 1930s?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Buyers wanted a range of styles, and Ford offered only one.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got2"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e3">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e3-body"><span class="entry-num">03</span><h2>Differentiation by location</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Selling where it is convenient for some buyers, even if the product itself is the same.</p>
+  <div class="entry-body" id="e3-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Selling where it is <b>convenient</b> for some buyers, even if the product itself is the same.</p></div>
+  <p class="reading">Textbook page 669.</p>
+
+  <p>Gasoline is almost the same everywhere. But the station near your home saves you time, so you may pay a few
+  cents more there.</p>
+  <p>Location matters most for services, because you must go to them. Your textbook names dry cleaners and
+  hairdressers: people often choose the <b>closest</b> one, not the cheapest one.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Identical goods can still be differentiated products. The place of sale is part of what you buy.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Gas stations.</span> Same fuel, different street corners.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Snip &amp; Style.</span> Office workers next door go there in the lunch break.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A caf&eacute; inside a railway station.</span> Higher prices, but no walk and no missed train.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is one form of <a href="#e1">product differentiation</a> (entry 1).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">3.1</span> Two pharmacies sell the same medicines. One is open next to a hospital. How is it differentiated?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>By location.</p></div></details></div>
+    <div class="q"><p><span class="qn">3.2</span> Why can the station nearest to your home charge slightly more?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Going farther costs you time, so the other stations are not perfect substitutes.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got3"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e4">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e4-body"><span class="entry-num">04</span><h2>Differentiation by quality</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Offering a better version at a higher price, or a simpler one at a lower price.</p>
+  <div class="entry-body" id="e4-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Offering a <b>better</b> version at a higher price, or a <b>simpler</b> one at a lower price.</p></div>
+  <p class="reading">Textbook page 669.</p>
+
+  <p>You can buy a usable bicycle for less than $100, or a much finer one for ten times as much. Some buyers care
+  a lot about the extra quality; others would rather spend the money on something else.</p>
+  <p>So there is room for both kinds of seller. Low quality at a low price is also a way to be different.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Higher quality does not mean higher profit. It usually costs more to make, and rivals can copy it.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Chocolate.</span> An ordinary bar, or gourmet chocolate at several dollars a bite.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Hotels.</span> A simple room for one night, or a pool and a restaurant.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Hair salons.</span> A quick $12 cut, or an hour with a senior stylist.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is one form of <a href="#e1">product differentiation</a> (entry 1).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">4.1</span> One airline sells cheap seats with no meals; another sells wide seats at twice the price. Which form is this?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Differentiation by quality.</p></div></details></div>
+    <div class="q"><p><span class="qn">4.2</span> Why does not every bicycle maker sell only the best bicycle?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Many buyers are not willing to pay for the extra quality.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got4"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e5">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e5-body"><span class="entry-num">05</span><h2>Imperfect substitutes</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Products that can replace one another, but not fully, because each suits some buyers better.</p>
+  <div class="entry-body" id="e5-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Products that can replace one another, but <b>not fully</b>, because each suits some buyers better.</p></div>
+  <p class="reading">Textbook page 669.</p>
+
+  <p>A pizza can replace an egg roll, but not for someone who really wants Chinese food. So a small price rise
+  loses <b>some</b> customers and not all of them.</p>
+  <p>How many it loses depends on how close the substitutes are. The closer they are, the <b>more elastic</b> the
+  demand for the firm's product. Exams ask this: a firm's demand is highly elastic when there is a high degree of
+  substitutability.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Do not call rivals' products &ldquo;not substitutes&rdquo;. They are substitutes. They are just not perfect ones.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Egg rolls and burgers.</span> Some shoppers switch when one gets dearer, and some stay.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Two salons on one street.</span> Close substitutes: each loses many customers if it raises its price.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Two farmers' wheat.</span> Perfect substitutes: raise the price by a cent and sell nothing.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the result of <a href="#e1">product differentiation</a> (entry 1); it gives the firm <a href="#e6">a downward-sloping demand curve</a> (entry 6), and advertising tries to make substitutes look less close: <a href="#e11">less elastic demand</a> (entry 11).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">5.1</span> A second Chinese stall opens beside Wonderful Wok. Is demand for Wonderful Wok's food now more or less elastic?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>More elastic: its customers have a closer substitute.</p></div></details></div>
+    <div class="q"><p><span class="qn">5.2</span> What would a firm's demand curve look like if rivals' products were perfect substitutes?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Horizontal at the market price.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got5"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e6">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e6-body"><span class="entry-num">06</span><h2>The differentiated firm's demand curve</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A firm with a differentiated product faces a downward-sloping demand curve, so its price is above its marginal revenue.</p>
+  <div class="entry-body" id="e6-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A firm with a differentiated product faces a <b>downward-sloping</b> demand curve, so its <b>price is above its marginal revenue</b>.</p></div>
+  <p class="reading">Not in Module 68. You met it in Module 67.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 68 &mdash; learn it from here.</b> The word <b>demand</b> does not appear in this module at all, and it has no graph of a firm. Your textbook says only that differentiation gives &ldquo;some market power&rdquo;. On the exam, show it: the demand curve slopes down and MR lies below it.</p></div>
+
+  <p>To sell one more haircut, Snip &amp; Style must cut its price, and it cuts it for everyone. So one more
+  haircut adds less than its price: MR is below P. With demand P = 40 &minus; 3Q, MR = 40 &minus; 6Q. At 5
+  haircuts P = $25 and MR = $10.</p>
+  <p>The 2024 exam asked about a perfectly competitive pineapple farm that <b>successfully differentiates</b> its
+  pineapples. Before, its price equals its marginal revenue. After, price is <b>greater</b> than marginal
+  revenue, because its demand curve now slopes down.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Give the reason, not only the answer: &ldquo;because it must lower its price to sell more&rdquo;.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Snip &amp; Style at 5 haircuts.</span> P = $25, MR = 40 &minus; 6 &times; 5 = $10.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Snip &amp; Style at 4 haircuts.</span> P = $28, MR = 40 &minus; 6 &times; 4 = $16.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">An ordinary pineapple farm.</span> It can sell all it wants at the market price, so P = MR.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It comes from <a href="#e5">imperfect substitutes</a> (entry 5), and it is why the firm has a reason to advertise: <a href="#e9">who advertises</a> (entry 9).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">6.1</span> A dairy makes its milk different from all other milk. Is its price now above, below or equal to its marginal revenue?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Above. Its demand curve slopes down, so it must lower its price to sell more.</p></div></details></div>
+    <div class="q"><p><span class="qn">6.2</span> Demand is P = 60 &minus; 4Q. What are price and marginal revenue at 6 units?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>P = 60 &minus; 24 = $36; MR = 60 &minus; 48 = $12.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got6"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e7">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e7-body"><span class="entry-num">07</span><h2>Competition among sellers</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Sellers of differentiated products still compete for the same limited market: when a new firm enters, each existing firm sells less at any given price.</p>
+  <div class="entry-body" id="e7-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Sellers of differentiated products still <b>compete for the same limited market</b>: when a new firm enters, each existing firm sells less at any given price.</p></div>
+  <p class="reading">Textbook page 669.</p>
+
+  <p>A new gas station opens on your road. The old stations are not identical to it, but each one still sells a bit
+  less.</p>
+  <p>&ldquo;Less at any given price&rdquo; is a <b>leftward shift of the firm's demand curve</b>. Your textbook
+  does not use those words here, but the exam does. With free entry it goes on until economic profit is zero.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Being different does not make a firm safe. Differentiation limits the customers it loses to rivals; it does not stop the loss.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Gas stations.</span> Six share the road's drivers in place of five.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Snip &amp; Style.</span> Each new salon in town takes some of its customers.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Streaming services.</span> Each has its own shows, but a family's evening has only so many hours.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> The same entry that takes customers brings <a href="#e8">value in diversity</a> (entry 8), and it is why <a href="#e13">long-run profit</a> (entry 13) goes back to zero.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">7.1</span> A new bakery opens in a town of bakeries. What happens to the demand curve of an old bakery?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>It shifts to the left.</p></div></details></div>
+    <div class="q"><p><span class="qn">7.2</span> The new bakery's bread is different from everyone else's. Why does it still take customers from the others?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The breads are substitutes, even if not perfect ones.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got7"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e8">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e8-body"><span class="entry-num">08</span><h2>Value in diversity</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The gain to buyers from having more kinds of a product to choose from.</p>
+  <div class="entry-body" id="e8-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The gain to buyers from having <b>more kinds</b> of a product to choose from.</p></div>
+  <p class="reading">Textbook page 669.</p>
+
+  <p>Your textbook says that a food court with eight stalls makes shoppers happier than one with six, even at the
+  same prices: more people find what they had in mind.</p>
+  <p>It works for location too. With a gas station every two miles, nobody has to drive far.</p>
+
+  <div class="watch"><p><b>Watch out.</b> This is a benefit to buyers, not a reason to call the firm efficient. In Module 67 you saw that its price is still above marginal cost.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Food court.</span> Eight kinds of lunch in place of six.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Phones.</span> Large, small, cheap, expensive: fewer people pay for features they do not need.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Gas stations.</span> Every two miles, not every five.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It comes with <a href="#e7">competition among sellers</a> (entry 7), and it counts on the benefit side in <a href="#e17">useful or wasteful</a> (entry 17).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">8.1</span> Prices do not change, but a town gets four new kinds of restaurant. Who gains, and why?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Buyers, because more of them can find a meal close to what they want.</p></div></details></div>
+    <div class="q"><p><span class="qn">8.2</span> What does society pay for more variety?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Higher average total cost, because each firm is smaller and has excess capacity.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got8"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e9">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e9-body"><span class="entry-num">09</span><h2>Who advertises</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Only firms with market power gain from advertising, because their price is above marginal cost.</p>
+  <div class="entry-body" id="e9-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Only firms with <b>market power</b> gain from advertising, because their <b>price is above marginal cost</b>.</p></div>
+  <p class="reading">Textbook page 670.</p>
+
+  <p>Snip &amp; Style charges $25 for a haircut whose marginal cost is $10. One more customer at that price adds
+  $25 to revenue and only a little over $10 to cost, so it is worth paying something to win that customer.</p>
+  <p>A wheat farmer can already sell everything at the market price, where P = MC. One more buyer adds nothing.
+  That is why car dealers advertise and wheat farmers do not.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Milk is advertised, but not by one farm. An <b>association</b> pays, to raise demand for everybody's milk.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">A salon.</span> P = $25, MC = $10: a new customer is worth having.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">A car maker.</span> An oligopolist also has market power, so it advertises too.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A zucchini farm.</span> It sells a product identical to its rivals', so advertising cannot raise demand for <em>its</em> zucchini.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It follows from <a href="#e6">the differentiated firm's demand curve</a> (entry 6); next come <a href="#e10">what advertising does</a> (entry 10) and <a href="#e12">how much to advertise</a> (entry 12).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">9.1</span> In which market structures do individual firms have a reason to advertise?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Monopolistic competition, oligopoly and sometimes monopoly; not perfect competition.</p></div></details></div>
+    <div class="q"><p><span class="qn">9.2</span> Why does a firm whose price equals marginal cost gain nothing from one more customer?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The sale adds as much to cost as it adds to revenue.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got9"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e10">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e10-body"><span class="entry-num">10</span><h2>Advertising raises demand</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Successful advertising shifts the firm's demand curve to the right, and its marginal revenue curve too.</p>
+  <div class="entry-body" id="e10-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Successful advertising <b>shifts the firm's demand curve to the right</b>, and its marginal revenue curve too.</p></div>
+  <p class="reading">Not in Module 68 as a graph. Textbook page 670 gives the idea.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 68 &mdash; learn it from here.</b> Your textbook says that ads persuade people &ldquo;to buy more of a seller's product at the going price&rdquo;. It does not say what that looks like. On the exam it is a <b>rightward shift of the firm's demand curve</b>.</p></div>
+
+  <p>Snip &amp; Style starts in long-run equilibrium: 5 haircuts at $25 and zero economic profit. It pays for a
+  campaign that costs <b>$25 a day</b>. The campaign works, and demand rises from P = 40 &minus; 3Q to
+  <b>P = 60 &minus; 4Q</b>.</p>
+  <p>MR = MC moves: 60 &minus; 8Q = 2Q, so <b>6 haircuts at $36</b>. Profit is $216 &minus; ($100 + $25 + $36) =
+  <b>$55</b> a day. The campaign costs the same however many haircuts it gives, so it is a <b>fixed cost</b>: it
+  raises ATC and leaves MC where it was.</p>
+
+  <div class="watch"><p><b>Watch out.</b> It is a <b>shift</b>, not a movement along the curve. The firm sells more at the <em>same</em> price because buyers' tastes have changed.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">At a price of $25.</span> Buyers wanted 5 haircuts before; now they want 8.75 a day on average.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Is it worth it?</span> Without the campaign, profit was $0. With it, $55, after paying the $25.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A campaign that fails.</span> Demand stays at P = 40 &minus; 3Q, and the salon loses the $25.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is what the firms in <a href="#e9">who advertises</a> (entry 9) hope for; it comes together with <a href="#e11">less elastic demand</a> (entry 11), and it does not last: <a href="#e13">long-run profit</a> (entry 13).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">10.1</span> A firm's advertising succeeds. What happens to its demand curve and its marginal revenue curve?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Both shift to the right.</p></div></details></div>
+    <div class="q"><p><span class="qn">10.2</span> A campaign costs a fixed sum per day. Which cost curves move?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>ATC (and average fixed cost) moves up. MC and AVC do not move.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got10"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e11">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e11-body"><span class="entry-num">11</span><h2>Advertising makes demand less price elastic</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Advertising makes rivals look like poorer substitutes, so buyers respond less to a price rise.</p>
+  <div class="entry-body" id="e11-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Advertising makes rivals look like <b>poorer substitutes</b>, so buyers respond <b>less</b> to a price rise.</p></div>
+  <p class="reading">Not in Module 68.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 68 &mdash; learn it from here.</b> The word <b>elastic</b> does not appear in this module. Your exam connects the two ideas directly, so learn the sentence: successful advertising makes demand for the firm's product <b>less price elastic</b>.</p></div>
+
+  <p>Compare the salon's two demand curves at the <b>same price</b>. Suppose it raises its price from $25 to $28,
+  a rise of 12%.</p>
+  <p><b>Before</b> the campaign, customers fall from 5 to 4: down <b>20%</b>. <b>After</b> it, they fall from 8.75 to
+  8: down only <b>8.6%</b>. Elasticity at $25 goes from 20 &divide; 12 = <b>1.67</b> to 8.6 &divide; 12 =
+  <b>0.71</b>.</p>
+  <p>Two released exams ask exactly this. In 2012: a monopolistically competitive firm advertises in order to make
+  the demand for its product <b>less price elastic</b>.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Entry does the opposite. New rivals add substitutes and make demand <b>more</b> elastic.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Running shoes.</span> Fans of one name keep buying it when its price goes up.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Cola.</span> Few people can say what is different, but many will drink only one of the two.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Snip &amp; Style.</span> A $3 rise loses one customer in five before the campaign, fewer than one in eleven after it.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It works on <a href="#e5">imperfect substitutes</a> (entry 5), goes together with <a href="#e10">a rise in demand</a> (entry 10), and is what a strong <a href="#e16">brand name</a> (entry 16) does for years.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">11.1</span> What does a monopolistically competitive firm hope that advertising will do to the price elasticity of demand for its product?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Reduce it: make demand less price elastic.</p></div></details></div>
+    <div class="q"><p><span class="qn">11.2</span> A price rise of 10% cuts a firm's sales by 15% before a campaign and by 6% after it. What are the two elasticities?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>1.5 before and 0.6 after.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got11"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e12">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e12-body"><span class="entry-num">12</span><h2>How much to advertise</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Keep adding advertisements while the extra revenue from one more is greater than its extra cost.</p>
+  <div class="entry-body" id="e12-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Keep adding advertisements while the <b>extra revenue</b> from one more is greater than its <b>extra cost</b>.</p></div>
+  <p class="reading">Textbook page 673, free-response question 1.</p>
+
+  <p>Your textbook's firm pays $1,000 for each television commercial. Its total revenue goes from $20,000 with none
+  to $30,000, $38,000, $44,000, $48,000, $50,000 and $50,500.</p>
+  <p>The commercials add $10,000, $8,000, $6,000, $4,000, $2,000 and $500. The fifth adds $2,000 for $1,000: run it.
+  The sixth adds $500 for $1,000: do not. So the firm runs <b>5</b>.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Do not choose the number with the highest <em>revenue</em>. Revenue is highest at 6; <b>profit</b> is highest at 5.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">$1,000 each.</span> Run 5: $50,000 &minus; $5,000 = $45,000 before other costs.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">$3,000 each.</span> The fourth adds $4,000 and the fifth only $2,000: run 4.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">$5,000 each.</span> The third adds $6,000 and the fourth only $4,000: run 3.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the next question after <a href="#e9">who advertises</a> (entry 9).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">12.1</span> Total revenue is $38,000 with 2 commercials and $44,000 with 3. What is the marginal revenue of the third?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>$44,000 &minus; $38,000 = $6,000.</p></div></details></div>
+    <div class="q"><p><span class="qn">12.2</span> One more advertisement costs $700 and adds $650 of revenue. Should the firm run it?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. It would lower profit by $50.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got12"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e13">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e13-body"><span class="entry-num">13</span><h2>Advertising and long-run profit</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Advertising can bring an economic profit in the short run; in the long run rivals answer and enter, and economic profit returns to zero.</p>
+  <div class="entry-body" id="e13-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Advertising can bring an economic profit in the <b>short run</b>; in the <b>long run</b> rivals answer and enter, and economic profit returns to <b>zero</b>.</p></div>
+  <p class="reading">Not in Module 68. It joins this module to Module 67.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 68 &mdash; learn it from here.</b> Your textbook mentions long-run profit from advertising only in a wrong answer to a multiple-choice question. The rule from Module 67 does not change: <b>free entry</b> brings economic profit to zero.</p></div>
+
+  <p>The salon's $55 a day attracts attention. New salons open and old ones advertise too, so its demand shifts
+  back to the left, to <b>P = 50 &minus; 4Q</b>. Now 50 &minus; 8Q = 2Q gives <b>5 haircuts at $30</b>.</p>
+  <p>ATC is 125 &divide; 5 + 5 = <b>$30</b>, equal to the price: zero economic profit. Compare this with the start. The
+  salon gives the same 5 haircuts, customers pay $5 more, and that $5 &times; 5 = $25 pays for the campaign.</p>
+  <p>Why not stop advertising? Your textbook says that firms would be &ldquo;in big trouble&rdquo; if they stopped
+  and their competitors did not.</p>
+
+  <div class="watch"><p><b>Watch out.</b> A famous product does not mean a long-run economic profit. With free entry, profit goes to zero for advertisers too.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Before.</span> 5 haircuts at $25, ATC $25, profit $0.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Short run.</span> 6 haircuts at $36, ATC about $26.83, profit $55.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Long run.</span> 5 haircuts at $30, ATC $30, profit $0.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is what <a href="#e7">competition among sellers</a> (entry 7) does to the gain from <a href="#e10">a rise in demand</a> (entry 10).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">13.1</span> A monopolistically competitive firm earns a profit after a clever campaign. What happens in the long run?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>New firms enter and rivals answer, so its demand shifts left until economic profit is zero.</p></div></details></div>
+    <div class="q"><p><span class="qn">13.2</span> In long-run equilibrium with advertising, is price still above marginal cost?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Yes. For the salon, $30 against $10.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got13"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e14">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e14-body"><span class="entry-num">14</span><h2>Informative advertising</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Advertising that tells buyers something useful: what is sold, where, and at what price.</p>
+  <div class="entry-body" id="e14-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Advertising that <b>tells buyers something useful</b>: what is sold, where, and at what price.</p></div>
+  <p class="reading">Textbook page 671.</p>
+
+  <p>&ldquo;Sunny, charming, 2 bedrooms, 1 bath&rdquo; helps you decide whether to visit an apartment. Few economists
+  complain about advertisements like that one: buyers and sellers find each other faster.</p>
+  <p>Your textbook also says that not every ad is like this. A sports star who praises a battery tells you nothing
+  about the battery.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Firms in monopolistic competition do not use <em>only</em> informative ads. Many ads give no facts at all.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">A plumber.</span> &ldquo;In business for 20 years&rdquo;: useful to someone with a broken pipe.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Aspirin.</span> An ad that explains what aspirin is good for informs; one that praises a single brand of the same medicine does not.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Snip &amp; Style.</span> &ldquo;Open until 9 p.m., haircuts $25.&rdquo;</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> When an ad gives no facts, it may still be <a href="#e15">a signal</a> (entry 15); the difference matters for <a href="#e17">useful or wasteful</a> (entry 17).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">14.1</span> Which is more informative: a list of prices, or a film star smiling with the product?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The list of prices.</p></div></details></div>
+    <div class="q"><p><span class="qn">14.2</span> How does an informative ad help buyers?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>They find what they want with less time and less risk.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got14"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e15">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e15-body"><span class="entry-num">15</span><h2>Advertising as a signal</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>An expensive advertisement with no facts can still say something: this firm is successful and will probably stand behind its product.</p>
+  <div class="entry-body" id="e15-body">
+  <div class="defn"><span class="lbl">Definition</span><p>An <b>expensive</b> advertisement with no facts can still say something: this firm is <b>successful</b> and will probably stand behind its product.</p></div>
+  <p class="reading">Textbook page 671.</p>
+
+  <p>You need someone to repair your car and you know nobody. One garage has a small listing and another has a large,
+  costly ad. Your textbook says that it may be rational to call the second: a poor garage could not afford the ad, and
+  would not earn its cost back.</p>
+  <p>The message is not in the words. It is in the price of the ad.</p>
+
+  <div class="watch"><p><b>Watch out.</b> A signal is indirect. It does not prove that the product is good; it only makes it more likely.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">A supermodel and a watch.</span> You do not believe that she chose it, but you learn that the maker is a large company.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">A big display ad for a moving company.</span> It suggests many satisfied customers.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A caf&eacute; with an expensive sign.</span> It seems to plan to be there next year.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is an indirect form of <a href="#e14">informative advertising</a> (entry 14), and a <a href="#e16">brand name</a> (entry 16) can work in the same way.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">15.1</span> Why can an ad with no facts about the product still help a buyer?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Its high cost suggests that the firm is successful and expects customers to come back.</p></div></details></div>
+    <div class="q"><p><span class="qn">15.2</span> Why is it hard for a bad firm to send the same signal?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Its customers would not return, so it would not earn back the cost of the ad.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got15"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e16">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e16-body"><span class="entry-num">16</span><h2>Brand name</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A name owned by one firm that sets its products apart from those of other firms.</p>
+  <div class="entry-body" id="e16-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A name <b>owned by one firm</b> that sets its products apart from those of other firms.</p></div>
+  <p class="reading">Textbook pages 671&ndash;672.</p>
+
+  <p>A brand can be useful. Tired travelers choose a hotel chain because they know what they will get. The chain also
+  has a <b>reputation</b> to protect: one bad night may lose a customer in every town.</p>
+  <p>A brand can also give market power without giving more value. Many shoppers pay more for a famous aspirin than for
+  a store brand with the same medicine in it.</p>
+  <p>Your textbook asks whether a brand is <b>like a barrier to entry</b>. It is, in part: a new firm must win over
+  people who already trust the old name. But it slows entry; it does not forbid it.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Do not write that a brand name guarantees a long-run profit. In monopolistic competition entry is still free.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">McDonald's.</span> Your textbook: the name is worth far more than the equipment.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Kleenex and Xerox.</span> Their owners go to court to protect the names.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Snip &amp; Style.</span> If it opened a second salon, the name would bring customers from the first day.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It keeps demand <a href="#e11">less elastic</a> (entry 11), it can be <a href="#e15">a signal</a> (entry 15), and people disagree about whether it is <a href="#e17">useful or wasteful</a> (entry 17).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">16.1</span> Why does a restaurant chain care more about one bad meal than a restaurant that serves only tourists?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The chain's customers can come back or stay away in many places, so its reputation matters.</p></div></details></div>
+    <div class="q"><p><span class="qn">16.2</span> In what way is a successful brand name like a barrier to entry?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>A new firm with an equally good product sells less at the same price, which discourages it from entering.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got16"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e17">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e17-body"><span class="entry-num">17</span><h2>Useful or wasteful</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Differentiation is socially efficient when the information or variety it gives is worth more than the resources it uses.</p>
+  <div class="entry-body" id="e17-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Differentiation is <b>socially efficient</b> when the information or variety it gives is worth more than the resources it uses.</p></div>
+  <p class="reading">Textbook pages 671&ndash;673, free-response question 2.</p>
+
+  <p><b>Useful:</b> an ad that gives facts, a style that people really want, a brand that promises steady quality.
+  <b>Wasteful:</b> an ad that only moves customers from one identical product to another, or one that misleads.</p>
+  <p>It is the usual test: compare marginal benefit with marginal cost, but for <b>society</b>, not for the firm.
+  An ad can pay for the firm and still be a waste for society, because the firm counts the customers it takes from
+  rivals as a gain.</p>
+
+  <div class="watch"><p><b>Watch out.</b> &ldquo;It raises the firm's profit&rdquo; does not answer the question &ldquo;is it good for society?&rdquo;</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Your textbook's aspirin.</span> Ads about the benefits of aspirin: useful. Ads for one brand of the same aspirin: likely to be wasteful.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Two salons with equal campaigns.</span> If each only wins back the customers that the other took, both pay and nobody gains.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A new caf&eacute;'s opening ad.</span> People learn that it exists: useful.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It weighs <a href="#e8">value in diversity</a> (entry 8), <a href="#e14">informative advertising</a> (entry 14) and <a href="#e16">brand names</a> (entry 16) against their cost.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">17.1</span> When is product differentiation socially efficient?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>When it gives buyers useful information or variety whose marginal benefit is greater than its marginal cost.</p></div></details></div>
+    <div class="q"><p><span class="qn">17.2</span> Two firms sell the same pill in different boxes, and both advertise heavily. Is this likely to be efficient?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. The ads use resources but give buyers neither information nor a real choice.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got17"> Got it</label>
+  </div>
+</div>
+</article>
+
+
+<!-- ============ PRACTICE ============ -->
+<section class="section" id="mcq">
+  <h2>Five questions to try</h2>
+  <p>Click an option to see why it is right or wrong.</p>
+  <div class="mcq" data-key="C">
+    <p class="stem"><span class="qn">1</span> A monopolistically competitive firm runs a successful advertising campaign. The most likely effect on the demand for its product is that demand</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>falls and becomes more price elastic<span class="why" hidden>&#10007; Both are the wrong way round.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>rises and becomes perfectly elastic<span class="why" hidden>&#10007; Perfectly elastic demand needs identical products.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>rises and becomes less price elastic<span class="why" hidden>&#10003; More buyers want it, and they see rivals as poorer substitutes.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>stays the same, and only its ATC falls<span class="why" hidden>&#10007; Advertising is a cost: it raises ATC.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>rises and becomes more price elastic<span class="why" hidden>&#10007; The first half is right. More elastic demand is what new rivals cause.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="D">
+    <p class="stem"><span class="qn">2</span> Total revenue is $20,000 with no commercials, $30,000 with 1, $38,000 with 2, $44,000 with 3, $48,000 with 4, $50,000 with 5 and $50,500 with 6. Each commercial costs $3,000 and there is no other variable cost. How many should the firm run?</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>1<span class="why" hidden>&#10007; The second still adds $8,000 for $3,000.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>6<span class="why" hidden>&#10007; That gives the most revenue, not the most profit.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>5<span class="why" hidden>&#10007; The fifth adds $2,000 and costs $3,000.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>4<span class="why" hidden>&#10003; The fourth adds $4,000; the fifth adds only $2,000.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>3<span class="why" hidden>&#10007; The fourth adds $4,000 for $3,000, so run it too.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="A">
+    <p class="stem"><span class="qn">3</span> A perfectly competitive peach farm finds a way to make its peaches different from all others. Now its</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>price is greater than its marginal revenue<span class="why" hidden>&#10003; Its demand curve slopes down, so it must lower its price to sell more.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>price equals its marginal revenue<span class="why" hidden>&#10007; That was true when its peaches were identical to others.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>price is less than its marginal revenue<span class="why" hidden>&#10007; MR lies below demand, not above it.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>demand curve becomes horizontal<span class="why" hidden>&#10007; It was horizontal before; now it slopes down.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>price must equal its marginal cost<span class="why" hidden>&#10007; It sets MR = MC, and price is above MR.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="E">
+    <p class="stem"><span class="qn">4</span> Which firm has the best reason to pay for its own advertising?</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>a wheat farm that can sell all its wheat at the market price<span class="why" hidden>&#10007; One more buyer adds nothing to its profit.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>a dairy farm whose milk is identical to other farms' milk<span class="why" hidden>&#10007; Its ad would help every dairy farm.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>any firm whose price equals its marginal cost<span class="why" hidden>&#10007; An extra sale adds as much to cost as to revenue.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>a potato farm in long-run equilibrium<span class="why" hidden>&#10007; It is a price taker with identical potatoes.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>a caf&eacute; that charges $5 for a coffee with a marginal cost of $2<span class="why" hidden>&#10003; Each extra customer adds more to revenue than to cost.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="B">
+    <p class="stem"><span class="qn">5</span> Snip &amp; Style earns an economic profit of $55 a day after its campaign. In the long run, its economic profit will most likely be</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>$55, because its customers are now loyal<span class="why" hidden>&#10007; Loyalty slows rivals down; it does not keep them out.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>zero, because rivals enter and answer, and its demand shifts left<span class="why" hidden>&#10003; Entry is free, so profit is competed away.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>more than $55, because demand keeps rising<span class="why" hidden>&#10007; Rivals take customers back.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>a loss of $25, the cost of the campaign<span class="why" hidden>&#10007; Firms with long-run losses leave until the rest make zero.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>zero, because its price falls to marginal cost<span class="why" hidden>&#10007; The conclusion is right, the reason is not: P = ATC, still above MC.</span></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FREE RESPONSE ============ -->
+<section class="section" id="frq">
+  <h2>A free-response question</h2>
+
+  <div class="frq">
+    <p class="stem"><b>1.</b> (8 points) Glow is one of many candle makers, and new ones can enter freely. Its fixed cost is
+    $360 a day and its marginal cost is MC = Q, so its variable cost is &frac12;Q&sup2;, where Q is boxes a day. It is
+    in long-run equilibrium with demand P = 60 &minus; 2Q.</p>
+    <p><b>(a)</b> Calculate its profit-maximizing quantity and its price. <b>(b)</b> At that quantity, is price greater
+    than, less than or equal to marginal revenue? Explain. <b>(c)</b> Glow now pays $144 a day for an advertising campaign,
+    and demand for its candles becomes P = 98 &minus; 3Q. Calculate its new quantity and price. <b>(d)</b> Calculate its
+    economic profit with the campaign. <b>(e)</b> At a price of $36, has demand become more or less price elastic? Use the
+    two demand curves. <b>(f)</b> What will happen to the demand for Glow's candles in the long run? Explain.
+    <b>(g)</b> In the new long run demand is P = 84 &minus; 3Q and Glow still pays for the campaign. Show that its
+    economic profit is zero.</p>
+    <details class="reveal"><summary>Show the mark scheme</summary><div class="ans">
+      <p><b>(a) 1 point</b> &mdash; MR = 60 &minus; 4Q = Q at <b>12</b> boxes; price 60 &minus; 24 = <b>$36</b>.</p>
+      <p><b>(b) 1 point</b> &mdash; greater: demand slopes down, so Glow must lower its price to sell more ($36 against $12).</p>
+      <p><b>(c) 1 point</b> &mdash; 98 &minus; 6Q = Q at <b>14</b> boxes; price 98 &minus; 42 = <b>$56</b>.</p>
+      <p><b>(d) 1 point</b> &mdash; 14 &times; $56 &minus; ($360 + $144 + $98) = $784 &minus; $602 = <b>$182</b>.</p>
+      <p><b>(e) 1 point</b> &mdash; less elastic. A $1 rise from $36 loses half a box of 12 before (4.2%), and a third of a box
+      of about 20.7 after (1.6%). The elasticity falls from 1.5 to about 0.58.</p>
+      <p><b>(f) 2 points</b> &mdash; it shifts left (1 point), because the economic profit attracts new firms and rivals'
+      campaigns, which take some of its customers (1 point).</p>
+      <p><b>(g) 1 point</b> &mdash; 84 &minus; 6Q = Q at 12 boxes, price $48. Revenue 12 &times; $48 = $576; total cost $360 +
+      $144 + $72 = <b>$576</b>.</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ============ SUMMARY ============ -->
+<section class="section" id="summary">
+  <h2>One page to revise from</h2>
+  <div class="tblscroll"><table class="tbl">
+    <thead><tr><th>Term</th><th>In one line</th></tr></thead>
+    <tbody>
+      <tr><td>Product differentiation</td><td>Different from rivals' products, or seen as different.</td></tr>
+      <tr><td>Differentiation by style or type</td><td>Different kinds for different tastes.</td></tr>
+      <tr><td>Differentiation by location</td><td>The same product, in a more convenient place.</td></tr>
+      <tr><td>Differentiation by quality</td><td>Better and dearer, or simpler and cheaper.</td></tr>
+      <tr><td>Imperfect substitutes</td><td>A price rise loses some buyers, not all.</td></tr>
+      <tr><td>The differentiated firm's demand curve</td><td>Slopes down, so P &gt; MR.</td></tr>
+      <tr><td>Competition among sellers</td><td>A new rival shifts each firm's demand left.</td></tr>
+      <tr><td>Value in diversity</td><td>Buyers gain from more choice.</td></tr>
+      <tr><td>Who advertises</td><td>Firms with market power: P &gt; MC.</td></tr>
+      <tr><td>Advertising raises demand</td><td>D and MR shift right; ATC rises; MC does not move.</td></tr>
+      <tr><td>Advertising makes demand less price elastic</td><td>Rivals look like poorer substitutes.</td></tr>
+      <tr><td>How much to advertise</td><td>Until extra revenue no longer covers extra cost.</td></tr>
+      <tr><td>Advertising and long-run profit</td><td>Free entry brings it back to zero.</td></tr>
+      <tr><td>Informative advertising</td><td>What, where, how much.</td></tr>
+      <tr><td>Advertising as a signal</td><td>The cost of the ad is the message.</td></tr>
+      <tr><td>Brand name</td><td>A promise of steady quality, and some market power.</td></tr>
+      <tr><td>Useful or wasteful</td><td>Compare the benefit to society with the cost.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="section" id="getright">
+  <h2>Things to get right</h2>
+  <ul>
+    <li><b>Successful advertising shifts demand right and makes it less price elastic.</b></li>
+    <li><b>Entry does the opposite:</b> demand shifts left and becomes more price elastic.</li>
+    <li><b>A differentiated firm has P &gt; MR,</b> because it must lower its price to sell more.</li>
+    <li><b>Firms advertise when P &gt; MC.</b> A perfectly competitive firm has no reason to.</li>
+    <li><b>A campaign with a fixed price moves ATC, not MC.</b></li>
+    <li><b>Compare extra revenue with extra cost,</b> one advertisement at a time. Do not look for the highest revenue.</li>
+    <li><b>In the long run economic profit is zero,</b> for firms that advertise too.</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var N = 17;
+  function $(id){ return document.getElementById(id); }
+
+  /* progress */
+  var KEY = "m68-got";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+  function paint(){
+    var o = load(), n = 0, i;
+    for (i = 1; i <= N; i++){ var b = $("got" + i); if (b){ b.checked = !!o[i]; if (o[i]) n++; } }
+    $("pnum").textContent = n + " / " + N;
+    $("pfill").style.width = (100 * n / N) + "%";
+  }
+  var boxes = document.querySelectorAll(".gotbox"), bi;
+  for (bi = 0; bi < boxes.length; bi++){
+    boxes[bi].addEventListener("change", function(){
+      var o = load(); o[this.id.replace("got", "")] = this.checked; save(o); paint();
+    });
+  }
+  $("resetBtn").addEventListener("click", function(){ save({}); paint(); });
+  paint();
+
+  function pick(secId, chipsId, rows, apply){
+    function show(k){
+      var s = null, i;
+      for (i = 0; i < rows.length; i++){ if (rows[i].k === k) s = rows[i]; }
+      if (!s) return;
+      var gs = document.querySelectorAll("#" + secId + " svg g[id^='g-']");
+      for (i = 0; i < gs.length; i++){
+        if (gs[i].id === "g-" + k) gs[i].removeAttribute("hidden");
+        else gs[i].setAttribute("hidden", "hidden");
+      }
+      var chips = document.querySelectorAll("#" + chipsId + " .chip");
+      for (i = 0; i < chips.length; i++){
+        chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-k") === k ? "true" : "false");
+      }
+      apply(s);
+    }
+    var cs = document.querySelectorAll("#" + chipsId + " .chip"), ci;
+    for (ci = 0; ci < cs.length; ci++){
+      cs[ci].addEventListener("click", function(){ show(this.getAttribute("data-k")); });
+    }
+    return show;
+  }
+
+
+  /* before, during and after the campaign */
+  var AROWS = [
+    { k: "before", q: "5", p: "$25", atc: "$25", pr: "$0", e: "1.67" },
+    { k: "ad", q: "6", p: "$36", atc: "$26.83", pr: "$55", e: "0.71" },
+    { k: "rivals", q: "5", p: "$30", atc: "$30", pr: "$0", e: "1.00" }
+  ];
+  var ACAP = {
+    before: "Long-run equilibrium: 5 haircuts at $25. Demand touches ATC, so economic profit is zero. Price is above marginal cost ($10), so the salon would like more customers.",
+    ad: "Demand and MR shift right. MR = MC at 6 haircuts and the price is $36. The $25 campaign lifts ATC but not MC. The salon earns $55 a day, and at $25 demand is much less elastic than before.",
+    rivals: "New salons open and old ones advertise too, so demand shifts left until it touches the higher ATC curve: 5 haircuts at $30 and zero economic profit. Customers pay $5 more than at the start, and that pays for the campaign."
+  };
+  pick("diagram1", "aChips", AROWS, function(s){
+    $("aqp").textContent = s.q + " at " + s.p;
+    $("aat").textContent = s.atc;
+    $("ael").textContent = s.e;
+    $("apr").textContent = s.pr;
+    $("acap").textContent = ACAP[s.k];
+  })("before");
+
+  /* how many commercials */
+  var BROWS = [
+    { k: "c1", n: "5", last: "$2,000", nxt: "$500", net: "$45,000" },
+    { k: "c3", n: "4", last: "$4,000", nxt: "$2,000", net: "$36,000" },
+    { k: "c5", n: "3", last: "$6,000", nxt: "$4,000", net: "$29,000" }
+  ];
+  var BCAP = {
+    c1: "The first five commercials each add more than $1,000. The sixth adds only $500, so the firm stops at 5, although a sixth would still raise revenue.",
+    c3: "At $3,000 the fifth commercial, which adds $2,000, is no longer worth it. The firm runs 4.",
+    c5: "At $5,000 the fourth commercial, which adds $4,000, is no longer worth it. The firm runs 3."
+  };
+  pick("diagram2", "bChips", BROWS, function(s){
+    $("bn").textContent = s.n;
+    $("bl").textContent = s.last;
+    $("bx").textContent = s.nxt;
+    $("bt").textContent = s.net;
+    $("bcap").textContent = BCAP[s.k];
+  })("c1");
+
+  /* which form is it? */
+  var SORT = [
+    { t: "One restaurant serves Mexican food and the next one serves sushi.", a: "style",
+      w: "Different kinds for different tastes. Style or type." },
+    { t: "A bookshop sells only mysteries; its neighbor sells only travel books.", a: "style",
+      w: "Neither is better; they suit different readers. Style or type." },
+    { t: "A car maker offers minivans for families and sports cars for others.", a: "style",
+      w: "Different types for different needs. Style or type." },
+    { t: "One gym offers yoga classes and another offers boxing.", a: "style",
+      w: "Different activities for different people. Style or type." },
+    { t: "A clothes shop sells classic suits; another sells the latest trends.", a: "style",
+      w: "Different looks, not better ones. Style or type." },
+    { t: "A gas station is the only one next to the highway exit.", a: "place",
+      w: "The gas is the same; the place is not. Location." },
+    { t: "People take their clothes to the dry cleaner nearest to their home.", a: "place",
+      w: "They choose the closest, not the cheapest. Location." },
+    { t: "A coffee stand opens inside a hospital.", a: "place",
+      w: "It saves visitors a walk. Location." },
+    { t: "Two branches sell the same sandwich, one of them at the beach.", a: "place",
+      w: "Same sandwich, more convenient for swimmers. Location." },
+    { t: "A small shop in a village sells the same bread as the city supermarket.", a: "place",
+      w: "The villagers save a journey. Location." },
+    { t: "One chocolate bar costs $1; another, with finer cocoa, costs $9.", a: "quality",
+      w: "Better at a higher price. Quality." },
+    { t: "A maker sells a simple bicycle for beginners at a very low price.", a: "quality",
+      w: "Simpler and cheaper is also a choice. Quality." },
+    { t: "One hotel has thin walls and low prices; another has silent rooms and high prices.", a: "quality",
+      w: "The better room costs more. Quality." },
+    { t: "One brand of batteries lasts twice as long and costs more.", a: "quality",
+      w: "It does the same job better. Quality." },
+    { t: "One tailor uses strong cloth and careful stitching, and charges double.", a: "quality",
+      w: "The suit lasts longer. Quality." }
+  ];
+  var sAt = 0, score = 0, done = 0, answered = false;
+  function card(){
+    answered = false;
+    $("sortStem").innerHTML = SORT[sAt].t;
+    $("sortVerdict").textContent = "";
+    $("sortVerdict").className = "verdict";
+  }
+  var opts = document.querySelectorAll("#sortWidget .opts3 button"), oi;
+  for (oi = 0; oi < opts.length; oi++){
+    opts[oi].addEventListener("click", function(){
+      if (answered) return;
+      answered = true; done++;
+      var c = SORT[sAt], ok = (this.getAttribute("data-a") === c.a);
+      if (ok) score++;
+      $("sortVerdict").innerHTML = (ok ? "\u2713 " : "\u2717 ") + c.w;
+      $("sortVerdict").className = "verdict " + (ok ? "ok" : "no");
+      $("sortScore").textContent = score + " / " + done;
+    });
+  }
+  $("sortNext").addEventListener("click", function(){ sAt = (sAt + 1) % SORT.length; card(); });
+  card();
+
+  /* the practice questions */
+  var mcqs = document.querySelectorAll(".mcq"), mi;
+  for (mi = 0; mi < mcqs.length; mi++){
+    (function(box){
+      var os = box.querySelectorAll(".opt"), j;
+      for (j = 0; j < os.length; j++){
+        os[j].addEventListener("click", function(){
+          var w = this.querySelector(".why");
+          if (w) w.hidden = !w.hidden;
+          this.classList.toggle("open");
+        });
+      }
+    })(mcqs[mi]);
+  }
+})();
+</script>
+<script id="entry-toggle-js">
+(function(){
+  var OPENKEY = "m68-got-open";
+  var arts = [].slice.call(document.querySelectorAll("article.entry"));
+  function load(){ try { return JSON.parse(localStorage.getItem(OPENKEY) || "{}") || {}; } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem(OPENKEY, JSON.stringify(o)); } catch(e){} }
+  function parts(a){ return { btn: a.querySelector(".entry-toggle"), sum: a.querySelector(".entry-sum"),
+                              body: a.querySelector(".entry-body") }; }
+  function set(a, open){
+    var p = parts(a);
+    if (!p.btn || !p.body) return;
+    if (open){ p.body.removeAttribute("hidden"); p.sum.setAttribute("hidden", "hidden"); a.classList.remove("closed"); }
+    else { p.body.setAttribute("hidden", "hidden"); p.sum.removeAttribute("hidden"); a.classList.add("closed"); }
+    p.btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function count(){
+    var n = arts.filter(function(a){ return !a.classList.contains("closed"); }).length;
+    var c = document.getElementById("entryCount");
+    if (c) c.textContent = n + " of " + arts.length + " open";
+  }
+  function remember(){
+    var o = {};
+    arts.forEach(function(a){ if (a.classList.contains("closed")) o[a.id] = 1; });
+    save(o);
+  }
+  var closed = load();
+  arts.forEach(function(a){
+    if (closed[a.id]) set(a, false);
+    var p = parts(a);
+    if (p.btn) p.btn.addEventListener("click", function(){
+      set(a, a.classList.contains("closed")); remember(); count();
+    });
+  });
+  function all(open){ arts.forEach(function(a){ set(a, open); }); remember(); count(); }
+  var ea = document.getElementById("expandAll"), ca = document.getElementById("collapseAll");
+  if (ea) ea.addEventListener("click", function(){ all(true); });
+  if (ca) ca.addEventListener("click", function(){ all(false); });
+  function openTarget(hash){
+    var m = /^#(e\d+)$/.exec(hash || "");
+    if (!m) return;
+    var a = document.getElementById(m[1]);
+    if (a && a.classList.contains("closed")){ set(a, true); remember(); count(); }
+  }
+  document.addEventListener("click", function(ev){
+    var l = ev.target.closest ? ev.target.closest('a[href^="#e"]') : null;
+    if (l) openTarget(l.getAttribute("href"));
+  }, true);
+  window.addEventListener("hashchange", function(){ openTarget(location.hash); });
+  openTarget(location.hash);
+  var rb = document.getElementById("resetBtn");
+  if (rb) rb.addEventListener("click", function(){ save({}); arts.forEach(function(a){ set(a, true); }); count(); });
+  count();
+})();
+</script>
+</main>
+<script>window.COURSE_NAV={"kicker": "4.4 Monopolistic competition", "title": "Module 68 · Product Differentiation and Advertising", "map": [{"label": "Course", "items": [{"href": "index.html", "label": "Home", "current": false}, {"href": "spec.html", "label": "Course specification", "current": false}]}, {"label": "Unit 1 · Basic Economic Concepts", "items": [{"href": "m01-student.html", "label": "Module 1 · Student guide", "current": false}, {"href": "m01-notes.html", "label": "Module 1 · Teaching notes", "current": false}, {"href": "m01-test.html", "label": "Module 1 · Test", "current": false}, {"label": "Module 2 · Introduction to Macroeconomics", "planned": true}, {"href": "m03-student.html", "label": "Module 3 · Student guide", "current": false}, {"href": "m03-notes.html", "label": "Module 3 · Teaching notes", "current": false}, {"href": "m03-test.html", "label": "Module 3 · Test", "current": false}, {"href": "m04-student.html", "label": "Module 4 · Student guide", "current": false}, {"href": "m04-notes.html", "label": "Module 4 · Teaching notes", "current": false}, {"href": "m04-test.html", "label": "Module 4 · Test", "current": false}, {"href": "m51-student.html", "label": "Module 51 · Student guide", "current": false}, {"href": "m51-notes.html", "label": "Module 51 · Teaching notes", "current": false}, {"href": "m51-test.html", "label": "Module 51 · Test", "current": false}, {"label": "Unit 1 · Gap analysis", "planned": true}]}, {"label": "Unit 2 · Supply and Demand", "items": [{"href": "m05-student.html", "label": "Module 5 · Student guide", "current": false}, {"href": "m05-notes.html", "label": "Module 5 · Teaching notes", "current": false}, {"href": "m05-test.html", "label": "Module 5 · Test", "current": false}, {"href": "m06-student.html", "label": "Module 6 · Student guide", "current": false}, {"href": "m06-notes.html", "label": "Module 6 · Teaching notes", "current": false}, {"href": "m06-test.html", "label": "Module 6 · Test", "current": false}, {"href": "m07-student.html", "label": "Module 7 · Student guide", "current": false}, {"href": "m07-notes.html", "label": "Module 7 · Teaching notes", "current": false}, {"href": "m07-test.html", "label": "Module 7 · Test", "current": false}, {"href": "m08-student.html", "label": "Module 8 · Student guide", "current": false}, {"href": "m08-notes.html", "label": "Module 8 · Teaching notes", "current": false}, {"href": "m08-test.html", "label": "Module 8 · Test", "current": false}, {"href": "m09-student.html", "label": "Module 9 · Student guide", "current": false}, {"href": "m09-notes.html", "label": "Module 9 · Teaching notes", "current": false}, {"href": "m09-test.html", "label": "Module 9 · Test", "current": false}, {"href": "m46-student.html", "label": "Module 46 · Student guide", "current": false}, {"href": "m46-notes.html", "label": "Module 46 · Teaching notes", "current": false}, {"href": "m46-test.html", "label": "Module 46 · Test", "current": false}, {"href": "m47-student.html", "label": "Module 47 · Student guide", "current": false}, {"href": "m47-notes.html", "label": "Module 47 · Teaching notes", "current": false}, {"href": "m47-test.html", "label": "Module 47 · Test", "current": false}, {"href": "m47-lab.html", "label": "Module 47 · Lab", "current": false}, {"href": "m48-student.html", "label": "Module 48 · Student guide", "current": false}, {"href": "m48-notes.html", "label": "Module 48 · Teaching notes", "current": false}, {"href": "m48-test.html", "label": "Module 48 · Test", "current": false}, {"href": "m48-lab.html", "label": "Module 48 · Lab", "current": false}, {"href": "m49-student.html", "label": "Module 49 · Student guide", "current": false}, {"href": "m49-notes.html", "label": "Module 49 · Teaching notes", "current": false}, {"href": "m49-test.html", "label": "Module 49 · Test", "current": false}, {"href": "m49-lab.html", "label": "Module 49 · Lab", "current": false}, {"href": "m50-student.html", "label": "Module 50 · Student guide", "current": false}, {"href": "m50-notes.html", "label": "Module 50 · Teaching notes", "current": false}, {"href": "m50-test.html", "label": "Module 50 · Test", "current": false}, {"href": "m50-lab.html", "label": "Module 50 · Lab", "current": false}, {"href": "t29-student.html", "label": "Topic 2.9 · Student guide", "current": false}, {"href": "t29-notes.html", "label": "Topic 2.9 · Teaching notes", "current": false}, {"href": "t29-test.html", "label": "Topic 2.9 · Test", "current": false}, {"href": "t29-lab.html", "label": "Topic 2.9 · Lab", "current": false}, {"label": "Unit 2 · Gap analysis", "planned": true}]}, {"label": "Unit 3 · Production, Cost and Perfect Competition", "items": [{"href": "m52-student.html", "label": "Module 52 · Student guide", "current": false}, {"href": "m52-notes.html", "label": "Module 52 · Teaching notes", "current": false}, {"href": "m52-test.html", "label": "Module 52 · Test", "current": false}, {"href": "m52-lab.html", "label": "Module 52 · Lab", "current": false}, {"href": "m53-student.html", "label": "Module 53 · Student guide", "current": false}, {"href": "m53-notes.html", "label": "Module 53 · Teaching notes", "current": false}, {"href": "m53-test.html", "label": "Module 53 · Test", "current": false}, {"href": "m53-lab.html", "label": "Module 53 · Lab", "current": false}, {"href": "m54-student.html", "label": "Module 54 · Student guide", "current": false}, {"href": "m54-notes.html", "label": "Module 54 · Teaching notes", "current": false}, {"href": "m54-test.html", "label": "Module 54 · Test", "current": false}, {"href": "m54-lab.html", "label": "Module 54 · Lab", "current": false}, {"href": "m55-student.html", "label": "Module 55 · Student guide", "current": false}, {"href": "m55-notes.html", "label": "Module 55 · Teaching notes", "current": false}, {"href": "m55-test.html", "label": "Module 55 · Test", "current": false}, {"href": "m55-lab.html", "label": "Module 55 · Lab", "current": false}, {"href": "m56-student.html", "label": "Module 56 · Student guide", "current": false}, {"href": "m56-notes.html", "label": "Module 56 · Teaching notes", "current": false}, {"href": "m56-test.html", "label": "Module 56 · Test", "current": false}, {"href": "m56-lab.html", "label": "Module 56 · Lab", "current": false}, {"href": "m57-student.html", "label": "Module 57 · Student guide", "current": false}, {"href": "m57-notes.html", "label": "Module 57 · Teaching notes", "current": false}, {"href": "m57-test.html", "label": "Module 57 · Test", "current": false}, {"href": "m57-lab.html", "label": "Module 57 · Lab", "current": false}, {"href": "m58-student.html", "label": "Module 58 · Student guide", "current": false}, {"href": "m58-notes.html", "label": "Module 58 · Teaching notes", "current": false}, {"href": "m58-test.html", "label": "Module 58 · Test", "current": false}, {"href": "m58-lab.html", "label": "Module 58 · Lab", "current": false}, {"href": "m59-student.html", "label": "Module 59 · Student guide", "current": false}, {"href": "m59-notes.html", "label": "Module 59 · Teaching notes", "current": false}, {"href": "m59-test.html", "label": "Module 59 · Test", "current": false}, {"href": "m59-lab.html", "label": "Module 59 · Lab", "current": false}, {"href": "m60-student.html", "label": "Module 60 · Student guide", "current": false}, {"href": "m60-notes.html", "label": "Module 60 · Teaching notes", "current": false}, {"href": "m60-test.html", "label": "Module 60 · Test", "current": false}, {"href": "m60-lab.html", "label": "Module 60 · Lab", "current": false}, {"label": "Unit 3 · Gap analysis", "planned": true}, {"href": "visual-perfect-competition.html", "label": "Perfect competition · Visual summary", "current": false}]}, {"label": "Unit 4 · Imperfect Competition", "items": [{"href": "t41-textbook.html", "label": "Topic 4.1 · Textbook", "current": false}, {"href": "m61-student.html", "label": "Module 61 · Student guide", "current": false}, {"href": "m61-notes.html", "label": "Module 61 · Teaching notes", "current": false}, {"href": "m61-test.html", "label": "Module 61 · Test", "current": false}, {"href": "m61-lab.html", "label": "Module 61 · Lab", "current": false}, {"href": "m62-student.html", "label": "Module 62 · Student guide", "current": false}, {"href": "m62-notes.html", "label": "Module 62 · Teaching notes", "current": false}, {"href": "m62-test.html", "label": "Module 62 · Test", "current": false}, {"href": "m62-lab.html", "label": "Module 62 · Lab", "current": false}, {"href": "m63-student.html", "label": "Module 63 · Student guide", "current": false}, {"href": "m63-notes.html", "label": "Module 63 · Teaching notes", "current": false}, {"href": "m63-test.html", "label": "Module 63 · Test", "current": false}, {"href": "m63-lab.html", "label": "Module 63 · Lab", "current": false}, {"href": "visual-monopoly.html", "label": "Monopoly · Visual summary", "current": false}, {"href": "m67-student.html", "label": "Module 67 · Student guide", "current": false}, {"href": "m67-notes.html", "label": "Module 67 · Teaching notes", "current": false}, {"href": "m67-test.html", "label": "Module 67 · Test", "current": false}, {"href": "m67-lab.html", "label": "Module 67 · Lab", "current": false}, {"href": "m68-student.html", "label": "Module 68 · Student guide", "current": true}, {"href": "m68-notes.html", "label": "Module 68 · Teaching notes", "current": false}, {"href": "m68-test.html", "label": "Module 68 · Test", "current": false}, {"href": "m68-lab.html", "label": "Module 68 · Lab", "current": false}, {"label": "Modules 64–66 · Oligopoly and Game Theory", "planned": true}, {"label": "Unit 4 · Gap analysis", "planned": true}]}, {"label": "Unit 5 · Factor Markets", "items": [{"label": "Module 69 · Introduction and Factor Demand", "planned": true}, {"label": "Module 70 · The Markets for Land and Capital", "planned": true}, {"label": "Module 71 · The Market for Labor", "planned": true}, {"label": "Module 72 · The Cost-Minimising Input Combination", "planned": true}, {"label": "Module 73 · Theories of Income Distribution", "planned": true}, {"label": "Unit 5 · Gap analysis", "planned": true}]}, {"label": "Unit 6 · Market Failure and the Role of Government", "items": [{"label": "Modules 74–75 · Externalities", "planned": true}, {"label": "Module 76 · Public Goods", "planned": true}, {"label": "Module 77 · Public Policy to Promote Competition", "planned": true}, {"label": "Module 78 · Income Inequality and Income Distribution", "planned": true}, {"label": "Unit 6 · Gap analysis", "planned": true}]}, {"label": "Practice exams", "items": [{"href": "pe-units-1-2.html", "label": "Practice exam · Units 1 and 2", "current": false}]}, {"label": "Interactive", "items": [{"label": "PPC explorer", "planned": true}, {"label": "Supply and demand explorer", "planned": true}, {"label": "Elasticity and total revenue", "planned": true}, {"label": "Cost curves", "planned": true}, {"label": "Market structure comparison", "planned": true}]}], "prev": {"href": "m67-lab.html", "label": "Module 67 · Lab"}, "next": {"href": "m68-notes.html", "label": "Module 68 · Teaching notes"}, "variants": [{"href": "m68-student.html", "label": "Student", "current": true}, {"href": "m68-notes.html", "label": "Notes", "current": false}, {"href": "m68-test.html", "label": "Test", "current": false}, {"href": "m68-lab.html", "label": "Lab", "current": false}]};</script>
+<script src="assets/course.js"></script>
+</body>
+</html>

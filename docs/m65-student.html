@@ -1,0 +1,1668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 65 · Game Theory · AP Microeconomics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/course.css">
+<style>.page .bar{position:static;background:none;backdrop-filter:none}.page .bar-in{max-width:none;padding-inline:0}.page .wrap{max-width:none;padding-inline:0;padding-block:0 24px}.page .masthead{padding-block:10px 24px}</style></head>
+<body>
+<main class="page">
+<style>
+
+
+:root{
+  --paper:#f3f5f8;
+  --surface:#ffffff;
+  --surface-2:#eef1f6;
+  --ink:#15181f;
+  --ink-2:#4d5566;
+  --ink-3:#737c8e;
+  --rule:#d6dae2;
+  --rule-strong:#b3bac7;
+  --accent:#1d4e89;
+  --accent-soft:#e6edf7;
+  --down:#a3372a;
+  --down-soft:#fbeeeb;
+  --up:#1a6b55;
+  --up-soft:#e6f2ee;
+  --flag:#7a5310;
+  --flag-soft:#f8f0e0;
+  --shadow:0 1px 2px rgba(21,24,31,.06), 0 8px 24px rgba(21,24,31,.05);
+  --serif:"IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1218;
+    --surface:#171b23;
+    --surface-2:#1e232d;
+    --ink:#e8ebf1;
+    --ink-2:#a3adc0;
+    --ink-3:#7e8799;
+    --rule:#2c323d;
+    --rule-strong:#3c4351;
+    --accent:#7dabe2;
+    --accent-soft:#1a2634;
+    --down:#e5907f;
+    --down-soft:#2a1d1a;
+    --up:#6cc4a7;
+    --up-soft:#16291f;
+    --flag:#d8b169;
+    --flag-soft:#2a2418;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1218;
+  --surface:#171b23;
+  --surface-2:#1e232d;
+  --ink:#e8ebf1;
+  --ink-2:#a3adc0;
+  --ink-3:#7e8799;
+  --rule:#2c323d;
+  --rule-strong:#3c4351;
+  --accent:#7dabe2;
+  --accent-soft:#1a2634;
+  --down:#e5907f;
+  --down-soft:#2a1d1a;
+  --up:#6cc4a7;
+  --up-soft:#16291f;
+  --flag:#d8b169;
+  --flag-soft:#2a2418;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  margin:0;
+}
+.wrap{max-width:820px;margin:0 auto;padding-inline:18px;padding-block:0 72px}
+
+/* ---------- sticky bar ---------- */
+.bar{
+  position:sticky;
+  top:env(safe-area-inset-top, 0px);
+  z-index:40;
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.bar-in{
+  max-width:820px;margin:0 auto;padding-inline:18px;
+  display:flex;align-items:center;gap:14px;min-height:50px;flex-wrap:wrap;
+}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.progress{flex:1 1 140px;min-width:120px;display:flex;align-items:center;gap:9px}
+.progress-track{flex:1;height:5px;border-radius:3px;background:var(--rule);overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.progress-num{font-family:var(--mono);font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar button{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+  background:none;border:1px solid var(--rule-strong);color:var(--ink-2);
+  padding:5px 10px;border-radius:4px;cursor:pointer;
+}
+.bar button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- masthead ---------- */
+.masthead{padding-block:40px 28px;border-bottom:2px solid var(--ink)}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 12px;
+}
+h1{
+  font-family:var(--serif);font-weight:700;font-size:clamp(30px,6.4vw,44px);
+  line-height:1.1;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em;
+}
+.standfirst{font-size:17.5px;color:var(--ink-2);margin:0;max-width:62ch}
+.source-line{
+  font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin-top:18px;
+  display:flex;gap:6px 18px;flex-wrap:wrap;
+}
+
+h2{
+  font-family:var(--serif);font-weight:600;font-size:clamp(21px,3.8vw,26px);
+  line-height:1.25;margin:0 0 10px;text-wrap:balance;
+}
+h3{font-family:var(--sans);font-weight:600;font-size:16px;margin:26px 0 8px;letter-spacing:.01em}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+.section{padding-block:34px 4px}
+
+.kicker{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 8px;
+}
+
+/* ---------- entries ---------- */
+.entry{padding-block:34px 10px;border-top:1px solid var(--rule)}
+.entry-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.entry-num{
+  font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+.entry h2{margin:0;flex:1 1 auto;min-width:0}
+.mark{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 8px;border-radius:3px;white-space:nowrap;
+}
+.mark.exam{background:var(--accent-soft);color:var(--accent)}
+.mark.bg{background:var(--surface-2);color:var(--ink-3)}
+.defn{
+  background:var(--surface);border-left:3px solid var(--accent);
+  padding:14px 16px;border-radius:0 5px 5px 0;margin:14px 0 16px;box-shadow:var(--shadow);
+}
+.defn p{margin:0}
+.defn .lbl{
+  display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:5px;
+}
+.reading{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin:-6px 0 16px}
+
+.watch{
+  background:var(--down-soft);border:1px solid color-mix(in srgb, var(--down) 28%, transparent);
+  border-radius:5px;padding:13px 16px;margin:18px 0;
+}
+.watch p{margin:0;font-size:15.3px}
+.watch b{color:var(--down)}
+
+.notinbook{
+  background:var(--flag-soft);border:1px dashed color-mix(in srgb, var(--flag) 48%, transparent);
+  border-radius:5px;padding:13px 16px;margin:16px 0;
+}
+.notinbook p{margin:0;font-size:15.3px}
+.notinbook b{color:var(--flag)}
+
+.examples{margin:18px 0;display:flex;flex-direction:column;gap:12px}
+.ex{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.ex-n{
+  font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink-3);
+  border:1px solid var(--rule-strong);border-radius:3px;padding:1px 6px;margin-top:3px;white-space:nowrap;
+}
+.ex p{margin:0;font-size:15.3px}
+.ex .who{font-weight:600;color:var(--ink)}
+
+.connects{font-size:15.3px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px;margin-top:6px}
+.connects b{color:var(--ink)}
+
+/* ---------- check yourself ---------- */
+.check{margin:20px 0 6px;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:14px 16px}
+.check > .lbl{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);display:block;margin-bottom:10px;
+}
+.q{margin-bottom:12px}
+.q:last-child{margin-bottom:0}
+.q > p{margin:0 0 7px;font-size:15.3px}
+.q .qn{font-family:var(--mono);font-weight:600;color:var(--accent);font-size:13.5px;margin-right:4px}
+details.reveal{border-top:1px dashed var(--rule)}
+details.reveal > summary{
+  list-style:none;cursor:pointer;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);padding:7px 0 0;
+}
+details.reveal > summary::-webkit-details-marker{display:none}
+details.reveal > summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details.reveal[open] > summary::before{content:"▾ "}
+details.reveal > summary:hover{text-decoration:underline}
+details.reveal .ans{font-size:15.3px;color:var(--ink-2);padding:6px 0 4px}
+details.reveal .ans p{margin:0 0 8px}
+details.reveal .ans p:last-child{margin:0}
+
+.got{
+  display:flex;align-items:center;gap:8px;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);
+  cursor:pointer;user-select:none;
+}
+.got input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--rule);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:420px}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);background:var(--surface-2);font-weight:600;
+}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.tight td,.tight th{padding:8px 12px;font-size:14.5px}
+
+/* ---------- widgets ---------- */
+.widget{
+  background:var(--surface);border:1px solid var(--rule-strong);border-radius:8px;
+  padding:18px;margin:26px 0;box-shadow:var(--shadow);
+}
+.widget-title{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 4px;
+}
+.widget h3{margin-top:0}
+.widget-note{font-size:14.5px;color:var(--ink-2);margin:12px 0 0}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+  border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink-2);
+  border-radius:16px;padding:5px 13px;cursor:pointer;transition:all .15s;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"],
+:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#0f1218}
+
+.cyclefig{width:100%;height:auto;display:block;overflow:visible}
+.figcap{font-size:14.5px;color:var(--ink-2);margin:10px 0 0;min-height:3em}
+.figcap b{color:var(--ink)}
+
+.svg-dim{opacity:.22;transition:opacity .2s}
+.svg-lit{opacity:1;transition:opacity .2s}
+
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0}
+.field label{
+  display:block;font-family:var(--mono);font-size:11px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:5px;
+}
+.field input[type=number]{
+  width:100%;font-family:var(--mono);font-size:16px;padding:8px 10px;
+  border:1px solid var(--rule-strong);border-radius:5px;background:var(--paper);color:var(--ink);
+}
+.field input[type=range]{width:100%;accent-color:var(--accent)}
+.field input:focus-visible,.chip:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-top:6px}
+.ro{background:var(--surface-2);padding:12px 14px}
+.ro .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:3px}
+.ro .v{font-family:var(--mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ro .v.hl{color:var(--accent)}
+
+/* ---------- quiz ---------- */
+.mcq{border-top:1px solid var(--rule);padding-top:18px;margin-top:18px}
+.mcq:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.mcq .stem{font-size:15.6px;margin:0 0 12px}
+.mcq .stem .qn{font-family:var(--mono);font-weight:600;color:var(--accent);margin-right:6px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{
+  display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+  font-family:var(--sans);font-size:15.2px;line-height:1.5;color:var(--ink);
+  background:var(--surface);border:1px solid var(--rule);border-radius:6px;
+  padding:10px 13px;cursor:pointer;transition:border-color .15s,background .15s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt .ltr{font-family:var(--mono);font-weight:600;color:var(--ink-3);flex:0 0 auto}
+.opt .why{display:block;font-size:14.3px;color:var(--ink-2);margin-top:6px}
+.opt[data-state="right"]{border-color:var(--up);background:var(--up-soft)}
+.opt[data-state="right"] .ltr{color:var(--up)}
+.opt[data-state="wrong"]{border-color:var(--down);background:var(--down-soft)}
+.opt[data-state="wrong"] .ltr{color:var(--down)}
+.opt[disabled]{cursor:default}
+.score{
+  font-family:var(--mono);font-size:13px;color:var(--ink-2);
+  border:1px solid var(--rule-strong);border-radius:6px;padding:11px 14px;margin-top:20px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;
+}
+.score b{color:var(--ink);font-size:15px}
+
+.frq{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:15px 17px;margin:16px 0}
+.frq .stem{margin:0 0 6px;font-size:15.6px}
+.frq .pts{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.rubric{margin:8px 0 0;padding:0;list-style:none}
+.rubric li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:7px 0;border-top:1px dotted var(--rule);font-size:15.2px}
+.rubric li .pt{font-family:var(--mono);font-size:11.5px;color:var(--up);white-space:nowrap;padding-top:3px}
+
+.closing{background:var(--accent-soft);border-radius:8px;padding:20px 22px;margin-top:28px}
+.closing h2{margin-top:0}
+.closing ol{margin:0;padding-left:20px}
+.closing li{margin-bottom:10px;font-size:15.5px}
+.closing li:last-child{margin-bottom:0}
+
+.toc{columns:2 220px;column-gap:26px;margin:16px 0 0;padding:0;list-style:none}
+.toc li{break-inside:avoid;padding:3px 0;font-size:15px}
+.toc a{text-decoration:none;color:var(--ink)}
+.toc a:hover{color:var(--accent);text-decoration:underline}
+.toc .n{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin-right:7px;font-variant-numeric:tabular-nums}
+.toc .m{font-size:11px;color:var(--ink-3);margin-left:5px}
+
+.footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:12px;color:var(--ink-3);line-height:1.8}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  .bar,.got,.chips{display:none}
+  body{background:#fff}
+  details.reveal > *{display:block!important}
+  .entry{break-inside:avoid-page}
+}
+@media (max-width:520px){
+  .toc{columns:1}
+  .ro .v{font-size:19px}
+}
+
+/* ---------- Module 3 supplement ---------- */
+.mark.flag{background:var(--flag-soft);color:var(--flag)}
+.ppc-wrap{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:720px){.ppc-wrap{grid-template-columns:1fr 210px}}
+.ppc-svg{width:100%;height:auto;display:block;background:var(--surface);
+  border:1px solid var(--rule);border-radius:6px;cursor:crosshair;touch-action:none}
+.ppc-side{display:flex;flex-direction:column;gap:10px}
+.status{font-family:var(--mono);font-size:12.5px;padding:9px 11px;border-radius:5px;
+  border:1px solid var(--rule-strong);background:var(--surface-2);line-height:1.45}
+.status[data-s="on"]{border-color:color-mix(in srgb,var(--up) 45%,transparent);background:var(--up-soft);color:var(--up)}
+.status[data-s="in"]{border-color:var(--rule-strong);color:var(--ink-2)}
+.status[data-s="out"]{border-color:color-mix(in srgb,var(--down) 45%,transparent);background:var(--down-soft);color:var(--down)}
+.ppc-legend{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);line-height:1.6}
+.ppc-legend b{color:var(--ink-2);font-weight:600}
+.chips.tight{gap:6px}
+.tbl{overflow-x:auto;max-width:100%}
+.sumtable{width:100%;border-collapse:collapse;font-size:14.5px;margin:16px 0}
+.sumtable th,.sumtable td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.sumtable th{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.sumtable td.mk{font-family:var(--mono);font-size:12px;white-space:nowrap;color:var(--accent)}
+.sumtable td.mk.bgm{color:var(--ink-3)}
+.sumtable td.mk.flagm{color:var(--flag)}
+.final{background:var(--surface);border:1px solid var(--rule);border-radius:6px;
+  padding:18px 20px;margin:22px 0;box-shadow:var(--shadow)}
+.final ol{margin:0;padding-left:20px}
+.final li{margin:0 0 9px}
+.final li:last-child{margin-bottom:0}
+
+/* ---------- PPC explorer svg ---------- */
+.ppc-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.ppc-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.ppc-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.ppc-svg .al{font-family:var(--sans);font-size:12px;font-weight:600;fill:var(--ink-2)}
+.ppc-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ppc-svg .ghost{fill:none;stroke:var(--rule-strong);stroke-width:1.8;stroke-dasharray:6 5}
+.ppc-svg .cl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.ppc-svg .drop{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:3 3}
+.ppc-svg .pt{stroke:var(--surface);stroke-width:2}
+.ppc-svg .pt-on{fill:var(--up)}
+.ppc-svg .pt-in{fill:var(--ink-3)}
+.ppc-svg .pt-out{fill:var(--down)}
+
+
+/* ---------- Module 4 supplement ---------- */
+.two-panel{width:100%;height:auto;display:block;background:var(--surface);
+  border:1px solid var(--rule);border-radius:6px}
+.ca-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+@media (min-width:640px){.ca-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ca-grid .field{display:flex;flex-direction:column;gap:5px}
+.ca-grid .field span{font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-3)}
+.ca-grid .field b{color:var(--ink-2);font-weight:600;text-transform:none;letter-spacing:0}
+.ca-grid input{font-family:var(--mono);font-size:15px;padding:7px 9px;width:100%;
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);border-radius:5px}
+.ca-grid input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.catab{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 14px}
+.catab th,.catab td{border-bottom:1px solid var(--rule);padding:7px 9px;text-align:left}
+.catab th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600}
+.catab td.v{font-family:var(--mono);color:var(--ink)}
+.catab td.win{font-family:var(--mono);color:var(--up);font-weight:600}
+.dealrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:0 0 12px}
+.dealrow .field{display:flex;flex-direction:column;gap:5px;min-width:190px;flex:1}
+.dealrow .field span{font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-3)}
+.dealrow input{font-family:var(--mono);font-size:16px;padding:8px 10px;
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);border-radius:5px}
+.line-svg{width:100%;height:auto;display:block;margin:6px 0 2px}
+.line-svg g[hidden]{display:none}
+.line-svg .band{fill:var(--up-soft);stroke:none}
+.line-svg .axl{stroke:var(--ink);stroke-width:1.6}
+.line-svg .tk{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tlb{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg .edge{stroke:var(--up);stroke-width:2}
+.line-svg .edgel{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--up)}
+.line-svg .prop{stroke:var(--accent);stroke-width:2.4}
+.line-svg .propbad{stroke:var(--down);stroke-width:2.4}
+.line-svg .propl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.line-svg .propl.bad{fill:var(--down)}
+.two-panel .ax{stroke:var(--ink);stroke-width:1.6}
+.two-panel .tick{stroke:var(--ink-3);stroke-width:1.1}
+.two-panel .tl{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.two-panel .al{font-family:var(--sans);font-size:11.5px;font-weight:600;fill:var(--ink-2)}
+.two-panel .ph{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--ink-2)}
+.two-panel .curve{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round}
+.two-panel .slope{font-family:var(--mono);font-size:11px;fill:var(--accent)}
+.two-panel .drop{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:3 3}
+.two-panel .pt{stroke:var(--surface);stroke-width:2}
+.two-panel .pt-on{fill:var(--ink-2)}
+.two-panel .pt-out{fill:var(--up)}
+.two-panel .ptl{font-family:var(--mono);font-size:11px;fill:var(--ink-2)}
+.two-panel .ptl.good{fill:var(--up);font-weight:600}
+
+
+/* The inherited stylesheet styles .curve, .ax, .tick, .tl, .cl, .pt and .ptl only under .ppc-svg and
+   .two-panel, and its .line-svg .axl rule is for an axis LINE - so give the figure's own classes rules
+   under .line-svg. Without these the curves, axes and ticks have stroke:none and do not render. */
+.line-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.line-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg text.axl{stroke:none;font-family:var(--mono);font-size:12px;fill:var(--ink-2)}
+.line-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+.line-svg .cl{font-family:var(--mono);font-size:13px;font-weight:600;fill:var(--accent)}
+.line-svg .pt{stroke:var(--surface);stroke-width:2}
+.line-svg .pt-on{fill:var(--ink-2)}
+.line-svg .ptl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--ink-2)}
+/* Module 8 price-control figure */
+.pc-line{stroke:var(--down);stroke-width:2.2;stroke-dasharray:7 4}
+.pc-lab{font-family:var(--mono);font-size:12px;fill:var(--down)}
+.pc-gap{stroke:var(--ink-2);stroke-width:1.4}
+.pc-gl{font-family:var(--mono);font-size:11.5px;fill:var(--ink-2)}
+.pc-dwl{fill:var(--flag-soft);stroke:var(--flag);stroke-width:1}
+.pc-dl{font-family:var(--mono);font-size:11.5px;fill:var(--flag)}
+
+/* Module 9 quota figure */
+.qt-line{stroke:var(--down);stroke-width:2.2;stroke-dasharray:7 4}
+.qt-lab{font-family:var(--mono);font-size:12px;fill:var(--down)}
+.qt-rent{fill:var(--up-soft);stroke:var(--up);stroke-width:1}
+.qt-rl{font-family:var(--mono);font-size:11.5px;fill:var(--up)}
+
+/* Module 46: the base figure classes, the calculator and the sorter */
+.line-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.line-svg text.axl{stroke:none;font-family:var(--mono);font-size:12px;fill:var(--ink-2)}
+.line-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.line-svg .cl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.line-svg .pt{stroke:var(--surface);stroke-width:2}
+.line-svg .pt-on{fill:var(--ink-2)}
+.line-svg .ptl{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--ink-2)}
+.formula{font-family:var(--mono);font-size:13.5px;background:var(--surface-2);border-left:3px solid var(--accent);
+  padding:9px 12px;margin:10px 0;border-radius:0 6px 6px 0;line-height:1.5}
+.calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.calc-grid label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.calc-grid input{font-family:var(--mono);font-size:14px;padding:6px 8px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);color:var(--ink)}
+.two-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.way{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.way h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.way .big{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--accent)}
+.way .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+.way.mid .big{color:var(--up)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two-ways{grid-template-columns:1fr}}
+
+/* Module 47: the revenue bars and the elasticity zones */
+.line-svg .trbar{fill:var(--accent);opacity:.45}
+.line-svg .trbar.peak{fill:var(--up);opacity:.85}
+.line-svg .zone{font-family:var(--mono);font-size:11.5px;fill:var(--ink-3);text-anchor:middle}
+.line-svg .zone.unit{fill:var(--up);font-weight:600}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.case{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.case h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.case .big{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--accent)}
+.case .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+.case.up .big{color:var(--up)}
+.case.down .big{color:var(--down)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.cases{grid-template-columns:1fr}}
+
+/* Module 48: the two-panel supply figure and the identifier */
+.line-svg .curve.sup{stroke:var(--up)}
+.line-svg .cl.sup{fill:var(--up)}
+.line-svg .zone{font-family:var(--mono);font-size:11.5px;fill:var(--ink-3);text-anchor:middle}
+.ident-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.ident-grid label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.ident-grid input{font-family:var(--mono);font-size:14px;padding:6px 8px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);color:var(--ink)}
+.verdictbox{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;background:var(--surface-2);margin-top:12px}
+.verdictbox .big{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--accent);margin:0}
+.verdictbox .what{font-size:14px;margin:6px 0 0}
+.verdictbox .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:4px 0 0}
+.verdictbox.pos .big{color:var(--up)}
+.verdictbox.neg .big{color:var(--down)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.ident-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Module 49: the surplus blocks and the price line */
+.line-svg .cs-block{fill:var(--accent);opacity:.28;stroke:var(--accent);stroke-width:.8}
+.line-svg .ps-block{fill:var(--up);opacity:.28;stroke:var(--up);stroke-width:.8}
+.line-svg .pline{stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:6 4}
+.line-svg g[hidden]{display:none}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+
+/* Module 50: the surplus, revenue, cost and deadweight-loss areas */
+.line-svg .cs-area{fill:var(--accent);opacity:.26;stroke:var(--accent);stroke-width:.8}
+.line-svg .ps-area{fill:var(--up);opacity:.26;stroke:var(--up);stroke-width:.8}
+.line-svg .rev-area{fill:var(--ink-3);opacity:.30;stroke:var(--ink-2);stroke-width:.8}
+.line-svg .cost-area{fill:var(--amber-rule,#c98a1e);opacity:.30;stroke:var(--amber-rule,#c98a1e);stroke-width:.8}
+.line-svg .dwl-area{fill:var(--down);opacity:.42;stroke:var(--down);stroke-width:.8}
+.line-svg .qline{stroke:var(--ink-3);stroke-width:1.1;stroke-dasharray:4 3}
+.inc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.inc{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.inc h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.inc .big{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--accent);margin:0}
+.inc .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+@media (max-width:620px){.inc-grid{grid-template-columns:1fr}}
+
+/* Topic 2.9: the gain-from-trade triangle and the world-price line */
+.line-svg .gain-area{fill:var(--up);opacity:.38;stroke:var(--up);stroke-width:.8}
+.line-svg .wline{stroke:var(--accent);stroke-width:1.8;stroke-dasharray:7 4}
+
+/* Modules 64-66: payoff matrices, market graphs and bars */
+.line-svg .curve.d{stroke:var(--accent)}
+.line-svg .curve.mc{stroke:var(--down);stroke-width:3}
+.line-svg .cl.d{fill:var(--accent)}
+.line-svg .cl.mc{fill:var(--down)}
+.line-svg .r1{fill:var(--accent);opacity:.28;stroke:var(--accent);stroke-width:.8}
+.line-svg .r2{fill:var(--up);opacity:.28;stroke:var(--up);stroke-width:.8}
+.line-svg .dwl{fill:var(--ink-3);opacity:.34;stroke:var(--ink-3);stroke-width:.8}
+.line-svg .bar-a{fill:var(--up);opacity:.55;stroke:var(--up);stroke-width:1}
+.line-svg .bar-b{fill:var(--down);opacity:.45;stroke:var(--down);stroke-width:1}
+.line-svg .bar-c{fill:var(--ink-3);opacity:.3;stroke:var(--ink-3);stroke-width:1}
+.line-svg .pt-e{fill:var(--ink)}
+.mark.bgm{background:var(--surface-2);color:var(--ink-3)}
+.panel[hidden]{display:none}
+.tblscroll{overflow-x:auto;margin:10px 0}
+.tblscroll .tbl{margin:0}
+.pm{border-collapse:collapse;margin:12px auto;font-size:15px;width:auto;min-width:0}
+.pm th{font-weight:600;padding:8px 12px;text-align:center;vertical-align:middle;border:0}
+.pm td{border:1px solid var(--rule);padding:14px 18px;text-align:center;vertical-align:middle;min-width:118px;font-variant-numeric:tabular-nums}
+.pm .p1{color:var(--accent)} .pm .p2{color:var(--up)}
+.pm u{text-decoration-thickness:3px;text-underline-offset:4px;font-weight:700}
+.pm td.ne{outline:3px solid var(--ink);outline-offset:-4px}
+.pm tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+@media (max-width:560px){.pm{font-size:13px} .pm th{padding:5px 4px} .pm td{padding:11px 5px;min-width:0}}
+.pm-key{font-size:14px;color:var(--ink-3);text-align:center;margin:4px 0 10px}
+/* the inherited rule darkens the pressed chip's text in light mode too, unless data-theme is set */
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .chip[aria-pressed="true"]{color:#fff}}
+</style>
+<style id="entry-toggle-css">
+/* collapsible term entries: build/collapsible.py */
+:where(button.entry-toggle){padding:0;margin:0}
+button.entry-toggle{font:inherit;color:inherit;background:none;border:0;width:100%;text-align:left;cursor:pointer}
+button.entry-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;font-family:var(--mono);font-size:15px;color:var(--ink-3);padding-left:8px}
+.entry.closed button.entry-toggle::after{content:"\25B8"}
+.entry-sum{margin:2px 0 0;color:var(--ink-2);font-size:.97em}
+.entry-sum .entry-sum-l{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:8px}
+.entry-body[hidden],.entry-sum[hidden]{display:none!important}
+.entry.closed{padding-bottom:14px}
+.entry-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 18px}
+.entry-tools button{font:600 13px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--rule-strong);border-radius:999px;padding:6px 14px;cursor:pointer}
+.entry-tools button:hover{border-color:var(--accent);color:var(--accent)}
+.entry-tools .entry-count{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:4px}
+@media print{.entry-body[hidden]{display:block!important}.entry-sum,.entry-tools{display:none!important}button.entry-toggle::after{content:none}}
+</style>
+
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="bar-title">Micro &middot; Module 65</span>
+    <span class="progress">
+      <span class="progress-track"><span class="progress-fill" id="pfill"></span></span>
+      <span class="progress-num" id="pnum">0 / 17</span>
+    </span>
+    <button type="button" id="resetBtn">Reset progress</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<p class="eyebrow">AP Microeconomics &middot; Unit 4 &middot; Student guide</p>
+  <h1>Game Theory</h1>
+  <p class="standfirst">Seventeen terms for reading a payoff matrix. Learn to find each player&rsquo;s best answer, a dominant strategy and a Nash equilibrium, to change the matrix and solve it again, and to see why rivals sometimes cooperate without a word.</p>
+  <div class="source-line">
+    <span>Krugman pp. 644&ndash;651</span><span>&middot;</span>
+    <span>17 terms</span><span>&middot;</span><span>Topic 4.5</span><span>&middot;</span><span>2&ndash;3 periods</span>
+  </div>
+<section class="section" id="howto">
+  <h2>How to use this guide</h2>
+  <p>Entries 1 to 11 are how to read a matrix, and every one is examined. Entries 12 and 13 are the calculations that this module leaves out. Entries 14 to 17 are background about playing more than once.</p>
+  <ul>
+    <li><b>&#9733; Exam</b> means the exam can test it. <b>&#9675; Background</b> helps you understand but is not tested by name.</li>
+    <li><b>&#9733; &#9873;</b> means it is examinable <b>and Module 65 does not teach it</b>. Entries
+      2, 12 and 13 carry the flag.</li>
+    <li>Every entry ends with two <b>Check yourself</b> questions. Answer them before opening the
+      answer, then tick <b>Got it</b>.</li>
+  </ul>
+  <div class="flag">
+    <p><b>The method.</b> Take one player. Fix the rival&rsquo;s choice and underline the better payoff. Do it four times. The same answer twice for one player is a dominant
+    strategy. A box with two underlines is a Nash equilibrium.</p>
+  </div>
+</section>
+
+<section class="section" id="diagram1">
+  <h2>Four games, one method</h2>
+  <p>The first game is your textbook&rsquo;s (Figure 65.1, millions of dollars). The others are invented. Try to solve each one before you read the text under it.</p>
+  <div class="widget" data-widget>
+    <div class="widget-title">Choose a game</div>
+    <div class="chips">
+      <button type="button" class="chip" aria-pressed="true" data-k="0">Lysine</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="1">Two bakeries</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="2">Two plug makers</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="3">Inspector and rider</button>
+    </div>
+    <div class="panel" data-k="0">
+<div class="tblscroll"><table class="pm"><tr><td style="border:0"></td><td style="border:0"></td><th colspan="2" class="p2">Firm 2</th></tr><tr><td style="border:0"></td><td style="border:0"></td><th scope="col">Produce 30</th><th scope="col">Produce 40</th></tr><tr><th rowspan="2" class="p1">Firm 1</th><th scope="row">Produce 30</th><td><span class="p1">$180</span>, <span class="p2">$180</span></td><td><span class="p1">$150</span>, <u><span class="p2">$200</span></u></td></tr><tr><th scope="row">Produce 40</th><td><u><span class="p1">$200</span></u>, <span class="p2">$150</span></td><td class="ne"><u><span class="p1">$160</span></u>, <u><span class="p2">$160</span></u></td></tr></table></div>
+<p class="pm-key">First number: <span class="p1">Firm 1</span>. Second number: <span class="p2">Firm 2</span>. Underlined: a best response. Box: a Nash equilibrium.</p>
+<p class="figcap">Both firms have a dominant strategy: 40. The Nash equilibrium is (160, 160), and (180, 180) would be better for both. This is a prisoners&rsquo; dilemma.</p>
+    </div>
+    <div class="panel" data-k="1" hidden>
+<div class="tblscroll"><table class="pm"><tr><td style="border:0"></td><td style="border:0"></td><th colspan="2" class="p2">Ben</th></tr><tr><td style="border:0"></td><td style="border:0"></td><th scope="col">Open</th><th scope="col">Closed</th></tr><tr><th rowspan="2" class="p1">Ada</th><th scope="row">Open</th><td class="ne"><u><span class="p1">$60</span></u>, <u><span class="p2">$30</span></u></td><td><u><span class="p1">$90</span></u>, <span class="p2">$20</span></td></tr><tr><th scope="row">Closed</th><td><span class="p1">$40</span>, <span class="p2">$50</span></td><td><span class="p1">$70</span>, <u><span class="p2">$60</span></u></td></tr></table></div>
+<p class="pm-key">First number: <span class="p1">Ada</span>. Second number: <span class="p2">Ben</span>. Underlined: a best response. Box: a Nash equilibrium.</p>
+<p class="figcap">Ada has a dominant strategy: open. Ben has none, but he can see what Ada will do, so he opens too. One Nash equilibrium.</p>
+    </div>
+    <div class="panel" data-k="2" hidden>
+<div class="tblscroll"><table class="pm"><tr><td style="border:0"></td><td style="border:0"></td><th colspan="2" class="p2">Watt</th></tr><tr><td style="border:0"></td><td style="border:0"></td><th scope="col">Round</th><th scope="col">Flat</th></tr><tr><th rowspan="2" class="p1">Volt</th><th scope="row">Round</th><td class="ne"><u><span class="p1">$50</span></u>, <u><span class="p2">$50</span></u></td><td><span class="p1">$10</span>, <span class="p2">$10</span></td></tr><tr><th scope="row">Flat</th><td><span class="p1">$10</span>, <span class="p2">$10</span></td><td class="ne"><u><span class="p1">$30</span></u>, <u><span class="p2">$30</span></u></td></tr></table></div>
+<p class="pm-key">First number: <span class="p1">Volt</span>. Second number: <span class="p2">Watt</span>. Underlined: a best response. Box: a Nash equilibrium.</p>
+<p class="figcap">Nobody has a dominant strategy. Both round and both flat are Nash equilibria.</p>
+    </div>
+    <div class="panel" data-k="3" hidden>
+<div class="tblscroll"><table class="pm"><tr><td style="border:0"></td><td style="border:0"></td><th colspan="2" class="p2">Rider</th></tr><tr><td style="border:0"></td><td style="border:0"></td><th scope="col">Buy</th><th scope="col">Don&rsquo;t buy</th></tr><tr><th rowspan="2" class="p1">Inspector</th><th scope="row">Check</th><td><span class="p1">$2</span>, <u><span class="p2">$5</span></u></td><td><u><span class="p1">$8</span></u>, <span class="p2">$0</span></td></tr><tr><th scope="row">Don&rsquo;t check</th><td><u><span class="p1">$4</span></u>, <span class="p2">$5</span></td><td><span class="p1">$0</span>, <u><span class="p2">$9</span></u></td></tr></table></div>
+<p class="pm-key">First number: <span class="p1">Inspector</span>. Second number: <span class="p2">Rider</span>. Underlined: a best response. Box: a Nash equilibrium.</p>
+<p class="figcap">Nobody has a dominant strategy, and no box has two underlines. There is no Nash equilibrium in this table.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="diagram2">
+  <h2>How large must a fine be?</h2>
+  <p>Each firm that makes 40 million pounds must pay a fine (invented, in millions of dollars). Watch both comparisons.</p>
+  <div class="widget" data-widget>
+    <div class="widget-title">The fine for making 40</div>
+    <div class="chips">
+      <button type="button" class="chip" aria-pressed="true" data-k="0">No fine</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="1">$15 million</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="2">$20 million</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="3">$25 million</button>
+    </div>
+    <div class="panel" data-k="0">
+<div class="tblscroll"><table class="pm"><tr><td style="border:0"></td><td style="border:0"></td><th colspan="2" class="p2">Firm 2</th></tr><tr><td style="border:0"></td><td style="border:0"></td><th scope="col">Produce 30</th><th scope="col">Produce 40</th></tr><tr><th rowspan="2" class="p1">Firm 1</th><th scope="row">Produce 30</th><td><span class="p1">$180</span>, <span class="p2">$180</span></td><td><span class="p1">$150</span>, <u><span class="p2">$200</span></u></td></tr><tr><th scope="row">Produce 40</th><td><u><span class="p1">$200</span></u>, <span class="p2">$150</span></td><td class="ne"><u><span class="p1">$160</span></u>, <u><span class="p2">$160</span></u></td></tr></table></div>
+<p class="pm-key">First number: <span class="p1">Firm 1</span>. Second number: <span class="p2">Firm 2</span>. Underlined: a best response. Box: a Nash equilibrium.</p>
+<div class="readouts"><div class="ro"><span class="k">40 against 30, rival makes 30</span><span class="v">$200 against $180</span></div><div class="ro"><span class="k">40 against 30, rival makes 40</span><span class="v">$160 against $150</span></div><div class="ro"><span class="k">Dominant strategy</span><span class="v hl">Produce 40</span></div></div>
+<p class="figcap">40 is better in both cases, by 20 and by 10.</p>
+    </div>
+    <div class="panel" data-k="1" hidden>
+<div class="tblscroll"><table class="pm"><tr><td style="border:0"></td><td style="border:0"></td><th colspan="2" class="p2">Firm 2</th></tr><tr><td style="border:0"></td><td style="border:0"></td><th scope="col">Produce 30</th><th scope="col">Produce 40</th></tr><tr><th rowspan="2" class="p1">Firm 1</th><th scope="row">Produce 30</th><td><span class="p1">$180</span>, <span class="p2">$180</span></td><td class="ne"><u><span class="p1">$150</span></u>, <u><span class="p2">$185</span></u></td></tr><tr><th scope="row">Produce 40</th><td class="ne"><u><span class="p1">$185</span></u>, <u><span class="p2">$150</span></u></td><td><span class="p1">$145</span>, <span class="p2">$145</span></td></tr></table></div>
+<p class="pm-key">First number: <span class="p1">Firm 1</span>. Second number: <span class="p2">Firm 2</span>. Underlined: a best response. Box: a Nash equilibrium.</p>
+<div class="readouts"><div class="ro"><span class="k">40 against 30, rival makes 30</span><span class="v">$185 against $180</span></div><div class="ro"><span class="k">40 against 30, rival makes 40</span><span class="v">$145 against $150</span></div><div class="ro"><span class="k">Dominant strategy</span><span class="v hl">none</span></div></div>
+<p class="figcap">40 is better by 5 if the rival makes 30, but worse by 5 if the rival makes 40. No dominant strategy, and two Nash equilibria: one firm makes 40 and the other 30.</p>
+    </div>
+    <div class="panel" data-k="2" hidden>
+<div class="tblscroll"><table class="pm"><tr><td style="border:0"></td><td style="border:0"></td><th colspan="2" class="p2">Firm 2</th></tr><tr><td style="border:0"></td><td style="border:0"></td><th scope="col">Produce 30</th><th scope="col">Produce 40</th></tr><tr><th rowspan="2" class="p1">Firm 1</th><th scope="row">Produce 30</th><td class="ne"><u><span class="p1">$180</span></u>, <u><span class="p2">$180</span></u></td><td class="ne"><u><span class="p1">$150</span></u>, <u><span class="p2">$180</span></u></td></tr><tr><th scope="row">Produce 40</th><td class="ne"><u><span class="p1">$180</span></u>, <u><span class="p2">$150</span></u></td><td><span class="p1">$140</span>, <span class="p2">$140</span></td></tr></table></div>
+<p class="pm-key">First number: <span class="p1">Firm 1</span>. Second number: <span class="p2">Firm 2</span>. Underlined: a best response. Box: a Nash equilibrium.</p>
+<div class="readouts"><div class="ro"><span class="k">40 against 30, rival makes 30</span><span class="v">$180 against $180</span></div><div class="ro"><span class="k">40 against 30, rival makes 40</span><span class="v">$140 against $150</span></div><div class="ro"><span class="k">Dominant strategy</span><span class="v hl">none</span></div></div>
+<p class="figcap">A tie in the first case. The fine is still not large enough to make 30 better in both cases.</p>
+    </div>
+    <div class="panel" data-k="3" hidden>
+<div class="tblscroll"><table class="pm"><tr><td style="border:0"></td><td style="border:0"></td><th colspan="2" class="p2">Firm 2</th></tr><tr><td style="border:0"></td><td style="border:0"></td><th scope="col">Produce 30</th><th scope="col">Produce 40</th></tr><tr><th rowspan="2" class="p1">Firm 1</th><th scope="row">Produce 30</th><td class="ne"><u><span class="p1">$180</span></u>, <u><span class="p2">$180</span></u></td><td><u><span class="p1">$150</span></u>, <span class="p2">$175</span></td></tr><tr><th scope="row">Produce 40</th><td><span class="p1">$175</span>, <u><span class="p2">$150</span></u></td><td><span class="p1">$135</span>, <span class="p2">$135</span></td></tr></table></div>
+<p class="pm-key">First number: <span class="p1">Firm 1</span>. Second number: <span class="p2">Firm 2</span>. Underlined: a best response. Box: a Nash equilibrium.</p>
+<div class="readouts"><div class="ro"><span class="k">40 against 30, rival makes 30</span><span class="v">$175 against $180</span></div><div class="ro"><span class="k">40 against 30, rival makes 40</span><span class="v">$135 against $150</span></div><div class="ro"><span class="k">Dominant strategy</span><span class="v hl">Produce 30</span></div></div>
+<p class="figcap">30 is better in both cases, by 5 and by 15. Both firms make 30, and the fine is never paid.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="diagram3">
+  <h2>Playing again: when does cheating stop paying?</h2>
+  <p>Your textbook&rsquo;s Figure 65.3, added up year by year. Two rivals, two answers.</p>
+  <div class="widget" data-widget>
+    <div class="widget-title">What does the rival do?</div>
+    <div class="chips">
+      <button type="button" class="chip" aria-pressed="true" data-k="0">It plays tit for tat</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="1">It always cheats</button>
+    </div>
+    <div class="panel" data-k="0">
+<svg class="line-svg" viewBox="0 0 680 400" role="img" aria-label="Total profit after one to five years. Tit for tat: 180, 360, 540, 720, 900. Always cheat: 200, 360, 520, 680, 840.">
+<line class="ax" x1="80" y1="25" x2="80" y2="350"></line><line class="ax" x1="80" y1="350" x2="640" y2="350"></line><text class="axl" x="16" y="18" text-anchor="start">Total profit, $ millions</text><text class="axl" x="640" y="392" text-anchor="end">Years</text>
+<line class="tick" x1="76" y1="290" x2="80" y2="290"></line><text class="tl" x="70" y="294" text-anchor="end">$200</text>
+<line class="tick" x1="76" y1="230" x2="80" y2="230"></line><text class="tl" x="70" y="234" text-anchor="end">$400</text>
+<line class="tick" x1="76" y1="170" x2="80" y2="170"></line><text class="tl" x="70" y="174" text-anchor="end">$600</text>
+<line class="tick" x1="76" y1="110" x2="80" y2="110"></line><text class="tl" x="70" y="114" text-anchor="end">$800</text>
+<line class="tick" x1="76" y1="50" x2="80" y2="50"></line><text class="tl" x="70" y="54" text-anchor="end">$1,000</text>
+<line class="tick" x1="172.9" y1="350" x2="172.9" y2="354"></line><text class="tl" x="172.9" y="368" text-anchor="middle">1</text>
+<line class="tick" x1="265.7" y1="350" x2="265.7" y2="354"></line><text class="tl" x="265.7" y="368" text-anchor="middle">2</text>
+<line class="tick" x1="358.6" y1="350" x2="358.6" y2="354"></line><text class="tl" x="358.6" y="368" text-anchor="middle">3</text>
+<line class="tick" x1="451.4" y1="350" x2="451.4" y2="354"></line><text class="tl" x="451.4" y="368" text-anchor="middle">4</text>
+<line class="tick" x1="544.3" y1="350" x2="544.3" y2="354"></line><text class="tl" x="544.3" y="368" text-anchor="middle">5</text>
+<polyline class="curve d" points="172.9,296 265.7,242 358.6,188 451.4,134 544.3,80"></polyline>
+<polyline class="curve mc" points="172.9,290 265.7,242 358.6,194 451.4,146 544.3,98"></polyline>
+<circle class="pt pt-e" cx="172.9" cy="296" r="5.5"></circle>
+<circle class="pt pt-e" cx="265.7" cy="242" r="5.5"></circle>
+<circle class="pt pt-e" cx="358.6" cy="188" r="5.5"></circle>
+<circle class="pt pt-e" cx="451.4" cy="134" r="5.5"></circle>
+<circle class="pt pt-e" cx="544.3" cy="80" r="5.5"></circle>
+<circle class="pt pt-e" cx="172.9" cy="290" r="5.5"></circle>
+<circle class="pt pt-e" cx="265.7" cy="242" r="5.5"></circle>
+<circle class="pt pt-e" cx="358.6" cy="194" r="5.5"></circle>
+<circle class="pt pt-e" cx="451.4" cy="146" r="5.5"></circle>
+<circle class="pt pt-e" cx="544.3" cy="98" r="5.5"></circle>
+<text class="cl d" x="487.9" y="88" text-anchor="end">Tit for tat</text>
+<text class="cl mc" x="526.4" y="180" text-anchor="middle">Always cheat</text>
+</svg>
+<div class="tblscroll"><table class="tbl"><tbody>
+<tr><th>Total after</th><th>1 year</th><th>2 years</th><th>3 years</th><th>4 years</th><th>5 years</th></tr>
+<tr><td>Tit for tat</td><td>$180</td><td>$360</td><td>$540</td><td>$720</td><td>$900</td></tr>
+<tr><td>Always cheat</td><td>$200</td><td>$360</td><td>$520</td><td>$680</td><td>$840</td></tr>
+</tbody></table></div><p class="figcap">Cheating wins year 1, the two are equal after year 2, and cooperation is ahead from year 3.</p>
+    </div>
+    <div class="panel" data-k="1" hidden>
+<svg class="line-svg" viewBox="0 0 680 400" role="img" aria-label="Total profit after one to five years. Tit for tat: 150, 310, 470, 630, 790. Always cheat: 160, 320, 480, 640, 800.">
+<line class="ax" x1="80" y1="25" x2="80" y2="350"></line><line class="ax" x1="80" y1="350" x2="640" y2="350"></line><text class="axl" x="16" y="18" text-anchor="start">Total profit, $ millions</text><text class="axl" x="640" y="392" text-anchor="end">Years</text>
+<line class="tick" x1="76" y1="290" x2="80" y2="290"></line><text class="tl" x="70" y="294" text-anchor="end">$200</text>
+<line class="tick" x1="76" y1="230" x2="80" y2="230"></line><text class="tl" x="70" y="234" text-anchor="end">$400</text>
+<line class="tick" x1="76" y1="170" x2="80" y2="170"></line><text class="tl" x="70" y="174" text-anchor="end">$600</text>
+<line class="tick" x1="76" y1="110" x2="80" y2="110"></line><text class="tl" x="70" y="114" text-anchor="end">$800</text>
+<line class="tick" x1="76" y1="50" x2="80" y2="50"></line><text class="tl" x="70" y="54" text-anchor="end">$1,000</text>
+<line class="tick" x1="172.9" y1="350" x2="172.9" y2="354"></line><text class="tl" x="172.9" y="368" text-anchor="middle">1</text>
+<line class="tick" x1="265.7" y1="350" x2="265.7" y2="354"></line><text class="tl" x="265.7" y="368" text-anchor="middle">2</text>
+<line class="tick" x1="358.6" y1="350" x2="358.6" y2="354"></line><text class="tl" x="358.6" y="368" text-anchor="middle">3</text>
+<line class="tick" x1="451.4" y1="350" x2="451.4" y2="354"></line><text class="tl" x="451.4" y="368" text-anchor="middle">4</text>
+<line class="tick" x1="544.3" y1="350" x2="544.3" y2="354"></line><text class="tl" x="544.3" y="368" text-anchor="middle">5</text>
+<polyline class="curve d" points="172.9,305 265.7,257 358.6,209 451.4,161 544.3,113"></polyline>
+<polyline class="curve mc" points="172.9,302 265.7,254 358.6,206 451.4,158 544.3,110"></polyline>
+<circle class="pt pt-e" cx="172.9" cy="305" r="5.5"></circle>
+<circle class="pt pt-e" cx="265.7" cy="257" r="5.5"></circle>
+<circle class="pt pt-e" cx="358.6" cy="209" r="5.5"></circle>
+<circle class="pt pt-e" cx="451.4" cy="161" r="5.5"></circle>
+<circle class="pt pt-e" cx="544.3" cy="113" r="5.5"></circle>
+<circle class="pt pt-e" cx="172.9" cy="302" r="5.5"></circle>
+<circle class="pt pt-e" cx="265.7" cy="254" r="5.5"></circle>
+<circle class="pt pt-e" cx="358.6" cy="206" r="5.5"></circle>
+<circle class="pt pt-e" cx="451.4" cy="158" r="5.5"></circle>
+<circle class="pt pt-e" cx="544.3" cy="110" r="5.5"></circle>
+<text class="cl mc" x="487.9" y="118" text-anchor="end">Always cheat</text>
+<text class="cl d" x="526.4" y="195" text-anchor="middle">Tit for tat</text>
+</svg>
+<div class="tblscroll"><table class="tbl"><tbody>
+<tr><th>Total after</th><th>1 year</th><th>2 years</th><th>3 years</th><th>4 years</th><th>5 years</th></tr>
+<tr><td>Tit for tat</td><td>$150</td><td>$310</td><td>$470</td><td>$630</td><td>$790</td></tr>
+<tr><td>Always cheat</td><td>$160</td><td>$320</td><td>$480</td><td>$640</td><td>$800</td></tr>
+</tbody></table></div><p class="figcap">Tit for tat loses only once, in year 1, and stays $10 million behind. If you are sure that your rival always cheats, cheat too.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sorter">
+  <h2>Find the dominant strategy</h2>
+  <p>Fifteen quick matrices for one player: you. Compare twice.</p>
+  <div class="widget sorter" id="sortWidget">
+    <div class="widget-title">What is your dominant strategy?</div>
+    <p class="stem" id="sortStem"></p>
+    <div class="opts3">
+      <button type="button" data-a="high">High</button>
+      <button type="button" data-a="low">Low</button>
+      <button type="button" data-a="none">No dominant strategy</button>
+    </div>
+    <p class="verdict" id="sortVerdict"></p>
+    <div class="chips">
+      <button type="button" class="chip" id="sortNext">Next case</button>
+      <span class="progress-num" id="sortScore">0 / 0</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="entries">
+  <h2>The seventeen terms</h2>
+</section>
+
+<div class="entry-tools" id="entryTools"><button type="button" id="expandAll">Expand all</button><button type="button" id="collapseAll">Collapse all</button><span class="entry-count" id="entryCount"></span></div>
+
+<article class="entry" id="e1">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e1-body"><span class="entry-num">01</span><h2>Game theory</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The study of decisions that depend on what others decide.</p>
+  <div class="entry-body" id="e1-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The study of <b>decisions that depend on what others decide</b>.</p></div>
+  <p class="reading">Textbook page 644.</p>
+
+  <p>In economics a <b>game</b> is any situation in which each player&rsquo;s result depends on its own choice and on the choices of others. The result is called a
+<b>payoff</b>: a profit, for example.</p>
+  <p>Two firms that set prices are playing a game. So are two countries that decide how much to spend on weapons. A single wheat farmer is not: nobody else&rsquo;s choice
+matters to them.</p>
+
+  <div class="watch"><p><b>Watch out.</b> A game does not need a winner and a loser. Both players can gain, and both can lose.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Prices.</span> Two supermarkets decide whether to cut prices this week.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Advertising.</span> Two cola makers decide how much to spend on advertisements.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Not a market.</span> Two roommates each decide whether to clean the kitchen.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> The choices are <a href="#e2">strategies</a> (entry 2), the results stand in a <a href="#e3">payoff matrix</a> (entry 3), and the usual question is the <a href="#e7">Nash equilibrium</a> (entry 7).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">1.1</span> Why is oligopoly the market structure that economists study with games?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Its firms are interdependent: each firm&rsquo;s profit depends on its rivals&rsquo; choices.</p></div></details></div>
+    <div class="q"><p><span class="qn">1.2</span> What is a payoff?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The result that a player gets, such as a profit, for one combination of choices.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got1"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e2">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e2-body"><span class="entry-num">02</span><h2>Strategy</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A complete plan of what a player will do in a game.</p>
+  <div class="entry-body" id="e2-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A <b>complete plan</b> of what a player will do in a game.</p></div>
+  <p class="reading">Not in Module 65 as a definition. The module uses the word but never explains it.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 65 &mdash; learn it from here.</b> The exam&rsquo;s definition is &ldquo;a complete plan of actions for playing a game&rdquo;. It also uses the name <b>normal form</b> for a payoff matrix. Neither appears in this module.</p></div>
+
+  <p>In the games on your exam each player chooses once, between two actions, and both choose at the same time. So a strategy is simply one of the two actions: <b>High</b>
+or <b>Low</b>, <b>Open</b> or <b>Closed</b>.</p>
+  <p>When a game is played again and again, a strategy is a longer plan. &ldquo;Start by cooperating, and then copy my rival&rdquo; is a strategy.</p>
+
+  <div class="watch"><p><b>Watch out.</b> A strategy is a choice, not a result. &ldquo;Earn $180 million&rdquo; is a payoff.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Once.</span> &ldquo;Charge a low price.&rdquo;</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Many times.</span> &ldquo;Always produce 40 million pounds.&rdquo;</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">In an answer.</span> Name the action in words: &ldquo;Ada&rsquo;s dominant strategy is to open.&rdquo;</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> One strategy for each player fixes one box of the <a href="#e3">payoff matrix</a> (entry 3); it may be <a href="#e5">dominant</a> (entry 5); <a href="#e16">tit for tat</a> (entry 16) is a plan for many rounds. Start from <a href="#e1">game theory</a> (entry 1).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">2.1</span> Two players have two strategies each. How many results are possible?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Four: two times two.</p></div></details></div>
+    <div class="q"><p><span class="qn">2.2</span> Is &ldquo;both firms earn $160 million&rdquo; a strategy?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. It is a pair of payoffs. The strategies are &ldquo;produce 40&rdquo; and &ldquo;produce 40&rdquo;.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got2"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e3">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e3-body"><span class="entry-num">03</span><h2>Payoff matrix</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A table that shows both players&rsquo; payoffs for every pair of choices.</p>
+  <div class="entry-body" id="e3-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A table that shows <b>both players&rsquo; payoffs for every pair of choices</b>. It is also called the <b>normal form</b> of the game.</p></div>
+  <p class="reading">Textbook pages 644&ndash;645.</p>
+
+  <p>One player&rsquo;s choices are the <b>rows</b>, and the other player&rsquo;s choices are the <b>columns</b>. Each box has two numbers. On the exam the <b>first number belongs to the
+player on the left</b> and the second to the player on top, unless the question says something else.</p>
+  <p>Your textbook prints each number with a sentence and a diagonal line instead. The information is the same: Firm 1, the row player, is below the line.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Always read the note that says whose number comes first. Half the lost marks in these questions come from the wrong number.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Lysine, both 30.</span> (180, 180)</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Firm 1 makes 40, Firm 2 makes 30.</span> (200, 150): Firm 1 earns 200.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Firm 1 makes 30, Firm 2 makes 40.</span> (150, 200): now Firm 2 earns 200.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> Its rows and columns are the <a href="#e2">strategies</a> (entry 2) of a <a href="#e1">game</a> (entry 1); you read it with <a href="#e4">best responses</a> (entry 4); a change in policy means <a href="#e12">redrawing it</a> (entry 12).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">3.1</span> Rows are Ada&rsquo;s choices, columns are Ben&rsquo;s, and a box says (90, 20). What does Ben earn?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>20, the second number.</p></div></details></div>
+    <div class="q"><p><span class="qn">3.2</span> Where do you look for Firm 1&rsquo;s payoff if Firm 1 is the row player?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>At the first number in each box.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got3"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e4">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e4-body"><span class="entry-num">04</span><h2>Best response</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The choice that gives a player the highest payoff against one given choice of the other player.</p>
+  <div class="entry-body" id="e4-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The choice that gives a player the <b>highest payoff against one given choice</b> of the other player.</p></div>
+  <p class="reading">Not a textbook term. Pages 646&ndash;647 use the idea without the name.</p>
+
+  <p>This is the tool that solves every matrix. Ask one question at a time: <b>if my rival does this, what is best for me?</b> Then underline the payoff.</p>
+  <p>For the <b>row</b> player, stay in one column and compare the first numbers, up and down. For the <b>column</b> player, stay in one row and compare the second numbers,
+left and right. Four comparisons, four underlines, and the game is solved.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Never compare a player&rsquo;s own two numbers along the wrong line. The row player cannot choose the column.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Firm 2 makes 30.</span> Firm 1 compares 180 and 200, so its best response is 40.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Firm 2 makes 40.</span> Firm 1 compares 150 and 160: again 40.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Ada opens.</span> Ben compares 30 and 20, so he opens too.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> Four of them turn a <a href="#e3">payoff matrix</a> (entry 3) into an answer: the same one twice is a <a href="#e5">dominant strategy</a> (entry 5), two different ones mean <a href="#e6">no dominant strategy</a> (entry 6), and two that meet are a <a href="#e7">Nash equilibrium</a> (entry 7). A game can have <a href="#e8">more than one, or none</a> (entry 8).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">4.1</span> The column player compares payoffs. Along a row or down a column?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Along a row: the other player&rsquo;s choice is fixed.</p></div></details></div>
+    <div class="q"><p><span class="qn">4.2</span> A rival charges Low. You earn 40 with High and 60 with Low. What is your best response?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Low.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got4"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e5">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e5-body"><span class="entry-num">05</span><h2>Dominant strategy</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A strategy that gives a player a higher payoff whatever the other player does.</p>
+  <div class="entry-body" id="e5-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A strategy that gives a player a <b>higher payoff whatever the other player does</b>.</p></div>
+  <p class="reading">Textbook page 646.</p>
+
+  <p>Find the best response to each of the rival&rsquo;s two choices. If it is the <b>same</b> both times, it is a dominant strategy.</p>
+  <p>Firm 1 in the lysine game earns more with 40 when Firm 2 makes 30 (200 &gt; 180) and also when Firm 2 makes 40 (160 &gt; 150). So 40 is dominant.</p>
+  <p>To earn the mark, write <b>both</b> comparisons with their numbers.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Dominant does not mean &ldquo;the highest number in the table&rdquo;. It means better in both cases.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Thelma.</span> She confesses: 2 years are better than 5, and 15 are better than 20.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Ada.</span> She opens: 60 &gt; 40 if Ben opens, and 90 &gt; 70 if he closes.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Not dominant.</span> Ben does better open if Ada opens, but closed if she closes.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the same <a href="#e4">best response</a> (entry 4) twice; some players have <a href="#e6">none</a> (entry 6); two dominant strategies always give a <a href="#e7">Nash equilibrium</a> (entry 7); it is a player&rsquo;s <a href="#e2">strategy</a> (entry 2), and an <a href="#e13">incentive</a> (entry 13) can change it. In the <a href="#e9">prisoners&rsquo; dilemma</a> (entry 9) both players have one.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">5.1</span> Your payoffs are 9 with High and 7 with Low if the rival charges High, and 5 and 6 if the rival charges Low. Do you have a dominant strategy?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. High is better in the first case and Low in the second.</p></div></details></div>
+    <div class="q"><p><span class="qn">5.2</span> How many comparisons do you need to prove that one player has a dominant strategy?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Two: one for each choice of the rival.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got5"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e6">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e6-body"><span class="entry-num">06</span><h2>No dominant strategy</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A player has none when the best choice depends on what the other player does.</p>
+  <div class="entry-body" id="e6-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A player has none when the best choice <b>depends on what the other player does</b>.</p></div>
+  <p class="reading">Textbook pages 646&ndash;647.</p>
+
+  <p>Ben&rsquo;s bakery is next to Ada&rsquo;s. If Ada opens on Sunday, Ben should open (30 &gt; 20). If Ada closes, Ben should close (60 &gt; 50). He has <b>no</b> dominant
+strategy.</p>
+  <p>He can still decide. He sees that Ada <b>does</b> have one: she will open. So Ben opens as well. Use the rival&rsquo;s dominant strategy to predict the rest.</p>
+
+  <div class="watch"><p><b>Watch out.</b> One player can have a dominant strategy while the other has none. Check each player separately.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Ben.</span> Open if Ada opens; closed if she closes.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Meeting a friend.</span> You want the café that your friend chooses.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A penalty kick.</span> The goalkeeper&rsquo;s best side depends on the kicker&rsquo;s.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is what is left when the two <a href="#e4">best responses</a> (entry 4) differ, unlike a <a href="#e5">dominant strategy</a> (entry 5); the game can still have a <a href="#e7">Nash equilibrium</a> (entry 7), or <a href="#e8">more than one, or none</a> (entry 8).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">6.1</span> Does a player without a dominant strategy have no best choice?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. There is a best choice for each choice of the rival; it is just not always the same one.</p></div></details></div>
+    <div class="q"><p><span class="qn">6.2</span> Ada has a dominant strategy and Ben has none. How do you find what both will do?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Take Ada&rsquo;s dominant strategy, and then find Ben&rsquo;s best response to it.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got6"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e7">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e7-body"><span class="entry-num">07</span><h2>Nash equilibrium</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A pair of choices from which neither player can gain by changing alone.</p>
+  <div class="entry-body" id="e7-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A pair of choices from which <b>neither player can gain by changing alone</b>.</p></div>
+  <p class="reading">Textbook page 646.</p>
+
+  <p>At a Nash equilibrium each player&rsquo;s choice is the best response to the other&rsquo;s. In the matrix it is a box with <b>both numbers underlined</b>.</p>
+  <p>In the lysine game that is (40, 40). If Firm 1 alone went back to 30, it would earn 150 instead of 160. The same is true for Firm 2. So nobody moves.</p>
+  <p>To <b>prove</b> it, show both checks. To show that a box is <b>not</b> an equilibrium, one player who can gain is enough.</p>
+
+  <div class="watch"><p><b>Watch out.</b> It does not mean the best result for the group. (30, 30) pays both firms more, but each of them would leave it.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Lysine.</span> (40, 40), although (30, 30) pays more.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The bakeries.</span> Both open: (60, 30).</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Driving.</span> Everyone drives on the right. Nobody gains by changing alone.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is where two <a href="#e4">best responses</a> (entry 4) meet; it exists even with <a href="#e6">no dominant strategy</a> (entry 6); there can be <a href="#e8">more than one</a> (entry 8); it often differs from the <a href="#e11">cooperative outcome</a> (entry 11). See also <a href="#e1">game theory</a> (entry 1) and <a href="#e5">dominant strategy</a> (entry 5).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">7.1</span> At (High, Low) the row player earns 40 and could earn 60 by changing to Low. Is this a Nash equilibrium?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. One player can gain by changing alone.</p></div></details></div>
+    <div class="q"><p><span class="qn">7.2</span> Both players have dominant strategies. How many Nash equilibria are there?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Exactly one: the box where both play them.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got7"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e8">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e8-body"><span class="entry-num">08</span><h2>More than one Nash equilibrium, or none</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A two-by-two game can have one, two or no boxes where both best responses meet.</p>
+  <div class="entry-body" id="e8-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A two-by-two game can have <b>one, two or no</b> boxes where both best responses meet.</p></div>
+  <p class="reading">Textbook pages 646&ndash;647, with one example.</p>
+
+  <p>Volt and Watt make plugs. If they choose the same shape, customers buy more. Both round gives (50, 50), both flat gives (30, 30), and different shapes give (10, 10). Both
+matching boxes are Nash equilibria. Even (30, 30) is one, because a firm that changes alone falls to 10.</p>
+  <p>Some games have <b>no</b> such box. An inspector wants to check only riders without a ticket, and a rider wants to go without one only when nobody checks. Someone always
+wants to change.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Do not stop when you find one. Check all four boxes, or draw all four underlines.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Two.</span> Thelma and Louise want to avoid each other: one at the club, the other at the movies, or the other way round.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Two.</span> Volt and Watt: both round, or both flat.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">None.</span> The inspector and the rider.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> Such games have <a href="#e6">no dominant strategies</a> (entry 6), and you find each <a href="#e7">Nash equilibrium</a> (entry 7) with <a href="#e4">best responses</a> (entry 4).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">8.1</span> Is (30, 30) in the plug game a Nash equilibrium, although (50, 50) is better for both?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Yes. Each firm would fall to 10 if it changed alone.</p></div></details></div>
+    <div class="q"><p><span class="qn">8.2</span> In a game without a dominant strategy, how do you search?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Mark all four best responses and look for boxes with both numbers marked.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got8"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e9">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e9-body"><span class="entry-num">09</span><h2>Prisoners' dilemma</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A game in which each player has a dominant strategy to defect, and both end up worse off than if neither had.</p>
+  <div class="entry-body" id="e9-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A game in which <b>each player has a dominant strategy to defect</b>, and both end up worse off than if neither had.</p></div>
+  <p class="reading">Textbook pages 645&ndash;646.</p>
+
+  <p>Thelma and Louise are questioned in separate rooms. If neither confesses, each gets 5 years. If one confesses, she gets 2 years and the other gets 20. If both confess, each
+gets 15.</p>
+  <p>Confessing is better for each of them in both cases. So both confess and get <b>15</b> years, although <b>5</b> were possible.</p>
+  <p>A game is a prisoners&rsquo; dilemma only if two things are true: both have a dominant strategy, <b>and</b> the result is worse for both than another box.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Here the numbers are years in prison, so <b>lower is better</b>. In a profit matrix higher is better.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Prison.</span> Confess, confess: 15 years each instead of 5.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Weapons.</span> Two countries spend heavily, and neither is safer.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Not one.</span> The bakeries: Ben has no dominant strategy.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> The market version is <a href="#e10">the oligopolists&rsquo; dilemma</a> (entry 10); it needs <a href="#e5">dominant strategies</a> (entry 5); what the players miss is <a href="#e11">the cooperative outcome</a> (entry 11); it is worst in a <a href="#e14">one-shot game</a> (entry 14).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">9.1</span> Both players have dominant strategies, and the result is the best box for both. Is it a prisoners&rsquo; dilemma?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. In a dilemma both would prefer another box.</p></div></details></div>
+    <div class="q"><p><span class="qn">9.2</span> Why does a promise not to confess not solve the problem?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Each one still does better by confessing, whatever the other does, and the promise cannot be enforced.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got9"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e10">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e10-body"><span class="entry-num">10</span><h2>The oligopolists' dilemma</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Two firms face the prisoners&rsquo; dilemma: each has a reason to produce more or charge less, and both earn less.</p>
+  <div class="entry-body" id="e10-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Two firms face the prisoners&rsquo; dilemma: each has a reason to <b>produce more or charge less</b>, and both earn less.</p></div>
+  <p class="reading">Textbook pages 644&ndash;647.</p>
+
+  <p>The lysine matrix is a prisoners&rsquo; dilemma. Producing 40 is dominant for both firms, so they end at (160, 160). With 30 each they would have (180, 180).</p>
+  <p>It explains why firms find it <b>hard to reach the monopoly outcome</b>, even though they would all like it. The same matrix works with prices: a low price is the
+&ldquo;cheating&rdquo; choice.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The firms&rsquo; problem is the buyers&rsquo; good luck. When both produce more, the price falls and the deadweight loss gets smaller.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Output.</span> Both make 40 and earn 160 instead of 180.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Price.</span> Two gas stations both charge Low.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Advertising.</span> Both pay for campaigns that cancel out.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the <a href="#e9">prisoners&rsquo; dilemma</a> (entry 9) in a market; the firms lose the <a href="#e11">cooperative outcome</a> (entry 11); a <a href="#e13">penalty</a> (entry 13) or <a href="#e15">repeated play</a> (entry 15) can change the result.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">10.1</span> Why do two firms that know all the numbers still end at (160, 160)?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Producing 40 is each firm&rsquo;s dominant strategy, and they cannot make a binding agreement.</p></div></details></div>
+    <div class="q"><p><span class="qn">10.2</span> Who gains when the firms are caught in the dilemma?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Buyers: output is higher and the price is lower.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got10"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e11">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e11-body"><span class="entry-num">11</span><h2>The cooperative outcome</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The box with the largest total payoff.</p>
+  <div class="entry-body" id="e11-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The box with the <b>largest total payoff</b>. The players could reach it only by acting together.</p></div>
+  <p class="reading">Textbook pages 645 and 647.</p>
+
+  <p>Add the two numbers in each box of the lysine matrix: 360, 350, 350 and 320. The largest is (30, 30). That is the output of a <b>cartel</b>.</p>
+  <p>The firms cannot stay there by themselves, because each one gains by leaving. A binding contract would solve the problem, but it is illegal.</p>
+  <p>A typical exam question asks: &ldquo;If the two firms could cooperate, what would they do?&rdquo; Add the payoffs, choose the largest total, and name both actions.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Best together and stable are different questions. Answer the one that is asked.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Lysine.</span> Both produce 30, for 360 in all.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The bakeries.</span> Both closed gives 70 + 60 = 130, but Ada would open.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">The plugs.</span> Both round gives 100, and it is also stable.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> Compare it with the <a href="#e7">Nash equilibrium</a> (entry 7); it is what players miss in the <a href="#e9">prisoners&rsquo; dilemma</a> (entry 9) and in the <a href="#e10">oligopolists&rsquo; dilemma</a> (entry 10); <a href="#e17">tacit collusion</a> (entry 17) can reach it.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">11.1</span> The boxes are (90, 80), (40, 100), (110, 30) and (60, 50). Which has the largest total?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>(90, 80), with 170.</p></div></details></div>
+    <div class="q"><p><span class="qn">11.2</span> Can the cooperative outcome also be a Nash equilibrium?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Yes, as in the plug game. In a prisoners&rsquo; dilemma it is not.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got11"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e12">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e12-body"><span class="entry-num">12</span><h2>Redrawing the matrix after a change</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A tax, a fine, a subsidy or a new cost changes some payoffs.</p>
+  <div class="entry-body" id="e12-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A tax, a fine, a subsidy or a new cost <b>changes some payoffs</b>. Write the new matrix, and solve it again.</p></div>
+  <p class="reading">Not in Module 65. The exam can ask you to do it.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 65 &mdash; learn it from here.</b> This module never changes a matrix. An exam question can: it may add a fine, a tax or a subsidy, and ask for the new payoffs, the new dominant strategies and the new equilibrium.</p></div>
+
+  <p>First ask: <b>who</b> pays or receives the money, and for <b>which choice</b>? Then change only those numbers.</p>
+  <p>Suppose a fine of $25 million for producing 40. Firm 1 loses 25 in the whole <b>bottom row</b>. Firm 2 loses 25 in the whole <b>right-hand column</b>. The old matrix was
+(180, 180), (150, 200), (200, 150), (160, 160). The new one is <b>(180, 180), (150, 175), (175, 150), (135, 135)</b>.</p>
+  <p>Now 30 is better in both cases (180 &gt; 175 and 150 &gt; 135), so both produce 30.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The other player&rsquo;s number in the same box does not change, unless the rule applies to them too.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">A tax on Firm 1 only.</span> Only first numbers change, and only in one row.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">A subsidy for opening.</span> Add it to every box where that shop is open.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A fee whatever you choose.</span> All your numbers fall by the same amount, so your best responses stay the same.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> You start from a <a href="#e3">payoff matrix</a> (entry 3); the size of the change that matters is in <a href="#e13">the smallest incentive</a> (entry 13).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">12.1</span> Ben gets a subsidy of $15 if he opens. What do the boxes (60, 30) and (40, 50) become?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>(60, 45) and (40, 65). Only Ben&rsquo;s number changes.</p></div></details></div>
+    <div class="q"><p><span class="qn">12.2</span> Both firms must pay $10 whatever they do. Does the Nash equilibrium change?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. Every comparison stays the same.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got12"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e13">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e13-body"><span class="entry-num">13</span><h2>The smallest incentive that changes a dominant strategy</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The amount that makes the other choice better in both cases.</p>
+  <div class="entry-body" id="e13-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The amount that makes the other choice better <b>in both cases</b>. It must be more than the <b>larger</b> of the two gaps.</p></div>
+  <p class="reading">Not in Module 65. The exam can ask you to calculate it.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 65 &mdash; learn it from here.</b> A bonus, a fine or a side payment can change what a player does. The question &ldquo;what is the smallest amount that changes the dominant strategy?&rdquo; is not in this module.</p></div>
+
+  <p>Producing 40 beats 30 by <b>20</b> when the rival makes 30 (200 &minus; 180), and by <b>10</b> when the rival makes 40 (160 &minus; 150).</p>
+  <p>A fine between $10 and $20 million fixes only one of the two cases, so the firm then has <b>no</b> dominant strategy. To make 30 dominant, the fine must be
+<b>more than $20 million</b>. At exactly $20 million the two choices tie in one case.</p>
+  <p>A reward for producing 30 works in the same way, and must also be more than $20 million.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Do not subtract the wrong pair. Keep the rival&rsquo;s choice fixed and compare the same player&rsquo;s two payoffs.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Gaps of 20 and 10.</span> More than 20.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Ada closes?</span> Her gaps are 60 &minus; 40 = 20 and 90 &minus; 70 = 20: more than 20.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Gaps of 5 and 30.</span> More than 30.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It uses the gaps between <a href="#e5">a dominant strategy</a> (entry 5) and the other choice; <a href="#e12">redraw the matrix</a> (entry 12) to check; in <a href="#e10">the oligopolists&rsquo; dilemma</a> (entry 10) a law or a contract would need this size.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">13.1</span> Low beats High by 8 if the rival charges High and by 14 if the rival charges Low. What reward for High makes High dominant?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>More than 14.</p></div></details></div>
+    <div class="q"><p><span class="qn">13.2</span> What happens with a reward of 10 in that case?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>High is better if the rival charges High, and Low if the rival charges Low: no dominant strategy.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got13"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e14">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e14-body"><span class="entry-num">14</span><h2>One-shot game</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A game that the players play only once.</p>
+  <div class="entry-body" id="e14-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A game that the players play <b>only once</b>.</p></div>
+  <p class="reading">Textbook page 647.</p>
+
+  <p>Thelma and Louise decide once. There is no tomorrow in which a promise can be rewarded or a betrayal punished, so the dominant strategy is hard to resist.</p>
+  <p>Every matrix on your exam is a one-shot game, unless the question says that the players meet again.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The last round of a repeated game is a one-shot game too.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Once.</span> Two strangers share a taxi and argue about the bill.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Once.</span> Two companies bid for one contract.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Nearly over.</span> A firm that will close next month has little to lose by cheating.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It makes the <a href="#e9">prisoners&rsquo; dilemma</a> (entry 9) hard to escape; its opposite is a <a href="#e15">repeated game</a> (entry 15).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">14.1</span> A firm expects its market to disappear next year. Is it more likely or less likely to cheat on a rival?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>More likely. It is almost a one-shot game.</p></div></details></div>
+    <div class="q"><p><span class="qn">14.2</span> Which strategy will a player choose in a one-shot prisoners&rsquo; dilemma?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The dominant one.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got14"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e15">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e15-body"><span class="entry-num">15</span><h2>Repeated games</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The same players meet again and again, so a choice today affects how the rival behaves tomorrow.</p>
+  <div class="entry-body" id="e15-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The same players meet <b>again and again</b>, so a choice today affects how the rival behaves tomorrow.</p></div>
+  <p class="reading">Textbook pages 647&ndash;649.</p>
+
+  <p>Most oligopolists expect to be rivals for years. Cheating brings a gain today, but the rival can answer next year. Your textbook calls it <b>strategic behavior</b> when a
+firm tries to influence what its rivals will do in the future.</p>
+  <p>In the lysine market, cheating against a rival that answers brings 200 once and then 160 a year. Cooperating brings 180 every year. After two years both give 360. From the
+<b>third</b> year on, cooperation is ahead.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Playing again does not remove the temptation. It adds a reason to resist it.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Year 1.</span> Cheat 200, cooperate 180.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">After 2 years.</span> 360 and 360.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">After 5 years.</span> Cheat 840, cooperate 900.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> Compare the <a href="#e14">one-shot game</a> (entry 14); the best-known plan is <a href="#e16">tit for tat</a> (entry 16); it can lead out of <a href="#e10">the oligopolists&rsquo; dilemma</a> (entry 10) to <a href="#e17">tacit collusion</a> (entry 17).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">15.1</span> What does a cheater earn in five years against a rival that answers from year 2 on?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>200 + 4 &times; 160 = $840 million.</p></div></details></div>
+    <div class="q"><p><span class="qn">15.2</span> Why is cooperation more likely when firms expect to stay rivals for a long time?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>There is more future profit to lose if the rival answers a betrayal.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got15"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e16">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e16-body"><span class="entry-num">16</span><h2>Tit for tat</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Cooperate first, and then do whatever the other player did last time.</p>
+  <div class="entry-body" id="e16-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Cooperate first, and then <b>do whatever the other player did</b> last time.</p></div>
+  <p class="reading">Textbook pages 647&ndash;649.</p>
+
+  <p>This is a plan with a reward and a punishment. If you cooperate, so will I next year. If you cheat, so will I.</p>
+  <p>It is simple and easy to see through, so a rival soon learns that cheating does not pay. Against a rival that <b>always</b> cheats it loses only once: 150 instead of 160
+in the first year.</p>
+
+  <div class="watch"><p><b>Watch out.</b> It does not start with an attack. The first move is always cooperation.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">A price war with an end.</span> You cut your price; I cut mine next month; you raise yours; I raise mine.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Neighbors.</span> You help me this week, so I help you next week.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Lysine.</span> The rival made 40 last year, so I make 40 this year.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is a <a href="#e2">strategy</a> (entry 2) for a <a href="#e15">repeated game</a> (entry 15), and it supports <a href="#e17">tacit collusion</a> (entry 17).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">16.1</span> A tit-for-tat firm faces a rival whose outputs are 30, 40, 30. What does the firm produce in years 1, 2, 3 and 4?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>30, 30, 40, 30.</p></div></details></div>
+    <div class="q"><p><span class="qn">16.2</span> Why does tit for tat need outputs or prices that everyone can see?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>A firm can answer only what it can observe.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got16"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e17">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e17-body"><span class="entry-num">17</span><h2>Tacit collusion</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Rivals keep output low and prices high without any agreement, because each expects the others to answer cheating.</p>
+  <div class="entry-body" id="e17-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Rivals keep output low and prices high <b>without any agreement</b>, because each expects the others to answer cheating.</p></div>
+  <p class="reading">Textbook page 649.</p>
+
+  <p><i>Tacit</i> means silent. Nobody meets, signs or promises anything. Each firm simply sees that cooperation pays in the long run.</p>
+  <p>So firms can sometimes reach the cartel&rsquo;s result without a cartel. In the United States an agreement to fix prices is illegal. Behavior without an agreement usually is not.
+Module 66 explains why tacit collusion often fails.</p>
+
+  <div class="watch"><p><b>Watch out.</b> It is not the same as &ldquo;secret&rdquo;. A secret agreement is still an agreement, and it is illegal.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Silent.</span> Two gas stations keep the same high price for years and never speak.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Not silent.</span> Two managers agree on prices at a restaurant.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Broken.</span> A new owner cuts the price, and the peace ends.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It grows out of a <a href="#e15">repeated game</a> (entry 15) and <a href="#e16">tit for tat</a> (entry 16), and it can reach the <a href="#e11">cooperative outcome</a> (entry 11).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">17.1</span> Two firms never talk, but both keep prices high because each fears the other&rsquo;s answer. What is this called?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Tacit collusion.</p></div></details></div>
+    <div class="q"><p><span class="qn">17.2</span> Many new firms are expected to enter next year. Does this make tacit collusion easier?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. There is less future profit to protect.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got17"> Got it</label>
+  </div>
+</div>
+</article>
+
+
+<section class="section" id="mcq">
+  <h2>Five questions to try</h2>
+  <p>Click an option to see why it is right or wrong.</p>
+  <div class="mcq" data-key="E">
+    <p class="stem"><span class="qn">1</span> In a payoff matrix the row player&rsquo;s payoffs are 50 (Up) and 40 (Down) if the column player goes Left, and 20 (Up) and 35 (Down) if the column player goes Right. The row player</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>has a dominant strategy: Up<span class="why" hidden>&#10007; Up is better only against Left.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>has a dominant strategy: Down<span class="why" hidden>&#10007; Down is better only against Right.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>has a dominant strategy: Left<span class="why" hidden>&#10007; Left is the other player&rsquo;s choice.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>has two dominant strategies<span class="why" hidden>&#10007; A player can have one at most.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>has no dominant strategy<span class="why" hidden>&#10003; The best choice changes with the column player&rsquo;s choice.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="B">
+    <p class="stem"><span class="qn">2</span> Which statement must be true at a Nash equilibrium?</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>The total payoff is as large as possible<span class="why" hidden>&#10007; It often is not, as in the prisoners&rsquo; dilemma.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>No player can gain by changing alone<span class="why" hidden>&#10003; This is the definition.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>Both players have a dominant strategy<span class="why" hidden>&#10007; An equilibrium can exist without any dominant strategy.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>Both players earn the same payoff<span class="why" hidden>&#10007; In the bakery game they earn 60 and 30.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>The players have made an agreement<span class="why" hidden>&#10007; No agreement is needed.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="D">
+    <p class="stem"><span class="qn">3</span> Two firms each choose High or Low. The payoffs (Firm X, Firm Y) are: both High (70, 70); X High, Y Low (30, 90); X Low, Y High (90, 30); both Low (45, 45). What will happen in a one-shot game?</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>Both charge High and earn 70<span class="why" hidden>&#10007; Each firm would leave this box: 90 &gt; 70.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>X charges High and Y charges Low<span class="why" hidden>&#10007; X would change to Low: 45 &gt; 30.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>X charges Low and Y charges High<span class="why" hidden>&#10007; Y would change to Low: 45 &gt; 30.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>Both charge Low and earn 45<span class="why" hidden>&#10003; Low is dominant for both: 90 &gt; 70 and 45 &gt; 30.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>There is no way to tell, because they are rivals<span class="why" hidden>&#10007; Both have a dominant strategy, so the result is clear.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="A">
+    <p class="stem"><span class="qn">4</span> Use the same matrix. A government pays a firm a reward for charging High. Which reward is the smallest of these that makes High a dominant strategy?</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>$21<span class="why" hidden>&#10003; The gaps are 90 &minus; 70 = 20 and 45 &minus; 30 = 15. The reward must be more than the larger one.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>$16<span class="why" hidden>&#10007; This is enough if the rival charges Low, but not if it charges High.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>$15<span class="why" hidden>&#10007; This gives a tie in one case and is too small in the other.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>$45<span class="why" hidden>&#10007; This works, but it is not the smallest.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>$90<span class="why" hidden>&#10007; This works, but it is far more than is needed.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="C">
+    <p class="stem"><span class="qn">5</span> A firm that always answers its rival&rsquo;s last move in the same way meets a rival that cheats once and then cooperates again. If the firm plays tit for tat, it will</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>cheat for ever after<span class="why" hidden>&#10007; Tit for tat copies only the last move.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>never cheat<span class="why" hidden>&#10007; It answers a betrayal the next time.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>cheat once and then cooperate again<span class="why" hidden>&#10003; It copies the rival, one round later.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>cheat from the first round<span class="why" hidden>&#10007; Tit for tat starts by cooperating.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>leave the market<span class="why" hidden>&#10007; Nothing in the strategy says so.</span></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="frq">
+  <h2>A free-response question</h2>
+  <div class="frq">
+    <p class="stem"><b>1.</b> (8 points) Two coffee chains, Brio and Cedar, choose a high or a low price at the same time. In each box the first number is Brio&rsquo;s weekly profit
+    and the second is Cedar&rsquo;s, in thousands of dollars.</p>
+    <div class="tblscroll"><table class="pm"><tr><td style="border:0"></td><td style="border:0"></td><th colspan="2" class="p2">Cedar</th></tr><tr><td style="border:0"></td><td style="border:0"></td><th scope="col">High</th><th scope="col">Low</th></tr><tr><th rowspan="2" class="p1">Brio</th><th scope="row">High</th><td><span class="p1">$90</span>, <span class="p2">$80</span></td><td><span class="p1">$40</span>, <span class="p2">$100</span></td></tr><tr><th scope="row">Low</th><td><span class="p1">$110</span>, <span class="p2">$30</span></td><td><span class="p1">$60</span>, <span class="p2">$50</span></td></tr></table></div>
+<p class="pm-key">First number: <span class="p1">Brio</span>. Second number: <span class="p2">Cedar</span>.</p>
+
+    <p><b>(a)</b> Does Brio have a dominant strategy? Use numbers from the matrix to explain. <b>(b)</b> Identify the Nash equilibrium. <b>(c)</b> If the two chains could
+    cooperate to maximize their joint profit, what would they choose? <b>(d)</b> Is your answer to (c) a Nash equilibrium? Explain. <b>(e)</b> The city now taxes each chain
+    $25 thousand a week if it charges a low price. Redraw the matrix. <b>(f)</b> What is the new Nash equilibrium?</p>
+    <details class="reveal"><summary>Show the mark scheme</summary><div class="ans">
+      <p><b>(a) 2 points</b> &mdash; yes, a low price (1 point): $110 &gt; $90 if Cedar&rsquo;s price is high, and $60 &gt; $40 if it is low (1 point).</p>
+      <p><b>(b) 1 point</b> &mdash; both charge a low price: ($60, $50).</p>
+      <p><b>(c) 1 point</b> &mdash; both charge a high price, for a total of $170.</p>
+      <p><b>(d) 1 point</b> &mdash; no. Brio would earn $110 instead of $90 by changing alone (or: Cedar would earn $100 instead of $80).</p>
+      <p><b>(e) 2 points</b> &mdash; 1 point for Brio&rsquo;s numbers and 1 point for Cedar&rsquo;s:</p>
+      <div class="tblscroll"><table class="pm"><tr><td style="border:0"></td><td style="border:0"></td><th colspan="2" class="p2">Cedar</th></tr><tr><td style="border:0"></td><td style="border:0"></td><th scope="col">High</th><th scope="col">Low</th></tr><tr><th rowspan="2" class="p1">Brio</th><th scope="row">High</th><td><span class="p1">$90</span>, <span class="p2">$80</span></td><td><span class="p1">$40</span>, <span class="p2">$75</span></td></tr><tr><th scope="row">Low</th><td><span class="p1">$85</span>, <span class="p2">$30</span></td><td><span class="p1">$35</span>, <span class="p2">$25</span></td></tr></table></div>
+<p class="pm-key">First number: <span class="p1">Brio</span>. Second number: <span class="p2">Cedar</span>.</p>
+
+      <p><b>(f) 1 point</b> &mdash; both charge a high price: ($90, $80).</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="section" id="summary">
+  <h2>One page to revise from</h2>
+  <div class="tblscroll"><table class="tbl">
+    <thead><tr><th>Term</th><th>In one line</th></tr></thead>
+    <tbody>
+      <tr><td>Game theory</td><td>Each player&rsquo;s result depends on everyone&rsquo;s choices.</td></tr>
+      <tr><td>Strategy</td><td>A complete plan of action.</td></tr>
+      <tr><td>Payoff matrix</td><td>Row player first, column player second.</td></tr>
+      <tr><td>Best response</td><td>My best answer to one choice of my rival.</td></tr>
+      <tr><td>Dominant strategy</td><td>Better for me, whatever you do.</td></tr>
+      <tr><td>No dominant strategy</td><td>My best choice depends on yours.</td></tr>
+      <tr><td>Nash equilibrium</td><td>Nobody gains by moving alone.</td></tr>
+      <tr><td>More than one Nash equilibrium, or none</td><td>Mark all four best responses; then look.</td></tr>
+      <tr><td>Prisoners' dilemma</td><td>Each does what is best alone; both lose.</td></tr>
+      <tr><td>The oligopolists' dilemma</td><td>Why the monopoly outcome is hard to reach.</td></tr>
+      <tr><td>The cooperative outcome</td><td>Add both payoffs; take the largest total.</td></tr>
+      <tr><td>Redrawing the matrix after a change</td><td>Change only the numbers that the rule touches.</td></tr>
+      <tr><td>The smallest incentive that changes a dominant strategy</td><td>More than the larger gap.</td></tr>
+      <tr><td>One-shot game</td><td>Played once: no reward and no punishment later.</td></tr>
+      <tr><td>Repeated games</td><td>Tomorrow&rsquo;s answer changes today&rsquo;s choice.</td></tr>
+      <tr><td>Tit for tat</td><td>Start nicely, and then copy.</td></tr>
+      <tr><td>Tacit collusion</td><td>Cooperation without a word.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="section" id="getright">
+  <h2>Things to get right</h2>
+  <ul>
+    <li><b>Row player first.</b> Read the note under the matrix before you read a number.</li>
+    <li><b>Two comparisons prove a dominant strategy.</b> Write both, with numbers.</li>
+    <li><b>A Nash equilibrium is a pair of choices.</b> Name both actions, not only the payoffs.</li>
+    <li><b>Nash is not &ldquo;best for both&rdquo;.</b> Ask whether one player can gain by changing alone.</li>
+    <li><b>After a tax or a subsidy</b> change only the payoffs of the player and the choice that the rule names.</li>
+    <li><b>The smallest incentive</b> is more than the larger of the two gaps.</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var N = 17;
+  function $(id){ return document.getElementById(id); }
+
+  /* progress */
+  var KEY = "m65-got";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+  function paint(){
+    var o = load(), n = 0, i;
+    for (i = 1; i <= N; i++){ var b = $("got" + i); if (b){ b.checked = !!o[i]; if (o[i]) n++; } }
+    $("pnum").textContent = n + " / " + N;
+    $("pfill").style.width = (100 * n / N) + "%";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".gotbox"), function(b){
+    b.addEventListener("change", function(){
+      var o = load(); o[this.id.replace("got", "")] = this.checked; save(o); paint();
+    });
+  });
+  $("resetBtn").addEventListener("click", function(){ save({}); paint(); });
+  paint();
+
+  /* widgets: a chip shows its own panel */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-widget]"), function(w){
+    var chips = w.querySelectorAll(".chip"), panels = w.querySelectorAll(".panel");
+    Array.prototype.forEach.call(chips, function(c){
+      c.addEventListener("click", function(){
+        Array.prototype.forEach.call(chips, function(x){ x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+        Array.prototype.forEach.call(panels, function(p){ p.hidden = p.getAttribute("data-k") !== c.getAttribute("data-k"); });
+      });
+    });
+  });
+
+  /* the drill */
+  var SORT = [
+    { t: "If your rival charges High, you earn 9 with High and 7 with Low. If it charges Low, you earn 5 with High and 2 with Low.", a: "high",
+      w: "High is better both times: 9 &gt; 7 and 5 &gt; 2. High." },
+    { t: "If your rival charges High, you earn 8 with High and 10 with Low. If it charges Low, you earn 3 with High and 6 with Low.", a: "low",
+      w: "Low is better both times: 10 &gt; 8 and 6 &gt; 3. Low." },
+    { t: "If your rival charges High, you earn 9 with High and 7 with Low. If it charges Low, you earn 3 with High and 6 with Low.", a: "none",
+      w: "High is better if the rival charges High (9 &gt; 7), and Low if it charges Low (6 &gt; 3). No dominant strategy." },
+    { t: "If your rival charges High, you earn 180 with High and 200 with Low. If it charges Low, you earn 150 with High and 160 with Low.", a: "low",
+      w: "Low is better both times: 200 &gt; 180 and 160 &gt; 150. Low." },
+    { t: "If your rival charges High, you earn 12 with High and 15 with Low. If it charges Low, you earn 8 with High and 5 with Low.", a: "none",
+      w: "Low is better if the rival charges High (15 &gt; 12), and High if it charges Low (8 &gt; 5). No dominant strategy." },
+    { t: "If your rival charges High, you earn 40 with High and 25 with Low. If it charges Low, you earn 30 with High and 10 with Low.", a: "high",
+      w: "High is better both times: 40 &gt; 25 and 30 &gt; 10. High." },
+    { t: "If your rival charges High, you earn 6 with High and 4 with Low. If it charges Low, you earn 1 with High and 3 with Low.", a: "none",
+      w: "High is better if the rival charges High (6 &gt; 4), and Low if it charges Low (3 &gt; 1). No dominant strategy." },
+    { t: "If your rival charges High, you earn 50 with High and 30 with Low. If it charges Low, you earn 45 with High and 20 with Low.", a: "high",
+      w: "High is better both times: 50 &gt; 30 and 45 &gt; 20. High." },
+    { t: "If your rival charges High, you earn 20 with High and 26 with Low. If it charges Low, you earn 11 with High and 14 with Low.", a: "low",
+      w: "Low is better both times: 26 &gt; 20 and 14 &gt; 11. Low." },
+    { t: "If your rival charges High, you earn 70 with High and 90 with Low. If it charges Low, you earn 65 with High and 60 with Low.", a: "none",
+      w: "Low is better if the rival charges High (90 &gt; 70), and High if it charges Low (65 &gt; 60). No dominant strategy." },
+    { t: "If your rival charges High, you earn 15 with High and 12 with Low. If it charges Low, you earn 14 with High and 13 with Low.", a: "high",
+      w: "High is better both times: 15 &gt; 12 and 14 &gt; 13. High." },
+    { t: "If your rival charges High, you earn 100 with High and 130 with Low. If it charges Low, you earn 20 with High and 50 with Low.", a: "low",
+      w: "Low is better both times: 130 &gt; 100 and 50 &gt; 20. Low." },
+    { t: "If your rival charges High, you earn 33 with High and 31 with Low. If it charges Low, you earn 12 with High and 17 with Low.", a: "none",
+      w: "High is better if the rival charges High (33 &gt; 31), and Low if it charges Low (17 &gt; 12). No dominant strategy." },
+    { t: "If your rival charges High, you earn 8 with High and 3 with Low. If it charges Low, you earn 7 with High and 6 with Low.", a: "high",
+      w: "High is better both times: 8 &gt; 3 and 7 &gt; 6. High." },
+    { t: "If your rival charges High, you earn 55 with High and 60 with Low. If it charges Low, you earn 25 with High and 40 with Low.", a: "low",
+      w: "Low is better both times: 60 &gt; 55 and 40 &gt; 25. Low." }
+  ];
+  var sAt = 0, score = 0, done = 0, answered = false;
+  function card(){
+    answered = false;
+    $("sortStem").innerHTML = SORT[sAt].t;
+    $("sortVerdict").textContent = "";
+    $("sortVerdict").className = "verdict";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#sortWidget .opts3 button"), function(b){
+    b.addEventListener("click", function(){
+      if (answered) return;
+      answered = true; done++;
+      var c = SORT[sAt], ok = (this.getAttribute("data-a") === c.a);
+      if (ok) score++;
+      $("sortVerdict").innerHTML = (ok ? "\u2713 " : "\u2717 ") + c.w;
+      $("sortVerdict").className = "verdict " + (ok ? "ok" : "no");
+      $("sortScore").textContent = score + " / " + done;
+    });
+  });
+  $("sortNext").addEventListener("click", function(){ sAt = (sAt + 1) % SORT.length; card(); });
+  card();
+
+  /* the practice questions */
+  Array.prototype.forEach.call(document.querySelectorAll(".mcq .opt"), function(o){
+    o.addEventListener("click", function(){
+      var w = this.querySelector(".why");
+      if (w) w.hidden = !w.hidden;
+      this.classList.toggle("open");
+    });
+  });
+})();
+</script>
+<script id="entry-toggle-js">
+(function(){
+  var OPENKEY = "m65-got-open";
+  var arts = [].slice.call(document.querySelectorAll("article.entry"));
+  function load(){ try { return JSON.parse(localStorage.getItem(OPENKEY) || "{}") || {}; } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem(OPENKEY, JSON.stringify(o)); } catch(e){} }
+  function parts(a){ return { btn: a.querySelector(".entry-toggle"), sum: a.querySelector(".entry-sum"),
+                              body: a.querySelector(".entry-body") }; }
+  function set(a, open){
+    var p = parts(a);
+    if (!p.btn || !p.body) return;
+    if (open){ p.body.removeAttribute("hidden"); p.sum.setAttribute("hidden", "hidden"); a.classList.remove("closed"); }
+    else { p.body.setAttribute("hidden", "hidden"); p.sum.removeAttribute("hidden"); a.classList.add("closed"); }
+    p.btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function count(){
+    var n = arts.filter(function(a){ return !a.classList.contains("closed"); }).length;
+    var c = document.getElementById("entryCount");
+    if (c) c.textContent = n + " of " + arts.length + " open";
+  }
+  function remember(){
+    var o = {};
+    arts.forEach(function(a){ if (a.classList.contains("closed")) o[a.id] = 1; });
+    save(o);
+  }
+  var closed = load();
+  arts.forEach(function(a){
+    if (closed[a.id]) set(a, false);
+    var p = parts(a);
+    if (p.btn) p.btn.addEventListener("click", function(){
+      set(a, a.classList.contains("closed")); remember(); count();
+    });
+  });
+  function all(open){ arts.forEach(function(a){ set(a, open); }); remember(); count(); }
+  var ea = document.getElementById("expandAll"), ca = document.getElementById("collapseAll");
+  if (ea) ea.addEventListener("click", function(){ all(true); });
+  if (ca) ca.addEventListener("click", function(){ all(false); });
+  function openTarget(hash){
+    var m = /^#(e\d+)$/.exec(hash || "");
+    if (!m) return;
+    var a = document.getElementById(m[1]);
+    if (a && a.classList.contains("closed")){ set(a, true); remember(); count(); }
+  }
+  document.addEventListener("click", function(ev){
+    var l = ev.target.closest ? ev.target.closest('a[href^="#e"]') : null;
+    if (l) openTarget(l.getAttribute("href"));
+  }, true);
+  window.addEventListener("hashchange", function(){ openTarget(location.hash); });
+  openTarget(location.hash);
+  var rb = document.getElementById("resetBtn");
+  if (rb) rb.addEventListener("click", function(){ save({}); arts.forEach(function(a){ set(a, true); }); count(); });
+  count();
+})();
+</script>
+</main>
+<script>window.COURSE_NAV={"kicker": "4.5 Oligopoly and game theory", "title": "Module 65 · Game Theory", "map": [{"label": "Course", "items": [{"href": "index.html", "label": "Home", "current": false}, {"href": "spec.html", "label": "Course specification", "current": false}]}, {"label": "Unit 1 · Basic Economic Concepts", "items": [{"href": "m01-student.html", "label": "Module 1 · Student guide", "current": false}, {"href": "m01-notes.html", "label": "Module 1 · Teaching notes", "current": false}, {"href": "m01-test.html", "label": "Module 1 · Test", "current": false}, {"label": "Module 2 · Introduction to Macroeconomics", "planned": true}, {"href": "m03-student.html", "label": "Module 3 · Student guide", "current": false}, {"href": "m03-notes.html", "label": "Module 3 · Teaching notes", "current": false}, {"href": "m03-test.html", "label": "Module 3 · Test", "current": false}, {"href": "m04-student.html", "label": "Module 4 · Student guide", "current": false}, {"href": "m04-notes.html", "label": "Module 4 · Teaching notes", "current": false}, {"href": "m04-test.html", "label": "Module 4 · Test", "current": false}, {"href": "m51-student.html", "label": "Module 51 · Student guide", "current": false}, {"href": "m51-notes.html", "label": "Module 51 · Teaching notes", "current": false}, {"href": "m51-test.html", "label": "Module 51 · Test", "current": false}, {"label": "Unit 1 · Gap analysis", "planned": true}]}, {"label": "Unit 2 · Supply and Demand", "items": [{"href": "m05-student.html", "label": "Module 5 · Student guide", "current": false}, {"href": "m05-notes.html", "label": "Module 5 · Teaching notes", "current": false}, {"href": "m05-test.html", "label": "Module 5 · Test", "current": false}, {"href": "m06-student.html", "label": "Module 6 · Student guide", "current": false}, {"href": "m06-notes.html", "label": "Module 6 · Teaching notes", "current": false}, {"href": "m06-test.html", "label": "Module 6 · Test", "current": false}, {"href": "m07-student.html", "label": "Module 7 · Student guide", "current": false}, {"href": "m07-notes.html", "label": "Module 7 · Teaching notes", "current": false}, {"href": "m07-test.html", "label": "Module 7 · Test", "current": false}, {"href": "m08-student.html", "label": "Module 8 · Student guide", "current": false}, {"href": "m08-notes.html", "label": "Module 8 · Teaching notes", "current": false}, {"href": "m08-test.html", "label": "Module 8 · Test", "current": false}, {"href": "m09-student.html", "label": "Module 9 · Student guide", "current": false}, {"href": "m09-notes.html", "label": "Module 9 · Teaching notes", "current": false}, {"href": "m09-test.html", "label": "Module 9 · Test", "current": false}, {"href": "m46-student.html", "label": "Module 46 · Student guide", "current": false}, {"href": "m46-notes.html", "label": "Module 46 · Teaching notes", "current": false}, {"href": "m46-test.html", "label": "Module 46 · Test", "current": false}, {"href": "m47-student.html", "label": "Module 47 · Student guide", "current": false}, {"href": "m47-notes.html", "label": "Module 47 · Teaching notes", "current": false}, {"href": "m47-test.html", "label": "Module 47 · Test", "current": false}, {"href": "m47-lab.html", "label": "Module 47 · Lab", "current": false}, {"href": "m48-student.html", "label": "Module 48 · Student guide", "current": false}, {"href": "m48-notes.html", "label": "Module 48 · Teaching notes", "current": false}, {"href": "m48-test.html", "label": "Module 48 · Test", "current": false}, {"href": "m48-lab.html", "label": "Module 48 · Lab", "current": false}, {"href": "m49-student.html", "label": "Module 49 · Student guide", "current": false}, {"href": "m49-notes.html", "label": "Module 49 · Teaching notes", "current": false}, {"href": "m49-test.html", "label": "Module 49 · Test", "current": false}, {"href": "m49-lab.html", "label": "Module 49 · Lab", "current": false}, {"href": "m50-student.html", "label": "Module 50 · Student guide", "current": false}, {"href": "m50-notes.html", "label": "Module 50 · Teaching notes", "current": false}, {"href": "m50-test.html", "label": "Module 50 · Test", "current": false}, {"href": "m50-lab.html", "label": "Module 50 · Lab", "current": false}, {"href": "t29-student.html", "label": "Topic 2.9 · Student guide", "current": false}, {"href": "t29-notes.html", "label": "Topic 2.9 · Teaching notes", "current": false}, {"href": "t29-test.html", "label": "Topic 2.9 · Test", "current": false}, {"href": "t29-lab.html", "label": "Topic 2.9 · Lab", "current": false}, {"label": "Unit 2 · Gap analysis", "planned": true}]}, {"label": "Unit 3 · Production, Cost and Perfect Competition", "items": [{"href": "m52-student.html", "label": "Module 52 · Student guide", "current": false}, {"href": "m52-notes.html", "label": "Module 52 · Teaching notes", "current": false}, {"href": "m52-test.html", "label": "Module 52 · Test", "current": false}, {"href": "m52-lab.html", "label": "Module 52 · Lab", "current": false}, {"href": "m53-student.html", "label": "Module 53 · Student guide", "current": false}, {"href": "m53-notes.html", "label": "Module 53 · Teaching notes", "current": false}, {"href": "m53-test.html", "label": "Module 53 · Test", "current": false}, {"href": "m53-lab.html", "label": "Module 53 · Lab", "current": false}, {"href": "m54-student.html", "label": "Module 54 · Student guide", "current": false}, {"href": "m54-notes.html", "label": "Module 54 · Teaching notes", "current": false}, {"href": "m54-test.html", "label": "Module 54 · Test", "current": false}, {"href": "m54-lab.html", "label": "Module 54 · Lab", "current": false}, {"href": "m55-student.html", "label": "Module 55 · Student guide", "current": false}, {"href": "m55-notes.html", "label": "Module 55 · Teaching notes", "current": false}, {"href": "m55-test.html", "label": "Module 55 · Test", "current": false}, {"href": "m55-lab.html", "label": "Module 55 · Lab", "current": false}, {"href": "m56-student.html", "label": "Module 56 · Student guide", "current": false}, {"href": "m56-notes.html", "label": "Module 56 · Teaching notes", "current": false}, {"href": "m56-test.html", "label": "Module 56 · Test", "current": false}, {"href": "m56-lab.html", "label": "Module 56 · Lab", "current": false}, {"href": "m57-student.html", "label": "Module 57 · Student guide", "current": false}, {"href": "m57-notes.html", "label": "Module 57 · Teaching notes", "current": false}, {"href": "m57-test.html", "label": "Module 57 · Test", "current": false}, {"href": "m57-lab.html", "label": "Module 57 · Lab", "current": false}, {"href": "m58-student.html", "label": "Module 58 · Student guide", "current": false}, {"href": "m58-notes.html", "label": "Module 58 · Teaching notes", "current": false}, {"href": "m58-test.html", "label": "Module 58 · Test", "current": false}, {"href": "m58-lab.html", "label": "Module 58 · Lab", "current": false}, {"href": "m59-student.html", "label": "Module 59 · Student guide", "current": false}, {"href": "m59-notes.html", "label": "Module 59 · Teaching notes", "current": false}, {"href": "m59-test.html", "label": "Module 59 · Test", "current": false}, {"href": "m59-lab.html", "label": "Module 59 · Lab", "current": false}, {"href": "m60-student.html", "label": "Module 60 · Student guide", "current": false}, {"href": "m60-notes.html", "label": "Module 60 · Teaching notes", "current": false}, {"href": "m60-test.html", "label": "Module 60 · Test", "current": false}, {"href": "m60-lab.html", "label": "Module 60 · Lab", "current": false}, {"label": "Unit 3 · Gap analysis", "planned": true}, {"href": "visual-perfect-competition.html", "label": "Perfect competition · Visual summary", "current": false}]}, {"label": "Unit 4 · Imperfect Competition", "items": [{"href": "t41-textbook.html", "label": "Topic 4.1 · Textbook", "current": false}, {"href": "m61-student.html", "label": "Module 61 · Student guide", "current": false}, {"href": "m61-notes.html", "label": "Module 61 · Teaching notes", "current": false}, {"href": "m61-test.html", "label": "Module 61 · Test", "current": false}, {"href": "m61-lab.html", "label": "Module 61 · Lab", "current": false}, {"href": "m62-student.html", "label": "Module 62 · Student guide", "current": false}, {"href": "m62-notes.html", "label": "Module 62 · Teaching notes", "current": false}, {"href": "m62-test.html", "label": "Module 62 · Test", "current": false}, {"href": "m62-lab.html", "label": "Module 62 · Lab", "current": false}, {"href": "m63-student.html", "label": "Module 63 · Student guide", "current": false}, {"href": "m63-notes.html", "label": "Module 63 · Teaching notes", "current": false}, {"href": "m63-test.html", "label": "Module 63 · Test", "current": false}, {"href": "m63-lab.html", "label": "Module 63 · Lab", "current": false}, {"href": "visual-monopoly.html", "label": "Monopoly · Visual summary", "current": false}, {"href": "m67-student.html", "label": "Module 67 · Student guide", "current": false}, {"href": "m67-notes.html", "label": "Module 67 · Teaching notes", "current": false}, {"href": "m67-test.html", "label": "Module 67 · Test", "current": false}, {"href": "m67-lab.html", "label": "Module 67 · Lab", "current": false}, {"href": "m68-student.html", "label": "Module 68 · Student guide", "current": false}, {"href": "m68-notes.html", "label": "Module 68 · Teaching notes", "current": false}, {"href": "m68-test.html", "label": "Module 68 · Test", "current": false}, {"href": "m68-lab.html", "label": "Module 68 · Lab", "current": false}, {"href": "visual-monopolistic-competition.html", "label": "Monopolistic competition · Visual summary", "current": false}, {"href": "m64-student.html", "label": "Module 64 · Student guide", "current": false}, {"href": "m64-notes.html", "label": "Module 64 · Teaching notes", "current": false}, {"href": "m64-test.html", "label": "Module 64 · Test", "current": false}, {"href": "m64-lab.html", "label": "Module 64 · Lab", "current": false}, {"href": "m65-student.html", "label": "Module 65 · Student guide", "current": true}, {"href": "m65-notes.html", "label": "Module 65 · Teaching notes", "current": false}, {"href": "m65-test.html", "label": "Module 65 · Test", "current": false}, {"href": "m65-lab.html", "label": "Module 65 · Lab", "current": false}, {"href": "m66-student.html", "label": "Module 66 · Student guide", "current": false}, {"href": "m66-notes.html", "label": "Module 66 · Teaching notes", "current": false}, {"href": "m66-test.html", "label": "Module 66 · Test", "current": false}, {"href": "m66-lab.html", "label": "Module 66 · Lab", "current": false}, {"href": "visual-oligopoly.html", "label": "Oligopoly · Visual summary", "current": false}, {"label": "Unit 4 · Gap analysis", "planned": true}]}, {"label": "Unit 5 · Factor Markets", "items": [{"label": "Module 69 · Introduction and Factor Demand", "planned": true}, {"label": "Module 70 · The Markets for Land and Capital", "planned": true}, {"label": "Module 71 · The Market for Labor", "planned": true}, {"label": "Module 72 · The Cost-Minimising Input Combination", "planned": true}, {"label": "Module 73 · Theories of Income Distribution", "planned": true}, {"label": "Unit 5 · Gap analysis", "planned": true}]}, {"label": "Unit 6 · Market Failure and the Role of Government", "items": [{"label": "Modules 74–75 · Externalities", "planned": true}, {"label": "Module 76 · Public Goods", "planned": true}, {"label": "Module 77 · Public Policy to Promote Competition", "planned": true}, {"label": "Module 78 · Income Inequality and Income Distribution", "planned": true}, {"label": "Unit 6 · Gap analysis", "planned": true}]}, {"label": "Practice exams", "items": [{"href": "pe-units-1-2.html", "label": "Practice exam · Units 1 and 2", "current": false}]}, {"label": "Interactive", "items": [{"label": "PPC explorer", "planned": true}, {"label": "Supply and demand explorer", "planned": true}, {"label": "Elasticity and total revenue", "planned": true}, {"label": "Cost curves", "planned": true}, {"label": "Market structure comparison", "planned": true}]}], "prev": {"href": "m64-lab.html", "label": "Module 64 · Lab"}, "next": {"href": "m65-notes.html", "label": "Module 65 · Teaching notes"}, "variants": [{"href": "m65-student.html", "label": "Student", "current": true}, {"href": "m65-notes.html", "label": "Notes", "current": false}, {"href": "m65-test.html", "label": "Test", "current": false}, {"href": "m65-lab.html", "label": "Lab", "current": false}]};</script>
+<script src="assets/course.js"></script>
+</body>
+</html>

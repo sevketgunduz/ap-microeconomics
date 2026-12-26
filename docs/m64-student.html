@@ -1,0 +1,1706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 64 · Introduction to Oligopoly · AP Microeconomics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/course.css">
+<style>.page .bar{position:static;background:none;backdrop-filter:none}.page .bar-in{max-width:none;padding-inline:0}.page .wrap{max-width:none;padding-inline:0;padding-block:0 24px}.page .masthead{padding-block:10px 24px}</style></head>
+<body>
+<main class="page">
+<style>
+
+
+:root{
+  --paper:#f3f5f8;
+  --surface:#ffffff;
+  --surface-2:#eef1f6;
+  --ink:#15181f;
+  --ink-2:#4d5566;
+  --ink-3:#737c8e;
+  --rule:#d6dae2;
+  --rule-strong:#b3bac7;
+  --accent:#1d4e89;
+  --accent-soft:#e6edf7;
+  --down:#a3372a;
+  --down-soft:#fbeeeb;
+  --up:#1a6b55;
+  --up-soft:#e6f2ee;
+  --flag:#7a5310;
+  --flag-soft:#f8f0e0;
+  --shadow:0 1px 2px rgba(21,24,31,.06), 0 8px 24px rgba(21,24,31,.05);
+  --serif:"IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1218;
+    --surface:#171b23;
+    --surface-2:#1e232d;
+    --ink:#e8ebf1;
+    --ink-2:#a3adc0;
+    --ink-3:#7e8799;
+    --rule:#2c323d;
+    --rule-strong:#3c4351;
+    --accent:#7dabe2;
+    --accent-soft:#1a2634;
+    --down:#e5907f;
+    --down-soft:#2a1d1a;
+    --up:#6cc4a7;
+    --up-soft:#16291f;
+    --flag:#d8b169;
+    --flag-soft:#2a2418;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1218;
+  --surface:#171b23;
+  --surface-2:#1e232d;
+  --ink:#e8ebf1;
+  --ink-2:#a3adc0;
+  --ink-3:#7e8799;
+  --rule:#2c323d;
+  --rule-strong:#3c4351;
+  --accent:#7dabe2;
+  --accent-soft:#1a2634;
+  --down:#e5907f;
+  --down-soft:#2a1d1a;
+  --up:#6cc4a7;
+  --up-soft:#16291f;
+  --flag:#d8b169;
+  --flag-soft:#2a2418;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  margin:0;
+}
+.wrap{max-width:820px;margin:0 auto;padding-inline:18px;padding-block:0 72px}
+
+/* ---------- sticky bar ---------- */
+.bar{
+  position:sticky;
+  top:env(safe-area-inset-top, 0px);
+  z-index:40;
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.bar-in{
+  max-width:820px;margin:0 auto;padding-inline:18px;
+  display:flex;align-items:center;gap:14px;min-height:50px;flex-wrap:wrap;
+}
+.bar-title{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.progress{flex:1 1 140px;min-width:120px;display:flex;align-items:center;gap:9px}
+.progress-track{flex:1;height:5px;border-radius:3px;background:var(--rule);overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+.progress-num{font-family:var(--mono);font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar button{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+  background:none;border:1px solid var(--rule-strong);color:var(--ink-2);
+  padding:5px 10px;border-radius:4px;cursor:pointer;
+}
+.bar button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- masthead ---------- */
+.masthead{padding-block:40px 28px;border-bottom:2px solid var(--ink)}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 12px;
+}
+h1{
+  font-family:var(--serif);font-weight:700;font-size:clamp(30px,6.4vw,44px);
+  line-height:1.1;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em;
+}
+.standfirst{font-size:17.5px;color:var(--ink-2);margin:0;max-width:62ch}
+.source-line{
+  font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin-top:18px;
+  display:flex;gap:6px 18px;flex-wrap:wrap;
+}
+
+h2{
+  font-family:var(--serif);font-weight:600;font-size:clamp(21px,3.8vw,26px);
+  line-height:1.25;margin:0 0 10px;text-wrap:balance;
+}
+h3{font-family:var(--sans);font-weight:600;font-size:16px;margin:26px 0 8px;letter-spacing:.01em}
+p{margin:0 0 14px}
+a{color:var(--accent)}
+.section{padding-block:34px 4px}
+
+.kicker{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 8px;
+}
+
+/* ---------- entries ---------- */
+.entry{padding-block:34px 10px;border-top:1px solid var(--rule)}
+.entry-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.entry-num{
+  font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+.entry h2{margin:0;flex:1 1 auto;min-width:0}
+.mark{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 8px;border-radius:3px;white-space:nowrap;
+}
+.mark.exam{background:var(--accent-soft);color:var(--accent)}
+.mark.bg{background:var(--surface-2);color:var(--ink-3)}
+.defn{
+  background:var(--surface);border-left:3px solid var(--accent);
+  padding:14px 16px;border-radius:0 5px 5px 0;margin:14px 0 16px;box-shadow:var(--shadow);
+}
+.defn p{margin:0}
+.defn .lbl{
+  display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:5px;
+}
+.reading{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin:-6px 0 16px}
+
+.watch{
+  background:var(--down-soft);border:1px solid color-mix(in srgb, var(--down) 28%, transparent);
+  border-radius:5px;padding:13px 16px;margin:18px 0;
+}
+.watch p{margin:0;font-size:15.3px}
+.watch b{color:var(--down)}
+
+.notinbook{
+  background:var(--flag-soft);border:1px dashed color-mix(in srgb, var(--flag) 48%, transparent);
+  border-radius:5px;padding:13px 16px;margin:16px 0;
+}
+.notinbook p{margin:0;font-size:15.3px}
+.notinbook b{color:var(--flag)}
+
+.examples{margin:18px 0;display:flex;flex-direction:column;gap:12px}
+.ex{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.ex-n{
+  font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink-3);
+  border:1px solid var(--rule-strong);border-radius:3px;padding:1px 6px;margin-top:3px;white-space:nowrap;
+}
+.ex p{margin:0;font-size:15.3px}
+.ex .who{font-weight:600;color:var(--ink)}
+
+.connects{font-size:15.3px;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px;margin-top:6px}
+.connects b{color:var(--ink)}
+
+/* ---------- check yourself ---------- */
+.check{margin:20px 0 6px;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:14px 16px}
+.check > .lbl{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);display:block;margin-bottom:10px;
+}
+.q{margin-bottom:12px}
+.q:last-child{margin-bottom:0}
+.q > p{margin:0 0 7px;font-size:15.3px}
+.q .qn{font-family:var(--mono);font-weight:600;color:var(--accent);font-size:13.5px;margin-right:4px}
+details.reveal{border-top:1px dashed var(--rule)}
+details.reveal > summary{
+  list-style:none;cursor:pointer;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--accent);padding:7px 0 0;
+}
+details.reveal > summary::-webkit-details-marker{display:none}
+details.reveal > summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details.reveal[open] > summary::before{content:"▾ "}
+details.reveal > summary:hover{text-decoration:underline}
+details.reveal .ans{font-size:15.3px;color:var(--ink-2);padding:6px 0 4px}
+details.reveal .ans p{margin:0 0 8px}
+details.reveal .ans p:last-child{margin:0}
+
+.got{
+  display:flex;align-items:center;gap:8px;margin-top:16px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);
+  cursor:pointer;user-select:none;
+}
+.got input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--rule);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:420px}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);background:var(--surface-2);font-weight:600;
+}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.tight td,.tight th{padding:8px 12px;font-size:14.5px}
+
+/* ---------- widgets ---------- */
+.widget{
+  background:var(--surface);border:1px solid var(--rule-strong);border-radius:8px;
+  padding:18px;margin:26px 0;box-shadow:var(--shadow);
+}
+.widget-title{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 4px;
+}
+.widget h3{margin-top:0}
+.widget-note{font-size:14.5px;color:var(--ink-2);margin:12px 0 0}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+  border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink-2);
+  border-radius:16px;padding:5px 13px;cursor:pointer;transition:all .15s;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"],
+:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#0f1218}
+
+.cyclefig{width:100%;height:auto;display:block;overflow:visible}
+.figcap{font-size:14.5px;color:var(--ink-2);margin:10px 0 0;min-height:3em}
+.figcap b{color:var(--ink)}
+
+.svg-dim{opacity:.22;transition:opacity .2s}
+.svg-lit{opacity:1;transition:opacity .2s}
+
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0}
+.field label{
+  display:block;font-family:var(--mono);font-size:11px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:5px;
+}
+.field input[type=number]{
+  width:100%;font-family:var(--mono);font-size:16px;padding:8px 10px;
+  border:1px solid var(--rule-strong);border-radius:5px;background:var(--paper);color:var(--ink);
+}
+.field input[type=range]{width:100%;accent-color:var(--accent)}
+.field input:focus-visible,.chip:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-top:6px}
+.ro{background:var(--surface-2);padding:12px 14px}
+.ro .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:3px}
+.ro .v{font-family:var(--mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ro .v.hl{color:var(--accent)}
+
+/* ---------- quiz ---------- */
+.mcq{border-top:1px solid var(--rule);padding-top:18px;margin-top:18px}
+.mcq:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.mcq .stem{font-size:15.6px;margin:0 0 12px}
+.mcq .stem .qn{font-family:var(--mono);font-weight:600;color:var(--accent);margin-right:6px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{
+  display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+  font-family:var(--sans);font-size:15.2px;line-height:1.5;color:var(--ink);
+  background:var(--surface);border:1px solid var(--rule);border-radius:6px;
+  padding:10px 13px;cursor:pointer;transition:border-color .15s,background .15s;
+}
+.opt:hover{border-color:var(--accent)}
+.opt .ltr{font-family:var(--mono);font-weight:600;color:var(--ink-3);flex:0 0 auto}
+.opt .why{display:block;font-size:14.3px;color:var(--ink-2);margin-top:6px}
+.opt[data-state="right"]{border-color:var(--up);background:var(--up-soft)}
+.opt[data-state="right"] .ltr{color:var(--up)}
+.opt[data-state="wrong"]{border-color:var(--down);background:var(--down-soft)}
+.opt[data-state="wrong"] .ltr{color:var(--down)}
+.opt[disabled]{cursor:default}
+.score{
+  font-family:var(--mono);font-size:13px;color:var(--ink-2);
+  border:1px solid var(--rule-strong);border-radius:6px;padding:11px 14px;margin-top:20px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;
+}
+.score b{color:var(--ink);font-size:15px}
+
+.frq{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:15px 17px;margin:16px 0}
+.frq .stem{margin:0 0 6px;font-size:15.6px}
+.frq .pts{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.rubric{margin:8px 0 0;padding:0;list-style:none}
+.rubric li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:7px 0;border-top:1px dotted var(--rule);font-size:15.2px}
+.rubric li .pt{font-family:var(--mono);font-size:11.5px;color:var(--up);white-space:nowrap;padding-top:3px}
+
+.closing{background:var(--accent-soft);border-radius:8px;padding:20px 22px;margin-top:28px}
+.closing h2{margin-top:0}
+.closing ol{margin:0;padding-left:20px}
+.closing li{margin-bottom:10px;font-size:15.5px}
+.closing li:last-child{margin-bottom:0}
+
+.toc{columns:2 220px;column-gap:26px;margin:16px 0 0;padding:0;list-style:none}
+.toc li{break-inside:avoid;padding:3px 0;font-size:15px}
+.toc a{text-decoration:none;color:var(--ink)}
+.toc a:hover{color:var(--accent);text-decoration:underline}
+.toc .n{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin-right:7px;font-variant-numeric:tabular-nums}
+.toc .m{font-size:11px;color:var(--ink-3);margin-left:5px}
+
+.footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:12px;color:var(--ink-3);line-height:1.8}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  .bar,.got,.chips{display:none}
+  body{background:#fff}
+  details.reveal > *{display:block!important}
+  .entry{break-inside:avoid-page}
+}
+@media (max-width:520px){
+  .toc{columns:1}
+  .ro .v{font-size:19px}
+}
+
+/* ---------- Module 3 supplement ---------- */
+.mark.flag{background:var(--flag-soft);color:var(--flag)}
+.ppc-wrap{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:720px){.ppc-wrap{grid-template-columns:1fr 210px}}
+.ppc-svg{width:100%;height:auto;display:block;background:var(--surface);
+  border:1px solid var(--rule);border-radius:6px;cursor:crosshair;touch-action:none}
+.ppc-side{display:flex;flex-direction:column;gap:10px}
+.status{font-family:var(--mono);font-size:12.5px;padding:9px 11px;border-radius:5px;
+  border:1px solid var(--rule-strong);background:var(--surface-2);line-height:1.45}
+.status[data-s="on"]{border-color:color-mix(in srgb,var(--up) 45%,transparent);background:var(--up-soft);color:var(--up)}
+.status[data-s="in"]{border-color:var(--rule-strong);color:var(--ink-2)}
+.status[data-s="out"]{border-color:color-mix(in srgb,var(--down) 45%,transparent);background:var(--down-soft);color:var(--down)}
+.ppc-legend{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);line-height:1.6}
+.ppc-legend b{color:var(--ink-2);font-weight:600}
+.chips.tight{gap:6px}
+.tbl{overflow-x:auto;max-width:100%}
+.sumtable{width:100%;border-collapse:collapse;font-size:14.5px;margin:16px 0}
+.sumtable th,.sumtable td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.sumtable th{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.sumtable td.mk{font-family:var(--mono);font-size:12px;white-space:nowrap;color:var(--accent)}
+.sumtable td.mk.bgm{color:var(--ink-3)}
+.sumtable td.mk.flagm{color:var(--flag)}
+.final{background:var(--surface);border:1px solid var(--rule);border-radius:6px;
+  padding:18px 20px;margin:22px 0;box-shadow:var(--shadow)}
+.final ol{margin:0;padding-left:20px}
+.final li{margin:0 0 9px}
+.final li:last-child{margin-bottom:0}
+
+/* ---------- PPC explorer svg ---------- */
+.ppc-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.ppc-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.ppc-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.ppc-svg .al{font-family:var(--sans);font-size:12px;font-weight:600;fill:var(--ink-2)}
+.ppc-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ppc-svg .ghost{fill:none;stroke:var(--rule-strong);stroke-width:1.8;stroke-dasharray:6 5}
+.ppc-svg .cl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.ppc-svg .drop{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:3 3}
+.ppc-svg .pt{stroke:var(--surface);stroke-width:2}
+.ppc-svg .pt-on{fill:var(--up)}
+.ppc-svg .pt-in{fill:var(--ink-3)}
+.ppc-svg .pt-out{fill:var(--down)}
+
+
+/* ---------- Module 4 supplement ---------- */
+.two-panel{width:100%;height:auto;display:block;background:var(--surface);
+  border:1px solid var(--rule);border-radius:6px}
+.ca-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+@media (min-width:640px){.ca-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ca-grid .field{display:flex;flex-direction:column;gap:5px}
+.ca-grid .field span{font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-3)}
+.ca-grid .field b{color:var(--ink-2);font-weight:600;text-transform:none;letter-spacing:0}
+.ca-grid input{font-family:var(--mono);font-size:15px;padding:7px 9px;width:100%;
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);border-radius:5px}
+.ca-grid input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.catab{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 14px}
+.catab th,.catab td{border-bottom:1px solid var(--rule);padding:7px 9px;text-align:left}
+.catab th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600}
+.catab td.v{font-family:var(--mono);color:var(--ink)}
+.catab td.win{font-family:var(--mono);color:var(--up);font-weight:600}
+.dealrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:0 0 12px}
+.dealrow .field{display:flex;flex-direction:column;gap:5px;min-width:190px;flex:1}
+.dealrow .field span{font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-3)}
+.dealrow input{font-family:var(--mono);font-size:16px;padding:8px 10px;
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);border-radius:5px}
+.line-svg{width:100%;height:auto;display:block;margin:6px 0 2px}
+.line-svg g[hidden]{display:none}
+.line-svg .band{fill:var(--up-soft);stroke:none}
+.line-svg .axl{stroke:var(--ink);stroke-width:1.6}
+.line-svg .tk{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tlb{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg .edge{stroke:var(--up);stroke-width:2}
+.line-svg .edgel{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--up)}
+.line-svg .prop{stroke:var(--accent);stroke-width:2.4}
+.line-svg .propbad{stroke:var(--down);stroke-width:2.4}
+.line-svg .propl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.line-svg .propl.bad{fill:var(--down)}
+.two-panel .ax{stroke:var(--ink);stroke-width:1.6}
+.two-panel .tick{stroke:var(--ink-3);stroke-width:1.1}
+.two-panel .tl{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.two-panel .al{font-family:var(--sans);font-size:11.5px;font-weight:600;fill:var(--ink-2)}
+.two-panel .ph{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--ink-2)}
+.two-panel .curve{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round}
+.two-panel .slope{font-family:var(--mono);font-size:11px;fill:var(--accent)}
+.two-panel .drop{stroke:var(--rule-strong);stroke-width:1;stroke-dasharray:3 3}
+.two-panel .pt{stroke:var(--surface);stroke-width:2}
+.two-panel .pt-on{fill:var(--ink-2)}
+.two-panel .pt-out{fill:var(--up)}
+.two-panel .ptl{font-family:var(--mono);font-size:11px;fill:var(--ink-2)}
+.two-panel .ptl.good{fill:var(--up);font-weight:600}
+
+
+/* The inherited stylesheet styles .curve, .ax, .tick, .tl, .cl, .pt and .ptl only under .ppc-svg and
+   .two-panel, and its .line-svg .axl rule is for an axis LINE - so give the figure's own classes rules
+   under .line-svg. Without these the curves, axes and ticks have stroke:none and do not render. */
+.line-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.line-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg text.axl{stroke:none;font-family:var(--mono);font-size:12px;fill:var(--ink-2)}
+.line-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+.line-svg .cl{font-family:var(--mono);font-size:13px;font-weight:600;fill:var(--accent)}
+.line-svg .pt{stroke:var(--surface);stroke-width:2}
+.line-svg .pt-on{fill:var(--ink-2)}
+.line-svg .ptl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--ink-2)}
+/* Module 8 price-control figure */
+.pc-line{stroke:var(--down);stroke-width:2.2;stroke-dasharray:7 4}
+.pc-lab{font-family:var(--mono);font-size:12px;fill:var(--down)}
+.pc-gap{stroke:var(--ink-2);stroke-width:1.4}
+.pc-gl{font-family:var(--mono);font-size:11.5px;fill:var(--ink-2)}
+.pc-dwl{fill:var(--flag-soft);stroke:var(--flag);stroke-width:1}
+.pc-dl{font-family:var(--mono);font-size:11.5px;fill:var(--flag)}
+
+/* Module 9 quota figure */
+.qt-line{stroke:var(--down);stroke-width:2.2;stroke-dasharray:7 4}
+.qt-lab{font-family:var(--mono);font-size:12px;fill:var(--down)}
+.qt-rent{fill:var(--up-soft);stroke:var(--up);stroke-width:1}
+.qt-rl{font-family:var(--mono);font-size:11.5px;fill:var(--up)}
+
+/* Module 46: the base figure classes, the calculator and the sorter */
+.line-svg .ax{stroke:var(--ink);stroke-width:1.6}
+.line-svg text.axl{stroke:none;font-family:var(--mono);font-size:12px;fill:var(--ink-2)}
+.line-svg .tick{stroke:var(--ink-3);stroke-width:1.1}
+.line-svg .tl{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.line-svg .curve{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.line-svg .cl{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--accent)}
+.line-svg .pt{stroke:var(--surface);stroke-width:2}
+.line-svg .pt-on{fill:var(--ink-2)}
+.line-svg .ptl{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--ink-2)}
+.formula{font-family:var(--mono);font-size:13.5px;background:var(--surface-2);border-left:3px solid var(--accent);
+  padding:9px 12px;margin:10px 0;border-radius:0 6px 6px 0;line-height:1.5}
+.calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.calc-grid label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.calc-grid input{font-family:var(--mono);font-size:14px;padding:6px 8px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);color:var(--ink)}
+.two-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.way{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.way h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.way .big{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--accent)}
+.way .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+.way.mid .big{color:var(--up)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two-ways{grid-template-columns:1fr}}
+
+/* Module 47: the revenue bars and the elasticity zones */
+.line-svg .trbar{fill:var(--accent);opacity:.45}
+.line-svg .trbar.peak{fill:var(--up);opacity:.85}
+.line-svg .zone{font-family:var(--mono);font-size:11.5px;fill:var(--ink-3);text-anchor:middle}
+.line-svg .zone.unit{fill:var(--up);font-weight:600}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.case{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.case h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.case .big{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--accent)}
+.case .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+.case.up .big{color:var(--up)}
+.case.down .big{color:var(--down)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.cases{grid-template-columns:1fr}}
+
+/* Module 48: the two-panel supply figure and the identifier */
+.line-svg .curve.sup{stroke:var(--up)}
+.line-svg .cl.sup{fill:var(--up)}
+.line-svg .zone{font-family:var(--mono);font-size:11.5px;fill:var(--ink-3);text-anchor:middle}
+.ident-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.ident-grid label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.ident-grid input{font-family:var(--mono);font-size:14px;padding:6px 8px;border:1px solid var(--rule);
+  border-radius:6px;background:var(--surface);color:var(--ink)}
+.verdictbox{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;background:var(--surface-2);margin-top:12px}
+.verdictbox .big{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--accent);margin:0}
+.verdictbox .what{font-size:14px;margin:6px 0 0}
+.verdictbox .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:4px 0 0}
+.verdictbox.pos .big{color:var(--up)}
+.verdictbox.neg .big{color:var(--down)}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+@media (max-width:620px){.ident-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Module 49: the surplus blocks and the price line */
+.line-svg .cs-block{fill:var(--accent);opacity:.28;stroke:var(--accent);stroke-width:.8}
+.line-svg .ps-block{fill:var(--up);opacity:.28;stroke:var(--up);stroke-width:.8}
+.line-svg .pline{stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:6 4}
+.line-svg g[hidden]{display:none}
+.sorter .opts3{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.sorter .opts3 button{font:inherit;font-size:12.5px;padding:6px 11px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sorter .opts3 button:hover{border-color:var(--accent)}
+.sorter .verdict{margin-top:9px;font-size:13.5px}
+.sorter .verdict.ok{color:var(--up)}
+.sorter .verdict.no{color:var(--down)}
+
+/* Module 50: the surplus, revenue, cost and deadweight-loss areas */
+.line-svg .cs-area{fill:var(--accent);opacity:.26;stroke:var(--accent);stroke-width:.8}
+.line-svg .ps-area{fill:var(--up);opacity:.26;stroke:var(--up);stroke-width:.8}
+.line-svg .rev-area{fill:var(--ink-3);opacity:.30;stroke:var(--ink-2);stroke-width:.8}
+.line-svg .cost-area{fill:var(--amber-rule,#c98a1e);opacity:.30;stroke:var(--amber-rule,#c98a1e);stroke-width:.8}
+.line-svg .dwl-area{fill:var(--down);opacity:.42;stroke:var(--down);stroke-width:.8}
+.line-svg .qline{stroke:var(--ink-3);stroke-width:1.1;stroke-dasharray:4 3}
+.inc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.inc{border:1px solid var(--rule);border-radius:8px;padding:11px 13px;background:var(--surface-2)}
+.inc h4{margin:0 0 7px;font-size:13px;letter-spacing:.02em}
+.inc .big{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--accent);margin:0}
+.inc .step{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin:3px 0 0}
+@media (max-width:620px){.inc-grid{grid-template-columns:1fr}}
+
+/* Topic 2.9: the gain-from-trade triangle and the world-price line */
+.line-svg .gain-area{fill:var(--up);opacity:.38;stroke:var(--up);stroke-width:.8}
+.line-svg .wline{stroke:var(--accent);stroke-width:1.8;stroke-dasharray:7 4}
+
+/* Modules 64-66: payoff matrices, market graphs and bars */
+.line-svg .curve.d{stroke:var(--accent)}
+.line-svg .curve.mc{stroke:var(--down);stroke-width:3}
+.line-svg .cl.d{fill:var(--accent)}
+.line-svg .cl.mc{fill:var(--down)}
+.line-svg .r1{fill:var(--accent);opacity:.28;stroke:var(--accent);stroke-width:.8}
+.line-svg .r2{fill:var(--up);opacity:.28;stroke:var(--up);stroke-width:.8}
+.line-svg .dwl{fill:var(--ink-3);opacity:.34;stroke:var(--ink-3);stroke-width:.8}
+.line-svg .bar-a{fill:var(--up);opacity:.55;stroke:var(--up);stroke-width:1}
+.line-svg .bar-b{fill:var(--down);opacity:.45;stroke:var(--down);stroke-width:1}
+.line-svg .bar-c{fill:var(--ink-3);opacity:.3;stroke:var(--ink-3);stroke-width:1}
+.line-svg .pt-e{fill:var(--ink)}
+.mark.bgm{background:var(--surface-2);color:var(--ink-3)}
+.panel[hidden]{display:none}
+.tblscroll{overflow-x:auto;margin:10px 0}
+.tblscroll .tbl{margin:0}
+.pm{border-collapse:collapse;margin:12px auto;font-size:15px;width:auto;min-width:0}
+.pm th{font-weight:600;padding:8px 12px;text-align:center;vertical-align:middle;border:0}
+.pm td{border:1px solid var(--rule);padding:14px 18px;text-align:center;vertical-align:middle;min-width:118px;font-variant-numeric:tabular-nums}
+.pm .p1{color:var(--accent)} .pm .p2{color:var(--up)}
+.pm u{text-decoration-thickness:3px;text-underline-offset:4px;font-weight:700}
+.pm td.ne{outline:3px solid var(--ink);outline-offset:-4px}
+.pm tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+@media (max-width:560px){.pm{font-size:13px} .pm th{padding:5px 4px} .pm td{padding:11px 5px;min-width:0}}
+.pm-key{font-size:14px;color:var(--ink-3);text-align:center;margin:4px 0 10px}
+/* the inherited rule darkens the pressed chip's text in light mode too, unless data-theme is set */
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .chip[aria-pressed="true"]{color:#fff}}
+</style>
+<style id="entry-toggle-css">
+/* collapsible term entries: build/collapsible.py */
+:where(button.entry-toggle){padding:0;margin:0}
+button.entry-toggle{font:inherit;color:inherit;background:none;border:0;width:100%;text-align:left;cursor:pointer}
+button.entry-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;font-family:var(--mono);font-size:15px;color:var(--ink-3);padding-left:8px}
+.entry.closed button.entry-toggle::after{content:"\25B8"}
+.entry-sum{margin:2px 0 0;color:var(--ink-2);font-size:.97em}
+.entry-sum .entry-sum-l{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:8px}
+.entry-body[hidden],.entry-sum[hidden]{display:none!important}
+.entry.closed{padding-bottom:14px}
+.entry-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 18px}
+.entry-tools button{font:600 13px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--rule-strong);border-radius:999px;padding:6px 14px;cursor:pointer}
+.entry-tools button:hover{border-color:var(--accent);color:var(--accent)}
+.entry-tools .entry-count{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:4px}
+@media print{.entry-body[hidden]{display:block!important}.entry-sum,.entry-tools{display:none!important}button.entry-toggle::after{content:none}}
+</style>
+
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="bar-title">Micro &middot; Module 64</span>
+    <span class="progress">
+      <span class="progress-track"><span class="progress-fill" id="pfill"></span></span>
+      <span class="progress-num" id="pnum">0 / 17</span>
+    </span>
+    <button type="button" id="resetBtn">Reset progress</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<p class="eyebrow">AP Microeconomics &middot; Unit 4 &middot; Student guide</p>
+  <h1>Introduction to Oligopoly</h1>
+  <p class="standfirst">Seventeen terms about markets with only a few sellers. Follow two firms that sell the same product: see what they could earn together, why each one wants to break the deal, and why the market ends up between monopoly and perfect competition.</p>
+  <div class="source-line">
+    <span>Krugman pp. 638&ndash;643</span><span>&middot;</span>
+    <span>17 terms</span><span>&middot;</span><span>Topic 4.5</span><span>&middot;</span><span>1&ndash;2 periods</span>
+  </div>
+<section class="section" id="howto">
+  <h2>How to use this guide</h2>
+  <p>Entries 1 to 5 say what an oligopoly is. Entries 6 to 14 follow one market from working together to breaking the deal, and they matter most for the exam. Entries 15 to 17 are background.</p>
+  <ul>
+    <li><b>&#9733; Exam</b> means the exam can test it. <b>&#9675; Background</b> helps you understand but is not tested by name.</li>
+    <li><b>&#9733; &#9873;</b> means it is examinable <b>and Module 64 does not teach it</b>. Entries
+      2 and 14 carry the flag.</li>
+    <li>Every entry ends with two <b>Check yourself</b> questions. Answer them before opening the
+      answer, then tick <b>Got it</b>.</li>
+  </ul>
+  <div class="flag">
+    <p><b>The one idea.</b> Together the firms want the monopoly output. Alone, each one wants to produce a little more. When both do, the price falls,
+    both earn less, and buyers gain.</p>
+  </div>
+</section>
+
+<section class="section" id="diagram1">
+  <h2>Two firms, four outcomes: the lysine market</h2>
+  <p>These are your textbook&rsquo;s numbers (pages 639&ndash;640). Marginal cost is zero, so each rectangle is a firm&rsquo;s profit.</p>
+  <div class="tblscroll"><table class="tbl"><tbody>
+<tr><th></th><th>Cartel</th><th>One firm cheats</th><th>Both cheat</th><th>Perfect competition</th></tr>
+<tr><td>Outputs</td><td>30 and 30</td><td>40 and 30</td><td>40 and 40</td><td>120 in all</td></tr>
+<tr><td>Price</td><td>$6</td><td>$5</td><td>$4</td><td>$0</td></tr>
+<tr><td>Firm 1&rsquo;s profit</td><td>$180 million</td><td>$200 million</td><td>$160 million</td><td>$0 million</td></tr>
+<tr><td>Firm 2&rsquo;s profit</td><td>$180 million</td><td>$150 million</td><td>$160 million</td><td>$0 million</td></tr>
+<tr><td>Total profit</td><td>$360 million</td><td>$350 million</td><td>$320 million</td><td>$0 million</td></tr>
+<tr><td>Deadweight loss</td><td>$180 million</td><td>$125 million</td><td>$80 million</td><td>$0 million</td></tr>
+</tbody></table></div>
+  <div class="widget" data-widget>
+    <div class="widget-title">What do the two firms do?</div>
+    <div class="chips">
+      <button type="button" class="chip" aria-pressed="true" data-k="0">Cartel: 30 and 30</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="1">Firm 1 cheats: 40 and 30</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="2">Both cheat: 40 and 40</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="3">Perfect competition</button>
+    </div>
+    <div class="panel" data-k="0">
+<svg class="line-svg" viewBox="0 0 680 400" role="img" aria-label="Lysine demand from $12 to 120 million pounds. Firm 1 sells 30 and Firm 2 sells 30 at $6; the grey triangle is the deadweight loss, $180 million">
+<line class="ax" x1="80" y1="25" x2="80" y2="350"></line><line class="ax" x1="80" y1="350" x2="640" y2="350"></line><text class="axl" x="16" y="18" text-anchor="start">Price per pound</text><text class="axl" x="640" y="392" text-anchor="end">Millions of pounds of lysine</text>
+<polygon class="r1" points="80,350 80,204.6 204.8,204.6 204.8,350"></polygon>
+<polygon class="r2" points="204.8,350 204.8,204.6 329.6,204.6 329.6,350"></polygon>
+<polygon class="dwl" points="329.6,350 329.6,204.6 579.2,350"></polygon>
+<text class="ptl" x="142.4" y="277.3" text-anchor="middle">$180</text>
+<text class="ptl" x="267.2" y="277.3" text-anchor="middle">$180</text>
+<polyline class="curve d" points="80,59.2 579.2,350"></polyline>
+<polyline class="curve mc" points="80,350 579.2,350"></polyline>
+<line class="tick" x1="76" y1="204.6" x2="80" y2="204.6"></line><text class="tl" x="70" y="208.6" text-anchor="end">$6</text>
+<line class="tick" x1="76" y1="59.2" x2="80" y2="59.2"></line><text class="tl" x="70" y="63.2" text-anchor="end">$12</text>
+<line class="tick" x1="204.8" y1="350" x2="204.8" y2="354"></line><text class="tl" x="204.8" y="368" text-anchor="middle">30</text>
+<line class="tick" x1="329.6" y1="350" x2="329.6" y2="354"></line><text class="tl" x="329.6" y="368" text-anchor="middle">60</text>
+<line class="tick" x1="454.4" y1="350" x2="454.4" y2="354"></line><text class="tl" x="454.4" y="368" text-anchor="middle">90</text>
+<line class="tick" x1="579.2" y1="350" x2="579.2" y2="354"></line><text class="tl" x="579.2" y="368" text-anchor="middle">120</text>
+<line class="qline" x1="329.6" y1="350" x2="329.6" y2="204.6"></line><line class="qline" x1="80" y1="204.6" x2="329.6" y2="204.6"></line>
+<circle class="pt pt-e" cx="329.6" cy="204.6" r="5.5"></circle>
+<text class="cl d" x="140.1" y="81.9" text-anchor="start">D</text>
+<text class="cl mc" x="608" y="344" text-anchor="start">MC</text>
+</svg>
+<div class="readouts"><div class="ro"><span class="k">Firm 1 earns</span><span class="v">$180 million</span></div><div class="ro"><span class="k">Firm 2 earns</span><span class="v">$180 million</span></div><div class="ro"><span class="k">Together</span><span class="v">$360 million</span></div><div class="ro"><span class="k">Deadweight loss</span><span class="v hl">$180 million</span></div></div>
+<p class="figcap">Blue: Firm 1&rsquo;s profit. Green: Firm 2&rsquo;s. Grey: the deadweight loss. Of these four cases, the cartel gives the firms the most and costs society the most.</p>
+    </div>
+    <div class="panel" data-k="1" hidden>
+<svg class="line-svg" viewBox="0 0 680 400" role="img" aria-label="Lysine demand from $12 to 120 million pounds. Firm 1 sells 40 and Firm 2 sells 30 at $5; the grey triangle is the deadweight loss, $125 million">
+<line class="ax" x1="80" y1="25" x2="80" y2="350"></line><line class="ax" x1="80" y1="350" x2="640" y2="350"></line><text class="axl" x="16" y="18" text-anchor="start">Price per pound</text><text class="axl" x="640" y="392" text-anchor="end">Millions of pounds of lysine</text>
+<polygon class="r1" points="80,350 80,228.8 246.4,228.8 246.4,350"></polygon>
+<polygon class="r2" points="246.4,350 246.4,228.8 371.2,228.8 371.2,350"></polygon>
+<polygon class="dwl" points="371.2,350 371.2,228.8 579.2,350"></polygon>
+<text class="ptl" x="163.2" y="289.4" text-anchor="middle">$200</text>
+<text class="ptl" x="308.8" y="289.4" text-anchor="middle">$150</text>
+<polyline class="curve d" points="80,59.2 579.2,350"></polyline>
+<polyline class="curve mc" points="80,350 579.2,350"></polyline>
+<line class="tick" x1="76" y1="228.8" x2="80" y2="228.8"></line><text class="tl" x="70" y="232.8" text-anchor="end">$5</text>
+<line class="tick" x1="76" y1="59.2" x2="80" y2="59.2"></line><text class="tl" x="70" y="63.2" text-anchor="end">$12</text>
+<line class="tick" x1="204.8" y1="350" x2="204.8" y2="354"></line><text class="tl" x="204.8" y="368" text-anchor="middle">30</text>
+<line class="tick" x1="371.2" y1="350" x2="371.2" y2="354"></line><text class="tl" x="371.2" y="368" text-anchor="middle">70</text>
+<line class="tick" x1="579.2" y1="350" x2="579.2" y2="354"></line><text class="tl" x="579.2" y="368" text-anchor="middle">120</text>
+<line class="qline" x1="371.2" y1="350" x2="371.2" y2="228.8"></line><line class="qline" x1="80" y1="228.8" x2="371.2" y2="228.8"></line>
+<circle class="pt pt-e" cx="371.2" cy="228.8" r="5.5"></circle>
+<text class="cl d" x="140.1" y="81.9" text-anchor="start">D</text>
+<text class="cl mc" x="608" y="344" text-anchor="start">MC</text>
+</svg>
+<div class="readouts"><div class="ro"><span class="k">Firm 1 earns</span><span class="v">$200 million</span></div><div class="ro"><span class="k">Firm 2 earns</span><span class="v">$150 million</span></div><div class="ro"><span class="k">Together</span><span class="v">$350 million</span></div><div class="ro"><span class="k">Deadweight loss</span><span class="v hl">$125 million</span></div></div>
+<p class="figcap">Firm 1 breaks the deal and gains $20 million. Firm 2 loses $30 million. The price falls to $5, and the grey triangle shrinks.</p>
+    </div>
+    <div class="panel" data-k="2" hidden>
+<svg class="line-svg" viewBox="0 0 680 400" role="img" aria-label="Lysine demand from $12 to 120 million pounds. Firm 1 sells 40 and Firm 2 sells 40 at $4; the grey triangle is the deadweight loss, $80 million">
+<line class="ax" x1="80" y1="25" x2="80" y2="350"></line><line class="ax" x1="80" y1="350" x2="640" y2="350"></line><text class="axl" x="16" y="18" text-anchor="start">Price per pound</text><text class="axl" x="640" y="392" text-anchor="end">Millions of pounds of lysine</text>
+<polygon class="r1" points="80,350 80,253.1 246.4,253.1 246.4,350"></polygon>
+<polygon class="r2" points="246.4,350 246.4,253.1 412.8,253.1 412.8,350"></polygon>
+<polygon class="dwl" points="412.8,350 412.8,253.1 579.2,350"></polygon>
+<text class="ptl" x="163.2" y="301.5" text-anchor="middle">$160</text>
+<text class="ptl" x="329.6" y="301.5" text-anchor="middle">$160</text>
+<polyline class="curve d" points="80,59.2 579.2,350"></polyline>
+<polyline class="curve mc" points="80,350 579.2,350"></polyline>
+<line class="tick" x1="76" y1="253.1" x2="80" y2="253.1"></line><text class="tl" x="70" y="257.1" text-anchor="end">$4</text>
+<line class="tick" x1="76" y1="59.2" x2="80" y2="59.2"></line><text class="tl" x="70" y="63.2" text-anchor="end">$12</text>
+<line class="tick" x1="204.8" y1="350" x2="204.8" y2="354"></line><text class="tl" x="204.8" y="368" text-anchor="middle">30</text>
+<line class="tick" x1="412.8" y1="350" x2="412.8" y2="354"></line><text class="tl" x="412.8" y="368" text-anchor="middle">80</text>
+<line class="tick" x1="579.2" y1="350" x2="579.2" y2="354"></line><text class="tl" x="579.2" y="368" text-anchor="middle">120</text>
+<line class="qline" x1="412.8" y1="350" x2="412.8" y2="253.1"></line><line class="qline" x1="80" y1="253.1" x2="412.8" y2="253.1"></line>
+<circle class="pt pt-e" cx="412.8" cy="253.1" r="5.5"></circle>
+<text class="cl d" x="140.1" y="81.9" text-anchor="start">D</text>
+<text class="cl mc" x="608" y="344" text-anchor="start">MC</text>
+</svg>
+<div class="readouts"><div class="ro"><span class="k">Firm 1 earns</span><span class="v">$160 million</span></div><div class="ro"><span class="k">Firm 2 earns</span><span class="v">$160 million</span></div><div class="ro"><span class="k">Together</span><span class="v">$320 million</span></div><div class="ro"><span class="k">Deadweight loss</span><span class="v hl">$80 million</span></div></div>
+<p class="figcap">Both produce 40. Neither gains by changing alone, and each earns $20 million less than with the deal. Buyers get 80 million pounds at $4.</p>
+    </div>
+    <div class="panel" data-k="3" hidden>
+<svg class="line-svg" viewBox="0 0 680 400" role="img" aria-label="Lysine demand from $12 to 120 million pounds. Firm 1 sells 60 and Firm 2 sells 60 at $0; the grey triangle is the deadweight loss, $0 million">
+<line class="ax" x1="80" y1="25" x2="80" y2="350"></line><line class="ax" x1="80" y1="350" x2="640" y2="350"></line><text class="axl" x="16" y="18" text-anchor="start">Price per pound</text><text class="axl" x="640" y="392" text-anchor="end">Millions of pounds of lysine</text>
+<polyline class="curve d" points="80,59.2 579.2,350"></polyline>
+<polyline class="curve mc" points="80,350 579.2,350"></polyline>
+<line class="tick" x1="76" y1="59.2" x2="80" y2="59.2"></line><text class="tl" x="70" y="63.2" text-anchor="end">$12</text>
+<line class="tick" x1="204.8" y1="350" x2="204.8" y2="354"></line><text class="tl" x="204.8" y="368" text-anchor="middle">30</text>
+<line class="tick" x1="329.6" y1="350" x2="329.6" y2="354"></line><text class="tl" x="329.6" y="368" text-anchor="middle">60</text>
+<line class="tick" x1="454.4" y1="350" x2="454.4" y2="354"></line><text class="tl" x="454.4" y="368" text-anchor="middle">90</text>
+<line class="tick" x1="579.2" y1="350" x2="579.2" y2="354"></line><text class="tl" x="579.2" y="368" text-anchor="middle">120</text>
+<circle class="pt pt-e" cx="579.2" cy="350" r="5.5"></circle>
+<text class="cl d" x="140.1" y="81.9" text-anchor="start">D</text>
+<text class="cl mc" x="608" y="344" text-anchor="start">MC</text>
+</svg>
+<div class="readouts"><div class="ro"><span class="k">Firm 1 earns</span><span class="v">$0 million</span></div><div class="ro"><span class="k">Firm 2 earns</span><span class="v">$0 million</span></div><div class="ro"><span class="k">Together</span><span class="v">$0 million</span></div><div class="ro"><span class="k">Deadweight loss</span><span class="v hl">$0 million</span></div></div>
+<p class="figcap">Price equals marginal cost. There is no profit and no deadweight loss. This is the measuring stick, not a forecast for two firms.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="diagram2">
+  <h2>Why does one firm want to produce more?</h2>
+  <p>The cartel sells 60 million pounds at $6. One firm adds 10 million, and the price falls to $5. Change the number of firms that share the 60 million.</p>
+  <div class="widget" data-widget>
+    <div class="widget-title">How many firms share the market?</div>
+    <div class="chips">
+      <button type="button" class="chip" aria-pressed="true" data-k="0">1: a monopolist</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="1">2 firms</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="2">3 firms</button>
+      <button type="button" class="chip" aria-pressed="false" data-k="3">6 firms</button>
+    </div>
+    <div class="panel" data-k="0">
+<svg class="line-svg" viewBox="0 0 680 400" role="img" aria-label="Bars: quantity effect plus 50, price effect minus 60, change in profit -10, in millions of dollars">
+<line class="ax" x1="80" y1="25" x2="80" y2="350"></line><line class="ax" x1="80" y1="350" x2="640" y2="350"></line><text class="axl" x="16" y="18" text-anchor="start">$ millions</text><text class="axl" x="640" y="392" text-anchor="end"></text>
+<polygon class="bar-a" points="145,204.6 145,83.5 249,83.5 249,204.6"></polygon>
+<polygon class="bar-b" points="288,350 288,204.6 392,204.6 392,350"></polygon>
+<polygon class="bar-b" points="431,228.8 431,204.6 535,204.6 535,228.8"></polygon>
+<polyline class="curve mc" points="80,204.6 600,204.6"></polyline>
+<text class="ptl" x="197" y="372" text-anchor="middle">Quantity effect</text>
+<text class="ptl" x="197" y="75.5" text-anchor="middle">+$50</text>
+<text class="ptl" x="340" y="372" text-anchor="middle">Price effect</text>
+<text class="ptl" x="340" y="196.6" text-anchor="middle">&minus;$60</text>
+<text class="ptl" x="483" y="372" text-anchor="middle">Change in profit</text>
+<text class="ptl" x="483" y="196.6" text-anchor="middle">&minus;$10</text>
+</svg>
+<p class="figcap">A monopolist sells 60 million pounds before the change. Adding 10 million brings in 10 &times; $5 = $50 million and loses $1 on each of its own 60 million. <b>It should not expand.</b></p>
+    </div>
+    <div class="panel" data-k="1" hidden>
+<svg class="line-svg" viewBox="0 0 680 400" role="img" aria-label="Bars: quantity effect plus 50, price effect minus 30, change in profit 20, in millions of dollars">
+<line class="ax" x1="80" y1="25" x2="80" y2="350"></line><line class="ax" x1="80" y1="350" x2="640" y2="350"></line><text class="axl" x="16" y="18" text-anchor="start">$ millions</text><text class="axl" x="640" y="392" text-anchor="end"></text>
+<polygon class="bar-a" points="145,204.6 145,83.5 249,83.5 249,204.6"></polygon>
+<polygon class="bar-b" points="288,277.3 288,204.6 392,204.6 392,277.3"></polygon>
+<polygon class="bar-a" points="431,204.6 431,156.2 535,156.2 535,204.6"></polygon>
+<polyline class="curve mc" points="80,204.6 600,204.6"></polyline>
+<text class="ptl" x="197" y="372" text-anchor="middle">Quantity effect</text>
+<text class="ptl" x="197" y="75.5" text-anchor="middle">+$50</text>
+<text class="ptl" x="340" y="372" text-anchor="middle">Price effect</text>
+<text class="ptl" x="340" y="196.6" text-anchor="middle">&minus;$30</text>
+<text class="ptl" x="483" y="372" text-anchor="middle">Change in profit</text>
+<text class="ptl" x="483" y="148.2" text-anchor="middle">+$20</text>
+</svg>
+<p class="figcap">One of two equal firms sells 30 million pounds before the change. Adding 10 million brings in 10 &times; $5 = $50 million and loses $1 on each of its own 30 million. <b>It wants to expand.</b></p>
+    </div>
+    <div class="panel" data-k="2" hidden>
+<svg class="line-svg" viewBox="0 0 680 400" role="img" aria-label="Bars: quantity effect plus 50, price effect minus 20, change in profit 30, in millions of dollars">
+<line class="ax" x1="80" y1="25" x2="80" y2="350"></line><line class="ax" x1="80" y1="350" x2="640" y2="350"></line><text class="axl" x="16" y="18" text-anchor="start">$ millions</text><text class="axl" x="640" y="392" text-anchor="end"></text>
+<polygon class="bar-a" points="145,204.6 145,83.5 249,83.5 249,204.6"></polygon>
+<polygon class="bar-b" points="288,253.1 288,204.6 392,204.6 392,253.1"></polygon>
+<polygon class="bar-a" points="431,204.6 431,131.9 535,131.9 535,204.6"></polygon>
+<polyline class="curve mc" points="80,204.6 600,204.6"></polyline>
+<text class="ptl" x="197" y="372" text-anchor="middle">Quantity effect</text>
+<text class="ptl" x="197" y="75.5" text-anchor="middle">+$50</text>
+<text class="ptl" x="340" y="372" text-anchor="middle">Price effect</text>
+<text class="ptl" x="340" y="196.6" text-anchor="middle">&minus;$20</text>
+<text class="ptl" x="483" y="372" text-anchor="middle">Change in profit</text>
+<text class="ptl" x="483" y="123.9" text-anchor="middle">+$30</text>
+</svg>
+<p class="figcap">One of three equal firms sells 20 million pounds before the change. Adding 10 million brings in 10 &times; $5 = $50 million and loses $1 on each of its own 20 million. <b>It wants to expand.</b></p>
+    </div>
+    <div class="panel" data-k="3" hidden>
+<svg class="line-svg" viewBox="0 0 680 400" role="img" aria-label="Bars: quantity effect plus 50, price effect minus 10, change in profit 40, in millions of dollars">
+<line class="ax" x1="80" y1="25" x2="80" y2="350"></line><line class="ax" x1="80" y1="350" x2="640" y2="350"></line><text class="axl" x="16" y="18" text-anchor="start">$ millions</text><text class="axl" x="640" y="392" text-anchor="end"></text>
+<polygon class="bar-a" points="145,204.6 145,83.5 249,83.5 249,204.6"></polygon>
+<polygon class="bar-b" points="288,228.8 288,204.6 392,204.6 392,228.8"></polygon>
+<polygon class="bar-a" points="431,204.6 431,107.7 535,107.7 535,204.6"></polygon>
+<polyline class="curve mc" points="80,204.6 600,204.6"></polyline>
+<text class="ptl" x="197" y="372" text-anchor="middle">Quantity effect</text>
+<text class="ptl" x="197" y="75.5" text-anchor="middle">+$50</text>
+<text class="ptl" x="340" y="372" text-anchor="middle">Price effect</text>
+<text class="ptl" x="340" y="196.6" text-anchor="middle">&minus;$10</text>
+<text class="ptl" x="483" y="372" text-anchor="middle">Change in profit</text>
+<text class="ptl" x="483" y="99.7" text-anchor="middle">+$40</text>
+</svg>
+<p class="figcap">One of six equal firms sells 10 million pounds before the change. Adding 10 million brings in 10 &times; $5 = $50 million and loses $1 on each of its own 10 million. <b>It wants to expand.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sorter">
+  <h2>Together, by price or by quantity?</h2>
+  <p>Fifteen short stories. How are the firms behaving?</p>
+  <div class="widget sorter" id="sortWidget">
+    <div class="widget-title">What kind of behavior is it?</div>
+    <p class="stem" id="sortStem"></p>
+    <div class="opts3">
+      <button type="button" data-a="coll">Collusion</button>
+      <button type="button" data-a="price">Price competition</button>
+      <button type="button" data-a="qty">Quantity competition</button>
+    </div>
+    <p class="verdict" id="sortVerdict"></p>
+    <div class="chips">
+      <button type="button" class="chip" id="sortNext">Next case</button>
+      <span class="progress-num" id="sortScore">0 / 0</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="entries">
+  <h2>The seventeen terms</h2>
+</section>
+
+<div class="entry-tools" id="entryTools"><button type="button" id="expandAll">Expand all</button><button type="button" id="collapseAll">Collapse all</button><span class="entry-count" id="entryCount"></span></div>
+
+<article class="entry" id="e1">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e1-body"><span class="entry-num">01</span><h2>Oligopoly</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A market with only a few sellers, whose decisions affect one another.</p>
+  <div class="entry-body" id="e1-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A market with only <b>a few sellers</b>, whose decisions affect one another.</p></div>
+  <p class="reading">Textbook page 638.</p>
+
+  <p>There is no magic number. Two, four or eight firms can all be an oligopoly. What matters is that each firm is large enough for the
+others to notice what it does.</p>
+  <p>It is one kind of <b>imperfect competition</b>. Like a monopolist, an oligopolist has some power over price. Unlike a
+monopolist, it has rivals. The products can be identical, like steel, or differentiated, like cars.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Do not count shops. Count firms that compete for the same buyers.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Aircraft.</span> Two companies make most of the world&rsquo;s large passenger planes.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Cola.</span> Two firms sell most of it, and each watches the other&rsquo;s prices and advertisements.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Not haircuts.</span> A big city has hundreds of salons. That is monopolistic competition.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> Firms stay few because of <a href="#e2">high barriers to entry</a> (entry 2); being few makes them <a href="#e3">interdependent</a> (entry 3); the simplest case is a <a href="#e5">duopoly</a> (entry 5); <a href="#e4">concentration measures</a> (entry 4) help you to spot one.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">1.1</span> Four companies sell 90% of a country&rsquo;s mobile phone services. Which market structure is it?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>An oligopoly: a few large firms.</p></div></details></div>
+    <div class="q"><p><span class="qn">1.2</span> What does an oligopolist have in common with a monopolist?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Some power over price: its price can be above marginal cost.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got1"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e2">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e2-body"><span class="entry-num">02</span><h2>High barriers to entry</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Something that makes it hard for new firms to enter, so the sellers stay few and can keep an economic profit.</p>
+  <div class="entry-body" id="e2-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Something that makes it <b>hard for new firms to enter</b>, so the sellers stay few and can keep an economic profit.</p></div>
+  <p class="reading">Not in Module 64. You met barriers in Modules 57 and 61.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 64 &mdash; learn it from here.</b> This module describes an oligopoly by its <b>few sellers</b> only. The exam adds a second feature: <b>high barriers to entry</b>. Give both when you are asked to describe an oligopoly.</p></div>
+
+  <p>Profit normally attracts new firms. In an oligopoly it does attract them, but most cannot get in. The usual barriers are the same as for
+monopoly: very large start-up costs and <b>economies of scale</b>, control of a key input, patents and government licenses.</p>
+  <p>This is the clearest difference from monopolistic competition. There, entry is free and economic profit goes to zero in the long
+run. In an oligopoly an economic profit <b>can last</b>.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Few firms today is not enough. If entry were easy, profit would bring more firms and the market would stop being an oligopoly.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Aircraft.</span> Designing a new airliner costs billions of dollars before the first one is sold.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Mobile networks.</span> The government gives out only a few radio licenses.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">No barrier.</span> A food truck needs a van and a permit, so food trucks are not an oligopoly.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> They keep an <a href="#e1">oligopoly</a> (entry 1) an oligopoly, and they show up as <a href="#e4">high concentration</a> (entry 4).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">2.1</span> An oligopoly earns an economic profit for ten years. What must be true about entry?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>There are high barriers to entry. With free entry the profit would disappear.</p></div></details></div>
+    <div class="q"><p><span class="qn">2.2</span> Why do large economies of scale work as a barrier?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>A small new firm would have a much higher average total cost than the big firms.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got2"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e3">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e3-body"><span class="entry-num">03</span><h2>Interdependence</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Each firm&rsquo;s profit depends on its own choice and its rivals&rsquo; choices.</p>
+  <div class="entry-body" id="e3-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Each firm&rsquo;s profit depends on <b>its own choice and its rivals&rsquo; choices</b>.</p></div>
+  <p class="reading">Textbook page 638.</p>
+
+  <p>A wheat farmer does not care what the next farmer plants. A monopolist has no rivals to think about. An oligopolist must ask: <b>what will the
+others do, and how will they react to me?</b></p>
+  <p>So &ldquo;find where MR = MC&rdquo; is not enough here. The firm&rsquo;s own marginal revenue changes when its rival changes its output or price.
+Exams call this <b>mutual interdependence</b>, and it is the feature that no other market structure has.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Interdependent does not mean friendly. Firms can be interdependent and fight every day.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Airlines.</span> One cuts the fare on a route; the other loses passengers the same day.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Lysine.</span> Firm 1 makes $180 million if Firm 2 produces 30, but only $150 million if Firm 2 produces 40.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Not wheat.</span> One farm&rsquo;s harvest is too small to change anyone else&rsquo;s price.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It comes from being an <a href="#e1">oligopoly</a> (entry 1), and it is why both <a href="#e7">collusion</a> (entry 7) and <a href="#e12">noncooperative behavior</a> (entry 12) are possible.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">3.1</span> Two gas stations face each other. One raises its price and waits to see what the other does. Which idea is this?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Interdependence.</p></div></details></div>
+    <div class="q"><p><span class="qn">3.2</span> Why is a perfectly competitive firm not interdependent with its rivals?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Each firm is too small to affect the market price or any other firm&rsquo;s profit.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got3"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e4">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e4-body"><span class="entry-num">04</span><h2>Concentration measures</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Numbers that show how much of a market the largest firms have.</p>
+  <div class="entry-body" id="e4-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Numbers that show <b>how much of a market the largest firms have</b>.</p></div>
+  <p class="reading">Textbook pages 638 and 643, from Module 57.</p>
+
+  <p>The <b>four-firm concentration ratio</b> adds the market shares of the four largest firms. The <b>Herfindahl&ndash;Hirschman index</b> (HHI)
+squares every firm&rsquo;s share and adds the squares, so large firms count for more.</p>
+  <p>Your textbook&rsquo;s search engines have shares of 44, 29, 13, 6, 5 and 3. The ratio is 44 + 29 + 13 + 6 = <b>92%</b>. The HHI is 1,936 + 841 +
+169 + 36 + 25 + 9 = <b>3,016</b>. Both are high, so this is likely to be an oligopoly.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Square first, then add. Adding the shares and then squaring gives 10,000 for every market.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Four equal firms.</span> Ratio 100%; HHI 4 &times; 25&sup2; = 2,500.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">One firm.</span> Ratio 100%; HHI 100&sup2; = 10,000, the highest possible.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">A hundred equal firms.</span> Ratio 4%; HHI 100 &times; 1&sup2; = 100.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> They help you to recognize an <a href="#e1">oligopoly</a> (entry 1); behind a high number there are usually <a href="#e2">barriers to entry</a> (entry 2).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">4.1</span> Five firms have shares of 40, 30, 15, 10 and 5. What is the four-firm concentration ratio?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>40 + 30 + 15 + 10 = 95%.</p></div></details></div>
+    <div class="q"><p><span class="qn">4.2</span> Two markets have the same four-firm ratio. How can their HHIs differ?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>One of them may have one very large firm. Squaring gives that firm more weight.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got4"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e5">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e5-body"><span class="entry-num">05</span><h2>Duopoly</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>An oligopoly with exactly two firms.</p>
+  <div class="entry-body" id="e5-body">
+  <div class="defn"><span class="lbl">Definition</span><p>An oligopoly with <b>exactly two</b> firms. Each one is a duopolist.</p></div>
+  <p class="reading">Textbook page 638.</p>
+
+  <p>Two is the smallest number of firms that can be interdependent, so economists start there. Your textbook uses two makers of
+<b>lysine</b>, a product added to animal feed.</p>
+  <p>Buyers want 120 million pounds at a price of zero, and 10 million fewer for each extra dollar: <b>P = 12 &minus; Q/10</b>, with Q in millions of pounds.
+Once a firm has its factory, one more pound costs nothing to make: <b>marginal cost is zero</b>. So profit here is simply the money from sales.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Marginal cost is zero only to keep the example simple. In most exam questions it is not, so check before you use revenue as profit.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">At $6.</span> Buyers want 60 million pounds, and revenue is $6 &times; 60 = $360 million.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">At $4.</span> They want 80 million, and revenue is $320 million.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">At $0.</span> They want 120 million, and revenue is zero.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the simplest <a href="#e1">oligopoly</a> (entry 1); its two extremes are <a href="#e6">the competitive outcome</a> (entry 6) and <a href="#e9">the joint-profit maximum</a> (entry 9).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">5.1</span> Use the lysine demand. What is the price if Firm 1 sells 50 and Firm 2 sells 30?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Q = 80, so P = 12 &minus; 8 = $4.</p></div></details></div>
+    <div class="q"><p><span class="qn">5.2</span> At that price, what does each firm earn?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Firm 1: $4 &times; 50 = $200 million. Firm 2: $4 &times; 30 = $120 million.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got5"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e6">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e6-body"><span class="entry-num">06</span><h2>The competitive outcome</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>What the market would do under perfect competition: price equals marginal cost.</p>
+  <div class="entry-body" id="e6-body">
+  <div class="defn"><span class="lbl">Definition</span><p>What the market would do under perfect competition: <b>price equals marginal cost</b>.</p></div>
+  <p class="reading">Textbook page 639.</p>
+
+  <p>With many small lysine makers, each one would go on producing while the price was above marginal cost. Marginal cost is zero, so the price would
+fall to <b>$0</b> and the market would sell <b>120 million pounds</b>. The firms would earn nothing.</p>
+  <p>Nobody expects two firms to do this. The competitive outcome is a <b>measuring stick</b>: compare every other result with it.</p>
+
+  <div class="watch"><p><b>Watch out.</b> A price of zero looks strange only because marginal cost is zero. With a marginal cost of $2, the competitive price would be $2.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Lysine.</span> P = MC = $0 and Q = 120 million pounds.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">If MC were $2.</span> P = $2, so Q = 100 million pounds.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Your textbook&rsquo;s practice table (page 643).</span> Marginal cost is zero, so the price is $0 and the quantity is 12.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is one end of the scale for a <a href="#e5">duopoly</a> (entry 5); the other end is <a href="#e9">the joint-profit maximum</a> (entry 9). The gap matters in <a href="#e13">between monopoly and competition</a> (entry 13) and <a href="#e14">the inefficiency of oligopoly</a> (entry 14).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">6.1</span> Demand is P = 20 &minus; Q and marginal cost is $4. What are the competitive price and quantity?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>P = $4 and Q = 16.</p></div></details></div>
+    <div class="q"><p><span class="qn">6.2</span> Why does a competitive industry not stop at the output that gives the most revenue?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Each firm takes the price as given, so it adds output while price is above marginal cost.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got6"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e7">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e7-body"><span class="entry-num">07</span><h2>Collusion</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Firms cooperate to raise their joint profits, for example by limiting output or fixing a price.</p>
+  <div class="entry-body" id="e7-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Firms <b>cooperate to raise their joint profits</b>, for example by limiting output or fixing a price.</p></div>
+  <p class="reading">Textbook page 639.</p>
+
+  <p>The two lysine makers can see that a low price hurts them both. If they work together, they can keep output low and the price high.</p>
+  <p>Collusion can be open, with an agreement, or silent, with no words at all. Module 65 explains the silent kind. In both cases buyers pay more and get
+less.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Collusion is about rivals acting together. One firm charging a high price alone is not collusion.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Fixing a price.</span> All the gas stations in a town agree on $4 a gallon.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Limiting output.</span> Two mines agree to dig less copper, so its price rises.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Sharing the market.</span> Two bakeries agree that one sells in the north of the city and one in the south.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> <a href="#e3">Interdependence</a> (entry 3) gives firms a reason to try it; its strongest form is a <a href="#e8">cartel</a> (entry 8); its opposite is <a href="#e12">noncooperative behavior</a> (entry 12); the law is in <a href="#e17">collusion and the law</a> (entry 17).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">7.1</span> Two rival ferry companies agree to cancel half their trips and raise fares. Is this collusion?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Yes. They cooperate to raise their joint profits.</p></div></details></div>
+    <div class="q"><p><span class="qn">7.2</span> Who loses from collusion?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Buyers, who pay a higher price and buy less.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got7"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e8">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e8-body"><span class="entry-num">08</span><h2>Cartel</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A group of producers that agree to limit output, in order to raise the price and their joint profits.</p>
+  <div class="entry-body" id="e8-body">
+  <div class="defn"><span class="lbl">Definition</span><p>A group of producers that <b>agree to limit output</b>, in order to raise the price and their joint profits.</p></div>
+  <p class="reading">Textbook page 639.</p>
+
+  <p>A cartel is the strongest form of collusion: there is a real agreement, and often a <b>quota</b> for each member. The best-known one is OPEC, the
+Organization of the Petroleum Exporting Countries.</p>
+  <p>OPEC&rsquo;s members are governments. A cartel of private firms would be illegal in the United States and in many other countries.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Every cartel is collusion, but not all collusion is a cartel. A cartel has an agreement.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">OPEC.</span> Its members meet and decide how much oil each one will pump.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">&ldquo;Vitamins, Inc.&rdquo;</span> Your textbook&rsquo;s vitamin makers met secretly to fix prices and divide markets.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Lysine.</span> Each firm promises to produce only 30 million pounds.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the strongest form of <a href="#e7">collusion</a> (entry 7); it aims at <a href="#e9">the joint-profit maximum</a> (entry 9); it is weakened by <a href="#e10">the incentive to cheat</a> (entry 10).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">8.1</span> Why does a cartel need output limits, and not only a high price?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>At a high price buyers want less. If members produce more than that, the price must fall.</p></div></details></div>
+    <div class="q"><p><span class="qn">8.2</span> Is a firm that copies its rival&rsquo;s high price, without any agreement, in a cartel?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. There is no agreement, although the result may look similar.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got8"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e9">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e9-body"><span class="entry-num">09</span><h2>The joint-profit maximum</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The output that gives the firms the largest total profit.</p>
+  <div class="entry-body" id="e9-body">
+  <div class="defn"><span class="lbl">Definition</span><p>The output that gives the firms the <b>largest total profit</b>. It is the output <b>a monopolist would choose</b>.</p></div>
+  <p class="reading">Textbook page 640.</p>
+
+  <p>If the two firms act like one monopolist, they choose the output where the <b>industry&rsquo;s</b> MR equals MC. Demand is P = 12 &minus; Q/10, so MR = 12 &minus; Q/5.
+Set it equal to zero: <b>Q = 60</b> and <b>P = $6</b>. Total profit is <b>$360 million</b>, the largest number in your textbook&rsquo;s table.</p>
+  <p>If they share equally, each makes 30 million pounds and <b>$180 million</b>.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Joint profit and each firm&rsquo;s own profit are different targets. This output is best for the two together, not for either one alone.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Lysine.</span> 60 million pounds at $6.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">The practice table (page 643).</span> MR passes through zero after unit 6: 6 units at $12, or $72 in all and $36 for each of two firms.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">With MC = $2.</span> 12 &minus; Q/5 = 2 at Q = 50, and the price is $7.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is what a <a href="#e8">cartel</a> (entry 8) aims at, and in a <a href="#e5">duopoly</a> (entry 5) it stands opposite <a href="#e6">the competitive outcome</a> (entry 6); it does not last, because of <a href="#e10">the incentive to cheat</a> (entry 10).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">9.1</span> Demand is P = 20 &minus; Q and marginal cost is $4. What output and price maximize joint profit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>MR = 20 &minus; 2Q = 4 at Q = 8, and P = $12.</p></div></details></div>
+    <div class="q"><p><span class="qn">9.2</span> Three equal firms share a joint-profit-maximizing output of 60. How much does each produce?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>20.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got9"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e10">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e10-body"><span class="entry-num">10</span><h2>The incentive to cheat</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>If the others keep the agreement, one firm can earn more by producing more than its share.</p>
+  <div class="entry-body" id="e10-body">
+  <div class="defn"><span class="lbl">Definition</span><p>If the others keep the agreement, one firm can earn <b>more by producing more</b> than its share.</p></div>
+  <p class="reading">Textbook page 640.</p>
+
+  <p>Suppose both firms promise to produce 30. Firm 1 then produces <b>40</b>. Total output is 70 and the price falls from $6 to <b>$5</b>.</p>
+  <p>Firm 1 now earns $5 &times; 40 = <b>$200 million</b>, up from $180 million. Firm 2 kept its promise and earns only $5 &times; 30 = <b>$150 million</b>.
+Together they earn $350 million, which is $10 million less than before.</p>
+  <p>Firm 2 can do the same sum. If both produce 40, the price is $4 and each earns <b>$160 million</b>.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Cheating raises the cheater&rsquo;s own profit. It does not raise the total profit.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Keep the deal.</span> 30 &times; $6 = $180 million each.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">One cheats.</span> The cheater gains $20 million; the honest firm loses $30 million.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Both cheat.</span> 40 &times; $4 = $160 million each: $20 million less than with the deal.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is why a <a href="#e8">cartel</a> (entry 8) is hard to keep at <a href="#e9">the joint-profit maximum</a> (entry 9); the reason behind it is <a href="#e11">the price effect on its own output</a> (entry 11); the result is <a href="#e12">noncooperative behavior</a> (entry 12).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">10.1</span> A cartel sells 60 at $6, and each of two members sells 30. One member sells 10 more. By how much does its revenue change?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>From $180 to 40 &times; $5 = $200: up by $20.</p></div></details></div>
+    <div class="q"><p><span class="qn">10.2</span> Why can the members not simply take a cheater to court?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The agreement is illegal, so no court will enforce it.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got10"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e11">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e11-body"><span class="entry-num">11</span><h2>The price effect on its own output</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>One more unit lowers the price of every unit in the market, but the firm counts only the loss on its own units.</p>
+  <div class="entry-body" id="e11-body">
+  <div class="defn"><span class="lbl">Definition</span><p>One more unit lowers the price of <b>every</b> unit in the market, but the firm counts only the loss on <b>its own</b> units.</p></div>
+  <p class="reading">Textbook page 640.</p>
+
+  <p>Selling more has two effects on revenue. The <b>quantity effect</b> is good: extra units are sold. The <b>price effect</b> is bad: all units now sell for
+less.</p>
+  <p>Start at 60 million pounds and add 10 million. The price falls from $6 to $5, so the quantity effect is 10 &times; $5 = <b>+$50 million</b>. A monopolist loses $1 on
+all 60 million: <b>&minus;$60 million</b>. It would not do it. One of two equal firms loses $1 on only its own 30 million: <b>&minus;$30 million</b>. For that firm the change is
+<b>+$20 million</b>.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The price falls by the same $1 in both cases. What differs is how many of the units belong to the firm.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">A monopolist.</span> 50 &minus; 60 = &minus;$10 million: do not expand.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">One of two firms.</span> 50 &minus; 30 = +$20 million: expand.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">One of six firms.</span> 50 &minus; 10 = +$40 million: expand gladly.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It explains <a href="#e10">the incentive to cheat</a> (entry 10), and why more firms push the market <a href="#e13">closer to competition</a> (entry 13).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">11.1</span> Three equal firms share 60 million pounds at $6. One adds 10 million and the price falls to $5. How does its revenue change?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>+$50 million &minus; $20 million = +$30 million.</p></div></details></div>
+    <div class="q"><p><span class="qn">11.2</span> Why is an oligopolist&rsquo;s marginal revenue higher than a monopolist&rsquo;s at the same market output?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Its price effect is smaller, because part of the loss falls on its rivals.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got11"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e12">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e12-body"><span class="entry-num">12</span><h2>Noncooperative behavior</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Each firm does what is best for itself and ignores the effect on the other firms&rsquo; profits.</p>
+  <div class="entry-body" id="e12-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Each firm does what is best <b>for itself</b> and ignores the effect on the other firms&rsquo; profits.</p></div>
+  <p class="reading">Textbook page 640.</p>
+
+  <p>If neither firm trusts the other, each one chooses its own best output. In the lysine market both produce <b>40</b>. The market sells 80 million pounds at <b>$4</b>,
+and each firm earns $160 million.</p>
+  <p>Check that nobody wants to move. If Firm 2 produces 40, Firm 1 earns $150 million with 30, <b>$160 million with 40</b> and $150 million with 50. So 40 is its best
+answer.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Noncooperative does not mean irrational. Both firms are maximizing profit; they are just not doing it together.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Lysine.</span> Both produce 40, although 30 each would pay more.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Supermarkets.</span> Each cuts prices to win customers, and both end up with thin profits.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Exam language.</span> &ldquo;The firms do not cooperate&rdquo; tells you to look for this result.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the opposite of <a href="#e7">collusion</a> (entry 7), it follows from <a href="#e3">interdependence</a> (entry 3) and <a href="#e10">the incentive to cheat</a> (entry 10), and it puts the market <a href="#e13">between monopoly and competition</a> (entry 13).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">12.1</span> Two firms could earn $180 million each by cooperating but earn $160 million each. What is the most likely reason?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Each one followed its own interest. They behaved noncooperatively.</p></div></details></div>
+    <div class="q"><p><span class="qn">12.2</span> Is a firm that behaves noncooperatively still trying to maximize profit?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Yes, its own profit.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got12"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e13">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e13-body"><span class="entry-num">13</span><h2>Between monopoly and competition</h2><span class="mark exam">&#9733; Exam</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Oligopoly usually has a higher price and a lower quantity than perfect competition, but a lower price and a higher quantity than monopoly.</p>
+  <div class="entry-body" id="e13-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Oligopoly usually has a <b>higher price and a lower quantity than perfect competition</b>, but a lower price and a higher quantity than monopoly.</p></div>
+  <p class="reading">Textbook pages 640&ndash;641.</p>
+
+  <p>Line up the three results for lysine. <b>Monopoly or cartel:</b> 60 million pounds at $6. <b>Two firms that do not cooperate:</b> 80 million at $4.
+<b>Perfect competition:</b> 120 million at $0.</p>
+  <p>Temptation pulls the firms away from the monopoly result. But with only two of them, each still sees that its own output moves the price, so they stop
+well before the competitive result.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The word is &ldquo;usually&rdquo;. Perfect collusion gives the monopoly price, and a hard price war can give the competitive one.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Price.</span> $6, then $4, then $0.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Quantity.</span> 60, then 80, then 120 million pounds.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Total profit.</span> $360 million, then $320 million, then zero.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It compares <a href="#e6">the competitive outcome</a> (entry 6) with <a href="#e12">noncooperative behavior</a> (entry 12); <a href="#e11">the price effect</a> (entry 11) explains it; the cost to society is <a href="#e14">the inefficiency of oligopoly</a> (entry 14).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">13.1</span> A monopoly becomes a duopoly, and the two firms do not collude. What happens to price and quantity?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The price falls and the quantity rises.</p></div></details></div>
+    <div class="q"><p><span class="qn">13.2</span> Compared with perfect competition, is a duopoly&rsquo;s price higher or lower? And its quantity?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Higher price, lower quantity.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got13"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e14">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e14-body"><span class="entry-num">14</span><h2>The inefficiency of oligopoly</h2><span class="mark flag">&#9733; &#9873;</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>An oligopoly charges a price above marginal cost, so it produces less than the efficient quantity and creates a deadweight loss.</p>
+  <div class="entry-body" id="e14-body">
+  <div class="defn"><span class="lbl">Definition</span><p>An oligopoly charges a <b>price above marginal cost</b>, so it produces less than the efficient quantity and creates a <b>deadweight loss</b>.</p></div>
+  <p class="reading">Not in Module 64. The tools come from Modules 49 and 62.</p>
+
+  <div class="notinbook"><p><b>&#9873; Not in Module 64 &mdash; learn it from here.</b> The words <b>efficient</b> and <b>deadweight loss</b> do not appear in this module. The exam says plainly that oligopoly is an <b>inefficient</b> market structure. The reason is the one you know from monopoly: price is greater than marginal cost.</p></div>
+
+  <p>With both firms producing 40, the price is $4 and marginal cost is $0. Some buyers would pay $3, $2 or $1 for a pound that costs nothing to make, and
+they do not get it.</p>
+  <p>The deadweight loss is the triangle between 80 and 120 million pounds: &frac12; &times; 40 &times; $4 = <b>$80 million</b>. A cartel is worse: &frac12; &times; 60 &times; $6 = <b>$180
+million</b>.</p>
+  <p>So cheating is bad for the firms and <b>good for society</b>.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The firms&rsquo; profit is not the deadweight loss. Profit moves money from buyers to sellers; the deadweight loss is value that nobody gets.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Cartel.</span> P = $6, MC = $0, deadweight loss $180 million.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Two firms, no deal.</span> P = $4, MC = $0, deadweight loss $80 million.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Perfect competition.</span> P = MC, so there is no deadweight loss.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It measures the distance from <a href="#e6">the competitive outcome</a> (entry 6) when the market is <a href="#e13">between monopoly and competition</a> (entry 13).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">14.1</span> One firm cheats and total output is 70 million pounds at $5. What is the deadweight loss?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>&frac12; &times; (120 &minus; 70) &times; $5 = $125 million.</p></div></details></div>
+    <div class="q"><p><span class="qn">14.2</span> Is an oligopoly allocatively efficient? Explain.</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>No. Its price is greater than marginal cost, so some units worth more than they cost are not produced.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got14"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e15">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e15-body"><span class="entry-num">15</span><h2>Price competition: the Bertrand model</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Firms undercut each other&rsquo;s prices until price reaches marginal cost.</p>
+  <div class="entry-body" id="e15-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Firms <b>undercut each other&rsquo;s prices</b> until price reaches marginal cost.</p></div>
+  <p class="reading">Textbook page 641.</p>
+
+  <p>Suppose two firms sell the same thing and either could supply the whole market. If one charges $800, the other charges $750 and takes all the
+customers. Then the first charges $700, and so on. It stops only when price equals <b>marginal cost</b>.</p>
+  <p>So even two firms can give the competitive result. It happens when products are identical and firms have plenty of spare capacity.</p>
+
+  <div class="watch"><p><b>Watch out.</b> Going below marginal cost would add a loss on every sale, so the undercutting stops there.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Empty planes.</span> Your textbook&rsquo;s airlines cut fares when business is poor and seats are empty.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Two identical stalls.</span> Side by side, they can bring the price of a bottle of water down to its cost.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Online shops.</span> When buyers can compare the same phone in seconds, a small price cut wins many of them.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the tougher of the two models: compare it with <a href="#e16">the Cournot model</a> (entry 16).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">15.1</span> Two firms have a constant marginal cost of $3 and identical products, and each can serve everyone. What price does Bertrand predict?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>$3.</p></div></details></div>
+    <div class="q"><p><span class="qn">15.2</span> How can firms avoid this kind of price war without an agreement?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>By making their products different, so a small price cut does not win every customer.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got15"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e16">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e16-body"><span class="entry-num">16</span><h2>Quantity competition: the Cournot model</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Each firm takes its rival&rsquo;s output as fixed and chooses the output that is best for itself.</p>
+  <div class="entry-body" id="e16-body">
+  <div class="defn"><span class="lbl">Definition</span><p>Each firm takes its rival&rsquo;s <b>output as fixed</b> and chooses the output that is best for itself.</p></div>
+  <p class="reading">Textbook page 641.</p>
+
+  <p>Here firms decide how much to produce, and the market sets the price. This suits industries where capacity is hard to change: mines, factories,
+airlines with a fixed number of landing slots.</p>
+  <p>Your textbook&rsquo;s 40 and 40 is exactly this case. Given 40 from the other firm, 40 is each firm&rsquo;s best output. The price, $4, is <b>above marginal cost</b>, and each
+firm earns a profit.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The firms do not agree on anything. Each one only guesses the other&rsquo;s output, and in the end the guesses are right.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Against 40.</span> The best output is 40, for $160 million.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Against 30.</span> The best output is 45: the price is $4.50 and profit is $202.50 million.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Full planes.</span> When seats are scarce, your textbook&rsquo;s airlines keep the fare at $800.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It gives a higher price than <a href="#e15">the Bertrand model</a> (entry 15).</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">16.1</span> Which model gives the lower price, Bertrand or Cournot?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>Bertrand: price falls to marginal cost.</p></div></details></div>
+    <div class="q"><p><span class="qn">16.2</span> In the lysine market, what does Firm 1 earn if it produces 50 while Firm 2 produces 40?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>P = 12 &minus; 9 = $3, so $3 &times; 50 = $150 million, less than with 40.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got16"> Got it</label>
+  </div>
+</div>
+</article>
+
+<article class="entry" id="e17">
+  <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e17-body"><span class="entry-num">17</span><h2>Collusion and the law</h2><span class="mark bgm">&#9675; Background</span></button>
+  <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>In the United States an agreement between rivals to fix prices or limit output is illegal.</p>
+  <div class="entry-body" id="e17-body">
+  <div class="defn"><span class="lbl">Definition</span><p>In the United States an agreement between rivals to fix prices or limit output is <b>illegal</b>.</p></div>
+  <p class="reading">Textbook pages 641&ndash;642.</p>
+
+  <p>Your textbook gives two reasons why we do not see many cartels among firms. First, they are <b>against the law</b>, and managers can go to prison. Second,
+every member has a reason to <b>cheat</b>, and no court will enforce an illegal agreement.</p>
+  <p>The vitamin case shows both. Large drug companies fixed prices for years in secret, until one of them, Rh&ocirc;ne-Poulenc, gave evidence to the U.S. government.</p>
+
+  <div class="watch"><p><b>Watch out.</b> The law punishes the agreement, not the high price. A firm that sets a high price alone has not broken this rule.</p></div>
+
+  <div class="examples">
+    <div class="ex"><span class="ex-n">1</span><p><span class="who">Illegal.</span> Two cement companies agree by phone to raise their prices on Monday.</p></div>
+    <div class="ex"><span class="ex-n">2</span><p><span class="who">Legal.</span> One company raises its price, and the other sees it and decides to follow.</p></div>
+    <div class="ex"><span class="ex-n">3</span><p><span class="who">Outside the rule.</span> OPEC, because its members are countries.</p></div>
+  </div>
+
+  <p class="connects"><b>How it connects.</b> It is the outside limit on <a href="#e7">collusion</a> (entry 7); Module 66 is about how firms live with it.</p>
+
+  <div class="check">
+    <span class="lbl">Check yourself</span>
+    <div class="q"><p><span class="qn">17.1</span> What are the two main reasons why cartels of firms are rare in the United States?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>They are illegal, and each member has an incentive to cheat.</p></div></details></div>
+    <div class="q"><p><span class="qn">17.2</span> Why does the cheating problem become worse because cartels are illegal?</p>
+      <details class="reveal"><summary>Show answer</summary><div class="ans"><p>The members cannot use the courts to make each other keep the agreement.</p></div></details></div>
+    <label class="got"><input type="checkbox" class="gotbox" id="got17"> Got it</label>
+  </div>
+</div>
+</article>
+
+
+<section class="section" id="mcq">
+  <h2>Five questions to try</h2>
+  <p>Click an option to see why it is right or wrong.</p>
+  <div class="mcq" data-key="B">
+    <p class="stem"><span class="qn">1</span> Which feature makes an oligopoly different from every other market structure?</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>Its firms maximize profit<span class="why" hidden>&#10007; Firms do that in every market structure.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>Its firms are interdependent<span class="why" hidden>&#10003; Each firm&rsquo;s profit depends on what the few others do.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>Its price is above marginal cost<span class="why" hidden>&#10007; That is also true of monopoly and monopolistic competition.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>Its products are always identical<span class="why" hidden>&#10007; They can be identical or differentiated.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>Its demand curve is horizontal<span class="why" hidden>&#10007; That is a perfectly competitive firm.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="D">
+    <p class="stem"><span class="qn">2</span> Two firms share a market equally: 30 units each at a price of $6. Marginal cost is zero. If one firm raises its output to 40, the price falls to $5. The change in that firm&rsquo;s profit is</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>&minus;$10<span class="why" hidden>&#10007; That is the change in the two firms&rsquo; total profit, from $360 to $350.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>&minus;$30<span class="why" hidden>&#10007; That is what the other firm loses.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>+$50<span class="why" hidden>&#10007; This forgets that the first 30 units now sell for $1 less.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>+$20<span class="why" hidden>&#10003; It goes from 30 &times; $6 = $180 to 40 &times; $5 = $200.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>+$200<span class="why" hidden>&#10007; That is the new profit, not the change.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="A">
+    <p class="stem"><span class="qn">3</span> Demand is P = 20 &minus; Q and marginal cost is constant at $4. Two firms form a cartel. What price and total quantity will they choose?</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>$12 and 8<span class="why" hidden>&#10003; MR = 20 &minus; 2Q = 4 at Q = 8, and the price on demand is $12.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>$4 and 16<span class="why" hidden>&#10007; That is the competitive outcome, where P = MC.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>$10 and 10<span class="why" hidden>&#10007; That maximizes revenue; it ignores the marginal cost of $4.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>$4 and 8<span class="why" hidden>&#10007; The quantity is right, but $4 is marginal cost. Read the price from demand.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>$12 and 16<span class="why" hidden>&#10007; Each firm does not make 8; the two together do.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="E">
+    <p class="stem"><span class="qn">4</span> A cartel breaks down, and its members start to behave noncooperatively. What happens to price, quantity and deadweight loss?</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>All three rise<span class="why" hidden>&#10007; More output means a lower price and a smaller deadweight loss.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>Price rises, quantity falls, deadweight loss rises<span class="why" hidden>&#10007; That is what happens when a cartel is formed.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>Price falls, quantity rises, deadweight loss rises<span class="why" hidden>&#10007; Output moves toward the efficient quantity, so the loss gets smaller.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>Price falls, quantity falls, deadweight loss falls<span class="why" hidden>&#10007; Along the demand curve a lower price goes with a larger quantity.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>Price falls, quantity rises, deadweight loss falls<span class="why" hidden>&#10003; The market moves away from the monopoly outcome.</span></span></button>
+    </div>
+  </div>
+  <div class="mcq" data-key="C">
+    <p class="stem"><span class="qn">5</span> An oligopoly has earned an economic profit for many years. The best explanation is that</p>
+    <div class="opts">
+      <button type="button" class="opt" data-l="A"><span class="ltr">A</span><span>its firms face horizontal demand curves<span class="why" hidden>&#10007; Then they would be price takers.</span></span></button>
+      <button type="button" class="opt" data-l="B"><span class="ltr">B</span><span>its products are identical<span class="why" hidden>&#10007; Identical products make competition tougher, not weaker.</span></span></button>
+      <button type="button" class="opt" data-l="C"><span class="ltr">C</span><span>there are high barriers to entry<span class="why" hidden>&#10003; New firms cannot easily come in and take the profit away.</span></span></button>
+      <button type="button" class="opt" data-l="D"><span class="ltr">D</span><span>its price equals marginal cost<span class="why" hidden>&#10007; An oligopoly&rsquo;s price is usually above marginal cost.</span></span></button>
+      <button type="button" class="opt" data-l="E"><span class="ltr">E</span><span>it has many small rivals<span class="why" hidden>&#10007; Many small rivals would mean another market structure.</span></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="frq">
+  <h2>A free-response question</h2>
+  <div class="frq">
+    <p class="stem"><b>1.</b> (8 points) Rivera and Stone are the only two sellers of road salt in a region. The market demand is P = 30 &minus; Q, where Q is thousands of tons.
+    Marginal cost is constant at $6 a ton, and there are no fixed costs.</p>
+    <p><b>(a)</b> What price and quantity would perfect competition give? <b>(b)</b> The two firms form a cartel. What quantity and price maximize their joint
+    profit? Show your work. <b>(c)</b> They share the output equally. Calculate each firm&rsquo;s profit. <b>(d)</b> Rivera now produces 8 thousand tons while Stone keeps the agreement. Calculate Rivera&rsquo;s
+    profit. <b>(e)</b> In the end both produce 8 thousand tons. Is the deadweight loss larger or smaller than with the cartel? Calculate both. <b>(f)</b> Give one reason why the firms cannot
+    ask a court to enforce their agreement.</p>
+    <details class="reveal"><summary>Show the mark scheme</summary><div class="ans">
+      <p><b>(a) 1 point</b> &mdash; P = MC = <b>$6</b> and Q = <b>24</b> thousand tons.</p>
+      <p><b>(b) 2 points</b> &mdash; MR = 30 &minus; 2Q = 6 (1 point), so Q = <b>12</b> and P = <b>$18</b> (1 point).</p>
+      <p><b>(c) 1 point</b> &mdash; ($18 &minus; $6) &times; 6 = <b>$72</b> thousand each.</p>
+      <p><b>(d) 1 point</b> &mdash; Q = 14 and P = $16, so ($16 &minus; $6) &times; 8 = <b>$80</b> thousand: more than $72 thousand.</p>
+      <p><b>(e) 2 points</b> &mdash; cartel: &frac12; &times; (24 &minus; 12) &times; ($18 &minus; $6) = <b>$72</b> thousand (1 point). With Q = 16 and P = $14: &frac12; &times; 8 &times; $8 = <b>$32</b> thousand,
+      which is smaller (1 point).</p>
+      <p><b>(f) 1 point</b> &mdash; price-fixing agreements between firms are illegal.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="section" id="summary">
+  <h2>One page to revise from</h2>
+  <div class="tblscroll"><table class="tbl">
+    <thead><tr><th>Term</th><th>In one line</th></tr></thead>
+    <tbody>
+      <tr><td>Oligopoly</td><td>A few sellers whose decisions affect one another.</td></tr>
+      <tr><td>High barriers to entry</td><td>They keep the sellers few and let profit last.</td></tr>
+      <tr><td>Interdependence</td><td>Each firm&rsquo;s profit depends on its rivals&rsquo; choices too.</td></tr>
+      <tr><td>Concentration measures</td><td>The four-firm ratio adds shares; the HHI adds their squares.</td></tr>
+      <tr><td>Duopoly</td><td>An oligopoly with exactly two firms.</td></tr>
+      <tr><td>The competitive outcome</td><td>Price equals marginal cost: the measuring stick.</td></tr>
+      <tr><td>Collusion</td><td>Rivals cooperate to raise their joint profits.</td></tr>
+      <tr><td>Cartel</td><td>Producers who agree to limit output.</td></tr>
+      <tr><td>The joint-profit maximum</td><td>What a monopolist would choose: 60 million pounds at $6.</td></tr>
+      <tr><td>The incentive to cheat</td><td>One firm earns more by breaking the deal.</td></tr>
+      <tr><td>The price effect on its own output</td><td>A firm ignores the loss that falls on its rivals.</td></tr>
+      <tr><td>Noncooperative behavior</td><td>Each firm maximizes its own profit alone.</td></tr>
+      <tr><td>Between monopoly and competition</td><td>Price above, and quantity below, perfect competition.</td></tr>
+      <tr><td>The inefficiency of oligopoly</td><td>P &gt; MC: too little is produced, and there is a deadweight loss.</td></tr>
+      <tr><td>Price competition: the Bertrand model</td><td>Undercutting until P = MC.</td></tr>
+      <tr><td>Quantity competition: the Cournot model</td><td>Each firm answers the other&rsquo;s output; P stays above MC.</td></tr>
+      <tr><td>Collusion and the law</td><td>Price-fixing agreements between firms are illegal.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="section" id="getright">
+  <h2>Things to get right</h2>
+  <ul>
+    <li><b>Few sellers, high barriers, interdependence.</b> Give all three when you describe an oligopoly.</li>
+    <li><b>A cartel copies a monopolist:</b> industry MR = MC, and the price comes from demand.</li>
+    <li><b>The cheater gains, the total falls.</b> Do not mix up one firm&rsquo;s profit with joint profit.</li>
+    <li><b>A firm counts only its own part of the price effect.</b> That is why it wants to expand.</li>
+    <li><b>Oligopoly is inefficient:</b> P &gt; MC. Cheating on a cartel makes the deadweight loss smaller.</li>
+    <li><b>Price above and quantity below perfect competition</b> is the usual result, even without collusion.</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var N = 17;
+  function $(id){ return document.getElementById(id); }
+
+  /* progress */
+  var KEY = "m64-got";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+  function paint(){
+    var o = load(), n = 0, i;
+    for (i = 1; i <= N; i++){ var b = $("got" + i); if (b){ b.checked = !!o[i]; if (o[i]) n++; } }
+    $("pnum").textContent = n + " / " + N;
+    $("pfill").style.width = (100 * n / N) + "%";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".gotbox"), function(b){
+    b.addEventListener("change", function(){
+      var o = load(); o[this.id.replace("got", "")] = this.checked; save(o); paint();
+    });
+  });
+  $("resetBtn").addEventListener("click", function(){ save({}); paint(); });
+  paint();
+
+  /* widgets: a chip shows its own panel */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-widget]"), function(w){
+    var chips = w.querySelectorAll(".chip"), panels = w.querySelectorAll(".panel");
+    Array.prototype.forEach.call(chips, function(c){
+      c.addEventListener("click", function(){
+        Array.prototype.forEach.call(chips, function(x){ x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+        Array.prototype.forEach.call(panels, function(p){ p.hidden = p.getAttribute("data-k") !== c.getAttribute("data-k"); });
+      });
+    });
+  });
+
+  /* the drill */
+  var SORT = [
+    { t: "Two airlines take turns undercutting each other&rsquo;s fare.", a: "price",
+      w: "Each cut is meant to take the other&rsquo;s customers. Price competition." },
+    { t: "Two mines agree to dig 20% less copper this year.", a: "coll",
+      w: "They act together to push the price up. Collusion." },
+    { t: "A salt producer guesses how much its rival will dig and then plans its own output.", a: "qty",
+      w: "It takes the rival&rsquo;s output as given. Quantity competition." },
+    { t: "Three cement companies meet and choose one price for all of them.", a: "coll",
+      w: "A common price needs an agreement. Collusion." },
+    { t: "Two gas stations change their price signs five times in one day, always downward.", a: "price",
+      w: "They undercut each other. Price competition." },
+    { t: "Two steel makers choose the size of their new factories, and the market then sets the price.", a: "qty",
+      w: "The choice is about capacity and output. Quantity competition." },
+    { t: "Two ferry companies agree that each will serve only one of two islands.", a: "coll",
+      w: "Sharing out the market is a way to avoid competing. Collusion." },
+    { t: "Two identical water stalls each say: I will be ten cents cheaper than my neighbor.", a: "price",
+      w: "Buyers go to the cheaper one. Price competition." },
+    { t: "Each of two lithium producers picks the output that is best, given what it expects the other to ship.", a: "qty",
+      w: "This is the Cournot idea. Quantity competition." },
+    { t: "Makers of a vitamin divide the world into regions at a secret meeting.", a: "coll",
+      w: "They have an agreement, and it is illegal. Collusion." },
+    { t: "An online shop checks its rival&rsquo;s price each hour and sets its own just below it.", a: "price",
+      w: "It is Bertrand behavior. Price competition." },
+    { t: "Two farms own all the vanilla land in a country. Each decides how much to plant, without talking to the other.", a: "qty",
+      w: "They compete with output. Quantity competition." },
+    { t: "Oil-exporting countries set a production quota for each member.", a: "coll",
+      w: "A quota is how a cartel keeps the price up. Collusion." },
+    { t: "Two phone networks offer the same plan and cut its price again and again until it covers only its cost.", a: "price",
+      w: "The price falls to marginal cost. Price competition." },
+    { t: "Two chip makers must order machines two years ahead, so each one plans how many chips to make.", a: "qty",
+      w: "Capacity is fixed first; the price comes later. Quantity competition." }
+  ];
+  var sAt = 0, score = 0, done = 0, answered = false;
+  function card(){
+    answered = false;
+    $("sortStem").innerHTML = SORT[sAt].t;
+    $("sortVerdict").textContent = "";
+    $("sortVerdict").className = "verdict";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#sortWidget .opts3 button"), function(b){
+    b.addEventListener("click", function(){
+      if (answered) return;
+      answered = true; done++;
+      var c = SORT[sAt], ok = (this.getAttribute("data-a") === c.a);
+      if (ok) score++;
+      $("sortVerdict").innerHTML = (ok ? "\u2713 " : "\u2717 ") + c.w;
+      $("sortVerdict").className = "verdict " + (ok ? "ok" : "no");
+      $("sortScore").textContent = score + " / " + done;
+    });
+  });
+  $("sortNext").addEventListener("click", function(){ sAt = (sAt + 1) % SORT.length; card(); });
+  card();
+
+  /* the practice questions */
+  Array.prototype.forEach.call(document.querySelectorAll(".mcq .opt"), function(o){
+    o.addEventListener("click", function(){
+      var w = this.querySelector(".why");
+      if (w) w.hidden = !w.hidden;
+      this.classList.toggle("open");
+    });
+  });
+})();
+</script>
+<script id="entry-toggle-js">
+(function(){
+  var OPENKEY = "m64-got-open";
+  var arts = [].slice.call(document.querySelectorAll("article.entry"));
+  function load(){ try { return JSON.parse(localStorage.getItem(OPENKEY) || "{}") || {}; } catch(e){ return {}; } }
+  function save(o){ try { localStorage.setItem(OPENKEY, JSON.stringify(o)); } catch(e){} }
+  function parts(a){ return { btn: a.querySelector(".entry-toggle"), sum: a.querySelector(".entry-sum"),
+                              body: a.querySelector(".entry-body") }; }
+  function set(a, open){
+    var p = parts(a);
+    if (!p.btn || !p.body) return;
+    if (open){ p.body.removeAttribute("hidden"); p.sum.setAttribute("hidden", "hidden"); a.classList.remove("closed"); }
+    else { p.body.setAttribute("hidden", "hidden"); p.sum.removeAttribute("hidden"); a.classList.add("closed"); }
+    p.btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function count(){
+    var n = arts.filter(function(a){ return !a.classList.contains("closed"); }).length;
+    var c = document.getElementById("entryCount");
+    if (c) c.textContent = n + " of " + arts.length + " open";
+  }
+  function remember(){
+    var o = {};
+    arts.forEach(function(a){ if (a.classList.contains("closed")) o[a.id] = 1; });
+    save(o);
+  }
+  var closed = load();
+  arts.forEach(function(a){
+    if (closed[a.id]) set(a, false);
+    var p = parts(a);
+    if (p.btn) p.btn.addEventListener("click", function(){
+      set(a, a.classList.contains("closed")); remember(); count();
+    });
+  });
+  function all(open){ arts.forEach(function(a){ set(a, open); }); remember(); count(); }
+  var ea = document.getElementById("expandAll"), ca = document.getElementById("collapseAll");
+  if (ea) ea.addEventListener("click", function(){ all(true); });
+  if (ca) ca.addEventListener("click", function(){ all(false); });
+  function openTarget(hash){
+    var m = /^#(e\d+)$/.exec(hash || "");
+    if (!m) return;
+    var a = document.getElementById(m[1]);
+    if (a && a.classList.contains("closed")){ set(a, true); remember(); count(); }
+  }
+  document.addEventListener("click", function(ev){
+    var l = ev.target.closest ? ev.target.closest('a[href^="#e"]') : null;
+    if (l) openTarget(l.getAttribute("href"));
+  }, true);
+  window.addEventListener("hashchange", function(){ openTarget(location.hash); });
+  openTarget(location.hash);
+  var rb = document.getElementById("resetBtn");
+  if (rb) rb.addEventListener("click", function(){ save({}); arts.forEach(function(a){ set(a, true); }); count(); });
+  count();
+})();
+</script>
+</main>
+<script>window.COURSE_NAV={"kicker": "4.5 Oligopoly and game theory", "title": "Module 64 · Introduction to Oligopoly", "map": [{"label": "Course", "items": [{"href": "index.html", "label": "Home", "current": false}, {"href": "spec.html", "label": "Course specification", "current": false}]}, {"label": "Unit 1 · Basic Economic Concepts", "items": [{"href": "m01-student.html", "label": "Module 1 · Student guide", "current": false}, {"href": "m01-notes.html", "label": "Module 1 · Teaching notes", "current": false}, {"href": "m01-test.html", "label": "Module 1 · Test", "current": false}, {"label": "Module 2 · Introduction to Macroeconomics", "planned": true}, {"href": "m03-student.html", "label": "Module 3 · Student guide", "current": false}, {"href": "m03-notes.html", "label": "Module 3 · Teaching notes", "current": false}, {"href": "m03-test.html", "label": "Module 3 · Test", "current": false}, {"href": "m04-student.html", "label": "Module 4 · Student guide", "current": false}, {"href": "m04-notes.html", "label": "Module 4 · Teaching notes", "current": false}, {"href": "m04-test.html", "label": "Module 4 · Test", "current": false}, {"href": "m51-student.html", "label": "Module 51 · Student guide", "current": false}, {"href": "m51-notes.html", "label": "Module 51 · Teaching notes", "current": false}, {"href": "m51-test.html", "label": "Module 51 · Test", "current": false}, {"label": "Unit 1 · Gap analysis", "planned": true}]}, {"label": "Unit 2 · Supply and Demand", "items": [{"href": "m05-student.html", "label": "Module 5 · Student guide", "current": false}, {"href": "m05-notes.html", "label": "Module 5 · Teaching notes", "current": false}, {"href": "m05-test.html", "label": "Module 5 · Test", "current": false}, {"href": "m06-student.html", "label": "Module 6 · Student guide", "current": false}, {"href": "m06-notes.html", "label": "Module 6 · Teaching notes", "current": false}, {"href": "m06-test.html", "label": "Module 6 · Test", "current": false}, {"href": "m07-student.html", "label": "Module 7 · Student guide", "current": false}, {"href": "m07-notes.html", "label": "Module 7 · Teaching notes", "current": false}, {"href": "m07-test.html", "label": "Module 7 · Test", "current": false}, {"href": "m08-student.html", "label": "Module 8 · Student guide", "current": false}, {"href": "m08-notes.html", "label": "Module 8 · Teaching notes", "current": false}, {"href": "m08-test.html", "label": "Module 8 · Test", "current": false}, {"href": "m09-student.html", "label": "Module 9 · Student guide", "current": false}, {"href": "m09-notes.html", "label": "Module 9 · Teaching notes", "current": false}, {"href": "m09-test.html", "label": "Module 9 · Test", "current": false}, {"href": "m46-student.html", "label": "Module 46 · Student guide", "current": false}, {"href": "m46-notes.html", "label": "Module 46 · Teaching notes", "current": false}, {"href": "m46-test.html", "label": "Module 46 · Test", "current": false}, {"href": "m47-student.html", "label": "Module 47 · Student guide", "current": false}, {"href": "m47-notes.html", "label": "Module 47 · Teaching notes", "current": false}, {"href": "m47-test.html", "label": "Module 47 · Test", "current": false}, {"href": "m47-lab.html", "label": "Module 47 · Lab", "current": false}, {"href": "m48-student.html", "label": "Module 48 · Student guide", "current": false}, {"href": "m48-notes.html", "label": "Module 48 · Teaching notes", "current": false}, {"href": "m48-test.html", "label": "Module 48 · Test", "current": false}, {"href": "m48-lab.html", "label": "Module 48 · Lab", "current": false}, {"href": "m49-student.html", "label": "Module 49 · Student guide", "current": false}, {"href": "m49-notes.html", "label": "Module 49 · Teaching notes", "current": false}, {"href": "m49-test.html", "label": "Module 49 · Test", "current": false}, {"href": "m49-lab.html", "label": "Module 49 · Lab", "current": false}, {"href": "m50-student.html", "label": "Module 50 · Student guide", "current": false}, {"href": "m50-notes.html", "label": "Module 50 · Teaching notes", "current": false}, {"href": "m50-test.html", "label": "Module 50 · Test", "current": false}, {"href": "m50-lab.html", "label": "Module 50 · Lab", "current": false}, {"href": "t29-student.html", "label": "Topic 2.9 · Student guide", "current": false}, {"href": "t29-notes.html", "label": "Topic 2.9 · Teaching notes", "current": false}, {"href": "t29-test.html", "label": "Topic 2.9 · Test", "current": false}, {"href": "t29-lab.html", "label": "Topic 2.9 · Lab", "current": false}, {"label": "Unit 2 · Gap analysis", "planned": true}]}, {"label": "Unit 3 · Production, Cost and Perfect Competition", "items": [{"href": "m52-student.html", "label": "Module 52 · Student guide", "current": false}, {"href": "m52-notes.html", "label": "Module 52 · Teaching notes", "current": false}, {"href": "m52-test.html", "label": "Module 52 · Test", "current": false}, {"href": "m52-lab.html", "label": "Module 52 · Lab", "current": false}, {"href": "m53-student.html", "label": "Module 53 · Student guide", "current": false}, {"href": "m53-notes.html", "label": "Module 53 · Teaching notes", "current": false}, {"href": "m53-test.html", "label": "Module 53 · Test", "current": false}, {"href": "m53-lab.html", "label": "Module 53 · Lab", "current": false}, {"href": "m54-student.html", "label": "Module 54 · Student guide", "current": false}, {"href": "m54-notes.html", "label": "Module 54 · Teaching notes", "current": false}, {"href": "m54-test.html", "label": "Module 54 · Test", "current": false}, {"href": "m54-lab.html", "label": "Module 54 · Lab", "current": false}, {"href": "m55-student.html", "label": "Module 55 · Student guide", "current": false}, {"href": "m55-notes.html", "label": "Module 55 · Teaching notes", "current": false}, {"href": "m55-test.html", "label": "Module 55 · Test", "current": false}, {"href": "m55-lab.html", "label": "Module 55 · Lab", "current": false}, {"href": "m56-student.html", "label": "Module 56 · Student guide", "current": false}, {"href": "m56-notes.html", "label": "Module 56 · Teaching notes", "current": false}, {"href": "m56-test.html", "label": "Module 56 · Test", "current": false}, {"href": "m56-lab.html", "label": "Module 56 · Lab", "current": false}, {"href": "m57-student.html", "label": "Module 57 · Student guide", "current": false}, {"href": "m57-notes.html", "label": "Module 57 · Teaching notes", "current": false}, {"href": "m57-test.html", "label": "Module 57 · Test", "current": false}, {"href": "m57-lab.html", "label": "Module 57 · Lab", "current": false}, {"href": "m58-student.html", "label": "Module 58 · Student guide", "current": false}, {"href": "m58-notes.html", "label": "Module 58 · Teaching notes", "current": false}, {"href": "m58-test.html", "label": "Module 58 · Test", "current": false}, {"href": "m58-lab.html", "label": "Module 58 · Lab", "current": false}, {"href": "m59-student.html", "label": "Module 59 · Student guide", "current": false}, {"href": "m59-notes.html", "label": "Module 59 · Teaching notes", "current": false}, {"href": "m59-test.html", "label": "Module 59 · Test", "current": false}, {"href": "m59-lab.html", "label": "Module 59 · Lab", "current": false}, {"href": "m60-student.html", "label": "Module 60 · Student guide", "current": false}, {"href": "m60-notes.html", "label": "Module 60 · Teaching notes", "current": false}, {"href": "m60-test.html", "label": "Module 60 · Test", "current": false}, {"href": "m60-lab.html", "label": "Module 60 · Lab", "current": false}, {"label": "Unit 3 · Gap analysis", "planned": true}, {"href": "visual-perfect-competition.html", "label": "Perfect competition · Visual summary", "current": false}]}, {"label": "Unit 4 · Imperfect Competition", "items": [{"href": "t41-textbook.html", "label": "Topic 4.1 · Textbook", "current": false}, {"href": "m61-student.html", "label": "Module 61 · Student guide", "current": false}, {"href": "m61-notes.html", "label": "Module 61 · Teaching notes", "current": false}, {"href": "m61-test.html", "label": "Module 61 · Test", "current": false}, {"href": "m61-lab.html", "label": "Module 61 · Lab", "current": false}, {"href": "m62-student.html", "label": "Module 62 · Student guide", "current": false}, {"href": "m62-notes.html", "label": "Module 62 · Teaching notes", "current": false}, {"href": "m62-test.html", "label": "Module 62 · Test", "current": false}, {"href": "m62-lab.html", "label": "Module 62 · Lab", "current": false}, {"href": "m63-student.html", "label": "Module 63 · Student guide", "current": false}, {"href": "m63-notes.html", "label": "Module 63 · Teaching notes", "current": false}, {"href": "m63-test.html", "label": "Module 63 · Test", "current": false}, {"href": "m63-lab.html", "label": "Module 63 · Lab", "current": false}, {"href": "visual-monopoly.html", "label": "Monopoly · Visual summary", "current": false}, {"href": "m67-student.html", "label": "Module 67 · Student guide", "current": false}, {"href": "m67-notes.html", "label": "Module 67 · Teaching notes", "current": false}, {"href": "m67-test.html", "label": "Module 67 · Test", "current": false}, {"href": "m67-lab.html", "label": "Module 67 · Lab", "current": false}, {"href": "m68-student.html", "label": "Module 68 · Student guide", "current": false}, {"href": "m68-notes.html", "label": "Module 68 · Teaching notes", "current": false}, {"href": "m68-test.html", "label": "Module 68 · Test", "current": false}, {"href": "m68-lab.html", "label": "Module 68 · Lab", "current": false}, {"href": "visual-monopolistic-competition.html", "label": "Monopolistic competition · Visual summary", "current": false}, {"href": "m64-student.html", "label": "Module 64 · Student guide", "current": true}, {"href": "m64-notes.html", "label": "Module 64 · Teaching notes", "current": false}, {"href": "m64-test.html", "label": "Module 64 · Test", "current": false}, {"href": "m64-lab.html", "label": "Module 64 · Lab", "current": false}, {"href": "m65-student.html", "label": "Module 65 · Student guide", "current": false}, {"href": "m65-notes.html", "label": "Module 65 · Teaching notes", "current": false}, {"href": "m65-test.html", "label": "Module 65 · Test", "current": false}, {"href": "m65-lab.html", "label": "Module 65 · Lab", "current": false}, {"href": "m66-student.html", "label": "Module 66 · Student guide", "current": false}, {"href": "m66-notes.html", "label": "Module 66 · Teaching notes", "current": false}, {"href": "m66-test.html", "label": "Module 66 · Test", "current": false}, {"href": "m66-lab.html", "label": "Module 66 · Lab", "current": false}, {"href": "visual-oligopoly.html", "label": "Oligopoly · Visual summary", "current": false}, {"label": "Unit 4 · Gap analysis", "planned": true}]}, {"label": "Unit 5 · Factor Markets", "items": [{"label": "Module 69 · Introduction and Factor Demand", "planned": true}, {"label": "Module 70 · The Markets for Land and Capital", "planned": true}, {"label": "Module 71 · The Market for Labor", "planned": true}, {"label": "Module 72 · The Cost-Minimising Input Combination", "planned": true}, {"label": "Module 73 · Theories of Income Distribution", "planned": true}, {"label": "Unit 5 · Gap analysis", "planned": true}]}, {"label": "Unit 6 · Market Failure and the Role of Government", "items": [{"label": "Modules 74–75 · Externalities", "planned": true}, {"label": "Module 76 · Public Goods", "planned": true}, {"label": "Module 77 · Public Policy to Promote Competition", "planned": true}, {"label": "Module 78 · Income Inequality and Income Distribution", "planned": true}, {"label": "Unit 6 · Gap analysis", "planned": true}]}, {"label": "Practice exams", "items": [{"href": "pe-units-1-2.html", "label": "Practice exam · Units 1 and 2", "current": false}]}, {"label": "Interactive", "items": [{"label": "PPC explorer", "planned": true}, {"label": "Supply and demand explorer", "planned": true}, {"label": "Elasticity and total revenue", "planned": true}, {"label": "Cost curves", "planned": true}, {"label": "Market structure comparison", "planned": true}]}], "prev": {"href": "visual-monopolistic-competition.html", "label": "Monopolistic competition · Visual summary"}, "next": {"href": "m64-notes.html", "label": "Module 64 · Teaching notes"}, "variants": [{"href": "m64-student.html", "label": "Student", "current": true}, {"href": "m64-notes.html", "label": "Notes", "current": false}, {"href": "m64-test.html", "label": "Test", "current": false}, {"href": "m64-lab.html", "label": "Lab", "current": false}]};</script>
+<script src="assets/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oligopoly, in pictures: AP Microeconomics</title><style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#1b2430;--mute:#5a6776;--line:#d6dee8;--navy:#173a5e;--accent:#2f6da8;
+--mc:#c0392b;--atc:#2f6da8;--avc:#2e8b57;--price:#1b2430;--gain:#2e8b57;--loss:#d9822b;--lrs:#7b4fb0;--soft:#eef3f9;
+--m57:#7b4fb0;--m58:#2f6da8;--m59:#2e8b57;--m60:#c27a1a;--hoang:#7a8794;--shadow:0 1px 3px rgba(20,40,70,.12)}
+html[data-theme=dark]{--bg:#10161d;--card:#18212b;--ink:#e6edf4;--mute:#9db0c2;--line:#2c3a49;--navy:#8fb8e6;--accent:#6aa7e0;
+--mc:#ff7b6b;--atc:#6aa7e0;--avc:#58c88a;--price:#e6edf4;--gain:#58c88a;--loss:#f0a04b;--lrs:#b48ae6;--soft:#1f2b38;
+--m57:#b48ae6;--m58:#6aa7e0;--m59:#58c88a;--m60:#f0b45a;--hoang:#9db0c2;--shadow:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,Calibri,Arial,sans-serif}
+header.top{background:linear-gradient(135deg,#173a5e,#2f6da8);color:#fff;padding:22px 20px 16px}
+header.top h1{margin:0;font-size:clamp(24px,4vw,36px);letter-spacing:-.5px}
+header.top p{margin:4px 0 0;opacity:.92;font-size:15px}
+header.top .toplinks a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media print{header.top .toplinks{display:none}}
+nav.bar{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:4px;
+overflow-x:auto;padding:6px 12px;box-shadow:var(--shadow)}
+nav.bar a{flex:none;text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:16px;font-size:14px;border:1px solid transparent}
+nav.bar a:hover{background:var(--soft)}
+nav.bar a.on{background:var(--navy);color:var(--card)}
+nav.bar button{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:4px 12px;cursor:pointer}
+main{max-width:1120px;margin:0 auto;padding:14px 14px 60px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px;margin:18px 0;box-shadow:var(--shadow);scroll-margin-top:56px}
+section.card.flash{animation:flash 1.4s}
+@keyframes flash{0%{box-shadow:0 0 0 4px var(--accent)}100%{box-shadow:var(--shadow)}}
+h2{margin:0 0 2px;font-size:24px;color:var(--navy)}
+h3{margin:16px 0 6px;font-size:17px;color:var(--navy)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:2px 9px;color:#fff;vertical-align:middle;margin-right:6px}
+.tag.m57{background:var(--m57)}.tag.m58{background:var(--m58)}.tag.m59{background:var(--m59)}.tag.m60{background:var(--m60)}.tag.hoang{background:var(--hoang)}
+.lead{color:var(--mute);margin:2px 0 12px}
+.term{border-bottom:2px dotted var(--accent);cursor:help;white-space:nowrap}
+.term:hover,.term:focus{background:var(--soft);outline:none}
+.wy{display:inline-block;min-width:16px;height:16px;line-height:15px;margin:0 3px 0 5px;border:1.5px solid var(--accent);border-radius:50%;color:var(--accent);font-size:11px;font-weight:700;text-align:center;cursor:help;vertical-align:1px;font-style:normal}
+.wy:hover,.wy:focus{background:var(--accent);color:#fff;outline:none}
+#tip{position:fixed;z-index:99;max-width:350px;background:#1b2430;color:#fff;border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.35;
+box-shadow:0 6px 24px rgba(0,0,0,.35);pointer-events:none}
+#tip b{display:block;margin-bottom:2px;color:#9fd0ff}#tip .ex{display:block;margin-top:6px;padding-top:5px;border-top:1px solid #3a4756;color:#ffe3a0}#tip .ex i{font-style:normal;font-weight:700;color:#ffc857}#tip em{display:block;margin-top:5px;color:#b9c6d4;font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:820px){.grid2,.grid3,.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:inherit}
+/* graph vocabulary: the same colour means the same thing everywhere */
+.ax{fill:none;stroke:var(--mute);stroke-width:1.4}
+.tk{font-size:10.5px;fill:var(--mute)}.al{font-size:11px;fill:var(--mute)}
+.mc{fill:none;stroke:var(--mc);stroke-width:2.6;stroke-linejoin:round}
+.atc{fill:none;stroke:var(--atc);stroke-width:2.4;stroke-linejoin:round}
+.avc{fill:none;stroke:var(--avc);stroke-width:2.4;stroke-linejoin:round}
+.dl{fill:none;stroke:var(--price);stroke-width:2.6}
+.gd{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:4 4}
+.ghost{fill:none;stroke:var(--mute);stroke-width:1.6;stroke-dasharray:6 4;opacity:.7}
+.lrs{fill:none;stroke:var(--lrs);stroke-width:2.6;stroke-dasharray:7 4}
+.gain{fill:var(--gain);fill-opacity:.32;stroke:var(--gain);stroke-width:1}
+.lossa{fill:var(--loss);fill-opacity:.38;stroke:var(--loss);stroke-width:1}
+.pt{fill:var(--price);stroke:var(--card);stroke-width:1.5}
+.pt.k{fill:var(--accent)}
+.hit{fill:none;stroke:transparent;stroke-width:14;cursor:help}
+.mcl{font-size:12px;font-weight:700;fill:var(--mc)}.atcl{font-size:12px;font-weight:700;fill:var(--atc)}.avcl{font-size:12px;font-weight:700;fill:var(--avc)}
+.dll{font-size:12px;font-weight:700;fill:var(--price)}.lrsl{font-size:12px;font-weight:700;fill:var(--lrs)}
+.note{font-size:11.5px;fill:var(--mute)}.big{font-size:13px;font-weight:700;fill:var(--ink)}
+.gnl{fill:var(--gain);font-size:13px;font-weight:700}.lsl{fill:var(--loss);font-size:13px;font-weight:700}
+/* concept map */
+.cmap .edge{stroke:var(--mute);stroke-width:1.5;fill:none}.cmap .arrowhead{fill:var(--mute)}
+.cmap .elab{font-size:11px;fill:var(--mute);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.cmap .node{cursor:pointer}.cmap .node rect{fill:var(--card);stroke-width:2.4}
+.cmap .node text{font-size:13px;font-weight:600;fill:var(--ink)}
+.cmap .node.m57 rect{stroke:var(--m57)}.cmap .node.m58 rect{stroke:var(--m58)}.cmap .node.m59 rect{stroke:var(--m59)}.cmap .node.m60 rect{stroke:var(--m60)}
+.cmap .node.hoang rect{stroke:var(--hoang);stroke-dasharray:5 3}
+.cmap .node:hover rect,.cmap .node:focus rect{fill:var(--soft)}.cmap .node:focus{outline:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend span i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:8px 0}
+.ctl label{font-weight:600}
+input[type=range]{flex:1 1 260px;min-width:180px;accent-color:var(--accent);height:28px}
+.val{font-size:22px;font-weight:800;color:var(--navy);min-width:70px}
+button.btn,.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 14px;font:inherit;cursor:pointer}
+button.btn:hover,.chip:hover{background:var(--soft)}
+button.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.on{background:var(--navy);color:var(--card);border-color:var(--navy)}
+.track{height:10px;border-radius:5px;margin:-2px 0 4px}
+.zones{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.kpi small{display:block;color:var(--mute);font-size:12px}.kpi b{font-size:21px;color:var(--navy)}
+.kpi.good b{color:var(--gain)}.kpi.bad b{color:var(--loss)}
+.badge{display:inline-block;font-weight:800;border-radius:10px;padding:6px 12px;color:#fff;font-size:15px}
+.badge.profit,.badge.zero{background:var(--gain)}.badge.loss{background:var(--loss)}.badge.shut,.badge.indiff{background:var(--mc)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media(max-width:820px){.four{grid-template-columns:1fr 1fr}}
+.four div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);font-size:14px}
+.four h4{margin:0 0 3px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.formula{font:600 15px "Cambria Math","Segoe UI",serif}
+/* decision tree */
+.dt rect,.dt polygon{fill:var(--card);stroke:var(--line);stroke-width:2;transition:all .25s}
+.dt text{font-size:12.5px;fill:var(--ink);font-weight:600}
+.dt .on rect,.dt .on polygon{stroke-width:3.5}
+.dt .qn.on polygon{fill:var(--soft);stroke:var(--accent)}.dt .step.on rect{fill:var(--soft);stroke:var(--accent)}
+.dt .res.good.on rect{fill:var(--gain);stroke:var(--gain)}.dt .res.mid.on rect{fill:var(--loss);stroke:var(--loss)}.dt .res.bad.on rect{fill:var(--mc);stroke:var(--mc)}
+.dt .res.on text{fill:#fff}
+.dt .res.off,.dt .qn.off{opacity:.45}
+.dt .link{stroke:var(--line);stroke-width:2.5;fill:none}.dt .link.on{stroke:var(--accent);stroke-width:4}
+.dt .yn{font-size:12px;font-weight:800;fill:var(--mute)}
+/* structures */
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+@media(max-width:700px){.sgrid{grid-template-columns:1fr 1fr}}
+.dotbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:200px}
+.dotbox circle,.dotbox rect,.dotbox polygon{transition:all .3s}
+.attr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+@media(max-width:600px){.attr{grid-template-columns:1fr 1fr}}
+.attr div{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card)}
+.attr small{display:block;color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}.attr b{color:var(--navy)}
+.meter{display:flex;gap:4px;margin-top:4px}.meter i{flex:1;height:10px;border-radius:3px;background:var(--line)}.meter i.on{background:var(--mc)}
+/* traits */
+.trait{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:var(--bg)}
+.trait svg{height:70px;width:auto;margin:0 auto 4px}.trait b{display:block}.trait span{font-size:13.5px;color:var(--mute)}
+/* lights */
+.lights{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+@media(max-width:700px){.lights{grid-template-columns:1fr 1fr}}
+.light{border:2px solid var(--line);border-radius:10px;padding:7px 9px;font-size:13.5px;background:var(--card);transition:all .3s}
+.light i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--line);margin-right:6px;vertical-align:-1px}
+.light.on{border-color:var(--gain)}.light.on i{background:var(--gain)}
+.arrowmsg{font-weight:800;padding:6px 12px;border-radius:10px;display:inline-block}
+.arrowmsg.up{background:var(--gain);color:#fff}.arrowmsg.down{background:var(--loss);color:#fff}.arrowmsg.flat{background:var(--accent);color:#fff}
+/* practice */
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--card)}
+.q .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.opt:hover{background:var(--soft)}.opt.right{background:var(--gain);color:#fff;border-color:var(--gain)}.opt.wrong{background:var(--mc);color:#fff;border-color:var(--mc)}
+.why{margin-top:6px;font-size:14px;color:var(--mute);display:none}.q.done .why{display:block}
+.score{font-weight:800;color:var(--navy)}
+.flip{perspective:700px;height:112px}.flip>div{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flip.on>div{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--card);font-size:14.5px}
+.flip .f{font-weight:700;color:var(--navy)}.flip .b{transform:rotateY(180deg);background:var(--soft)}
+table.dec{border-collapse:collapse;width:100%;font-size:14px}
+table.dec th,table.dec td{border:1px solid var(--line);padding:6px 9px;text-align:left}table.dec th{background:var(--soft);color:var(--navy)}
+details.about{margin-top:10px;font-size:14px}details.about summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.kd{font-size:13px;color:var(--mute)}
+.sub{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{nav.bar,.ctl,#tip,button.btn,.chip,input{display:none!important}header.top{background:none;color:#000}section.card{break-inside:avoid;box-shadow:none}
+.flip{height:auto}.flip>div{transform:none!important}.flip .f,.flip .b{position:static;backface-visibility:visible;transform:none}.why{display:block}}
+
+.csf{fill:var(--atc);fill-opacity:.22;stroke:var(--atc);stroke-width:1}
+.dwlf{fill:var(--mute);fill-opacity:.38;stroke:var(--mute);stroke-width:1}
+.mr{fill:none;stroke:var(--lrs);stroke-width:2.4}.mrl{font-size:12px;font-weight:700;fill:var(--lrs)}
+.dold{fill:none;stroke:var(--mute);stroke-width:1.6;stroke-dasharray:6 4}
+.panel svg .big,.panel svg .mcl,.panel svg .atcl,.panel svg .mrl,.panel svg .dll,.panel svg .note{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.excap{stroke:var(--loss);stroke-width:5;stroke-linecap:round}
+.barr{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
+.barr svg{height:60px;width:auto;margin:0 0 4px}.barr b{display:block}.barr span{font-size:13.5px;color:var(--mute)}
+.slip{border:1px solid var(--line);border-left:5px solid var(--loss);border-radius:10px;padding:8px 12px;background:var(--card);font-size:14px}
+.ok{color:var(--gain);font-weight:800}.no{color:var(--mc);font-weight:800}.mid{color:var(--loss);font-weight:800}
+table.cmp td:first-child{font-weight:600}
+table.pm{border-collapse:separate;border-spacing:4px;margin:6px 0;font-size:15px}
+table.pm th{font-size:13.5px;color:var(--mute);font-weight:700;padding:4px 8px}
+table.pm td.cell{border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-width:118px;text-align:center;background:var(--card);position:relative}
+table.pm td.cell .p1{display:block;color:var(--atc);font-weight:700}table.pm td.cell .p2{display:block;color:var(--loss);font-weight:700}
+table.pm td.cell.nash{border-color:var(--gain);background:color-mix(in srgb,var(--gain) 14%,var(--card));box-shadow:0 0 0 2px var(--gain)}
+table.pm .br{text-decoration:underline 3px;text-underline-offset:3px}
+table.pm .rowh{color:var(--atc);font-weight:800}table.pm .colh{color:var(--loss);font-weight:800}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.legendbar span{display:inline-block;margin-right:14px;font-size:13px;color:var(--mute)}.legendbar i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.bars .bar{fill:var(--atc)}.bars .bar.b2{fill:var(--loss)}
+
+.qe{fill:var(--gain);fill-opacity:.45;stroke:var(--gain)}.pe{fill:var(--loss);fill-opacity:.5;stroke:var(--loss)}
+.pe2{fill:var(--mute);fill-opacity:.3;stroke:var(--mute);stroke-dasharray:3 3}
+.fb{fill:var(--atc);fill-opacity:.55;stroke:var(--atc)}
+.face{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}.face ul{margin:4px 0 0;padding-left:20px}
+.steplist{margin:0;padding-left:22px}.steplist li{padding:4px 6px;color:var(--mute);border-radius:8px}.steplist li.on{color:var(--ink)}.steplist li.now{background:var(--soft);font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+table.pm td.cell .un{visibility:hidden}
+.grid2>*,.grid3>*,.grid4>*,.cards>*{min-width:0}.term{white-space:normal}.grid2+.scroll{margin-top:12px}
+.scroll{overflow-x:auto}@media(max-width:700px){.scroll svg{min-width:680px}.scroll table.dec{min-width:560px}
+table.pm{border-spacing:2px;font-size:13px}table.pm th{padding:3px 3px;font-size:12px}table.pm td.cell{min-width:0;padding:7px 3px}}
+</style></head><body>
+<header class="top">
+  <h1>Oligopoly, in pictures</h1>
+  <p>AP Microeconomics · Unit 4, Topic 4.5 · Krugman Modules 57, 64&ndash;66 · Hoang, Wray &amp; Chakraborty, Ch. 14</p>
+  <p class="toplinks"><a href="https://sevketgunduz.github.io/ap-microeconomics/">Course site</a> · <a href="visual_oligopoly_handout.pdf">Printable handout (PDF)</a></p>
+  <p class="sub" style="color:#dbe8f6">Hover or tap any <span class="term" style="border-color:#fff" tabindex="0" data-term="oligopoly">dotted term</span> for its meaning, an example and the page in each book. Hover a <span class="wy" style="border-color:#fff;color:#fff" tabindex="0" data-why="interdep">?</span> for the reason behind a claim. Everything with a slider or button is live.</p>
+</header>
+<nav class="bar" id="nav">
+  <a href="#sec-map">Map</a><a href="#sec-spec">Where it sits</a><a href="#sec-feat">Three features</a><a href="#sec-olig">Collude or cheat</a>
+  <a href="#sec-cheat">Why cheating pays</a><a href="#sec-game">Payoff matrix</a><a href="#sec-kinds">Three kinds of game</a><a href="#sec-inc">Change the game</a>
+  <a href="#sec-rep">Tit for tat</a><a href="#sec-prac">Real rivals</a><a href="#sec-many">How many firms</a><a href="#sec-law">The law</a><a href="#sec-welf">Who loses</a>
+  <a href="#sec-build">Draw a matrix</a><a href="#sec-cmp">Compare</a><a href="#sec-words">Words &amp; slips</a><a href="#sec-practice">Practice</a>
+  <button id="theme" type="button" aria-label="Switch light or dark">◐ Theme</button>
+</nav>
+<main>
+
+<section class="card" id="sec-map">
+  <h2>The whole topic on one map</h2>
+  <p class="lead">Click a box to jump to it. Colour shows the module.</p>
+  <div class="scroll"><svg class="cmap" viewBox="0 0 940 690" role="img" aria-label="Concept map of oligopoly"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs><line class="edge" x1="389.3" y1="59.0" x2="243.4" y2="97.0" marker-end="url(#arr)"/><line class="edge" x1="470.0" y1="59.0" x2="470.0" y2="97.0" marker-end="url(#arr)"/><line class="edge" x1="552.0" y1="59.0" x2="700.2" y2="97.0" marker-end="url(#arr)"/><line class="edge" x1="155.0" y1="141.0" x2="155.0" y2="182.0" marker-end="url(#arr)"/><text class="elab" x="163.0" y="163.5" text-anchor="start">want to</text><line class="edge" x1="470.0" y1="141.0" x2="470.0" y2="182.0" marker-end="url(#arr)"/><text class="elab" x="478.0" y="163.5" text-anchor="start">so</text><line class="edge" x1="790.0" y1="141.0" x2="790.0" y2="182.0" marker-end="url(#arr)"/><text class="elab" x="798.0" y="163.5" text-anchor="start">studied with</text><line class="edge" x1="155.0" y1="226.0" x2="155.0" y2="267.0" marker-end="url(#arr)"/><text class="elab" x="163.0" y="248.5" text-anchor="start">but</text><line class="edge" x1="790.0" y1="226.0" x2="790.0" y2="267.0" marker-end="url(#arr)"/><line class="edge" x1="232.8" y1="311.0" x2="384.8" y2="352.0" marker-end="url(#arr)"/><line class="edge" x1="790.0" y1="311.0" x2="790.0" y2="352.0" marker-end="url(#arr)"/><line class="edge" x1="652.0" y1="375.0" x2="620.0" y2="375.0" marker-end="url(#arr)"/><line class="edge" x1="155.0" y1="311.0" x2="155.0" y2="437.0" marker-end="url(#arr)"/><text class="elab" x="163.0" y="376.0" text-anchor="start">one way out</text><line class="edge" x1="790.0" y1="396.0" x2="790.0" y2="437.0" marker-end="url(#arr)"/><text class="elab" x="798.0" y="418.5" text-anchor="start">new payoffs</text><line class="edge" x1="155.0" y1="481.0" x2="155.0" y2="532.0" marker-end="url(#arr)"/><line class="edge" x1="278.0" y1="555.0" x2="340.0" y2="555.0" marker-end="url(#arr)"/><text class="elab" x="309.0" y="547.0" text-anchor="middle">but</text><line class="edge" x1="790.0" y1="481.0" x2="790.0" y2="532.0" marker-end="url(#arr)"/><text class="elab" x="798.0" y="508.5" text-anchor="start">for example</text><line class="edge" x1="470.0" y1="576.0" x2="470.0" y2="622.0" marker-end="url(#arr)"/><text class="elab" x="478.0" y="601.0" text-anchor="start">so</text><g class="node m57" tabindex="0" role="link" data-go="sec-spec" data-term="oligopoly" aria-label="Oligopoly"><rect x="380.0" y="20.0" width="180" height="36" rx="9"/><text x="470" y="42" text-anchor="middle">Oligopoly</text></g><g class="node m57" tabindex="0" role="link" data-go="sec-feat" data-term="duopoly" aria-label="A few large firms"><rect x="55.0" y="102.0" width="200" height="36" rx="9"/><text x="155" y="124" text-anchor="middle">A few large firms</text></g><g class="node m57" tabindex="0" role="link" data-go="sec-feat" data-term="barrier to entry" aria-label="High barriers to entry"><rect x="360.0" y="102.0" width="220" height="36" rx="9"/><text x="470" y="124" text-anchor="middle">High barriers to entry</text></g><g class="node m57" tabindex="0" role="link" data-go="sec-feat" data-term="interdependence" aria-label="Interdependence"><rect x="695.0" y="102.0" width="190" height="36" rx="9"/><text x="790" y="124" text-anchor="middle">Interdependence</text></g><g class="node m58" tabindex="0" role="link" data-go="sec-olig" data-term="cartel" aria-label="Together: act like a monopoly"><rect x="20.0" y="187.0" width="270" height="36" rx="9"/><text x="155" y="209" text-anchor="middle">Together: act like a monopoly</text></g><g class="node m57" tabindex="0" role="link" data-go="sec-feat" data-term="economic profit" aria-label="Profit can last in the long run"><rect x="340.0" y="187.0" width="260" height="36" rx="9"/><text x="470" y="209" text-anchor="middle">Profit can last in the long run</text></g><g class="node m59" tabindex="0" role="link" data-go="sec-game" data-term="payoff matrix" aria-label="Game theory: payoff matrix"><rect x="675.0" y="187.0" width="230" height="36" rx="9"/><text x="790" y="209" text-anchor="middle">Game theory: payoff matrix</text></g><g class="node m58" tabindex="0" role="link" data-go="sec-cheat" data-term="incentive to cheat" aria-label="Alone: each is tempted to cheat"><rect x="25.0" y="272.0" width="260" height="36" rx="9"/><text x="155" y="294" text-anchor="middle">Alone: each is tempted to cheat</text></g><g class="node m59" tabindex="0" role="link" data-go="sec-game" data-term="dominant strategy" aria-label="Dominant strategy: compare twice"><rect x="655.0" y="272.0" width="270" height="36" rx="9"/><text x="790" y="294" text-anchor="middle">Dominant strategy: compare twice</text></g><g class="node m59" tabindex="0" role="link" data-go="sec-game" data-term="prisoners' dilemma" aria-label="Prisoners' dilemma: both are worse off"><rect x="325.0" y="357.0" width="290" height="36" rx="9"/><text x="470" y="379" text-anchor="middle">Prisoners' dilemma: both are worse off</text></g><g class="node m59" tabindex="0" role="link" data-go="sec-kinds" data-term="Nash equilibrium" aria-label="Nash equilibrium: nobody moves"><rect x="655.0" y="357.0" width="270" height="36" rx="9"/><text x="790" y="379" text-anchor="middle">Nash equilibrium: nobody moves</text></g><g class="node m59" tabindex="0" role="link" data-go="sec-rep" data-term="tit for tat" aria-label="Meeting again: tit for tat"><rect x="35.0" y="442.0" width="240" height="36" rx="9"/><text x="155" y="464" text-anchor="middle">Meeting again: tit for tat</text></g><g class="node m59" tabindex="0" role="link" data-go="sec-inc" data-term="sufficient incentive" aria-label="A fine or reward changes it"><rect x="655.0" y="442.0" width="270" height="36" rx="9"/><text x="790" y="464" text-anchor="middle">A fine or reward changes it</text></g><g class="node m60" tabindex="0" role="link" data-go="sec-prac" data-term="tacit collusion" aria-label="Tacit collusion: no agreement"><rect x="35.0" y="537.0" width="240" height="36" rx="9"/><text x="155" y="559" text-anchor="middle">Tacit collusion: no agreement</text></g><g class="node m60" tabindex="0" role="link" data-go="sec-many" data-term="incentive to cheat" aria-label="Hard with many firms"><rect x="345.0" y="537.0" width="250" height="36" rx="9"/><text x="470" y="559" text-anchor="middle">Hard with many firms</text></g><g class="node m60" tabindex="0" role="link" data-go="sec-law" data-term="antitrust policy" aria-label="Antitrust policy: no agreements"><rect x="655.0" y="537.0" width="270" height="36" rx="9"/><text x="790" y="559" text-anchor="middle">Antitrust policy: no agreements</text></g><g class="node m60" tabindex="0" role="link" data-go="sec-welf" data-term="allocative inefficiency" aria-label="P &gt; MC: between monopoly and competition"><rect x="260.0" y="627.0" width="420" height="36" rx="9"/><text x="470" y="649" text-anchor="middle">P &gt; MC: between monopoly and competition</text></g></svg></div>
+  <div class="legend"><span><i style="background:var(--m57)"></i>Module 57 the market structure</span><span><i style="background:var(--m58)"></i>Module 64 collusion and cheating</span>
+  <span><i style="background:var(--m59)"></i>Module 65 game theory</span><span><i style="background:var(--m60)"></i>Module 66 oligopoly in practice</span></div>
+</section>
+
+<section class="card" id="sec-spec">
+  <h2><span class="tag m57">Module 57</span>Where it sits: a few firms, next to monopoly</h2>
+  <p class="lead">An <span class="term" tabindex="0" data-term="oligopoly">oligopoly</span> is one kind of <span class="term" tabindex="0" data-term="imperfect competition">imperfect competition</span>: its firms compete, but each has power over its price.</p>
+  <div class="panel scroll"><svg id="spec" viewBox="0 0 900 190" role="img" aria-label="The four market structures from many firms to one"></svg></div>
+</section>
+
+<section class="card" id="sec-feat">
+  <h2><span class="tag m57">Module 57</span><span class="tag m58">64</span>Three features make the structure</h2>
+  <div class="grid3" id="features"></div>
+  <p class="sub">The product can be identical, like steel, or different, like cars. The simplest case has only two firms, a <span class="term" tabindex="0" data-term="duopoly">duopoly</span>. High barriers explain why <span class="term" tabindex="0" data-term="economic profit">economic profit</span> can last.<span class="wy" tabindex="0" data-why="lr-profit" aria-label="Why? An oligopoly can earn an economic profit in the long run">?</span></p>
+</section>
+
+<section class="card" id="sec-olig">
+  <h2><span class="tag m58">Module 64</span>Collude or cheat? The lysine duopoly</h2>
+  <p class="lead">Krugman's Table 64.1: two firms, demand P = $12 − Q ÷ 10 (Q in millions of pounds), and a <span class="term" tabindex="0" data-term="marginal cost">marginal cost</span> of zero. Choose each firm's output.</p>
+  <div class="ctl"><label for="q1">Firm 1 output</label><input type="range" id="q1" min="0" max="60" step="5" value="30"><span class="val" id="q1v"></span></div>
+  <div class="ctl"><label for="q2">Firm 2 output</label><input type="range" id="q2" min="0" max="60" step="5" value="30"><span class="val" id="q2v"></span></div>
+  <div class="ctl"><button class="chip" data-preset="30,30" type="button">Cartel: 30 + 30</button><button class="chip" data-preset="40,30" type="button">Firm 1 cheats: 40 + 30</button><button class="chip" data-preset="40,40" type="button">Both cheat: 40 + 40</button><button class="chip" data-preset="60,60" type="button">Competitive: price = MC</button></div>
+  <div class="grid2">
+    <div class="panel"><svg id="lysg" viewBox="0 0 440 320" role="img" aria-label="Lysine market demand with the chosen total output"></svg></div>
+    <div><div class="cards" id="lyskpis"></div><div id="lysmsg"></div></div>
+  </div>
+  <p class="sub">With <span class="term" tabindex="0" data-term="collusion">collusion</span>, a <span class="term" tabindex="0" data-term="cartel">cartel</span> makes the monopoly output of 60 and the largest <span class="term" tabindex="0" data-term="joint profit">joint profit</span>.<span class="wy" tabindex="0" data-why="cartel-60" aria-label="Why? A cartel would produce 60 million pounds">?</span> Each member has an <span class="term" tabindex="0" data-term="incentive to cheat">incentive to cheat</span>.<span class="wy" tabindex="0" data-why="cheat-gain" aria-label="Why? Each firm gains by cheating on the agreement">?</span> When both follow it (<span class="term" tabindex="0" data-term="noncooperative behavior">noncooperative behavior</span>), both earn less.<span class="wy" tabindex="0" data-why="both-worse" aria-label="Why? When both cheat, both are worse off">?</span> Background names: in the <span class="term" tabindex="0" data-term="Cournot model">Cournot model</span> firms choose outputs and the price stays above marginal cost; in the <span class="term" tabindex="0" data-term="Bertrand model">Bertrand model</span> they undercut each other down to marginal cost.</p>
+</section>
+
+<section class="card" id="sec-cheat">
+  <h2><span class="tag m58">Module 64</span>Why cheating pays: whose price cut is it?</h2>
+  <p class="lead">Total output goes from 60 to 70 million pounds, and the price falls from $6 to $5. Who does the counting?</p>
+  <div class="ctl" id="whobtns" role="group" aria-label="Who counts"></div>
+  <div class="grid2">
+    <div class="panel"><svg id="effg" viewBox="0 0 440 320" role="img" aria-label="Quantity effect and price effect of ten million more pounds"></svg></div>
+    <div><div class="cards" id="effkpis"></div><div id="effmsg"></div>
+      <p class="sub"><span class="term" tabindex="0" data-term="quantity effect">Quantity effect</span> (green): the extra units bring money. <span class="term" tabindex="0" data-term="price effect">Price effect</span> (orange): the old units now sell for less.<span class="wy" tabindex="0" data-why="own-units" aria-label="Why? A firm counts only its own units">?</span></p></div>
+  </div>
+  <p class="sub">So the <span class="term" tabindex="0" data-term="marginal revenue">marginal revenue</span> of one firm is higher than that of the cartel, and each firm wants to make more.<span class="wy" tabindex="0" data-why="mr-higher" aria-label="Why? An oligopolist's marginal revenue is higher than the cartel's">?</span></p>
+</section>
+
+<section class="card" id="sec-game">
+  <h2><span class="tag m59">Module 65</span>The payoff matrix: solve it with four underlines</h2>
+  <p class="lead"><span class="term" tabindex="0" data-term="game theory">Game theory</span> studies a <span class="term" tabindex="0" data-term="game">game</span>: each player's <span class="term" tabindex="0" data-term="payoff">payoff</span> depends on its own <span class="term" tabindex="0" data-term="strategy">strategy</span> and on the other's. A <span class="term" tabindex="0" data-term="payoff matrix">payoff matrix</span> shows the game in <span class="term" tabindex="0" data-term="normal form">normal form</span>. <span style="color:var(--atc);font-weight:700">Firm 1 picks a row</span>; <span style="color:var(--loss);font-weight:700">Firm 2 picks a column</span>. Profits in millions of dollars (Krugman Fig. 65.1).</p>
+  <div class="steps" id="gsteps"></div>
+  <div class="grid2">
+    <div id="gtable"></div>
+    <div id="gexplain"></div>
+  </div>
+  <p class="sub">Each underline is a <span class="term" tabindex="0" data-term="best response">best response</span>. The same row twice is a <span class="term" tabindex="0" data-term="dominant strategy">dominant strategy</span>.<span class="wy" tabindex="0" data-why="two-tests" aria-label="Why? A dominant strategy needs two comparisons">?</span> Both firms have one here, and both end up worse off than in the <span class="term" tabindex="0" data-term="cooperative outcome">cooperative outcome</span> (30, 30): a <span class="term" tabindex="0" data-term="prisoners' dilemma">prisoners' dilemma</span>.<span class="wy" tabindex="0" data-why="pd-tests" aria-label="Why? A prisoners' dilemma has to pass two tests">?</span> A promise would not help.<span class="wy" tabindex="0" data-why="no-contract" aria-label="Why? Why not just promise?">?</span></p>
+</section>
+
+<section class="card" id="sec-kinds">
+  <h2><span class="tag m59">Module 65</span>Not every game is a prisoners' dilemma</h2>
+  <p class="lead">Three games, three patterns. Solve each one first, and then press the button. Daily profits in dollars; the player on the left comes first.</p>
+  <div class="ctl" id="kindbtns" role="group" aria-label="Choose a game"></div>
+  <div class="grid2"><div id="kindtab"></div>
+    <div><button class="btn pri" id="kindshow" type="button">Show the solution</button><div id="kindmsg" style="margin-top:8px"></div></div></div>
+  <p class="sub">A <span class="term" tabindex="0" data-term="Nash equilibrium">Nash equilibrium</span> asks one question of each player: can you gain by changing <b>alone</b>? It does not need dominant strategies.<span class="wy" tabindex="0" data-why="no-dom" aria-label="Why? There can be a Nash equilibrium without dominant strategies">?</span></p>
+</section>
+
+<section class="card" id="sec-inc">
+  <h2><span class="tag m59">Module 65</span>Change the game: how big must the fine be?</h2>
+  <p class="lead">Now each firm pays a fine if it makes 40. Slide it, and watch the best responses, the dominant strategy and the Nash equilibrium.</p>
+  <div class="ctl"><label for="fine">Fine for making 40</label><input type="range" id="fine" min="0" max="30" step="5" value="0"><span class="val" id="finev"></span></div>
+  <div class="grid2">
+    <div id="ftable"></div>
+    <div><div id="fmsg"></div><div class="four" id="fcalc" style="margin-top:8px"></div></div>
+  </div>
+  <p class="sub">A <span class="term" tabindex="0" data-term="sufficient incentive">sufficient incentive</span> must be more than the <b>larger</b> gap.<span class="wy" tabindex="0" data-why="penalty-20" aria-label="Why? A penalty above $20 million makes 30 the dominant strategy">?</span> A fee that the firm pays whatever it does changes nothing.<span class="wy" tabindex="0" data-why="same-fee" aria-label="Why? A fee that everyone pays anyway changes nothing">?</span></p>
+</section>
+
+<section class="card" id="sec-rep">
+  <h2><span class="tag m59">Module 65</span>Played again and again: tit for tat</h2>
+  <p class="lead">A <span class="term" tabindex="0" data-term="one-shot game">one-shot game</span> has no tomorrow. Real rivals play a <span class="term" tabindex="0" data-term="repeated game">repeated game</span>, so <span class="term" tabindex="0" data-term="strategic behavior">strategic behavior</span> can pay. <span class="term" tabindex="0" data-term="tit for tat">Tit for tat</span>: start at 30, and then copy the rival's last output (Krugman Fig. 65.3).</p>
+  <div class="ctl"><label for="yrs">Years the game is played</label><input type="range" id="yrs" min="1" max="10" step="1" value="5"><span class="val" id="yrsv"></span></div>
+  <div class="grid2">
+    <div class="panel"><svg id="repg" viewBox="0 0 440 290" role="img" aria-label="Total profit of tit for tat and always cheat against a tit-for-tat rival"></svg></div>
+    <div><div class="cards" id="repkpis"></div><div id="repmsg"></div></div>
+  </div>
+  <p class="sub">Firms that expect to meet for years can keep output low without a word: <span class="term" tabindex="0" data-term="tacit collusion">tacit collusion</span>.<span class="wy" tabindex="0" data-why="tft-wins" aria-label="Why? Tit for tat pays when the game goes on">?</span> It is fragile if everybody knows the last year.<span class="wy" tabindex="0" data-why="last-year" aria-label="Why? The last round is a one-shot game">?</span></p>
+</section>
+
+<section class="card" id="sec-prac">
+  <h2><span class="tag m60">Module 66</span>Real rivals: how do they compete?</h2>
+  <div class="panel scroll"><svg id="ladder" viewBox="0 0 900 208" role="img" aria-label="From cooperation to price war"></svg></div>
+  <div class="grid4" style="margin-top:12px">
+    <div class="barr"><b><span class="term" tabindex="0" data-term="price leadership">Price leadership</span></b><span>One firm goes first, and the others follow. No agreement.</span></div>
+    <div class="barr"><b><span class="term" tabindex="0" data-term="price war">Price war</span></b><span>Cuts answer cuts. Prices fall toward marginal cost, or below it for a while.</span></div>
+    <div class="barr"><b><span class="term" tabindex="0" data-term="product differentiation">Differentiation</span></b><span>Buyers see a difference, so a price cut wins fewer of them.<span class="wy" tabindex="0" data-why="diff-war" aria-label="Why? Different products make price wars less likely">?</span></span></div>
+    <div class="barr"><b><span class="term" tabindex="0" data-term="nonprice competition">Nonprice competition</span></b><span>Advertising, quality and service, with the price left alone.</span></div>
+  </div>
+  <p class="sub">Hoang p. 205 adds <span class="term" tabindex="0" data-term="price rigidity">price rigidity</span>: rivals follow a cut but not a rise, so prices stay where they are.</p>
+</section>
+
+<section class="card" id="sec-many">
+  <h2><span class="tag m60">Module 66</span>How many firms can keep a silent deal?</h2>
+  <p class="lead">Equal firms share 60 million pounds at $6. One of them adds 10 million, and then one rival does the same. Slide the number of firms.</p>
+  <div class="ctl"><label for="nf">Number of firms</label><input type="range" id="nf" min="2" max="8" step="1" value="3"><span class="val" id="nfv"></span></div>
+  <div class="grid2">
+    <div class="panel"><svg id="nfg" viewBox="0 0 440 300" role="img" aria-label="Profit of one firm: keeps the deal, cheats alone, after one answer"></svg></div>
+    <div><div class="cards" id="nfkpis"></div><div id="nfmsg"></div></div>
+  </div>
+  <h3>Four things that break a silent deal (Krugman pp. 653&ndash;654)<span class="wy" tabindex="0" data-why="tacit-limits" aria-label="Why? Tacit collusion is hard to keep up">?</span></h3>
+  <div class="grid4" id="limits"></div>
+</section>
+
+<section class="card" id="sec-law">
+  <h2><span class="tag m60">Module 66</span>The law: no agreements, and a reward for talking</h2>
+  <div class="grid2">
+    <div class="face"><b>Illegal: an agreement</b><ul><li><span class="term" tabindex="0" data-term="price fixing">Price fixing</span>: rivals agree on prices or outputs.</li><li>A cartel of firms, with or without a paper.</li></ul></div>
+    <div class="face"><b>Not an agreement</b><ul><li>Tacit collusion and price leadership.</li><li>Equal prices, because each firm looks at the others.<span class="wy" tabindex="0" data-why="slip-sameprice" aria-label="Why? Equal prices do not prove an agreement">?</span></li></ul></div>
+  </div>
+  <p class="sub" style="margin-top:10px"><span class="term" tabindex="0" data-term="antitrust policy">Antitrust policy</span> tries to make markets more competitive. One tool is an <span class="term" tabindex="0" data-term="amnesty program">amnesty program</span>. The table shows <b>fines</b> in millions of dollars (invented), so smaller is better. Slide what the first confessor must still pay.</p>
+  <div class="ctl"><label for="am">Fine for the only one to confess</label><input type="range" id="am" min="0" max="40" step="5" value="10"><span class="val" id="amv"></span></div>
+  <div class="grid2"><div id="amtab"></div><div id="ammsg"></div></div>
+</section>
+
+<section class="card" id="sec-welf">
+  <h2><span class="tag m60">After Module 66</span>Who loses? Buyers, and more than the firms gain</h2>
+  <p class="lead">The same market for society. Slide total output from the cartel (60) to perfect competition (120).</p>
+  <div class="ctl"><label for="wq">Total output</label><input type="range" id="wq" min="60" max="120" step="10" value="60"><span class="val" id="wqv"></span></div>
+  <div class="grid2">
+    <div class="panel"><svg id="welg" viewBox="0 0 440 320" role="img" aria-label="Consumer surplus, profit and deadweight loss in the lysine market"></svg></div>
+    <div><div class="cards" id="welkpis"></div><svg id="welbar" viewBox="0 0 440 100" role="img" aria-label="How the possible surplus is shared"></svg><div id="welmsg"></div></div>
+  </div>
+  <p class="sub"><span class="term" tabindex="0" data-term="consumer surplus">Consumer surplus</span> (blue), profit (green) and <span class="term" tabindex="0" data-term="deadweight loss">deadweight loss</span> (grey). Even without collusion the price is above the competitive price,<span class="wy" tabindex="0" data-why="olig-between" aria-label="Why? Oligopoly prices are above competitive prices">?</span> and that is <span class="term" tabindex="0" data-term="allocative inefficiency">allocative inefficiency</span>.<span class="wy" tabindex="0" data-why="ineff" aria-label="Why? Oligopoly is inefficient">?</span> You will not be asked to draw this graph for a cartel; you do need the words.</p>
+</section>
+
+<section class="card" id="sec-build">
+  <h2>From a story to a matrix, step by step</h2>
+  <p class="lead">Two cafés, Luna and Sol, each decide whether to stay open late or close early. If both stay open late, Luna earns $50 and Sol $40. If both close early, they earn $65 and $60. If only Luna is open late, Luna earns $80 and Sol $30. If only Sol is, Luna earns $45 and Sol $70. (Invented.)</p>
+  <div class="grid2">
+    <div id="buildtab"></div>
+    <div><ol class="steplist" id="buildsteps"></ol>
+      <div class="ctl"><button class="btn" id="bback" type="button">◀ Back</button><button class="btn pri" id="bnext" type="button">Next step ▶</button></div></div>
+  </div>
+</section>
+
+<section class="card" id="sec-cmp">
+  <h2>Four structures side by side</h2>
+  <div class="scroll"><table class="dec cmp"><tr><th></th><th>Perfect competition</th><th>Monopolistic competition</th><th>Oligopoly</th><th>Monopoly</th></tr>
+  <tr><td>Number of firms</td><td>Many</td><td>Many</td><td><b>Few</b><span class="wy" tabindex="0" data-why="few" aria-label="Why? An oligopoly has only a few firms">?</span></td><td>One</td></tr>
+  <tr><td>Product</td><td>Identical</td><td>Differentiated</td><td><b>Identical or differentiated</b></td><td>No close substitutes</td></tr>
+  <tr><td>Barriers to entry</td><td>None</td><td>None</td><td><b>High</b></td><td>Very high</td></tr>
+  <tr><td>Do firms watch each other?</td><td>No</td><td>Little</td><td><b>Yes: interdependence</b><span class="wy" tabindex="0" data-why="interdep" aria-label="Why? Oligopolists are interdependent">?</span></td><td>No rivals</td></tr>
+  <tr><td>Long-run profit</td><td>Zero</td><td>Zero</td><td><b>Can be positive</b><span class="wy" tabindex="0" data-why="lr-profit" aria-label="Why? An oligopoly can earn an economic profit in the long run">?</span></td><td>Can be positive</td></tr>
+  <tr><td>Price against MC</td><td>P = MC</td><td>P &gt; MC</td><td><b>P &gt; MC</b></td><td>P &gt; MC</td></tr>
+  <tr><td>Allocatively efficient?</td><td>Yes</td><td>No</td><td><b>No</b><span class="wy" tabindex="0" data-why="ineff" aria-label="Why? Oligopoly is inefficient">?</span></td><td>No</td></tr>
+  <tr><td>Can firms collude?</td><td>No</td><td>No: too many</td><td><b>They are tempted to</b></td><td>No rivals</td></tr>
+  <tr><td>Main tool</td><td>Graph</td><td>Graph</td><td><b>Payoff matrix</b></td><td>Graph</td></tr>
+  </table></div>
+  <p class="sub">Background, not on the exam: a <span class="term" tabindex="0" data-term="concentration ratio">concentration ratio</span> and the <span class="term" tabindex="0" data-term="Herfindahl-Hirschman index">Herfindahl-Hirschman index</span> measure how much of a market the largest firms have.</p>
+</section>
+
+<section class="card" id="sec-words">
+  <h2>Two books, one exam: word decoder</h2>
+  <p class="lead">Use the exam's words.</p>
+  <div class="scroll"><table class="dec"><tr><th>Idea</th><th>Krugman says</th><th>Hoang says</th><th>Write on the exam</th></tr>
+  <tr><td>The market structure</td><td>oligopoly: only a small number of producers (p. 638)</td><td>a few large firms, high barriers (pp. 184&ndash;185)</td><td><b>few firms</b>, <b>high barriers to entry</b>, <b>interdependent</b><span class="wy" tabindex="0" data-why="slip-barrier" aria-label="Why? Oligopoly needs barriers in the definition">?</span></td></tr>
+  <tr><td>Rivals act as one</td><td>collusion; cartel</td><td>collusive oligopoly; open collusion</td><td><b>collude</b>, <b>form a cartel</b></td></tr>
+  <tr><td>Rivals do not cooperate</td><td>noncooperative behavior</td><td>non-collusive (competitive) oligopoly</td><td>the firms <b>do not cooperate</b></td></tr>
+  <tr><td>Always the better action</td><td>dominant strategy</td><td>strongest strategy (p. 204)</td><td><b>dominant strategy</b><span class="wy" tabindex="0" data-why="two-tests" aria-label="Why? A dominant strategy needs two comparisons">?</span></td></tr>
+  <tr><td>Nobody gains by changing alone</td><td>Nash (noncooperative) equilibrium</td><td>Nash equilibrium</td><td><b>Nash equilibrium</b>; name both actions</td></tr>
+  <tr><td>The table</td><td>payoff matrix</td><td>payoff matrix</td><td><b>payoff matrix</b>, or the game in <b>normal form</b></td></tr>
+  <tr><td>Quiet cooperation</td><td>tacit collusion</td><td>tacit (implicit) collusion</td><td><b>collude without an agreement</b></td></tr>
+  <tr><td>Too little is made</td><td>&ndash; (0 times in Modules 64&ndash;66)</td><td>allocative inefficiency (p. 203)</td><td><b>allocatively inefficient</b>, <b>deadweight loss</b><span class="wy" tabindex="0" data-why="ineff" aria-label="Why? Oligopoly is inefficient">?</span></td></tr>
+  </table></div>
+  <h3>Spot the slip: what the books get wrong or leave open</h3>
+  <div class="grid2">
+    <div class="slip"><b>Hoang p. 204:</b> a Nash equilibrium is "a suboptimal situation". Not by definition. It only means that nobody gains by changing alone.<span class="wy" tabindex="0" data-why="slip-nash" aria-label="Why? A Nash equilibrium is not always a bad outcome">?</span></div>
+    <div class="slip"><b>Krugman, Module 64:</b> an oligopoly is an industry with few producers, and barriers to entry are not named. Name the barriers. They explain why profit lasts.<span class="wy" tabindex="0" data-why="slip-barrier" aria-label="Why? Oligopoly needs barriers in the definition">?</span></div>
+    <div class="slip"><b>Krugman, key to p. 657 question 1(d):</b> meetings that set sales quantities are "tacit collusion". A meeting is an agreement, so it is not tacit.<span class="wy" tabindex="0" data-why="slip-tacit" aria-label="Why? A meeting is not tacit">?</span></div>
+    <div class="slip"><b>Both books:</b> no page says how large a fine or reward must be to change a dominant strategy. The exam asks for it: more than the larger gap.<span class="wy" tabindex="0" data-why="penalty-20" aria-label="Why? A penalty above $20 million makes 30 the dominant strategy">?</span></div>
+    <div class="slip"><b>A common belief:</b> the box with the highest number is the Nash equilibrium. Look for the box where neither player wants to move.<span class="wy" tabindex="0" data-why="slip-big" aria-label="Why? The biggest number is not the equilibrium">?</span></div>
+    <div class="slip"><b>A common belief:</b> oligopolies earn long-run profit because they collude. The reason is the barriers to entry.<span class="wy" tabindex="0" data-why="lr-profit" aria-label="Why? An oligopoly can earn an economic profit in the long run">?</span></div>
+  </div>
+</section>
+
+<section class="card" id="sec-practice">
+  <h2>Check yourself</h2>
+  <h3>1. Read a payoff matrix (Hoang Fig. 14.28)</h3>
+  <p class="lead">Green and Blue each charge a high or a low price. Payoffs in millions of dollars; Green, on the left, comes first.</p>
+  <div class="grid2"><div id="hgame"></div><div id="hq"></div></div>
+  <h3>2. Quick questions <span class="score" id="mscore"></span></h3>
+  <div id="mcq"></div>
+  <h3>3. Flip to test your memory</h3>
+  <div class="grid4" id="cards"></div>
+  <h3>4. Do it from memory</h3>
+  <p class="lead">Work on paper first, then tick what you got right.</p>
+  <div class="grid3" id="draw"></div>
+</section>
+
+<section class="card" id="sec-about">
+  <h2>Why this page looks the way it does</h2>
+  <details class="about"><summary>The learning ideas behind the design</summary>
+  <table class="dec" style="margin-top:8px"><tr><th>Technique</th><th>Where you see it</th></tr>
+  <tr><td><b>Dual coding</b>: words and pictures together</td><td>Every idea has a graph or a matrix, a number and a sentence</td></tr>
+  <tr><td><b>Concept map</b></td><td>The map at the top; boxes link to the working sections</td></tr>
+  <tr><td><b>Signalling</b>: colour with one meaning</td><td>Blue Firm 1 (or the left player), orange Firm 2 (or the top player), green frame Nash equilibrium; in the last graph blue consumer surplus, green profit, grey deadweight loss</td></tr>
+  <tr><td><b>Segmenting and learner control</b></td><td>Sliders and step buttons let you move at your own pace</td></tr>
+  <tr><td><b>One worked example throughout</b></td><td>The same lysine market from the cartel to the deadweight loss</td></tr>
+  <tr><td><b>Worked examples, faded</b></td><td>The lysine matrix step by step, then three games, then Hoang's game on your own</td></tr>
+  <tr><td><b>Retrieval practice</b></td><td>Matrix questions, quick questions, flash cards, work from memory</td></tr></table>
+  <p class="kd">Sources: Mayer &amp; Moreno (2002) on multimedia learning; Emory Rollins Teaching and Learning Center and Central Michigan University on dual coding; tutor2u on visuals in economics teaching.</p>
+  </details>
+  <p class="kd">Numbers: lysine from Krugman Table 64.1 and Figures 65.1 and 65.3; Green and Blue from Hoang Fig. 14.28. The lysine market with more than two firms uses Krugman's demand and his idea on p. 653. The bakeries, the plug makers, the caf&eacute;s and all fines are invented.</p>
+</section>
+
+</main>
+<div id="tip" hidden></div>
+<script>
+function lys(q1,q2){const P=Math.max(0,12-(q1+q2)/10);return {P,pi1:P*q1,pi2:P*q2,Q:q1+q2};}
+const bestReply=q2=>(120-q2)/2;
+function game(f){const A=[30,40],pay={};
+  A.forEach(r=>A.forEach(c=>{const l=lys(r,c);pay[r+','+c]=[l.pi1-(r===40?f:0),l.pi2-(c===40?f:0)]}));
+  const br1={},br2={};
+  A.forEach(c=>{const m=Math.max(...A.map(x=>pay[x+','+c][0]));br1[c]=A.filter(r=>pay[r+','+c][0]===m)});
+  A.forEach(r=>{const m=Math.max(...A.map(x=>pay[r+','+x][1]));br2[r]=A.filter(c=>pay[r+','+c][1]===m)});
+  const dom=pl=>{for(const s of A){const o=A.find(x=>x!==s);
+    if(pl===1&&A.every(c=>pay[s+','+c][0]>pay[o+','+c][0]))return s;
+    if(pl===2&&A.every(r=>pay[r+','+s][1]>pay[r+','+o][1]))return s}return null};
+  const nash=[];A.forEach(r=>A.forEach(c=>{if(br1[c].includes(r)&&br2[r].includes(c))nash.push([r,c])}));
+  return {pay,br1,br2,dom1:dom(1),dom2:dom(2),nash};}
+function repeated(n){return {tt_tt:180*n,ac_tt:200+160*(n-1),tt_ac:150+160*(n-1),ac_ac:160*n};}
+
+const market=q=>{const P=12-q/10;return {P,rev:P*q,cs:q*(12-P)/2,dwl:(120-q)*P/2}};
+const share=(n,d=10)=>{const s=60/n;return {share:s,keep:6*s,alone:(12-(60+d)/10)*(s+d),after:(12-(60+2*d)/10)*(s+d)}};
+const GAMES={"bak": ["Ada", "Ben", ["Open", "Closed"], ["Open", "Closed"], [[[60, 30], [90, 20]], [[40, 50], [70, 60]]]], "plu": ["Volt", "Watt", ["Round", "Flat"], ["Round", "Flat"], [[[50, 50], [10, 10]], [[10, 10], [30, 30]]]], "caf": ["Luna", "Sol", ["Late", "Early"], ["Late", "Early"], [[[50, 40], [80, 30]], [[45, 70], [65, 60]]]], "hoa": ["Green", "Blue", ["High", "Low"], ["High", "Low"], [[[50, 50], [20, 60]], [[60, 20], [30, 30]]]]};
+const fines=x=>[[[20,20],[100,x]],[[x,100],[90,90]]];
+function solve(pay,sign=1){const v=pay.map(r=>r.map(c=>c.map(x=>sign*x))),T=[0,1];
+  const br=T.map(j=>T.filter(i=>v[i][j][0]===Math.max(v[0][j][0],v[1][j][0]))),bc=T.map(i=>T.filter(j=>v[i][j][1]===Math.max(v[i][0][1],v[i][1][1])));
+  const dom=b=>b[0].length===1&&b[1].length===1&&b[0][0]===b[1][0]?b[0][0]:null,all=[[0,0],[0,1],[1,0],[1,1]],sum=([i,j])=>v[i][j][0]+v[i][j][1],best=Math.max(...all.map(sum));
+  return {br,bc,dr:dom(br),dc:dom(bc),nash:all.filter(([i,j])=>br[j].includes(i)&&bc[i].includes(j)),joint:all.filter(c=>sum(c)===best)};}
+
+const GLOSS={"imperfect competition": ["A market where firms compete but each has some market power. The AP course counts monopoly, oligopoly and monopolistic competition; Krugman's own definition leaves monopoly out (p. 573).", "Krugman p. 573 · Hoang p. 184", "Hair salons (monopolistic competition), aircraft makers Airbus and Boeing (oligopoly), a town's only water company (monopoly)."], "oligopoly": ["An industry with only a few sellers, kept few by barriers to entry. Each firm's profit depends on what the others do.", "Krugman pp. 573, 638 · Hoang pp. 184, 200", "Krugman's two lysine makers; Airbus and Boeing; the few big supermarket chains in a country (Hoang p. 184)."], "barrier to entry": ["Anything that keeps new firms out. High in oligopoly; absent in monopolistic competition.", "Krugman pp. 571, 575 · Hoang p. 185", "Building a new aircraft maker costs billions, so Airbus and Boeing face few newcomers. Opening a salon needs only a chair and a lease."], "product differentiation": ["A firm's effort to make buyers see its product as different from its rivals', by style, location or quality, or through advertising and brands.", "Krugman pp. 655, 668 · Hoang pp. 185-186", "Pain relievers: only three drugs (aspirin, ibuprofen, acetaminophen) but many brands, each claiming something special (Krugman p. 655)."], "nonprice competition": ["Competing through advertising, new features, packaging and service instead of price.", "Krugman p. 656 · Hoang pp. 185, 205", "Cinemas' loyalty schemes (Hoang p. 185); petrol stations' loyalty cards (Hoang p. 205); new car features (Krugman p. 656)."], "duopoly": ["An oligopoly with only two firms; each is a duopolist.", "Krugman p. 638", "Krugman's two lysine makers, or American Airlines and British Airways on the Chicago-London route (p. 641)."], "interdependence": ["Each firm's profit depends on the actions of the other firms in the market.", "Krugman p. 638 · Hoang pp. 185, 201", "If one lysine maker raises output from 30 to 40 million pounds, the price falls from $6 to $5 and its rival's revenue falls from $180 to $150 million."], "collusion": ["Firms cooperating to raise their joint profits, for example by limiting output or fixing prices.", "Krugman p. 639 · Hoang p. 200", "The two lysine makers agree to make 30 million pounds each, so the market price is $6."], "cartel": ["A group of producers that agree to restrict output to raise the price and their joint profit. OPEC is one; for firms it is illegal in the United States and the EU.", "Krugman p. 639 · Hoang pp. 200-201", "OPEC limits the world supply of crude oil; 'Vitamins, Inc.' fixed vitamin prices in the 1990s (Krugman p. 642)."], "incentive to cheat": ["Each member of a collusive agreement gains by producing more (or charging less) than agreed, as long as the others keep to it.", "Krugman p. 640 · Hoang p. 203", "Lysine: keep to 30 and earn $180 million, or secretly make 40 and earn $200 million while the rival makes 30."], "noncooperative behavior": ["Each firm acts in its own interest and ignores the effect of its actions on its rivals' profits.", "Krugman p. 640 · Hoang p. 201", "Both lysine makers produce 40 million pounds: price $4, $160 million each, less than the $180 million from colluding."], "tacit collusion": ["Firms limit output or keep prices high together without any formal agreement.", "Krugman p. 649 · Hoang pp. 201-202", "Lysine makers that expect to meet for years each keep to 30 million pounds without ever agreeing to."], "price leadership": ["One firm sets its price first and the others follow.", "Krugman p. 656 · Hoang p. 202", "General Motors announced its prices for the year first; Ford and Chrysler followed (Krugman p. 656)."], "price war": ["Tacit collusion breaks down and firms keep undercutting each other's prices.", "Krugman p. 654 · Hoang p. 202", "Airlines on a route undercut one another, $800, $750, $700 and on, toward marginal cost (Krugman p. 642)."], "price rigidity": ["Prices that stay put in an oligopoly, because rivals match a price cut but not a price rise.", "Hoang pp. 185, 205", "If one oil company cuts its price, the others match it; if it raises its price, they do not (Hoang p. 185)."], "antitrust policy": ["Government efforts to stop oligopolies from becoming or acting like monopolies: banning cartels, blocking mergers, breaking up firms.", "Krugman p. 653 · Hoang p. 213", "The breakup of Standard Oil in 1911; the UK blocked a supermarket merger in 2019 (Krugman p. 653, Hoang p. 213)."], "Bertrand model": ["Oligopolists compete on price, undercutting each other until the price equals marginal cost.", "Krugman p. 641", "Two airlines with empty seats cut fares until each ticket sells at about its marginal cost."], "Cournot model": ["Each oligopolist takes its rivals' output as given and chooses its own quantity; the price ends up above marginal cost.", "Krugman p. 641", "Lysine makers each take the rival's 40 million pounds as given; each still makes 40, and the price stays at $4, above MC of $0."], "concentration ratio": ["The combined market share of the largest few firms, often the largest four.", "Krugman p. 574 · Hoang p. 206", "Four UK supermarket chains hold over 69% of the market (Hoang p. 206)."], "Herfindahl-Hirschman index": ["The sum of the squared market shares of all the firms in an industry; 10,000 for a monopoly.", "Krugman p. 574 · Hoang p. 206", "Shares 30%, 25% and 10%: 900 + 625 + 100 = 1,625 (Hoang p. 206)."], "game theory": ["The study of behavior when each player's payoff depends on the other players' choices as well as its own.", "Krugman p. 644 · Hoang p. 203", "Choosing a lysine output knowing the rival is choosing too."], "game": ["A situation in which players take actions and each one's payoff depends on its own choice and on the others' choices.", "Krugman p. 644 · Hoang p. 204", "Two lysine makers each choose 30 or 40 million pounds; each one's profit depends on both choices."], "strategy": ["A complete plan of actions for playing a game.", "Krugman p. 647 · Hoang p. 204", "\"Produce 30 million pounds,\" or in a repeated game \"start at 30, then copy what the rival did last year.\""], "payoff": ["A player's reward in a game. For an oligopolist it is profit.", "Krugman p. 644 · Hoang p. 204", "$200 million: Firm 1's profit if it makes 40 and Firm 2 makes 30."], "normal form": ["The exam's name for a game written as a payoff matrix: the players, their strategies and the payoffs from every combination of strategies.", "AP framework term; Krugman and Hoang call it a payoff matrix (Krugman p. 644 · Hoang p. 203)", "The lysine game in normal form: 2 players, 2 strategies each (30 or 40), and both profits in each of the 4 boxes."], "payoff matrix": ["A table showing each player's payoff for every combination of actions: one player chooses the row, the other the column.", "Krugman p. 644 · Hoang p. 204", "Krugman Fig. 65.1: four boxes, one for each pair of choices (30 or 40), each with both firms' profits."], "dominant strategy": ["An action that gives a player a higher payoff than its other action, whatever the other player does.", "Krugman p. 646 · Hoang p. 204", "Lysine: 40 beats 30 for Firm 1 whatever Firm 2 does ($200 > $180 and $160 > $150 million)."], "Nash equilibrium": ["A set of actions in which no player can raise its own payoff by changing its action alone, given what the others are doing.", "Krugman p. 646 · Hoang p. 204", "Both make 40: Firm 1 switching to 30 would get $150, not $160 million, and the same for Firm 2."], "prisoners' dilemma": ["A game in which each player has an incentive to act against the other, and when both do, both are worse off than if they had cooperated.", "Krugman p. 645 · Hoang p. 204", "Thelma and Louise both confess and get 15 years; both silent would have meant 5 (Krugman p. 646)."], "one-shot game": ["A game played only once.", "Krugman p. 647", "Two strangers bargaining once at a market stall."], "repeated game": ["A game played again and again by the same players, so a choice today can change the rival's choices later.", "Krugman p. 647", "Two lysine makers choose output every year for many years."], "strategic behavior": ["Acting to influence the future actions of the other players.", "Krugman p. 647", "Keeping output at 30 this year to show the rival that cooperation will be repaid."], "tit for tat": ["A strategy for a repeated game: cooperate in the first round, then do whatever the rival did in the round before.", "Krugman p. 647", "Year 1: produce 30. If the rival made 40 last year, make 40 this year; if it made 30, make 30."], "economic profit": ["Total revenue minus all costs, including opportunity costs. In an oligopoly it can last, because new firms are kept out.", "Krugman p. 660 · Hoang p. 185", "A lysine cartel earns $360 million on zero cost. If anyone could enter, new firms would soon take it away."], "joint profit": ["The profits of all the firms added together. A cartel tries to make this as large as possible.", "Krugman p. 640 · Hoang p. 201", "Lysine: $360 million if the two firms make 60 in all, but only $320 million if they make 80."], "quantity effect": ["Selling one more unit adds the price of that unit to the firm's revenue.", "Krugman pp. 609-611, 640", "Firm 1 sells 10 million more pounds at $5: +$50 million."], "price effect": ["Extra output lowers the price of the units that were already sold. An oligopolist counts only its own units.", "Krugman pp. 609-611, 640", "Firm 1's first 30 million pounds now sell for $1 less: −$30 million."], "marginal revenue": ["Extra revenue from one more unit. For one firm in an oligopoly it is higher than for the whole cartel.", "Krugman p. 640", "From 60 to 70 million pounds Firm 1 gains $20 million, while the two firms together lose $10 million."], "marginal cost": ["The extra cost of one more unit. In the lysine example it is zero.", "Krugman p. 638", "Because marginal cost is $0, a competitive lysine price would be $0 too."], "best response": ["The choice that pays a player most against one given choice of the rival.", "AP exam idea · Krugman p. 646 uses it without a name", "If Firm 2 makes 30, Firm 1's best response is 40, because $200 million is more than $180 million."], "cooperative outcome": ["The box with the largest total payoff: what the players would choose if they could make a binding agreement.", "Krugman pp. 645-647", "Both lysine firms make 30, for $360 million in all."], "sufficient incentive": ["A fine or a reward that is large enough to change a player's dominant strategy. It must be more than the larger of the two gaps.", "AP exam idea; in neither book", "The gaps in the lysine game are $20 and $10 million, so a fine on making 40 must be more than $20 million."], "price fixing": ["Rivals agree on prices, on outputs or on who serves which customers. It is illegal in the United States and the EU.", "Krugman pp. 653-655 · Hoang p. 200", "Christie's and Sotheby's secretly agreed on the fees that sellers pay (Krugman p. 655)."], "amnesty program": ["The first cartel member to confess pays a much smaller fine, so confessing can become a dominant strategy.", "Krugman p. 653", "A lone confessor pays $10 million, and two silent firms would pay $20 million each."], "consumer surplus": ["What buyers are willing to pay minus what they pay, added over all units.", "Krugman Module 49 · Hoang p. 208", "At $6 a pound: ½ × 60 × ($12 − $6) = $180 million."], "deadweight loss": ["The surplus that nobody gets, because units worth more than their cost are not made.", "Krugman Modules 49 and 62 · Hoang p. 212", "At $6 a pound 60 million pounds are not made: ½ × 60 × $6 = $180 million."], "allocative inefficiency": ["Output where the price is above marginal cost: too little is made.", "Krugman Module 62 · Hoang p. 203", "A pound of lysine is worth $5.99 to the next buyer and costs nothing to make, but the cartel does not sell it."]};
+const WHY={"interdep": ["Oligopolists are interdependent", "With only a few firms, each one's output is a big share of the market. One firm's extra output lowers the price everyone gets, so each must think about what the others will do."], "cartel-60": ["A cartel would produce 60 million pounds", "Acting together, the two firms are a monopolist: MR = MC = 0 at 60 million pounds, where revenue peaks at $360 million (Table 64.1). Any other total earns them less."], "cheat-gain": ["Each firm gains by cheating on the agreement", "If Firm 1 makes 40 instead of 30 while Firm 2 keeps to 30, the price falls only from $6 to $5. Firm 1 sells 10 million more pounds and its revenue rises from $180 to $200 million. Part of the price cut falls on Firm 2's output, which Firm 1 does not count."], "mr-higher": ["An oligopolist's marginal revenue is higher than the cartel's", "When one firm adds output, the price cut hits only its own units, not its rival's. So the firm sees a smaller price effect than the cartel as a whole, and producing more looks profitable to it even when it lowers joint profit (Krugman p. 640)."], "both-worse": ["When both cheat, both are worse off", "Both at 40 makes 80 million pounds; the price falls to $4 and each earns $160 million, less than the $180 million each from keeping to 30."], "dom-40": ["Producing 40 is each firm's dominant strategy", "If the rival makes 30, 40 earns $200 against $180 million. If the rival makes 40, 40 earns $160 against $150 million. 40 is better in both cases."], "nash-4040": ["Both producing 40 is the Nash equilibrium", "At (40, 40) a firm that switched to 30 on its own would earn $150 instead of $160 million. Neither can gain by changing alone, so neither does, even though (30, 30) would pay both more."], "penalty-20": ["A penalty above $20 million makes 30 the dominant strategy", "Producing 40 earns $20 million more than 30 when the rival makes 30, and $10 million more when the rival makes 40. A penalty on 40 must remove the larger gain: anything above $20 million makes 30 strictly better in both cases."], "tft-wins": ["Tit for tat pays when the game goes on", "Against a rival playing tit for tat, cheating gains $20 million in year 1 ($200 against $180) but then costs $20 million every year after ($160 against $180). After two years the totals are equal ($360 each); from year three on, tit for tat is ahead."], "tacit-limits": ["Tacit collusion is hard to keep up", "It breaks down with many firms, complex products and prices (cheating is hard to spot), firms with different costs or ideas of a fair share, and big buyers who can play firms off against each other (Krugman pp. 653-654)."], "olig-between": ["Oligopoly prices are above competitive prices", "Even without collusion, each oligopolist limits output because extra output lowers the price on its own sales. Lysine: competition would sell 120 million pounds at $0 (= MC); the noncooperative duopoly sells 80 at $4; a cartel 60 at $6."], "slip-nash": ["A Nash equilibrium is not always a bad outcome", "Hoang p. 204 calls the Nash equilibrium 'a suboptimal situation'. In the prisoners' dilemma it is, but the definition is only that no player can gain by changing alone. In the marketing game on Krugman p. 651 the Nash equilibrium (both market the product, $100 each) is not suboptimal: no other box makes both players better off."], "few": ["An oligopoly has only a few firms", "Something keeps newcomers out: economies of scale, very high start-up costs, patents, licenses or control of an input. So a few firms share the market."], "lr-profit": ["An oligopoly can earn an economic profit in the long run", "Profit attracts new firms. High barriers to entry stop them, so the profit is not competed away. Collusion alone would not be enough: without barriers, a high price would only invite more rivals."], "own-units": ["A firm counts only its own units", "Going from 60 to 70 million pounds lowers the price by $1. Firm 1 loses that dollar on its own 30 million pounds. Firm 2 loses it on another 30 million, but this is not in Firm 1's calculation."], "two-tests": ["A dominant strategy needs two comparisons", "You do not know what the rival will do, so check both cases. In each case the rival's choice is fixed and you compare only your own two payoffs. If the same action wins twice, it is dominant. The highest number in the table proves nothing."], "no-dom": ["There can be a Nash equilibrium without dominant strategies", "A Nash equilibrium needs only two choices that are best responses to each other. In the plug game each maker wants to copy the other, so neither has a dominant strategy, and two boxes are stable."], "one-dom": ["One dominant strategy is enough to predict the result", "Ada opens whatever Ben does. Ben knows the payoffs, so he expects her to open and answers with his best response: 30 is more than 20, so he opens too."], "pd-tests": ["A prisoners' dilemma has to pass two tests", "Both players must have a dominant strategy, and the result must be worse for both than another box. A bad result alone is not enough."], "no-contract": ["Why not just promise?", "A promise does not change the payoffs, so each firm still gains by breaking it. And an agreement between rivals to limit output is illegal, so no court will enforce it."], "same-fee": ["A fee that everyone pays anyway changes nothing", "If a firm must pay $15 million whether it makes 30 or 40, all of its payoffs fall by $15 million. Every comparison stays the same, so the dominant strategy and the equilibrium do too."], "last-year": ["The last round is a one-shot game", "Tit for tat works because the rival can answer next year. In the last year there is no next year, so cheating is tempting again. Cooperation needs a future."], "more-firms": ["More firms, more cheating", "A small firm has few units on which it loses the price cut, so cheating pays more. With two firms the answer costs it as much as it gained. With four firms it is still ahead after one rival answers. More firms are also harder to watch (Krugman pp. 653-654)."], "race": ["Amnesty turns the prisoners' dilemma against the cartel", "If the other firm confesses, confessing is better: 90 against 100. If the other is silent, confessing is better only when it costs less than 20. Then it is a dominant strategy, and both confess: a race to the courthouse (Krugman p. 653)."], "diff-war": ["Different products make price wars less likely", "If products are identical, buyers go to the cheapest seller, so a small cut wins a lot. If they differ, most buyers stay where they are, and there is less to gain from a cut."], "who-loses": ["Buyers lose more than the firms gain", "From $4 to $6 a pound, buyers lose $140 million: $320 becomes $180 million. The firms gain only $40 million. The other $100 million was the value of 20 million pounds that are no longer sold. Nobody gets it."], "ineff": ["Oligopoly is inefficient", "The price is above marginal cost (lysine: $4 or $6 against $0), so units that buyers value above their cost are not made. Output is too low, and there is a deadweight loss."], "slip-tacit": ["A meeting is not tacit", "The key to Krugman's question describes yearly meetings about sales in which firms can set quantities. That is an agreement, so it is price fixing or a cartel. 'Tacit' means that nobody has agreed on anything."], "slip-barrier": ["Oligopoly needs barriers in the definition", "Krugman's Module 64 defines oligopoly by the small number of sellers and does not name barriers to entry. The exam's description has three parts: few firms, high barriers to entry and interdependence."], "slip-sameprice": ["Equal prices do not prove an agreement", "In perfect competition all prices are equal. Under price leadership the followers copy the leader. Price fixing needs an agreement."], "slip-big": ["The biggest number is not the equilibrium", "In the lysine game $200 million is the largest payoff, but the box that contains it is not stable: the other firm would leave it. Look for the box where nobody wants to move."]};
+const $=id=>document.getElementById(id);
+const money=v=>{const r=Math.round(v*100)/100;return (r<0?'−$':'$')+Math.abs(r).toLocaleString('en-US',{minimumFractionDigits:(Math.abs(r)%1?2:0),maximumFractionDigits:2})};
+const term=(k,t)=>`<span class="term" tabindex="0" data-term="${k}">${t||k}</span>`;
+const why=k=>`<span class="wy" tabindex="0" data-why="${k}" aria-label="Why? ${WHY[k][0].replace(/>/g,'&gt;')}">?</span>`;
+const kpis=(el,rows)=>{$(el).innerHTML=rows.map(k=>`<div class="kpi ${k[2]||''}"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('')};
+const num=v=>(+v.toFixed(2)).toLocaleString('en-US');
+const plus=v=>(v>1e-9?'+':'')+money(v);
+const chips=(el,items,cur,pick)=>{$(el).innerHTML=items.map(([k,l])=>`<button class="chip ${k===cur?'on':''}" aria-pressed="${k===cur}" data-k="${k}" type="button">${l}</button>`).join('');
+ $(el).querySelectorAll('button').forEach(b=>b.onclick=()=>{pick(b.dataset.k);const n=$(el).querySelector(`[data-k="${b.dataset.k}"]`);if(n)n.focus()})};
+/* ---------- tooltips ---------- */
+const tip=$('tip');
+function showTip(t){
+  let html='';
+  if(t.dataset.term){const g=GLOSS[t.dataset.term];if(!g)return;html=`<b>${t.dataset.term}</b>${g[0]}${g[2]?`<span class="ex"><i>Example</i> ${g[2]}</span>`:''}<em>${g[1]}</em>`}
+  else if(t.dataset.why){const w=WHY[t.dataset.why];if(!w)return;html=`<b>Why? ${w[0]}</b>${w[1]}`}
+  else html=t.dataset.tip;
+  tip.innerHTML=html;tip.hidden=false;
+  const r=t.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  let x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),y=r.bottom+8;
+  if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);
+  tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function hideTip(){tip.hidden=true}
+document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-term],[data-tip],[data-why]');t?showTip(t):hideTip()});
+document.addEventListener('focusin',e=>{const t=e.target.closest('[data-term],[data-tip],[data-why]');t?showTip(t):hideTip()});
+document.addEventListener('focusout',hideTip);document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-term],[data-tip],[data-why]');if(t&&matchMedia('(hover:none)').matches)showTip(t);else if(!t)hideTip()});
+/* ---------- plotting helper ---------- */
+class Plot{
+  constructor(w,h,xmax,ymax,o={}){this.w=w;this.h=h;this.xmax=xmax;this.ymax=ymax;this.ox=o.ox??0;this.oy=o.oy??0;this.L=o.L??46;this.R=o.R??18;this.T=o.T??14;this.B=o.B??36;this.s=[]}
+  X(v){return this.L+(v-this.ox)/(this.xmax-this.ox)*(this.w-this.L-this.R)}
+  Y(v){return this.h-this.B-(v-this.oy)/(this.ymax-this.oy)*(this.h-this.T-this.B)}
+  add(s){this.s.push(s);return this}
+  pts(p){return p.map(a=>this.X(a[0]).toFixed(1)+','+this.Y(a[1]).toFixed(1)).join(' ')}
+  line(p,cls,tipText){
+    if(tipText)this.add(`<polyline class="hit" points="${this.pts(p)}" data-tip="${tipText}"/>`);
+    return this.add(`<polyline class="${cls}" points="${this.pts(p)}"/>`)}
+  poly(p,cls){return this.add(`<polygon class="${cls}" points="${this.pts(p)}"/>`)}
+  rect(x0,y0,x1,y1,cls,tipText){const xa=this.X(Math.min(x0,x1)),xb=this.X(Math.max(x0,x1)),ya=this.Y(Math.max(y0,y1)),yb=this.Y(Math.min(y0,y1));
+    return this.add(`<rect class="${cls}" x="${xa.toFixed(1)}" y="${ya.toFixed(1)}" width="${(xb-xa).toFixed(1)}" height="${(yb-ya).toFixed(1)}"${tipText?` data-tip="${tipText}"`:''}/>`)}
+  text(x,y,s,cls,dx=0,dy=0,anchor='start',tipText){return this.add(`<text class="${cls}" x="${(this.X(x)+dx).toFixed(1)}" y="${(this.Y(y)+dy).toFixed(1)}" text-anchor="${anchor}"${tipText?` data-tip="${tipText}"`:''}>${s}</text>`)}
+  dot(x,y,cls='pt',tipText){return this.add(`<circle class="${cls}" cx="${this.X(x).toFixed(1)}" cy="${this.Y(y).toFixed(1)}" r="5"${tipText?` data-tip="${tipText}"`:''}/>`)}
+  guide(x,y){return this.line([[0,y],[x,y],[x,0]],'gd')}
+  axes(xl,yl){this.add(`<polyline class="ax" points="${this.L},${this.T} ${this.L},${this.h-this.B} ${this.w-this.R},${this.h-this.B}"/>`);
+    this.add(`<text class="al" x="${this.w-4}" y="${this.h-4}" text-anchor="end">${xl}</text><text class="al" x="4" y="12">${yl}</text>`);return this}
+  yt(v,s){return this.text(this.ox,v,s||v,'tk',-5,4,'end')}
+  xt(v,s){return this.text(v,this.oy,s||v,'tk',0,14,'middle')}
+  out(el){el.innerHTML=this.s.join('')}
+}
+/* ---------- theme, nav ---------- */
+const root=document.documentElement;
+try{const th=localStorage.getItem('olvis-theme');if(th)root.dataset.theme=th}catch(e){}
+$('theme').onclick=()=>{const d=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=d;try{localStorage.setItem('olvis-theme',d)}catch(e){}};
+const navLinks=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('section.card').forEach(s=>io.observe(s));
+document.querySelectorAll('.cmap .node').forEach(n=>{const go=()=>{const t=$(n.dataset.go);t.scrollIntoView({behavior:'smooth'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')};
+  n.addEventListener('click',go);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+
+
+/* any two-by-two game as a table. o.u: best responses to underline (r0, r1: left player if the top one picks column 0, 1; c0, c1: top player);
+   o.nash: frame the equilibria; o.fill: number of payoff boxes shown (4); o.sign: -1 for fines; o.f: number format */
+const ALLU=['r0','r1','c0','c1'];
+function gm(g,o={}){const [A,B,R,C,P]=g,s=solve(P,o.sign||1),u=o.u||[],f=o.f||money,fill=o.fill==null?4:o.fill;
+ return `<table class="pm"><tr><th></th><th colspan="2" class="colh">${B}</th></tr><tr><th></th>${C.map(c=>`<th class="colh">${c}</th>`).join('')}</tr>`+R.map((r,i)=>`<tr><th class="rowh">${A}: ${r}</th>`+C.map((c,j)=>{
+  const n=o.nash&&s.nash.some(x=>x[0]===i&&x[1]===j),hide=2*i+j>=fill?' un':'';
+  return `<td class="cell${n?' nash':''}"><span class="p1${u.includes('r'+j)&&s.br[j].includes(i)?' br':''}${hide}">${A}: ${f(P[i][j][0])}</span><span class="p2${u.includes('c'+i)&&s.bc[i].includes(j)?' br':''}${hide}">${B}: ${f(P[i][j][1])}</span></td>`}).join('')+'</tr>').join('')+'</table>'}
+
+/* ---------- 1. spectrum ---------- */
+(function(){
+ const S=[['Perfect competition','Many firms, identical product, no barriers',false],['Monopolistic competition','Many firms, differentiated products, no barriers',false],
+  ['Oligopoly','Few firms, high barriers, watch each other',true],['Monopoly','One firm, no close substitutes, very high barriers',false]];
+ let g=`<defs><marker id="sarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>`;
+ g+=`<line x1="30" y1="160" x2="870" y2="160" stroke="var(--mute)" stroke-width="1.5" marker-end="url(#sarr)" marker-start="url(#sarr)"/><text class="tk" x="30" y="182">many firms, no market power</text><text class="tk" x="870" y="182" text-anchor="end">one firm, most market power</text>`;
+ S.forEach((s,i)=>{const x=20+i*220,on=s[2];g+=`<g${on?' data-term="oligopoly" tabindex="0"':''}><rect x="${x}" y="14" width="200" height="120" rx="12" fill="${on?'var(--m59)':'var(--soft)'}" fill-opacity="${on?.18:1}" stroke="${on?'var(--m59)':'var(--line)'}" stroke-width="${on?3:1.5}"/>
+  <text class="big" x="${x+100}" y="44" text-anchor="middle">${s[0]}</text>${s[1].split(', ').map((t,j)=>`<text class="tk" x="${x+100}" y="${70+j*18}" text-anchor="middle" style="font-size:12.5px">${t}</text>`).join('')}</g>`});
+ $('spec').innerHTML=g;
+})();
+
+/* ---------- 2. features ---------- */
+$('features').innerHTML=[
+ ['A few large firms','Each one has a big share, so what it does moves the whole market.','few','duopoly','Two firms: a duopoly','<rect x="12" y="12" width="28" height="44" rx="4" fill="none" stroke="var(--atc)" stroke-width="4"/><rect x="50" y="22" width="24" height="34" rx="4" fill="none" stroke="var(--loss)" stroke-width="4"/><rect x="84" y="6" width="28" height="50" rx="4" fill="none" stroke="var(--gain)" stroke-width="4"/>'],
+ ['High barriers to entry','New firms are kept out, so economic profit can last.','lr-profit','barrier to entry','What keeps them out','<path d="M74 6V58M88 6V58M102 6V58M68 18H110M68 44H110" fill="none" stroke="var(--mute)" stroke-width="5"/><path d="M8 32H56M44 20L58 32L44 44" fill="none" stroke="var(--loss)" stroke-width="4"/>'],
+ ['Interdependence','Each firm\'s profit depends on its rivals\' choices, so it must think about them.','interdep','interdependence','They watch each other','<circle cx="24" cy="32" r="16" fill="none" stroke="var(--atc)" stroke-width="4"/><circle cx="100" cy="32" r="16" fill="none" stroke="var(--loss)" stroke-width="4"/><path d="M46 24H78M70 17L79 24L70 31M78 42H46M54 35L45 42L54 49" fill="none" stroke="var(--mute)" stroke-width="3"/>']
+].map(f=>`<div class="barr"><svg viewBox="0 0 124 64">${f[5]}</svg><b>${f[0]}</b><span>${f[1]}${why(f[2])}<br>${term(f[3],f[4])}</span></div>`).join('');
+
+/* ---------- 6. lysine duopoly ---------- */
+function drawLys(){
+ const q1=+$('q1').value,q2=+$('q2').value;$('q1v').textContent=q1+'m lb';$('q2v').textContent=q2+'m lb';
+ const r=lys(q1,q2),Q=Math.min(r.Q,120);
+ const p=new Plot(440,320,130,13).axes('Lysine, millions of pounds','Price ($ per pound)');
+ [2,4,6,8,10,12].forEach(v=>p.yt(v));[20,40,60,80,100,120].forEach(v=>p.xt(v));
+ p.rect(0,0,q1,r.P,'csf',`Firm 1: ${q1} × ${money(r.P)} = ${money(r.pi1)} million`);p.rect(q1,0,q1+q2,r.P,'lossa',`Firm 2: ${q2} × ${money(r.P)} = ${money(r.pi2)} million`);
+ p.line([[0,12],[120,0]],'dl','Market demand: P = 12 − Q ÷ 10');p.text(120,0,'D','dll',4,-8);
+ p.line([[0,0],[130,0]],'mc','Marginal cost = $0');
+ [[60,6,'Cartel: 60 at $6'],[80,4,'Both noncooperative: 80 at $4'],[120,0,'Competition: 120 at $0 (P = MC)']].forEach(([x,y,t])=>p.dot(x,y,'pt',t));
+ p.guide(Q,r.P);p.dot(Q,r.P,'pt k',`Total ${r.Q} million pounds at ${money(r.P)}`);if(r.Q>0&&r.P>=1)p.text(Q,r.P,money(r.P),'big',8,-8);p.out($('lysg'));
+ kpis('lyskpis',[['Price per pound',money(r.P)],['Firm 1 profit',money(r.pi1)+'m'],['Firm 2 profit',money(r.pi2)+'m'],['Joint profit',money(r.pi1+r.pi2)+'m',r.Q===60?'good':''],['Firm 1 best reply to '+q2,num(Math.max(0,bestReply(q2)))+'m lb']]);
+ let m;
+ if(q1===30&&q2===30)m=`<span class="arrowmsg flat">The cartel outcome: 60 million pounds at $6, the most the two can earn together ($360 million)</span>${why('cartel-60')}`;
+ else if((q1===40&&q2===30)||(q1===30&&q2===40))m=`<span class="arrowmsg up">The cheater earns $200 million, the loyal firm $150 million</span>${why('cheat-gain')}`;
+ else if(q1===40&&q2===40)m=`<span class="arrowmsg down">Both cheat: $4 a pound, $160 million each. Neither gains by moving alone</span>${why('both-worse')}${why('nash-4040')}`;
+ else if(r.P===0)m=`<span class="arrowmsg down">The competitive outcome: price = marginal cost = $0, zero profit</span>${why('olig-between')}`;
+ else m=`<span class="arrowmsg flat">Total ${r.Q} million pounds at ${money(r.P)}; joint profit ${money(r.pi1+r.pi2)} million</span>${why('interdep')}`;
+ $('lysmsg').innerHTML=m;
+}
+['q1','q2'].forEach(id=>$(id).oninput=drawLys);
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const [a,c]=b.dataset.preset.split(',');$('q1').value=a;$('q2').value=c;drawLys()});
+drawLys();
+
+/* ---------- 7. payoff matrix ---------- */
+function matrix(g,opt){
+ const A=[30,40],lab=opt.labels||{30:'30',40:'40'};
+ let h=`<table class="pm"><tr><th></th><th colspan="2" class="colh">${opt.p2} produces</th></tr><tr><th></th>${A.map(c=>`<th class="colh">${lab[c]}</th>`).join('')}</tr>`;
+ A.forEach(r=>{h+=`<tr><th class="rowh">${opt.p1}: ${lab[r]}</th>`;A.forEach(c=>{const [a,b]=g.pay[r+','+c];const isN=opt.nash&&g.nash.some(x=>x[0]===r&&x[1]===c);
+   const u1=opt.br1&&opt.br1.includes(c)&&g.br1[c].includes(r),u2=opt.br2&&opt.br2.includes(r)&&g.br2[r].includes(c);
+   h+=`<td class="cell${isN?' nash':''}"><span class="p1${u1?' br':''}">${opt.p1}: ${money(a)}m</span><span class="p2${u2?' br':''}">${opt.p2}: ${money(b)}m</span></td>`});h+='</tr>'});
+ return h+'</table>';
+}
+let gs=0;
+const GSTEPS=['The matrix','Firm 1 if Firm 2 makes 30','Firm 1 if Firm 2 makes 40','Firm 2 if Firm 1 makes 30','Firm 2 if Firm 1 makes 40','The Nash equilibrium'];
+function drawGame(){
+ $('gsteps').innerHTML=GSTEPS.map((s,i)=>`<button class="chip ${i===gs?'on':''}" data-g="${i}" type="button">${i}. ${s}</button>`).join('');
+ $('gsteps').querySelectorAll('button').forEach(b=>b.onclick=()=>{gs=+b.dataset.g;drawGame()});
+ const g=game(0),o={p1:'Firm 1',p2:'Firm 2',br1:[],br2:[],nash:gs===5};
+ if(gs>=1)o.br1.push(30);if(gs>=2)o.br1.push(40);if(gs>=3)o.br2.push(30);if(gs>=4)o.br2.push(40);
+ $('gtable').innerHTML=matrix(g,o);
+ const E=[`Each box shows both profits. Combined profit is highest at (30, 30): $360 million.${why('cartel-60')}`,
+  `If Firm 2 makes 30, Firm 1 compares its numbers down that column: $200 (40) beats $180 (30). Underline 200.`,
+  `If Firm 2 makes 40: $160 (40) beats $150 (30). Underline 160. Firm 1 underlined 40 both times, so 40 is its ${term('dominant strategy')}.${why('dom-40')}`,
+  `Now Firm 2 reads along Firm 1's row 30: $200 (40) beats $180 (30).`,
+  `Along row 40: $160 (40) beats $150 (30). Firm 2's dominant strategy is also 40.`,
+  `The box with both numbers underlined is the ${term('Nash equilibrium')}: (40, 40), $160 million each, though (30, 30) would give both $180 million. That is the ${term("prisoners' dilemma")}.${why('nash-4040')}`];
+ $('gexplain').innerHTML=`<div class="q" style="margin:0"><b>Step ${gs}</b><p>${E[gs]}</p><p class="sub">Method: for each choice of the rival, underline your best payoff. A box with both payoffs underlined is a Nash equilibrium.</p></div>`;
+}
+drawGame();
+
+/* ---------- 8. change the incentive ---------- */
+function drawFine(){
+ const f=+$('fine').value;$('finev').textContent='$'+f+' million';
+ const g=game(f);
+ $('ftable').innerHTML=matrix(g,{p1:'Firm 1',p2:'Firm 2',br1:[30,40],br2:[30,40],nash:true});
+ const d=g.dom1?`Each firm's dominant strategy: produce <b>${g.dom1}</b>.`:`Neither firm has a dominant strategy: the best reply depends on the rival.`;
+ const ne=g.nash.map(x=>`(${x[0]}, ${x[1]})`).join(', ');
+ $('fmsg').innerHTML=`<span class="arrowmsg ${g.dom1===30?'up':g.dom1===40?'down':'flat'}">${d}</span>${g.dom1===30?why('penalty-20'):''}<p>Nash equilibri${g.nash.length>1?'a':'um'}: <b>${ne}</b>${g.nash.length>1?' (green boxes)':''}.</p>`;
+ $('fcalc').innerHTML=`<div><h4>Gain from 40 if rival makes 30</h4>$200 − $180 = $20m</div><div><h4>Gain from 40 if rival makes 40</h4>$160 − $150 = $10m</div>
+  <div><h4>Fine now</h4>$${f}m</div><div><h4>Rule</h4>${f>20?'Fine above $20m: 30 is dominant':f>10?'Between $10m and $20m: no dominant strategy':f===10||f===20?'At exactly $10m or $20m a firm is indifferent in one case: no strictly dominant strategy':'Below $10m: 40 stays dominant'}</div>`;
+}
+$('fine').oninput=drawFine;drawFine();
+
+/* ---------- 9. repeated game ---------- */
+function drawRep(){
+ const n=+$('yrs').value;$('yrsv').textContent=n+(n>1?' years':' year');
+ const r=repeated(n),mx=1900;
+ const p=new Plot(440,290,2.6,mx,{L:58}).axes('','Total profit ($ millions)');[400,800,1200,1600].forEach(v=>p.yt(v,v.toLocaleString('en-US')));
+ p.rect(0.4,0,1.2,r.tt_tt,'gain',`Play tit for tat too: $180m × ${n} = ${money(r.tt_tt)}m`);p.rect(1.4,0,2.2,r.ac_tt,'lossa',`Always cheat: $200m + $160m × ${n-1} = ${money(r.ac_tt)}m`);
+ p.text(0.8,r.tt_tt,money(r.tt_tt)+'m','big',0,-6,'middle');p.text(1.8,r.ac_tt,money(r.ac_tt)+'m','big',0,-6,'middle');
+ p.text(0.8,0,'Tit for tat','tk',0,16,'middle');p.text(1.8,0,'Always cheat','tk',0,16,'middle');p.out($('repg'));
+ kpis('repkpis',[['Tit for tat (rival tit for tat)',money(r.tt_tt)+'m',r.tt_tt>r.ac_tt?'good':''],['Always cheat (rival tit for tat)',money(r.ac_tt)+'m',r.ac_tt>r.tt_tt?'good':''],['Tit for tat minus always cheat',money(r.tt_tt-r.ac_tt)+'m']]);
+ $('repmsg').innerHTML=n===1?`<span class="arrowmsg down">One round is a one-shot game: cheating pays ($200m against $180m)</span>`:n===2?`<span class="arrowmsg flat">Two rounds: a tie at $360m</span>${why('tft-wins')}`:`<span class="arrowmsg up">${n} rounds: tit for tat earns ${money(r.tt_tt-r.ac_tt)}m more</span>${why('tft-wins')}`;
+}
+$('yrs').oninput=drawRep;drawRep();
+
+
+/* ---------- why cheating pays ---------- */
+let who='one';
+function drawEff(){
+ chips('whobtns',[['one','Firm 1 alone'],['both','Both firms together']],who,k=>{who=k;drawEff()});
+ const p=new Plot(440,320,130,13).axes('Lysine, millions of pounds','Price ($ per pound)');
+ [2,4,6,8,10,12].forEach(v=>p.yt(v));[30,60,90,120].forEach(v=>p.xt(v));
+ p.rect(0,5,30,6,'pe','Firm 1\'s 30 million pounds now sell for $1 less: −$30 million');
+ p.rect(30,5,60,6,who==='one'?'pe2':'pe','Firm 2\'s 30 million pounds also sell for $1 less: −$30 million');
+ p.rect(60,0,70,5,'qe','10 million more pounds × $5 = +$50 million');
+ p.line([[0,12],[120,0]],'dl','Market demand: P = 12 − Q ÷ 10');p.text(120,0,'D','dll',4,-8);
+ p.dot(60,6,'pt','60 million pounds at $6');p.dot(70,5,'pt k','70 million pounds at $5');
+ p.text(15,6,'Firm 1','note',0,-6,'middle');p.text(45,6,'Firm 2','note',0,-6,'middle');p.text(65,2.2,'+50','big',0,0,'middle');p.out($('effg'));
+ const pe=who==='one'?-30:-60;
+ kpis('effkpis',[['Quantity effect','+$50m','good'],['Price effect',money(pe)+'m','bad'],['Change in profit',plus(50+pe)+'m',50+pe>0?'good':'bad']]);
+ $('effmsg').innerHTML=who==='one'?`<span class="arrowmsg up">Firm 1 is $20 million better off: 200 instead of 180</span>${why('cheat-gain')}<p class="sub">The grey box is Firm 2's loss. Firm 1 does not count it.</p>`:`<span class="arrowmsg down">Together they are $10 million worse off: 350 instead of 360</span>${why('cartel-60')}<p class="sub">A cartel counts both orange boxes, so it stops at 60.</p>`;
+}
+drawEff();
+
+/* ---------- three kinds of game ---------- */
+let kg='bak',ks=false;
+const KT={bak:()=>`<b>Ada</b> has a ${term('dominant strategy')}: open (60 &gt; 40, 90 &gt; 70). <b>Ben</b> has none: he opens if she does (30 &gt; 20) and closes if she does (60 &gt; 50). He expects her to open, so <b>both open</b>.${why('one-dom')}`,
+ plu:()=>`Nobody has a dominant strategy: each maker wants to <b>match</b>. Two boxes are stable, both round and both flat, so there are <b>two</b> Nash equilibria.${why('no-dom')}`,
+ lys:()=>`Both firms have a dominant strategy, 40. Both follow it, and both earn less than at (30, 30). This is the <b>prisoners' dilemma</b>.${why('pd-tests')}`};
+const LYSG=['Firm 1','Firm 2',['30','40'],['30','40'],[[[180,180],[150,200]],[[200,150],[160,160]]]];
+function drawKind(){
+ chips('kindbtns',[['bak','One dominant strategy'],['plu','No dominant strategy'],['lys','Two dominant strategies']],kg,k=>{kg=k;ks=false;drawKind()});
+ $('kindtab').innerHTML=gm(kg==='lys'?LYSG:GAMES[kg],ks?{u:ALLU,nash:true}:{});
+ $('kindshow').textContent=ks?'Hide the solution':'Show the solution';
+ $('kindmsg').innerHTML=ks?`<div class="q" style="margin:0"><p>${KT[kg]()}</p></div>`:`<div class="q" style="margin:0"><b>Your turn</b><p>${{bak:'Two bakeries decide whether to open on Sunday. Does either have a dominant strategy?',plu:'Two makers choose the shape of a new plug. Where does nobody want to move?',lys:'The lysine firms again (millions of dollars). How is this game different from the other two?'}[kg]}</p></div>`;
+}
+$('kindshow').onclick=()=>{ks=!ks;drawKind()};
+drawKind();
+
+/* ---------- oligopoly in practice ---------- */
+(function(){
+ const S=[['Price fixing','an illegal agreement','monopoly price, $6','price fixing','var(--mc)'],['Tacit collusion','no agreement','close to $6','tacit collusion','var(--loss)'],['Each for itself','a one-shot game','about $4','noncooperative behavior','var(--atc)'],['Price war','cuts answer cuts','toward MC, $0','price war','var(--gain)']];
+ let g=`<defs><marker id="lar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="arrowhead"/></marker></defs>`;
+ S.forEach((s,i)=>{const x=14+i*222,y=14+i*22;g+=`<g data-term="${s[3]}" tabindex="0"><rect x="${x}" y="${y}" width="206" height="76" rx="12" fill="${s[4]}" fill-opacity=".13" stroke="${s[4]}" stroke-width="2.5"/><text class="big" x="${x+103}" y="${y+24}" text-anchor="middle">${s[0]}</text><text class="tk" x="${x+103}" y="${y+44}" text-anchor="middle">${s[1]}</text><text class="tk" x="${x+103}" y="${y+62}" text-anchor="middle">${s[2]}</text></g>`});
+ g+=`<line x1="30" y1="182" x2="870" y2="182" stroke="var(--mute)" stroke-width="1.5" marker-end="url(#lar)"/><text class="tk" x="30" y="201">more cooperation, higher price</text><text class="tk" x="870" y="201" text-anchor="end">more competition, lower price</text>`;
+ $('ladder').innerHTML=g;
+})();
+$('limits').innerHTML=[['Many firms','Cheating pays more and is harder to see.'],['Complex products and prices','You cannot answer a cut that you cannot see.'],['Different interests','Firms with different costs or shares want different prices.'],['Strong buyers','One large order is worth a secret discount.']]
+ .map(l=>`<div class="barr"><b>${l[0]}</b><span>${l[1]}</span></div>`).join('');
+
+/* ---------- number of firms ---------- */
+function drawNF(){
+ const n=+$('nf').value,r=share(n),g1=r.alone-r.keep,g2=r.after-r.keep;$('nfv').textContent=n;
+ const p=new Plot(440,300,7,235).axes('','Profit of one firm ($ millions)');[50,100,150,200].forEach(v=>p.yt(v));
+ [[1.3,r.keep,'fb','keeps the deal'],[3.5,r.alone,'gain','cheats alone'],[5.7,r.after,'lossa','one rival answers']].forEach(([x,v,c,l])=>{p.rect(x-.75,0,x+.75,v,c,`${l}: ${money(v)} million`);p.text(x,v,money(v),'big',0,-6,'middle');p.text(x,0,l,'tk',0,16,'middle')});
+ p.line([[0,r.keep],[7,r.keep]],'gd');p.out($('nfg'));
+ kpis('nfkpis',[['Each firm sells',num(r.share)+'m lb'],['Cheating alone',plus(g1)+'m','good'],['After one answer',plus(g2)+'m',g2>1e-9?'good':g2<-1e-9?'bad':'']]);
+ $('nfmsg').innerHTML=(g2<-1e-9?`<span class="arrowmsg flat">The answer costs as much as the cheating brought. A silent deal can hold.</span>`:g2<1e-9?`<span class="arrowmsg flat">The answer only takes the gain back. The deal is weak.</span>`:`<span class="arrowmsg down">The cheater is still ahead after one answer. The deal will probably break.</span>`)+why('more-firms');
+}
+$('nf').oninput=drawNF;drawNF();
+
+/* ---------- amnesty ---------- */
+function drawAm(){
+ const x=+$('am').value,P=fines(x),s=solve(P,-1);$('amv').textContent='$'+x+' million';
+ $('amtab').innerHTML=gm(['Firm A','Firm B',['silent','confess'],['silent','confess'],P],{u:ALLU,nash:true,sign:-1});
+ $('ammsg').innerHTML=(x<20?`<span class="arrowmsg up">To confess is the dominant strategy: ${x} &lt; 20 and 90 &lt; 100. Both talk.</span>`:x===20?`<span class="arrowmsg flat">A tie if the other is silent. $20 million is not yet low enough.</span>`:`<span class="arrowmsg down">If the other is silent, silence is cheaper (20 &lt; ${x}). The cartel may keep its secret.</span>`)+why('race')+
+  `<p class="sub">Underlined: the smaller fine, which is the better choice. Nash equilibri${s.nash.length>1?'a':'um'}: <b>${s.nash.map(c=>c[0]===c[1]?(c[0]?'both confess':'both silent'):'one confesses').join(' and ')}</b>.</p>`;
+}
+$('am').oninput=drawAm;drawAm();
+
+/* ---------- who loses ---------- */
+function drawWel(){
+ const q=+$('wq').value,r=market(q),c=market(60);$('wqv').textContent=q+'m lb';
+ const p=new Plot(440,320,130,13).axes('Lysine, millions of pounds','Price ($ per pound)');[2,4,6,8,10,12].forEach(v=>p.yt(v));[20,40,60,80,100,120].forEach(v=>p.xt(v));
+ p.poly([[0,12],[q,r.P],[0,r.P]],'csf');if(r.P>0)p.rect(0,0,q,r.P,'gain',`Profit = ${q} × ${money(r.P)} = ${money(r.rev)} million`);
+ if(q<120){const t=[[q,r.P],[120,0],[q,0]];p.poly(t,'dwlf');p.add(`<polygon class="hit" points="${p.pts(t)}" data-tip="Deadweight loss = ½ × (120 − ${q}) × ${money(r.P)} = ${money(r.dwl)} million"/>`)}
+ p.line([[0,12],[120,0]],'dl','Demand: P = 12 − Q ÷ 10');p.text(120,0,'D','dll',4,-8);p.line([[0,0],[130,0]],'mc','Marginal cost = $0');p.dot(q,r.P,'pt k',`${q} million pounds at ${money(r.P)}`);p.out($('welg'));
+ kpis('welkpis',[['Price per pound',money(r.P)],['Consumer surplus',money(r.cs)+'m'],['Profit',money(r.rev)+'m'],['Deadweight loss',money(r.dwl)+'m',r.dwl>0?'bad':'good']]);
+ const k=400/720;let x=20,g='<text class="big" x="20" y="18">Where the $720 million of possible surplus goes</text>';
+ [['csf',r.cs,'Consumer surplus'],['gain',r.rev,'Profit'],['dwlf',r.dwl,'Deadweight loss']].forEach(([cl,v,l])=>{if(v>0){g+=`<rect class="${cl}" x="${x}" y="30" width="${v*k}" height="40" data-tip="${l}: ${money(v)} million"/>`;if(v*k>42)g+=`<text class="big" x="${x+v*k/2}" y="55" text-anchor="middle">${money(v)}</text>`;x+=v*k}});
+ $('welbar').innerHTML=g+'<text class="note" x="20" y="92">blue: buyers · green: firms · grey: nobody</text>';
+ $('welmsg').innerHTML=q===60?`<span class="arrowmsg down">The cartel: highest profit, and a deadweight loss of $180 million</span>${why('who-loses')}`:q===120?`<span class="arrowmsg up">Perfect competition: P = MC, and no deadweight loss</span>${why('ineff')}`:`<span class="arrowmsg ${q===80?'flat':'up'}">${q===80?'Two firms that do not cooperate. ':''}Against the cartel buyers gain ${money(r.cs-c.cs)}m, and the firms lose ${money(c.rev-r.rev)}m</span>${why('who-loses')}`;
+}
+$('wq').oninput=drawWel;drawWel();
+
+/* ---------- from a story to a matrix ---------- */
+let bs=1;
+const BST=['Draw two rows and two columns. Write one player on the left, Luna, and one on top, Sol.','Write the actions: the same two for each player here, Late and Early.','Fill in the row <i>Luna: Late</i>. Luna\'s number comes first, or as the question says.','Fill in the row <i>Luna: Early</i>.','Underline Luna\'s best responses, one in each column: 50 &gt; 45 and 80 &gt; 65.','Underline Sol\'s best responses, one in each row: 40 &gt; 30 and 70 &gt; 60.','Frame the box with two underlines. Answer in words: "Both stay open late. Neither can earn more by closing early alone."'];
+function drawBuild(){
+ const g=GAMES.caf,o={fill:bs<3?0:bs===3?2:4,u:bs<5?[]:bs===5?['r0','r1']:ALLU,nash:bs===7};
+ $('buildtab').innerHTML=gm(bs===1?[g[0],g[1],['&nbsp;','&nbsp;'],['&nbsp;','&nbsp;'],g[4]]:g,o)+(bs===7?`<p class="sub">Is it a prisoners' dilemma? Yes: Late is dominant for both, and closing early would pay both more (65 and 60).${why('pd-tests')}</p>`:'');
+ $('buildsteps').innerHTML=BST.map((s,i)=>`<li class="${i<bs?'on':''} ${i===bs-1?'now':''}">${s}</li>`).join('');
+ $('bback').disabled=bs===1;$('bnext').disabled=bs===7;
+}
+$('bback').onclick=()=>{bs=Math.max(1,bs-1);drawBuild()};$('bnext').onclick=()=>{bs=Math.min(7,bs+1);drawBuild()};
+drawBuild();
+
+/* ---------- practice ---------- */
+$('hgame').innerHTML=gm(GAMES.hoa);
+const HQ=[['Green\'s dominant strategy',['High price','Low price','None'],1,'Low: 60 beats 50 if Blue is high, and 30 beats 20 if Blue is low.'],
+ ['The Nash equilibrium',['Both high','Green high, Blue low','Both low'],2,'Both low, $30 million each. Neither gains by changing alone.'],
+ ['Is this a prisoners\' dilemma?',['Yes','No'],0,'Yes: low is dominant for both, and both high would pay both more.'],
+ ['The smallest reward for a high price that makes "high" dominant',['Exactly $10 million','More than $10 million','More than $20 million'],1,'Both gaps are $10 million: 60 − 50 and 30 − 20. At exactly $10 million there is a tie.']];
+$('hq').innerHTML=HQ.map((s,i)=>`<div class="q" id="hq${i}"><b>${s[0]}</b><div class="opts">${s[1].map((o,j)=>`<button class="opt" data-h="${i}" data-j="${j}" type="button">${o}</button>`).join('')}</div><div class="why">${s[3]}</div></div>`).join('');
+let hdone=0;
+document.querySelectorAll('.opt[data-h]').forEach(btn=>btn.onclick=()=>{const i=+btn.dataset.h,box=$('hq'+i);if(box.classList.contains('done'))return;box.classList.add('done');hdone++;
+ box.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.j===HQ[i][2])o.classList.add('right');else if(o===btn)o.classList.add('wrong')});if(hdone===HQ.length)$('hgame').innerHTML=gm(GAMES.hoa,{u:ALLU,nash:true})});
+const MCQ=[["Which description fits an oligopoly best?", ["Many firms, free entry", "One firm, no close substitutes", "Few firms that watch each other, high barriers to entry", "Many firms, differentiated products", "Few firms, no barriers to entry"], 2, "Few firms, high barriers and interdependence are the three features."], ["Two firms sell 50 units each at $8, with zero marginal cost. One of them sells 10 more, and the price falls to $7. That firm's profit", ["rises by $20", "falls by $30", "rises by $70", "falls by $50", "does not change"], 0, "60 × $7 = $420 instead of 50 × $8 = $400. The quantity effect is +$70 and the price effect on its own units −$50."], ["The members of a cartel cheat because each one", ["cannot see the market price", "wants its rivals to leave", "has a higher marginal cost than the others", "does not count the losses of the other members", "must follow the price leader"], 3, "The lower price also hurts the others' units, but that loss is not in the cheater's calculation."], ["In a payoff matrix Player A earns more with Up than with Down if B plays Left, and more with Down than with Up if B plays Right. Player A", ["has the dominant strategy Up", "has no dominant strategy", "has the dominant strategy Down", "is in a prisoners' dilemma", "will always lose"], 1, "The best response changes with B's choice, so no action wins in both cases."], ["Both players in a game have a dominant strategy. The box where both follow it", ["always has the largest total payoff", "is never stable", "is reached only if they talk to each other", "pays both players the same", "is a Nash equilibrium"], 4, "Each choice is a best response whatever the other does, so nobody gains by changing alone."], ["Cheating brings a firm $12 million more if its rival cooperates and $7 million more if its rival cheats. Which fine makes cooperation its dominant strategy?", ["$5 million", "$7 million", "$10 million", "$12 million", "$13 million"], 4, "The fine must be more than the larger gap, $12 million. At exactly 12 there is a tie."], ["Which change makes tacit collusion easier?", ["Two of five firms merge, and prices become public", "Three new firms enter", "Each firm starts to sell a hundred different products", "One large buyer takes half of the output", "The firms learn that the market will close next month"], 0, "Fewer firms and prices that everyone can see make cheating easier to notice and to answer."], ["Each spring one large firm announces its price, and the others then choose almost the same price. They have no agreement. This is", ["a price war", "a cartel", "price leadership", "price fixing", "perfect competition"], 2, "It is a form of tacit collusion: the others follow a signal."], ["An oligopoly earns an economic profit for many years. The best explanation is that", ["its firms advertise", "its demand is perfectly elastic", "its firms always collude", "new firms cannot easily enter", "its price equals marginal cost"], 3, "High barriers to entry stop new firms from competing the profit away."], ["Compared with a perfectly competitive industry with the same demand and costs, an oligopoly has", ["a lower price and a deadweight loss", "a higher price, a lower output and a deadweight loss", "a higher price and a higher output", "the same output and a higher profit", "a lower output and no deadweight loss"], 1, "P is above MC, so too little is produced."]];
+let mscore=0,mdone=0;
+$('mcq').innerHTML=MCQ.map((m,i)=>`<div class="q" id="mq${i}"><b>${i+1}. ${m[0]}</b><div class="opts">${m[1].map((o,j)=>`<button class="opt" data-q="${i}" data-j="${j}" type="button">${'ABCDE'[j]}. ${o}</button>`).join('')}</div><div class="why">${m[3]}</div></div>`).join('');
+document.querySelectorAll('.opt[data-q]').forEach(btn=>btn.onclick=()=>{
+ const i=+btn.dataset.q,box=$('mq'+i);if(box.classList.contains('done'))return;box.classList.add('done');mdone++;
+ const ok=+btn.dataset.j===MCQ[i][2];if(ok)mscore++;box.querySelectorAll('.opt').forEach(o=>{if(+o.dataset.j===MCQ[i][2])o.classList.add('right');else if(o===btn)o.classList.add('wrong')});
+ $('mscore').textContent=`  ${mscore} / ${mdone} right`});
+const CARDS=[['Three features','Few firms, high barriers to entry, interdependence.'],['Why does a cartel member cheat?','The price cut falls only partly on its own units.'],['Dominant strategy','It pays more whatever the rival does: two comparisons.'],
+ ['Nash equilibrium','No player can gain by changing its action alone.'],['Prisoners\' dilemma','Two dominant strategies, and a result that is worse for both.'],['How large must a fine be?','More than the larger of the two gaps.'],
+ ['Tacit collusion','High prices without an agreement, because rivals will answer a cut.'],['Why can profit last?','High barriers to entry keep new firms out.']];
+$('cards').innerHTML=CARDS.map(c=>`<div class="flip" tabindex="0" role="button"><div><span class="f">${c[0]}</span><span class="b">${c[1]}</span></div></div>`).join('');
+document.querySelectorAll('.flip').forEach(f=>{const t=()=>f.classList.toggle('on');f.onclick=t;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+const DRAW=[
+ ['The lysine matrix','Two firms, 30 or 40 each.',['Firm 1 on the left, Firm 2 on top','180, 180 and 160, 160 on the diagonal','200 for the cheater, 150 for the loyal firm','Four underlines, and a frame around (40, 40)']],
+ ['A change in the game','A fine of $25 million on 40.',['Take 25 from Firm 1 in the row 40','Take 25 from Firm 2 in the column 40','30 is now dominant for both','New Nash equilibrium: (30, 30)']],
+ ['Four lines of words','Why do oligopolists find it hard to act like a monopoly?',['Each gains by producing more alone','It counts only part of the price cut','An agreement is illegal, so no court enforces it','The price ends up below monopoly and above MC']]];
+$('draw').innerHTML=DRAW.map(d=>`<div class="q" style="margin:0"><b>${d[0]}</b><p class="sub">${d[1]}</p>${d[2].map(c=>`<label style="display:block;font-size:14px"><input type="checkbox"> ${c}</label>`).join('')}</div>`).join('');
+</script></body></html>

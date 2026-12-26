@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Theory Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#f4f5f1; --panel:#ffffff; --panel2:#f8f9f5; --ink:#1a2029; --muted:#5a636c; --rule:#d9ddd3; --grid:#e7eae2;
+  --supply:#c0441f; --supply2:#e8876a; --demand:#2451c4; --good:#12795f; --bad:#b3261e; --hl:#6f3aa8; --hlbg:#efe6f8; --slbg:#e2efe9; --sl:#0d6b5c;
+  --tint:#eaf0fc; --focus:#2451c4; --shade:rgba(192,68,31,.14); --shadeb:rgba(36,81,196,.14);
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--sans);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:0 80px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ground);border-bottom:1px solid var(--rule)}
+.topin{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font:650 18px var(--serif);margin-right:auto}
+.brand span{font:600 12px var(--sans);color:var(--muted);margin-left:8px}
+nav.jump{display:flex;gap:2px;flex-wrap:wrap}
+nav.jump a{font:600 12.5px var(--sans);color:var(--muted);text-decoration:none;padding:6px 9px;border-radius:6px}
+nav.jump a:hover{background:var(--panel);color:var(--ink)}
+.lvl{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.lvl button{font:700 12px var(--sans);border:0;background:var(--panel);color:var(--muted);padding:6px 12px;cursor:pointer}
+.lvl button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:40px;line-height:1.1} h2{font-size:27px;line-height:1.2} h3{font-size:19px}
+p{margin:0} .muted{color:var(--muted)}
+.eyebrow{font:700 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--demand)}
+.badge{display:inline-block;font:700 10.5px var(--sans);letter-spacing:.06em;padding:2px 7px;border-radius:4px;vertical-align:3px}
+.b-hl{background:var(--hlbg);color:var(--hl)} .b-sl{background:var(--slbg);color:var(--sl)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+section.step{padding-top:56px;scroll-margin-top:70px}
+.shead{display:grid;gap:8px;max-width:72ch;margin-bottom:20px}
+.shead .num{font:600 13px var(--mono);color:var(--muted)}
+.hero{padding-top:44px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero p.lead{font-size:18px;margin-top:14px;max-width:56ch}
+.goals{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.goals ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.goals li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px}
+.goals input{width:18px;height:18px;accent-color:var(--good);margin-top:3px}
+.lab{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.lab2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+svg.g{width:100%;height:auto;display:block;border-radius:8px;background:var(--panel2);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+svg .axis{stroke:var(--ink);stroke-width:1.7;fill:none} svg .axl{fill:var(--ink);font:700 12.5px var(--sans)} svg .tick{fill:var(--muted);font:11.5px var(--mono)}
+svg .guide{stroke:var(--muted);stroke-dasharray:4 4;fill:none}
+svg .s{stroke:var(--supply);stroke-width:3;fill:none;stroke-linecap:round} svg .s2{stroke:var(--supply2);stroke-width:2.2;fill:none;stroke-dasharray:7 5}
+svg .sm{stroke:var(--ink);stroke-width:3;fill:none} svg .d{stroke:var(--demand);stroke-width:3;fill:none}
+svg .ghost{stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 4;fill:none}
+svg text.ls{fill:var(--supply);font:700 13px var(--sans)} svg text.ld{fill:var(--demand);font:700 13px var(--sans)} svg text.lm{fill:var(--ink);font:700 13px var(--sans)} svg text.lg{fill:var(--muted);font:700 12px var(--sans)}
+svg .dot{fill:var(--ink)} svg .dot2{fill:var(--panel);stroke:var(--ink);stroke-width:1.8}
+svg .arrow{stroke:var(--good);stroke-width:2.4;fill:none;marker-end:url(#ah)} svg .ahead{fill:var(--good)}
+svg .bar{fill:var(--demand);opacity:.7} svg .bar.dim{fill:var(--supply);opacity:.75}
+svg .note{fill:var(--muted);font:600 11.5px var(--sans)} svg .area{fill:var(--shade)}
+.ctl{display:grid;grid-template-columns:1fr 70px;gap:2px 10px;align-items:center;font-size:14px;margin-bottom:12px}
+.ctl span{grid-column:1/-1;font-weight:600;color:var(--muted)} .ctl input{width:100%;accent-color:var(--demand)} .ctl output{font:600 13px var(--mono);text-align:right}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14.5px;margin:6px 0 0}
+.read dt{color:var(--muted)} .read dd{margin:0;font:600 13.5px var(--mono);text-align:right}
+.explain{margin-top:14px;padding:12px 14px;border-left:3px solid var(--demand);background:var(--tint);border-radius:0 8px 8px 0;font-size:14.5px}
+.btn{font:600 14px var(--sans);border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:9px 13px;border-radius:8px;cursor:pointer;text-align:left}
+.btn:hover{border-color:var(--demand)} .btn.pri{background:var(--ink);color:var(--ground);border-color:var(--ink)} .btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.flip{perspective:900px;height:170px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;border:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:6px}
+.flip .f{background:var(--panel);justify-content:space-between} .flip .f b{font:650 19px var(--serif)}
+.flip .b{background:var(--tint);transform:rotateY(180deg);font-size:14.5px;overflow:auto}
+.flip .hint{font-size:12px;color:var(--muted)}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:14px 0}
+.ev{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start}
+.ev .l{font:700 14px var(--mono);color:var(--demand);background:var(--tint);border-radius:6px;text-align:center;padding:2px 0}
+.ev[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.predict{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.fb{font-weight:600} .fb.ok{color:var(--good)} .fb.no{color:var(--bad)}
+.sorter .card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;display:grid;gap:10px}
+.sorter .card p{font-size:16.5px;font-family:var(--serif)}
+.score{font:600 14px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums}
+th{font:700 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left} tr.cur td{background:var(--tint);font-weight:700} tr.dmr td:nth-child(3){color:var(--supply)}
+.tblwrap{overflow-x:auto}
+.case{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;display:grid;gap:10px}
+.case details{border-top:1px solid var(--grid);padding-top:10px}
+.case summary,.qa summary{cursor:pointer;font-weight:700;color:var(--demand)}
+.case ol{margin:8px 0 0;padding-left:20px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.mcq{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.mcq .opts{display:grid;gap:6px}
+.mcq .opt{font:500 14.5px var(--sans)} .mcq .opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--panel))} .mcq .opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.mcq .why{font-size:14px;color:var(--muted)}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.qa{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.qa details p{margin-top:6px;padding:8px 10px;background:var(--panel2);border-radius:6px}
+.mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.mist div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font-size:14.5px}
+.mist b{display:block;color:var(--bad);font-size:13px;letter-spacing:.03em;margin-bottom:4px} .mist i{display:block;color:var(--good);font-style:normal;font-weight:600;margin-top:6px}
+.stepper{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.dots{display:flex;gap:5px} .dots i{width:9px;height:9px;border-radius:50%;background:var(--rule)} .dots i.on{background:var(--demand)}
+.pill{font:600 12.5px var(--mono);padding:3px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--rule)}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.hlonly[hidden]{display:none!important}
+@media (max-width:860px){.hero,.lab2{grid-template-columns:1fr} h1{font-size:32px} nav.jump{display:none}}
+@media (max-width:520px){.wrap,.topin{padding-inline:16px} .lab{padding:14px} h1{font-size:28px} h2{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+svg .d2{stroke:var(--demand);stroke-width:2.2;fill:none;stroke-dasharray:7 5} svg text.ld2{fill:var(--demand);font:700 12px var(--sans)} svg .spend{fill:var(--shadeb)}
+svg .dwl{fill:rgba(214,151,0,.38)} svg .gap{stroke:var(--supply);stroke-width:5;opacity:.45}
+.sorter .btn[aria-pressed="true"],.lab .btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.flip .f span:not(.hint){font-size:14.5px;color:var(--muted)}
+.ctl input[type=number]{font:15px var(--mono);padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px} @media (max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<style id="cg-css">
+.cg-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.cg-tools input{flex:1;min-width:220px;max-width:420px;font:15px var(--sans);padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink)}
+.cg-group{margin-top:22px} .cg-group h3{margin-bottom:10px}
+.cg-item{background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.cg-item summary{cursor:pointer;list-style:none;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.cg-item summary::-webkit-details-marker{display:none}
+.cg-item summary b{font:650 18px var(--serif)} .cg-item summary .cg-def{grid-column:1/-1;color:var(--muted);font-size:14.5px}
+.cg-item[open] summary .cg-def{display:none}
+.cg-body{padding:0 18px 16px;display:grid;gap:10px}
+.cg-body .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.cg-body .defn{font-weight:600}
+.cg-ex{background:var(--tint);border-radius:8px;padding:10px 12px}
+.cg-tip{border-left:3px solid var(--good);padding:6px 12px;background:var(--panel2);border-radius:0 8px 8px 0}
+.cg-rel{display:flex;gap:6px;flex-wrap:wrap} .cg-rel button{font:600 12.5px var(--sans);border:1px solid var(--rule);background:var(--panel2);color:var(--ink);border-radius:99px;padding:3px 10px;cursor:pointer}
+.cg-empty{color:var(--muted)}
+</style>
+<style id="sb-css">
+aside.sb{position:fixed;top:0;left:0;bottom:0;width:250px;overflow:auto;background:var(--panel);border-right:1px solid var(--rule);padding:16px 12px 40px;z-index:15;font-size:13.5px}
+aside.sb .home{display:block;font:700 15px var(--serif);color:var(--ink);text-decoration:none}
+aside.sb .sub{color:var(--muted);font-size:12px;margin:2px 0 14px}
+aside.sb .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 4px 6px}
+aside.sb a.it{display:grid;grid-template-columns:30px 1fr;gap:2px;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.3}
+aside.sb a.it span:first-child{font:600 11.5px var(--mono);color:var(--muted);padding-top:1px}
+aside.sb a.it:hover{background:var(--panel2)} aside.sb a.it.act{background:var(--tint);font-weight:700}
+aside.sb .links a{display:block;padding:4px 8px;color:var(--demand);font-weight:600;text-decoration:none}
+.sbbtn{display:none}
+@media (min-width:1100px){header.top,.wrap{margin-left:250px} nav.jump{display:none!important}}
+@media (max-width:1099px){aside.sb{transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25);width:84%;max-width:300px}
+ aside.sb.open{transform:none} nav.jump{display:none!important}
+ .sbbtn{display:inline-block;font:700 13px var(--sans);padding:6px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;order:-1}}
+@media (prefers-reduced-motion:reduce){aside.sb{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand">Game Theory Lab <span>AP Microeconomics Topic 4.5 · Hoang Ch 14</span></div>
+  <nav class="jump" aria-label="Sections"><a href="#terms">Terms</a><a href="#guide">Guide</a><a href="#cases">Cases</a><a href="#quiz">Quiz</a><a href="#exam">Exam</a></nav>
+</div></header>
+<style>.lab .row+.row,.lab .row+.ctl{margin-top:10px} .gm{border-collapse:collapse;margin:8px auto;font:600 15px var(--sans)} .gm th{padding:7px 9px;text-align:center;font-weight:700} .gm td{border:1px solid var(--rule);padding:14px 12px;text-align:center;font-family:var(--mono);background:var(--panel2);min-width:96px} .gm td.no{border:0;background:none;min-width:0;padding:0} .gm i{font-style:normal;color:var(--muted)}
+.gm .p0{color:var(--demand)} .gm .p1{color:var(--supply)} .gm .bst{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px} .gm td.ne{box-shadow:inset 0 0 0 3px var(--ink)} .gm td.on{background:var(--tint)}
+.gm input{width:58px;font:600 14px var(--mono);text-align:center;padding:5px 2px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--ink)} .gm input[data-c$="0"]{color:var(--demand)} .gm input[data-c$="1"]{color:var(--supply)}
+@media (max-width:600px){.gm{font-size:12.5px} .gm th{padding:4px 3px} .gm td{padding:9px 3px;min-width:0} .gm input{width:43px;font-size:12px}}</style>
+
+<div class="wrap">
+<section class="hero">
+  <div><p class="eyebrow">Unit 4 · Imperfect Competition · Module 65</p><h1>What should you do when the result depends on what your rival does?</h1>
+  <p class="lead">Two firms choose at the same time, and each one's profit depends on both choices. Solve any small game with four underlines, find out how large a fine has to be to change behavior, and play six years against a rival who remembers.</p>
+  <p class="muted" style="margin-top:12px;font-size:14px">Textbooks: Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), pp. 202–204, with Krugman, <i>Economics for AP</i>, Module 65, pp. 644–651. Ideas the AP course needs that Hoang does not teach are marked <span class="badge b-hl">Added for AP</span>.</p></div>
+  <div class="goals"><p class="eyebrow" style="color:var(--muted)">By the end I can…</p><ul id="goals"></ul></div>
+</section>
+
+<section class="step" id="terms"><div class="shead"><span class="num">01</span><h2>Key terms: flip the cards</h2><p class="muted">Say the definition out loud first, then click to check.</p></div><div class="cards" id="cards"></div></section>
+<section class="step" id="guide"><div class="shead"><span class="num">01b</span><h2>Concept guide: every term explained</h2><p>A fuller explanation of each term in this module, with a worked example and an exam tip. Open a term, read it, then close the page and explain it to a partner in your own words.</p></div>
+  <div class="cg-tools"><input id="cgq" type="search" placeholder="Search terms, examples…" aria-label="Search the concept guide"><button class="btn" id="cgopen">Open all</button><button class="btn" id="cgclose">Close all</button><span class="pill" id="cgcount"></span></div>
+  <div id="cgbox"></div></section>
+
+<!-- LAB SECTIONS -->
+<section class="step" id="solve"><div class="shead"><span class="num"></span><h2>Solve any two-by-two game</h2><p>Pick a game or type your own payoffs. The first number belongs to the player on the left. Say your answer aloud before you press "Show the solution".</p></div>
+  <div class="lab lab2">
+    <div id="sog"></div>
+    <div>
+      <div class="row" role="group" aria-label="Choose a game"><button class="btn" data-sop="lys">Lysine</button><button class="btn" data-sop="bak">Two bakeries</button><button class="btn" data-sop="plu">Two plug makers</button><button class="btn" data-sop="ins">Inspector and rider</button><button class="btn" data-sop="box">A happy game</button></div>
+      <div class="row"><button class="btn pri" id="sosh">Show the solution</button></div>
+      <div class="explain" id="solx"></div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:13px;margin-top:8px">Underlined: a best response. Thick frame: a Nash equilibrium. Lysine is Krugman's Figure 65.1, in millions of dollars. The other games are invented.</p></section>
+
+<section class="step" id="fine"><div class="shead"><span class="num"></span><h2>How large must an incentive be?</h2><p>Producing 40 is dominant for both lysine firms. A law can change that. Move the slider and watch the two gaps: when both lines are below zero, producing 30 is dominant.</p></div>
+  <div class="lab lab2">
+    <div id="fig"></div>
+    <div>
+      <div class="row" role="group" aria-label="Kind of incentive"><button class="btn" data-fik="f">A fine for making 40</button><button class="btn" data-fik="r">A reward for making 30</button></div>
+      <label class="ctl"><span>Amount ($ million)</span><input type="range" id="fia" min="0" max="35" step="1" value="0"><output id="fiao"></output></label>
+      <div id="fim"></div>
+      <dl class="read" id="firead"></dl>
+      <div class="explain" id="fix"></div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:13px;margin-top:8px">The amounts are invented. The payoffs are Krugman's.</p></section>
+
+<section class="step" id="years"><div class="shead"><span class="num"></span><h2>Play against the same rival for six years</h2><p>Choose 30 (cooperate) or 40 (cheat) for each year, and choose your rival's plan. Can you beat $1,080 million, the profit from six years of cooperation?</p></div>
+  <div class="lab lab2">
+    <div id="yeg"></div>
+    <div>
+      <div class="row" role="group" aria-label="The rival's plan"><button class="btn" data-yer="t">Tit for tat</button><button class="btn" data-yer="c">Always cheats</button><button class="btn" data-yer="g">Never forgives</button></div>
+      <div class="row" id="yeb" role="group" aria-label="Your output each year"></div>
+      <dl class="read" id="yeread"></dl>
+      <div class="explain" id="yex"></div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:13px;margin-top:8px">Blue bars: your profit. Orange bars: the rival's. "Never forgives" cooperates until you cheat once, and then makes 40 for ever.</p></section>
+
+<section class="step" id="sort"><div class="shead"><span class="num"></span><h2>Which idea is it?</h2><p>Each card describes one box or one choice in a game. Decide what is being described.</p></div>
+  <div class="sorter"><div class="card"><span class="pill" id="son"></span><p id="soq"></p>
+    <div class="row"><button class="btn" data-so="ds">Dominant strategy</button><button class="btn" data-so="ne">Nash equilibrium</button><button class="btn" data-so="co">Cooperative outcome</button></div>
+    <p class="fb" id="sofb" aria-live="polite"></p><div class="row"><button class="btn pri" id="sonext" hidden>Next card</button><span class="score" id="sosc"></span></div></div></div></section>
+
+<section class="step" id="draw"><div class="shead"><span class="num"></span><h2>Solve a matrix on paper</h2><p>The same routine works for every question. Follow it once with the two bakeries, and then do the lysine game alone.</p></div>
+  <div class="lab lab2">
+    <div id="drg"></div>
+    <div><h3 id="drt"></h3><div id="drx" style="margin-top:8px"></div>
+      <div class="stepper"><button class="btn" id="drprev">← Back</button><button class="btn pri" id="drnext">Next →</button><div class="dots" id="drdots"></div></div></div>
+  </div></section><!-- /LAB SECTIONS -->
+
+<section class="step" id="cases"><div class="shead"><span class="num"></span><h2>Real-world cases</h2><p>Answer in your notebook, then open the model answer.</p></div><div class="cases" id="casebox"></div></section>
+
+<section class="step" id="quiz"><div class="shead"><span class="num"></span><h2>Check yourself</h2><p>Auto-marked multiple choice in the AP format first, then quick-fire questions with model answers.</p><p class="score" id="mcqscore"></p></div><div class="quiz" id="mcqs"></div>
+  <h3 style="margin:30px 0 12px">Quick-fire checklist</h3><div class="quiz" id="qf"></div></section>
+
+<section class="step" id="mistakes"><div class="shead"><span class="num"></span><h2>Common mistakes to avoid</h2></div><div class="mist" id="mist"></div></section>
+
+<section class="step" id="exam"><div class="shead"><span class="num"></span><h2>Exam practice</h2><p>Plan each answer before opening the scoring guide.</p></div><div class="cases" id="exambox"></div></section>
+
+<footer>Game Theory Lab · based on the AP Microeconomics Course and Exam Description, Topic 4.5 Oligopoly and Game Theory (<code>PRD-3.C</code>, CED pp. 80–81), and Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), pp. 202–204; the course's other text is Krugman, <i>Economics for AP</i>, Module 65, pp. 644–651. The lysine payoffs, the prisoners and the plan "tit for tat" are Krugman's, and Green and Blue are Hoang's. The bakeries, the plug makers, the inspector, the farms, the hotels, the juice sellers and all fines and rewards are invented for practice.
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">For the teacher: where Hoang and Krugman need correcting or adding to</summary>
+<ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:4px">
+<li>Hoang p. 204 calls a dominant strategy the "strongest strategy". Use the exam's name.</li>
+<li>Hoang p. 204 describes a Nash equilibrium as a suboptimal situation. The framework's definition is about <b>changing alone</b> (<code>PRD-3.C.6</code>). In the plug game and in the happy game the equilibrium is also the best box.</li>
+<li>Neither book changes a payoff matrix. The framework asks students to calculate "the incentive sufficient to alter a player's dominant strategy" (<code>PRD-3.C</code>, objective c). The second lab does this.</li>
+<li>Krugman's free-response question 2 (p. 651), as worded, gives a firm "high" profits with either price when its rival charges a high price. A low price is then not a dominant strategy in the framework's sense, "always higher".</li>
+<li>Krugman prints each payoff in a sentence with a diagonal line between the two firms. Exams print two numbers and say whose number is first.</li>
+<li>In the third lab the best plan against tit for tat is to cheat only in the last year. The book does not say so; it follows from the book's payoffs when the number of years is known.</li>
+<li>Games with more than two players or actions, mixed strategies and game trees are outside the exam (CED p. 81).</li>
+<li>Old layout for comparison: <a href="m65-student.html">Module 65 student guide</a>, <a href="m65-test.html">test</a> and <a href="m65-notes.html">teaching notes</a>.</li>
+</ul></details></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ============================ DATA ============================ */
+const NS='m65lab';
+/* the page always shows a decimal point, whatever the language of the computer */
+const LOCALE='en-US';
+const n2=v=>(Math.round(v*100)/100).toLocaleString(LOCALE);
+const $m=v=>(v<-0.004?'−$':'$')+Math.abs(Math.round(v*100)/100).toLocaleString(LOCALE,{minimumFractionDigits:(Math.round(v*100)%100===0?0:2),maximumFractionDigits:2});
+/* a game: [left player, top player, [rows], [columns], [[[a,b],[a,b]],[[a,b],[a,b]]]] */
+const GAMES={
+ lys:['Firm 1','Firm 2',['Make 30','Make 40'],['Make 30','Make 40'],[[[180,180],[150,200]],[[200,150],[160,160]]]],
+ bak:['Ada','Ben',['Open','Closed'],['Open','Closed'],[[[60,30],[90,20]],[[40,50],[70,60]]]],
+ plu:['Volt','Watt',['Round','Flat'],['Round','Flat'],[[[50,50],[10,10]],[[10,10],[30,30]]]],
+ ins:['Inspector','Rider',['Check','Don\'t check'],['Buy','Don\'t buy'],[[[2,5],[8,0]],[[4,5],[0,9]]]],
+ box:['Oak Farm','Elm Farm',['Share','Alone'],['Share','Alone'],[[[80,70],[50,40]],[[45,60],[30,20]]]]};
+const bestR=(p,j)=>p[0][j][0]>p[1][j][0]?[0]:p[0][j][0]<p[1][j][0]?[1]:[0,1];
+const bestC=(p,i)=>p[i][0][1]>p[i][1][1]?[0]:p[i][0][1]<p[i][1][1]?[1]:[0,1];
+const dom=(a,b)=>a.length===1&&b.length===1&&a[0]===b[0]?a[0]:null;
+const domR=p=>dom(bestR(p,0),bestR(p,1)), domC=p=>dom(bestC(p,0),bestC(p,1));
+const CELLS=[[0,0],[0,1],[1,0],[1,1]];
+const nash=p=>CELLS.filter(([i,j])=>bestR(p,j).includes(i)&&bestC(p,i).includes(j));
+const sum=(p,[i,j])=>p[i][j][0]+p[i][j][1];
+const joint=p=>{const m=Math.max(...CELLS.map(c=>sum(p,c)));return CELLS.filter(c=>sum(p,c)===m)};
+/* lysine with a fine on 40 (k = 'f') or a reward for 30 (k = 'r') for both firms */
+const LP=GAMES.lys[4];
+const fined=(a,k)=>LP.map((r,i)=>r.map((c,j)=>[c[0]+(k==='f'?(i?-a:0):(i?0:a)),c[1]+(k==='f'?(j?-a:0):(j?0:a))]));
+/* six years: your outputs (0 = 30, 1 = 40) against a plan */
+function play(me,plan){let hit=false;const you=[],riv=[],mv=[];
+ me.forEach((m,y)=>{const r=plan==='c'?1:plan==='t'?(y?me[y-1]:0):(hit?1:0);if(m)hit=true;mv.push(r);you.push(LP[m][r][0]);riv.push(LP[m][r][1])});
+ return{you,riv,mv,t:you.reduce((a,b)=>a+b,0),u:riv.reduce((a,b)=>a+b,0)}}
+const plans=n=>Array.from({length:2**n},(_,k)=>Array.from({length:n},(_,y)=>k>>y&1));
+const bestPlan=(plan,n=6)=>plans(n).reduce((b,m)=>play(m,plan).t>play(b,plan).t?m:b,Array(n).fill(0));
+/* two hotels (exam question 1): a pool or no pool; then a tax of $15 on a pool */
+const HO=[[[70,50],[100,30]],[[60,80],[90,60]]], HT=HO.map((r,i)=>r.map((c,j)=>[c[0]-(i?0:15),c[1]-(j?0:15)]));
+/* ============================ CONFIG ============================
+   GOALS [text]   TERMS [term, definition, addedForAP]
+   CASES [title, context, [questions], [model answers]]
+   MCQ   [question, [5 options], correctIndex, explanation]
+   QF    [question, answer]   MI [mistake, correction]
+   EX    [label, question, [scoring guide points]]
+================================================================== */
+const GOALS=[
+ ["Read a payoff matrix: whose number is first, and which line to compare"],
+ ["Find a dominant strategy and prove it with two comparisons"],
+ ["Find every Nash equilibrium in a two-by-two game"],
+ ["Say whether a game is a prisoners' dilemma, and what cooperation would change"],
+ ["Redraw a matrix after a fine, a tax or a subsidy, and calculate the smallest incentive that changes a dominant strategy"],
+ ["Explain why rivals who meet again may cooperate"]];
+const TERMS=[
+ ["Game theory", "The study of decisions whose results depend on what others decide."],
+ ["Strategy", "A complete plan of what a player will do.", 1],
+ ["Payoff", "What a player gets from one combination of choices."],
+ ["Payoff matrix", "A table of both players' payoffs. Also called the normal form."],
+ ["Best response", "The choice that pays most against one given choice of the rival.", 1],
+ ["Dominant strategy", "It pays more whatever the other player does. Hoang: the \"strongest strategy\"."],
+ ["No dominant strategy", "The best choice depends on what the rival does.", 1],
+ ["Nash equilibrium", "Neither player can gain by changing alone."],
+ ["Prisoners' dilemma", "Each follows a dominant strategy, and both end up worse off."],
+ ["Cooperative outcome", "The box with the largest total payoff.", 1],
+ ["Sufficient incentive", "It must be more than the larger of the two gaps.", 1],
+ ["One-shot game", "Played only once: no later reward or punishment.", 1],
+ ["Tit for tat", "Cooperate first, and then copy the rival's last move.", 1],
+ ["Tacit collusion", "Prices stay high without any agreement."]];
+const CASES=[
+ ["Thelma and Louise", "Krugman pp. 645–646: two prisoners are questioned in separate rooms. If neither confesses, each gets 5 years. If one confesses, she gets 2 years and the other gets 20. If both confess, each gets 15 years.", ["Does Thelma have a dominant strategy? Give both comparisons.", "What is the Nash equilibrium?", "They promise each other not to confess. Why is the promise weak?"], ["Yes, to confess: 2 years are better than 5, and 15 are better than 20. Here lower numbers are better.", "Both confess, with 15 years each.", "Whatever the other does, each gets a shorter sentence by confessing, and nobody can enforce the promise."]],
+ ["The arms race", "Krugman p. 649: for forty years the United States and the Soviet Union both spent huge sums on weapons. Both would have been better off with less spending, but each feared falling behind.", ["Name the two strategies of each country.", "Why was \"spend a lot\" a dominant strategy?", "What would have to change for both to spend less?"], ["Spend a lot, or spend little.", "If the rival spends little, spending a lot gives an advantage. If the rival spends a lot, it avoids falling behind.", "The payoffs: for example, a treaty that both sides can check and that punishes the one who breaks it."]],
+ ["Green and Blue", "Hoang p. 204 (Figure 14.28): two firms each choose a high or a low price. If both choose high, each earns $50 million; if both choose low, each earns $30 million. A firm with a low price against a rival's high price earns $60 million, and the rival earns $20 million.", ["Find each firm's dominant strategy.", "What is the Nash equilibrium? Is it the best result for the two firms?", "What reward for a high price would make \"high\" dominant?"], ["A low price for both: 60 > 50 and 30 > 20.", "Both choose a low price, with $30 million each. No: two high prices would bring $50 million each.", "The gaps are both $10 million, so the reward must be more than $10 million."]]];
+const MCQ=[
+ ["In a payoff matrix the player on the left compares its payoffs", ["along a row, because the row is its choice", "down a column, because the rival's choice is fixed", "across the diagonal", "with the rival's payoffs in the same box", "with the total payoff in each box"], 1, "The left player chooses the row. The rival chooses the column, so stay inside one column."],
+ ["A player has a dominant strategy when one action", ["gives the highest number in the matrix", "gives both players the largest total", "pays that player more, whatever the rival does", "is the same as the rival's action", "is part of a Nash equilibrium"], 2, "Two comparisons are needed, one for each choice of the rival."],
+ ['Two firms choose High or Low. The payoffs are: both High (50, 50); left High, top Low (20, 60); left Low, top High (60, 20); both Low (30, 30). The Nash equilibrium is',['both High','left High and top Low','left Low and top High','both Low','no box in this matrix'],3,'Low is dominant for both: 60 > 50 and 30 > 20. This is Hoang\'s Figure 14.28.'],
+ ["At a Nash equilibrium", ["no player can gain by changing alone", "both players earn the same payoff", "the total payoff is as large as possible", "both players must have a dominant strategy", "the players have made an agreement"], 0, "Test each player separately, and keep the other player's choice fixed."],
+ ["Which pair of facts makes a game a prisoners' dilemma?", ["Two Nash equilibria, and no dominant strategies", "A dominant strategy for one player only, and a tie for the other", "Equal payoffs in every box, and one agreement", "No Nash equilibrium, and one dominant strategy", "Dominant strategies for both, and a result that is worse for both than another box"], 4, "Both parts are needed. A bad result alone is not enough."],
+ ['Making 40 beats making 30 by $20 million if the rival makes 30 and by $10 million if the rival makes 40. Which fine on making 40 makes 30 the dominant strategy?',['$5 million','$10 million','$15 million','$25 million','No fine can do this'],3,'The fine must be more than the larger gap, $20 million.'],
+ ["A city makes each of two shops pay a yearly fee, whatever the shop does. The Nash equilibrium of their price game", ["does not change", "moves to two high prices", "moves to two low prices", "disappears", "moves to the box with the smallest total"], 0, "All payoffs of a player fall by the same amount, so every comparison stays the same."],
+ ["Player X has a dominant strategy and player Y has none. How can you find the outcome?", ["It cannot be found", "Choose the box with the largest total", "Give Y the same strategy as X", "Take X's dominant strategy, and then find Y's best response to it", "Choose the box with Y's highest payoff"], 3, "Y can predict what X will do, and answers it."],
+ ['You cheat in every one of six years against a rival that plays tit for tat. With the lysine payoffs your total is',['$1,200 million','$1,080 million',`${$m(play([1,1,1,1,1,1],'t').t)} million`,'$960 million','$900 million'],2,'200 in the first year and 160 in each of the other five. Six years of cooperation bring $1,080 million.'],
+ ["Rivals keep their prices high for years without any agreement, because each expects the others to answer a price cut. This is", ["a cartel", "tacit collusion", "a one-shot game", "perfect competition", "price fixing"], 1, "A cartel and price fixing need an agreement."]];
+const QF=[
+ ["Whose payoff is the first number in a box?", "The player on the left (the row player), unless the question says something else."],
+ ["How many comparisons prove a dominant strategy?", "Two: one for each choice of the rival."],
+ ["Must a player have a dominant strategy?", "No. The best choice may depend on what the rival does."],
+ ["How do you show that a box is not a Nash equilibrium?", "Show that one player would earn more by changing alone."],
+ ["Can a game have two Nash equilibria?", "Yes, for example when both players want to match. It can also have none in the table."],
+ ["Lysine: what is the Nash equilibrium, and what is the cooperative outcome?", "Both make 40 (160 each); both make 30 (180 each)."],
+ ["Is every bad result a prisoners' dilemma?", "No. Both players must have a dominant strategy."],
+ ["A tax falls on Firm 2 if it chooses the right-hand column. Which numbers change?", "The second numbers in the right-hand column."],
+ ["The gaps are 25 and 15. Which reward is enough to change the dominant strategy?", "Any reward above 25."],
+ ["What happens if the reward is between the two gaps?", "The player has no dominant strategy."],
+ ['Six years of cooperation or six years of cheating against tit for tat: what are the two totals?',`${$m(play([0,0,0,0,0,0],'t').t)} million and ${$m(play([1,1,1,1,1,1],'t').t)} million.`],
+ ["Why is the last year of a rivalry special?", "It is a one-shot game: no later answer is possible."]];
+const MI=[
+ ["Low is dominant because it has the highest number in the table.", "Compare twice, once for each choice of the rival, and write both comparisons."],
+ ["The Nash equilibrium is the best box for both players.", "It is the box that nobody wants to leave alone. Another box may pay both of them more."],
+ ["The Nash equilibrium is (160, 160).", "That is a pair of payoffs. Name the actions: both firms make 40."],
+ ["No dominant strategy means no equilibrium.", "Look for boxes where both numbers are best responses. There may still be one or two."],
+ ["A fine equal to the gap is enough.", "At that amount there is a tie. It must be more than the larger gap."],
+ ["A tax on one player changes both numbers in the box.", "Only the player who pays loses the money."]];
+const EX=[
+ ['Free response · 9 points',`Two hotels, Harbor (left) and Hill (top), each decide whether to build a pool. Yearly profits in thousands of dollars, Harbor first: both build (${HO[0][0].join(', ')}); only Harbor builds (${HO[0][1].join(', ')}); only Hill builds (${HO[1][0].join(', ')}); neither builds (${HO[1][1].join(', ')}). (a) Draw the payoff matrix. (b) Does Harbor have a dominant strategy? Explain with numbers. (c) Identify the Nash equilibrium. (d) Is this a prisoners\' dilemma? Explain. (e) The town taxes each pool $15 thousand a year. Redraw the matrix. (f) What is the new Nash equilibrium? (g) What is the smallest tax, in whole thousands, that makes not building the dominant strategy of both hotels?`,['(a) Harbor\'s choices are the rows and Hill\'s the columns, with Harbor\'s payoff first: (70, 50), (100, 30) / (60, 80), (90, 60) (1 point).','(b) Yes, to build (1 point): 70 > 60 if Hill builds, and 100 > 90 if it does not (1 point).','(c) Both build (1 point). Hill also has a dominant strategy: 50 > 30 and 80 > 60.','(d) Yes: both follow a dominant strategy, and both would earn more if neither built, 90 > 70 and 60 > 50 (1 point).',`(e) (${HT[0][0].join(', ')}), (${HT[0][1].join(', ')}) / (${HT[1][0].join(', ')}), (${HT[1][1].join(', ')}) (1 point for each hotel\'s numbers, 2 points).`,'(f) Harbor does not build and Hill builds (1 point): 60 > 55 and 90 > 85 for Harbor, and 65 > 60 for Hill when Harbor does not build.','(g) $21 thousand. Harbor\'s gaps are 10 and 10, and Hill\'s are 20 and 20 (1 point).']],
+ ["Free response · 4 points", "Draw a clearly labeled payoff matrix for this case. Two juice sellers, North and South, each choose a large or a small stand. If both choose small, each earns $40. If both choose large, each earns $25. If one chooses large and the other small, the large one earns $60 and the small one $10. Put North on the left and list its payoff first. Then name the Nash equilibrium.", ["Two players and two labeled actions for each (1 point).", "Small, small: (40, 40), and large, large: (25, 25) (1 point).", "North large, South small: (60, 10), and North small, South large: (10, 60) (1 point).", "Both choose a large stand: 60 > 40 and 25 > 10 for each of them (1 point)."]],
+ ["Short calculation · 4 points", "Use the lysine payoffs, in millions of dollars. Your rival plays tit for tat. (a) What do you earn in three years if you always cooperate? (b) What do you earn if you cheat every year? (c) What do you earn if you cooperate twice and cheat only in year 3? (d) Explain what your answer to (c) shows about the last year of a game.", ["(a) 3 × 180 = $540 million (1 point).", "(b) 200 + 160 + 160 = $520 million (1 point).", "(c) 180 + 180 + 200 = $560 million (1 point).", "(d) In the last year no answer can follow, so cheating pays then. Cooperation needs a future (1 point)."]],
+ ["Short explanation · 3 points", "(a) Explain why two firms may not reach the monopoly outcome even if both know that it pays more. (b) Give one reason why they might reach it without an agreement.", ["(a) Each firm's dominant strategy is to produce more or charge less (1 point), and an agreement cannot be enforced, because it is illegal (1 point).", "(b) They expect to meet again for many years, so each fears the other's answer to a price cut: tacit collusion (1 point)."]]];
+/* ============================ CORE (from the IB lab template) ============================ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const st={get(k,d){try{const v=localStorage.getItem(NS+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+'.'+k,JSON.stringify(v))}catch(e){}}};
+const f0=v=>Math.round(v).toLocaleString(LOCALE), f1=v=>(Math.round(v*10)/10).toLocaleString(LOCALE), f2=v=>(Math.round(v*100)/100).toLocaleString(LOCALE), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString(LOCALE);
+const LC={s:'ls',s2:'ls',d:'ld',d2:'ld2',sm:'lm'};
+function Plot(o){const W=o.w||540,H=o.h||380,L=o.L||54,R=26,T=24,B=44;const sx=x=>L+x/o.xmax*(W-L-R),sy=y=>H-B-y/o.ymax*(H-T-B);const out=[];
+ return{sx,sy,
+  fn(f,cls,label,lx){let d='',pen=false;for(let i=0;i<=160;i++){const x=o.xmax*i/160,y=f(x);if(!isFinite(y)||y<0||y>o.ymax){pen=false;continue}d+=(pen?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1)+' ';pen=true}if(d)out.push(`<path class="${cls}" d="${d}"/>`);if(label){const x=lx!=null?lx:o.xmax*.86,y=f(x);if(isFinite(y)&&y>=0&&y<=o.ymax)out.push(`<text class="${LC[cls]||'lg'}" x="${sx(x)+6}" y="${sy(y)-6}">${label}</text>`)}},
+  poly(p,cls){out.push(`<polygon class="${cls}" points="${p.map(q=>sx(q[0]).toFixed(1)+','+sy(q[1]).toFixed(1)).join(' ')}"/>`)},
+  bar(x,w,h,cls,lab){out.push(`<rect class="bar ${cls||''}" x="${sx(x-w/2)}" y="${sy(h)}" width="${sx(w)-sx(0)}" height="${sy(0)-sy(h)}"/>`);if(lab!=null)out.push(`<text class="note" x="${sx(x)}" y="${sy(h)-6}" text-anchor="middle">${lab}</text>`)},
+  seg(x0,y0,x1,y1,cls){out.push(`<path class="${cls}" d="M${sx(x0)} ${sy(y0)} L${sx(x1)} ${sy(y1)}"/>`)},
+  dot(x,y,c){out.push(`<circle class="${c||'dot'}" cx="${sx(x)}" cy="${sy(y)}" r="5"/>`)},
+  guide(x,y,xl,yl){out.push(`<path class="guide" d="M${sx(0)} ${sy(y)} L${sx(x)} ${sy(y)} L${sx(x)} ${sy(0)}"/>`);if(yl)out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${yl}</text>`);if(xl)out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${xl}</text>`)},
+  xt(x,t){out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${t}</text>`)},
+  yt(y,t){out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${t}</text>`)},
+  text(x,y,t,c,a){out.push(`<text class="${c||'note'}" x="${sx(x)}" y="${sy(y)}" text-anchor="${a||'start'}">${t}</text>`)},
+  svg(aria){return `<svg class="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria||''}">${out.join('')}<path class="axis" d="M${sx(0)} ${sy(o.ymax)} L${sx(0)} ${sy(0)} L${sx(o.xmax)} ${sy(0)}"/><text class="axl" x="${sx(0)-8}" y="${T-8}">${o.yl}</text><text class="axl" x="${sx(o.xmax)}" y="${H-8}" text-anchor="end">${o.xl}</text><text class="tick" x="${sx(0)-6}" y="${sy(0)+17}" text-anchor="end">0</text></svg>`}}}
+function sorter(pre,cards,labels,attr){let i=st.get(pre+'i',0),sc=st.get(pre+'s',[0,0]);
+ const draw=()=>{i%=cards.length;$('#'+pre+'n').textContent=`Card ${i+1} of ${cards.length}`;$('#'+pre+'q').textContent=cards[i][0];$('#'+pre+'fb').textContent='';$('#'+pre+'next').hidden=true;$$(`[${attr}]`).forEach(b=>b.disabled=false);$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`};
+ $$(`[${attr}]`).forEach(b=>b.addEventListener('click',()=>{const c=cards[i],ok=b.getAttribute(attr)===c[1];sc[1]++;if(ok)sc[0]++;st.set(pre+'s',sc);const fb=$('#'+pre+'fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Correct. ':'✗ Answer: '+labels[c[1]]+'. ')+c[2];$$(`[${attr}]`).forEach(x=>x.disabled=true);$('#'+pre+'next').hidden=false;$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`}));
+ $('#'+pre+'next').addEventListener('click',()=>{i++;st.set(pre+'i',i);draw()});draw()}
+function stepper(pre,steps,draw){let k=0;const go=()=>{k=Math.max(0,Math.min(steps.length-1,k));draw(k);$('#'+pre+'t').textContent=`Step ${k+1}: ${steps[k][0]}`;$('#'+pre+'x').innerHTML=steps[k][1];$('#'+pre+'dots').innerHTML=steps.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('');$('#'+pre+'prev').disabled=k===0;$('#'+pre+'next').disabled=k===steps.length-1};
+ $('#'+pre+'next').addEventListener('click',()=>{k++;go()});$('#'+pre+'prev').addEventListener('click',()=>{k--;go()});go();return{reset(){k=0;go()}}}
+const ADDED='<span class="badge b-hl">Added for AP</span>';
+function renderGoals(){const d=st.get('goals',[]);$('#goals').innerHTML=GOALS.map((g,i)=>`<li><input type="checkbox" id="g${i}" ${d.includes(i)?'checked':''}><label for="g${i}">${g[0]}</label></li>`).join('');$$('#goals input').forEach(c=>c.addEventListener('change',()=>{const i=+c.id.slice(1);let v=st.get('goals',[]);v=c.checked?[...new Set([...v,i])]:v.filter(x=>x!==i);st.set('goals',v)}))}
+function renderCards(){$('#cards').innerHTML=TERMS.map(t=>`<button class="flip" aria-label="${t[0]}: show definition"><div class="in"><div class="f"><b>${t[0]}</b><span class="hint">${t[2]?ADDED+' ':''}Click to flip</span></div><div class="b">${t[1]}</div></div></button>`).join('');$$('#cards .flip').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')))}
+function renderMCQ(){const list=MCQ.map((q,i)=>[q,i]);
+ $('#mcqs').innerHTML=list.map(([q,i],k)=>`<div class="mcq" data-i="${i}"><p><b>${k+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="btn opt" data-j="${j}">(${String.fromCharCode(65+j)}) ${o}</button>`).join('')}</div><p class="why" hidden></p></div>`).join('');
+ const sc=()=>{const a=st.get('mcq',{});const done=list.filter(x=>a[x[1]]!=null);const ok=done.filter(x=>a[x[1]]===x[0][2]).length;$('#mcqscore').innerHTML=done.length?`Score: ${ok} / ${list.length} <button class="btn" id="mcqreset" style="margin-left:10px;padding:4px 10px">Try again</button>`:'';const r=$('#mcqreset');if(r)r.addEventListener('click',()=>{st.set('mcq',{});renderMCQ()})};
+ $$('.mcq').forEach(el=>{const i=+el.dataset.i,q=MCQ[i];const mark=j=>{el.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k===q[2])b.classList.add('ok');else if(k===j)b.classList.add('no')});const w=el.querySelector('.why');w.hidden=false;w.textContent=(j===q[2]?'✓ ':'✗ ')+q[3]};
+  const a=st.get('mcq',{});if(a[i]!=null)mark(a[i]);el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const a=st.get('mcq',{});a[i]=+b.dataset.j;st.set('mcq',a);mark(+b.dataset.j);sc()}))});sc()}
+function renderQF(){$('#qf').innerHTML=QF.map(q=>`<div class="qa"><p><b>${q[0]}</b></p><details><summary>Show answer</summary><p>${q[1]}</p></details></div>`).join('')}
+function renderStatic(){
+ $('#casebox').innerHTML=CASES.map(c=>`<article class="case"><h3>${c[0]}</h3><p>${c[1]}</p><ol>${c[2].map(q=>`<li>${q}</li>`).join('')}</ol><details><summary>Model answer</summary><ol>${c[3].map(a=>`<li>${a}</li>`).join('')}</ol></details></article>`).join('');
+ $('#mist').innerHTML=MI.map(m=>`<div><b>✗ ${m[0]}</b>${m[1]}</div>`).join('');
+ $('#exambox').innerHTML=EX.map(e=>`<article class="case"><span class="badge b-sl">${e[0]}</span><p style="font-family:var(--serif);font-size:17px">${e[1]}</p><details><summary>Scoring guide</summary><ol>${e[2].map(x=>`<li>${x}</li>`).join('')}</ol></details></article>`).join('')}
+
+/* ============================ LAB CODE ============================ */
+/* a matrix as HTML. o.u: which best responses to underline ('r0','r1','c0','c1'); o.ne: frame the Nash boxes; o.on: boxes to tint; o.ed: inputs */
+const ALLU=['r0','r1','c0','c1'];
+function mat(g,p,o={}){const u=o.u||[],ne=o.ne?nash(p):[],on=o.on||[];
+ const v=(i,j,k)=>o.ed?`<input type="number" step="1" min="-999" max="999" value="${p[i][j][k]}" data-c="${i}${j}${k}" aria-label="${k?g[1]:g[0]}: payoff in ${g[2][i]}, ${g[3][j]}">`
+  :(()=>{const b=k?u.includes('c'+i)&&bestC(p,i).includes(j):u.includes('r'+j)&&bestR(p,j).includes(i);return `<span class="p${k}${b?' bst':''}">${p[i][j][k]}</span>`})();
+ return `<table class="gm"><tr><td class="no"></td><td class="no"></td><th colspan="2" class="p1">${g[1]}</th></tr><tr><td class="no"></td><td class="no"></td><th>${g[3][0]}</th><th>${g[3][1]}</th></tr>`+
+ [0,1].map(i=>`<tr>${i?'':`<th rowspan="2" class="p0">${g[0]}</th>`}<th>${g[2][i]}</th>`+[0,1].map(j=>`<td class="${ne.some(c=>c[0]===i&&c[1]===j)?'ne ':''}${on.some(c=>c[0]===i&&c[1]===j)?'on':''}">${v(i,j,0)}<i>,</i> ${v(i,j,1)}</td>`).join('')+'</tr>').join('')+'</table>'}
+const cell=(g,[i,j])=>`(${g[2][i]}, ${g[3][j]})`;
+const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+
+/* --- solve any game --- */
+const SO={k:'lys',p:JSON.parse(JSON.stringify(GAMES.lys[4])),show:false};
+function why(g,p,row){const d=row?domR(p):domC(p),n=row?g[0]:g[1],a=row?g[2]:g[3],r=row?g[3]:g[2],R=row?g[1]:g[0];
+ const pay=(k,o)=>row?p[k][o][0]:p[o][k][1];
+ const cmp=o=>{const x=pay(0,o),y=pay(1,o);return x===y?`${x} = ${y} if ${R} chooses ${r[o]}`:`${Math.max(x,y)} > ${Math.min(x,y)} if ${R} chooses ${r[o]}`};
+ const b=[0,1].map(o=>row?bestR(p,o):bestC(p,o));
+ return d!=null?`<b>${n}</b> has a dominant strategy, <b>${a[d]}</b>: ${cmp(0)}, and ${cmp(1)}.`
+  :`<b>${n}</b> has no dominant strategy: ${b.map((z,o)=>z.length>1?`a tie if ${R} chooses ${r[o]}`:`${a[z[0]]} is best if ${R} chooses ${r[o]}`).join(', but ')}.`}
+function soText(){const g=GAMES[SO.k],p=SO.p,ne=nash(p),jo=joint(p),pd=domR(p)!=null&&domC(p)!=null&&CELLS.some(c=>p[c[0]][c[1]][0]>p[ne[0][0]][ne[0][1]][0]&&p[c[0]][c[1]][1]>p[ne[0][0]][ne[0][1]][1]);
+ $('#sosh').textContent=SO.show?'Hide the solution':'Show the solution';
+ $$('[data-sop]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sop===SO.k));
+ if(!SO.show){$('#solx').innerHTML='Questions: Does the left player have a dominant strategy? Does the top player? Where is the Nash equilibrium? Which box has the largest total?';return}
+ $('#solx').innerHTML=why(g,p,true)+'<br>'+why(g,p,false)+'<br>'+(ne.length?`Nash equilibri${ne.length>1?'a':'um'}: <b>${join(ne.map(c=>cell(g,c)))}</b>.`:'There is <b>no Nash equilibrium</b> in the table: in every box one player wants to change.')+
+ `<br>Largest total: ${join(jo.map(c=>cell(g,c)))}, ${sum(p,jo[0])} in all.`+(pd?' This is a <b>prisoners\' dilemma</b>.':'')}
+function soDraw(){const g=GAMES[SO.k];$('#sog').innerHTML=mat(g,SO.p,{ed:true})+(SO.show?'<p class="muted" style="margin:14px 0 6px;font-size:13px">The solution:</p>'+mat(g,SO.p,{u:ALLU,ne:true}):'');
+ $$('#sog input').forEach(e=>e.addEventListener('change',()=>{const[i,j,k]=e.dataset.c.split('').map(Number);const v=Math.round(+e.value);SO.p[i][j][k]=isFinite(v)?Math.max(-999,Math.min(999,v)):0;soDraw()}));soText()}
+$$('[data-sop]').forEach(b=>b.addEventListener('click',()=>{SO.k=b.dataset.sop;SO.p=JSON.parse(JSON.stringify(GAMES[SO.k][4]));SO.show=false;soDraw()}));
+$('#sosh').addEventListener('click',()=>{SO.show=!SO.show;soDraw()});
+
+/* --- fine or reward --- */
+const FI={a:st.get('fia',0),k:st.get('fik','f')};
+function fiDraw(){const{a,k}=FI,p=fined(a,k),d=domR(p),d0=20-a,d1=10-a,s=v=>(v>0?'+':'')+$m(v);
+ $('#fia').value=a;$('#fiao').textContent='$'+a;
+ $$('[data-fik]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fik===k));
+ const Y=v=>v+28,g=Plot({xmax:38,ymax:52,xl:k==='f'?'Fine for making 40 ($ million)':'Reward for making 30 ($ million)',yl:'What 40 gains over 30 ($ million)',h:340});
+ [10,20,30].forEach(x=>g.xt(x,x));[-20,-10,0,10,20].forEach(y=>g.yt(Y(y),(y<0?'−$':'$')+Math.abs(y)));
+ g.seg(0,Y(0),38,Y(0),'guide');g.seg(0,Y(20),35,Y(-15),'d');g.seg(0,Y(10),35,Y(-25),'s');
+ g.text(8,Y(12)+3.4,'if the rival makes 30','ld');g.text(14.5,Y(-15),'if the rival makes 40','ls','end');
+ g.seg(a,0,a,52,'ghost');g.dot(a,Y(d0));g.dot(a,Y(d1),'dot2');
+ $('#fig').innerHTML=g.svg(`At ${a} million, making 40 gains ${d0} against a rival that makes 30 and ${d1} against one that makes 40`);
+ $('#fim').innerHTML=mat(GAMES.lys,p,{u:ALLU,ne:true});
+ $('#firead').innerHTML=`<dt>40 against 30, rival makes 30</dt><dd>${s(d0)} million</dd><dt>40 against 30, rival makes 40</dt><dd>${s(d1)} million</dd><dt>Dominant strategy</dt><dd>${d==null?'none':d?'make 40':'make 30'}</dd><dt>Nash equilibria</dt><dd>${nash(p).map(c=>[30,40][c[0]]+' and '+[30,40][c[1]]).join('; ')}</dd>`;
+ $('#fix').innerHTML=a<10?'Both lines are above zero: making 40 is still better in both cases.':a===10?'A tie if the rival makes 40. The amount beats neither gap yet.':a<20?`The amount beats the smaller gap (10) but not the larger one (20). Neither firm has a dominant strategy, and one firm makes 40 while the other makes 30.`:a===20?'A tie if the rival makes 30. The amount must be <b>more</b> than $20 million.':'Both lines are below zero: <b>making 30 is dominant</b>. '+(k==='f'?'Nobody makes 40, so nobody pays the fine.':'Both firms collect the reward, so this plan costs money. A fine does not.')}
+$('#fia').addEventListener('input',e=>{FI.a=+e.target.value;st.set('fia',FI.a);fiDraw()});
+$$('[data-fik]').forEach(b=>b.addEventListener('click',()=>{FI.k=b.dataset.fik;st.set('fik',FI.k);fiDraw()}));
+
+/* --- six years --- */
+const YE={m:st.get('yem',[0,0,0,0,0,0]),r:st.get('yer','t')};
+function yeDraw(){const{m,r}=YE,z=play(m,r),b=bestPlan(r),bt=play(b,r).t;
+ $$('[data-yer]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.yer===r));
+ $('#yeb').innerHTML=m.map((v,y)=>`<button class="btn" data-y="${y}" aria-label="Year ${y+1}: you make ${v?40:30}">Year ${y+1}: <b>${v?40:30}</b></button>`).join('');
+ $$('#yeb .btn').forEach(x=>x.addEventListener('click',()=>{const y=+x.dataset.y;YE.m[y]=1-YE.m[y];st.set('yem',YE.m);yeDraw();const n=$(`#yeb [data-y="${y}"]`);if(n)n.focus()}));
+ const g=Plot({xmax:6.7,ymax:240,xl:'Year',yl:'Profit ($ million)',h:340});
+ [50,100,150,200].forEach(y=>g.yt(y,'$'+y));
+ m.forEach((v,y)=>{g.bar(y+.72,.36,z.you[y],'',z.you[y]);g.bar(y+1.1,.36,z.riv[y],'dim',z.riv[y]);g.xt(y+.91,y+1)});
+ $('#yeg').innerHTML=g.svg('Yearly profits: you '+z.you.join(', ')+'; rival '+z.riv.join(', '));
+ $('#yeread').innerHTML=`<dt>The rival makes</dt><dd>${z.mv.map(v=>v?40:30).join(', ')}</dd><dt>Your total</dt><dd>${$m(z.t)} million</dd><dt>The rival's total</dt><dd>${$m(z.u)} million</dd><dt>The most you could earn</dt><dd>${$m(bt)} million</dd>`;
+ const last=b.map(v=>v?40:30).join(', ');
+ $('#yex').innerHTML=z.t===bt?`<b>You cannot do better</b> against this rival. ${r==='c'?'If the rival always cheats, cheat too.':'Cooperate, and then cheat in the last year, when no answer can follow. This is why a rivalry with a known end is fragile.'}`
+  :r==='c'?'This rival makes 40 whatever you do, so each year in which you make 30 costs you $10 million.'
+  :m.every(v=>!v)?'You cooperate for ever and earn $180 million a year. Is there one year in which cheating cannot be punished?'
+  :r==='t'?'A year of cheating brings $20 million more at once. Then the rival copies you. To make peace again you must make 30 while the rival still makes 40, and that costs a year at $150 million.'
+  :'One betrayal, and this rival makes 40 for ever. After that, the best you can do is to make 40 too.'}
+$$('[data-yer]').forEach(b=>b.addEventListener('click',()=>{YE.r=b.dataset.yer;st.set('yer',YE.r);yeDraw()}));
+
+/* --- sorter --- */
+const SORT=[
+ ['"Whatever the other shop does, we earn more if we open on Sunday."','ds','Better in both cases: that is dominance.'],
+ ['Neither firm would earn more by changing its price alone.','ne','No player can gain by moving alone.'],
+ ['This box has the largest sum of the two profits.','co','The largest total is what the firms would choose together.'],
+ ['Both numbers in this box are best responses.','ne','Two best responses meet in the box.'],
+ ['The firms would choose this box if they could sign a contract that courts enforce.','co','A binding contract lets them reach the largest total.'],
+ ['Thelma confesses: 2 years instead of 5, and 15 instead of 20.','ds','Two comparisons, the same answer twice.'],
+ ['Both lysine firms make 30 and earn $360 million in all.','co','It is the largest total, but each firm wants to leave it.'],
+ ['Both lysine firms make 40, and nobody wants to go back alone.','ne','Going back alone would bring 150 instead of 160.'],
+ ['A low price pays 85 instead of 60, and 35 instead of 20.','ds','One choice is better against both choices of the rival.'],
+ ['Everybody drives on the right, and nobody gains by changing sides alone.','ne','A stable pair of choices, without any dominant strategy.'],
+ ['A firm advertises, because it earns more with advertising if its rival advertises and also if its rival does not.','ds','The best choice does not depend on the rival.'],
+ ['Two cola makers would earn the most in all if neither advertised.','co','It is the best box for the two together. Whether it is stable is another question.']];
+
+/* --- builder --- */
+const BG=GAMES.bak,BP=BG[4];
+const DR=[
+ ['Read the labels','Ada chooses the row, Ben the column. The first number is Ada\'s. Do not start before you know this.',{}],
+ ['Ada, if Ben opens','Cover the right-hand column. Ada compares 60 and 40, up and down. Underline <b>60</b>.',{u:['r0'],on:[[0,0],[1,0]]}],
+ ['Ada, if Ben is closed','Now the other column: 90 against 70. Underline <b>90</b>. Both underlines are in the row <i>Open</i>, so opening is Ada\'s <b>dominant strategy</b>.',{u:['r0','r1'],on:[[0,1],[1,1]]}],
+ ['Ben, if Ada opens','Ben compares the second numbers, left and right: 30 against 20. Underline <b>30</b>.',{u:['r0','r1','c0'],on:[[0,0],[0,1]]}],
+ ['Ben, if Ada is closed','50 against 60. Underline <b>60</b>. Ben\'s underlines are in different columns, so he has <b>no</b> dominant strategy.',{u:ALLU,on:[[1,0],[1,1]]}],
+ ['The Nash equilibrium','Look for a box with two underlines: <b>both open</b>. Check it: Ada would fall from 60 to 40, and Ben from 30 to 20.',{u:ALLU,ne:true}],
+ ['The other questions','Totals: 90, 110, 90 and <b>130</b>. If they could cooperate, both would stay closed. But Ada would leave that box (90 > 70), so it is not an equilibrium. It is not a prisoners\' dilemma either, because Ben has no dominant strategy.',{u:ALLU,ne:true,on:[[1,1]]}]];
+function drDraw(k){$('#drg').innerHTML=mat(BG,BP,DR[k][2])}
+/* ============================ INIT ============================ */
+$$('section.step').forEach(sec=>{const n=sec.querySelector('.num');const list=[...$$('section.step')].filter(x=>x.id!=='guide');if(n&&sec.id!=='guide'&&!n.dataset.fixed)n.textContent=String(list.indexOf(sec)+1).padStart(2,'0')});
+renderStatic();renderGoals();renderCards();renderMCQ();renderQF();
+soDraw();fiDraw();yeDraw();
+sorter('so',SORT,{ds:'Dominant strategy',ne:'Nash equilibrium',co:'Cooperative outcome'},'data-so');
+stepper('dr',DR,drDraw);
+})();
+</script>
+<script id="cg-js">
+(function(){
+const CG={"title": "Module 65 · Game Theory", "intro": "Every term you need to read a payoff matrix, solve it, change it and solve it again. Terms marked In Hoang are taught in Hoang, Wray and Chakraborty, mainly on pp. 202–204. Terms marked Added for AP are not taught there: Hoang shows one matrix, and the AP course asks you to solve and change many.", "groups": [{"name": "The game and its table", "terms": [{"term": "Game theory", "level": "Hoang", "definition": "The study of decisions whose results depend on the decisions of others.", "explanation": "It fits oligopoly, because firms are interdependent. Hoang p. 204; Krugman p. 644.", "example": "Two airlines decide whether to cut fares.", "exam_tip": "If a question asks which market structure game theory is used for, the answer is oligopoly.", "related": ["Payoff", "Strategy"]}, {"term": "Strategy", "level": "Added", "definition": "A complete plan of what a player will do in a game.", "explanation": "In a two-by-two game played once, a strategy is one of the two actions. The definition is the framework's (PRD-3.C.4).", "example": "\"Charge a low price\", or \"cooperate first, and then copy my rival\".", "exam_tip": "Answer with an action, not with a payoff.", "related": ["Payoff matrix", "Dominant strategy"]}, {"term": "Payoff", "level": "Hoang", "definition": "What a player receives for one combination of choices.", "explanation": "It is usually a profit, but it can be years in prison or a feeling. Krugman p. 644.", "example": "(200, 150): 200 for the player on the left and 150 for the player on top.", "exam_tip": "Check whether a higher number is better. With years in prison it is worse.", "related": ["Payoff matrix"]}, {"term": "Payoff matrix", "level": "Hoang", "definition": "A table that shows both players' payoffs for every pair of choices.", "explanation": "The framework also calls it the normal form of the game. Hoang p. 204; Krugman p. 644.", "example": "Two rows, two columns, eight numbers.", "exam_tip": "Read the sentence that says whose number is first.", "related": ["Payoff", "Best response"]}]}, {"name": "Solving it", "terms": [{"term": "Best response", "level": "Added", "definition": "The choice that pays a player the most against one given choice of the rival.", "explanation": "Find it four times, twice for each player, and the game is solved.", "example": "If Firm 2 makes 30, Firm 1's best response is 40 (200 > 180).", "exam_tip": "Keep the rival's choice fixed while you compare.", "related": ["Dominant strategy", "Nash equilibrium"]}, {"term": "Dominant strategy", "level": "Hoang", "definition": "A choice that pays a player more, whatever the other player does.", "explanation": "It is the same best response twice. Hoang calls it the strongest strategy (p. 204); Krugman p. 646.", "example": "Making 40 is dominant in the lysine game: 200 > 180 and 160 > 150.", "exam_tip": "Write both comparisons with their numbers.", "related": ["Best response", "No dominant strategy", "Sufficient incentive"]}, {"term": "No dominant strategy", "level": "Added", "definition": "The best choice depends on what the rival does.", "explanation": "The player can still decide, by predicting the rival. Krugman pp. 646–647.", "example": "Ben opens if Ada opens, and stays closed if she is closed.", "exam_tip": "Say what is best in each of the two cases.", "related": ["Dominant strategy"]}, {"term": "Nash equilibrium", "level": "Hoang", "definition": "A pair of choices from which neither player can gain by changing alone.", "explanation": "Both choices are best responses to each other. Hoang p. 204; Krugman p. 646.", "example": "Both lysine firms make 40.", "exam_tip": "Name both actions, and show that each player would lose by changing alone.", "related": ["Best response", "More than one equilibrium", "Cooperative outcome"]}, {"term": "More than one equilibrium", "level": "Added", "definition": "Some games have two boxes that nobody wants to leave alone, and some have none.", "explanation": "It happens when players want to match, or to avoid, each other. Krugman p. 647.", "example": "Two plug makers: both round, or both flat.", "exam_tip": "Mark all four best responses before you answer.", "related": ["Nash equilibrium", "No dominant strategy"]}]}, {"name": "The dilemma", "terms": [{"term": "Prisoners' dilemma", "level": "Hoang", "definition": "A game in which both players follow a dominant strategy and both end up worse off than in another box.", "explanation": "It explains price wars, arms races and broken cartels. Krugman pp. 645–646.", "example": "Thelma and Louise both confess: 15 years each instead of 5.", "exam_tip": "Check two things: two dominant strategies, and a box that is better for both.", "related": ["Dominant strategy", "Cooperative outcome"]}, {"term": "Cooperative outcome", "level": "Added", "definition": "The pair of choices with the largest total payoff.", "explanation": "Rivals could reach it with a binding agreement, but such agreements are illegal. Krugman p. 647.", "example": "Both lysine firms make 30, for $360 million.", "exam_tip": "Add the two numbers in every box.", "related": ["Nash equilibrium", "Collusion"]}, {"term": "Collusion", "level": "Hoang", "definition": "Rivals cooperate to raise their joint profit.", "explanation": "In a matrix it means choosing the cooperative outcome together. Hoang pp. 200–202.", "example": "Two firms agree to charge high prices.", "exam_tip": "Ask who would want to break the deal, and use a number.", "related": ["Cooperative outcome", "Tacit collusion"]}, {"term": "Interdependence", "level": "Hoang", "definition": "Each player's payoff depends on the other's choice too.", "explanation": "It is the reason for the two-way table. Hoang p. 185.", "example": "Firm 1 earns 200 or 160 with the same output.", "exam_tip": "Use this word when you explain why oligopolists play games.", "related": ["Game theory", "Payoff matrix"]}]}, {"name": "Changing the game", "terms": [{"term": "Redrawing the matrix", "level": "Added", "definition": "Writing the new payoffs after a tax, a fine, a subsidy or a new cost.", "explanation": "Change only the payoffs of the player and the choice that the rule names.", "example": "A fine of $25 million on making 40: (200, 150) becomes (175, 150).", "exam_tip": "Solve the new matrix from the start.", "related": ["Sufficient incentive", "Payoff matrix"]}, {"term": "Sufficient incentive", "level": "Added", "definition": "An amount large enough to change a player's dominant strategy.", "explanation": "It must be more than the larger of the two gaps between the player's payoffs.", "example": "Gaps of 20 and 10: more than 20.", "exam_tip": "At exactly the gap there is a tie, not a new dominant strategy.", "related": ["Redrawing the matrix", "Dominant strategy"]}, {"term": "Fee that changes nothing", "level": "Added", "definition": "A payment that a player must make whatever it chooses.", "explanation": "All its payoffs fall by the same amount, so no comparison changes.", "example": "A yearly license fee for both shops.", "exam_tip": "Compare it with a lump-sum tax: it changes profit, not decisions.", "related": ["Redrawing the matrix"]}]}, {"name": "Playing again", "terms": [{"term": "One-shot game", "level": "Added", "definition": "A game that is played only once.", "explanation": "Nothing can be rewarded or punished later. Krugman p. 647.", "example": "Two companies bid for one contract.", "exam_tip": "A matrix on the exam is a one-shot game unless the question says otherwise.", "related": ["Repeated game"]}, {"term": "Repeated game", "level": "Added", "definition": "The same players meet again and again.", "explanation": "A choice today can change the rival's behavior tomorrow. Krugman pp. 647–649.", "example": "Two lysine makers that expect to be rivals for years.", "exam_tip": "Not needed for calculations on the exam, but useful in explanations.", "related": ["One-shot game", "Tit for tat"]}, {"term": "Tit for tat", "level": "Added", "definition": "Cooperate first, and then do what the rival did last time.", "explanation": "It rewards cooperation and answers cheating once. Krugman p. 647.", "example": "You made 40 last year, so I make 40 this year.", "exam_tip": "It starts with cooperation, not with an attack.", "related": ["Repeated game", "Tacit collusion"]}, {"term": "Tacit collusion", "level": "Hoang", "definition": "Rivals keep prices high without any agreement.", "explanation": "Each expects the others to answer a price cut. Hoang p. 202; Krugman p. 649.", "example": "Two gas stations keep the same high price for years.", "exam_tip": "It is not a cartel, because there is no agreement.", "related": ["Collusion", "Tit for tat"]}]}]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const box=document.getElementById('cgbox'),q=document.getElementById('cgq'),cnt=document.getElementById('cgcount');
+const id=t=>'cg-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const badge=l=>l==='Added'?'<span class="badge b-hl">Added for AP</span>':'<span class="badge b-sl">In Hoang</span>';
+box.innerHTML='<p style="max-width:72ch">'+esc(CG.intro)+'</p>'+CG.groups.map(g=>`<div class="cg-group"><h3>${esc(g.name)}</h3>`+g.terms.map(t=>`<details class="cg-item" id="${id(t.term)}" data-s="${esc((t.term+' '+t.definition+' '+t.explanation+' '+t.example).toLowerCase())}"><summary><b>${esc(t.term)}</b>${badge(t.level)}<span class="cg-def">${esc(t.definition)}</span></summary><div class="cg-body"><div><span class="lbl">Definition</span><p class="defn">${esc(t.definition)}</p></div><div><span class="lbl">Explanation</span><p>${esc(t.explanation)}</p></div><div class="cg-ex"><span class="lbl">Example</span><p>${esc(t.example)}</p></div><div class="cg-tip"><span class="lbl">Exam tip</span><p>${esc(t.exam_tip)}</p></div>${(t.related||[]).length?`<div><span class="lbl">Related terms</span><div class="cg-rel">${t.related.map(r=>`<button type="button" data-go="${id(r)}">${esc(r)}</button>`).join('')}</div></div>`:''}</div></details>`).join('')+'</div>').join('')+'<p class="cg-empty" id="cgnone" hidden>No terms match your search.</p>';
+function apply(){const s=(q.value||'').trim().toLowerCase();let n=0;
+ box.querySelectorAll('.cg-item').forEach(d=>{const show=!s||d.dataset.s.includes(s);d.hidden=!show;if(show)n++;if(s&&show)d.open=true});
+ box.querySelectorAll('.cg-group').forEach(g=>{g.hidden=![...g.querySelectorAll('.cg-item')].some(d=>!d.hidden)});
+ cnt.textContent=n+' term'+(n===1?'':'s');document.getElementById('cgnone').hidden=n>0}
+q.addEventListener('input',apply);
+document.getElementById('cgopen').addEventListener('click',()=>box.querySelectorAll('.cg-item:not([hidden])').forEach(d=>d.open=true));
+document.getElementById('cgclose').addEventListener('click',()=>box.querySelectorAll('.cg-item').forEach(d=>d.open=false));
+box.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(t){q.value='';apply();t.open=true;t.scrollIntoView({block:'center'})}});
+apply();
+})();
+</script>
+<script id="sb-js">
+(function(){
+const secs=[...document.querySelectorAll('section.step[id]')];
+const sb=document.createElement('aside');sb.className='sb';sb.setAttribute('aria-label','Lesson contents');
+const title=document.querySelector('.brand').childNodes[0].textContent.trim(),sub=document.querySelector('.brand span').textContent;
+sb.innerHTML=`<a class="home" href="https://sevketgunduz.github.io/ap-microeconomics/">AP Microeconomics</a><div class="sub">${title} · ${sub}</div><p class="lbl">In this lab</p>`+
+ secs.map(s=>{const n=s.querySelector('.num'),h=s.querySelector('h2');const t=h?h.childNodes[0].textContent.replace(/[:·].*$/,'').trim():s.id;return `<a class="it" href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span><span>${t}</span></a>`}).join('')+
+ `<p class="lbl">Same module, old layout</p><div class="links"><a href="m65-student.html">Student guide</a><a href="m65-test.html">Test</a><a href="m65-notes.html">Teaching notes</a></div>`;
+document.body.appendChild(sb);
+const btn=document.createElement('button');btn.className='sbbtn';btn.type='button';btn.textContent='☰ Contents';btn.setAttribute('aria-expanded','false');
+const bar=document.querySelector('.topin');if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.addEventListener('click',()=>{sb.classList.toggle('open');btn.setAttribute('aria-expanded',sb.classList.contains('open'))});
+sb.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sb.classList.remove('open')));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sb.querySelectorAll('a.it').forEach(a=>a.classList.toggle('act',a.dataset.id===e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>io.observe(s))}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monopolistic Competition Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#f4f5f1; --panel:#ffffff; --panel2:#f8f9f5; --ink:#1a2029; --muted:#5a636c; --rule:#d9ddd3; --grid:#e7eae2;
+  --supply:#c0441f; --supply2:#e8876a; --demand:#2451c4; --good:#12795f; --bad:#b3261e; --hl:#6f3aa8; --hlbg:#efe6f8; --slbg:#e2efe9; --sl:#0d6b5c;
+  --tint:#eaf0fc; --focus:#2451c4; --shade:rgba(192,68,31,.14); --shadeb:rgba(36,81,196,.14);
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --ground:#12161b; --panel:#1a2027; --panel2:#1f262e; --ink:#e6eaee; --muted:#9ca7b1; --rule:#2e3842; --grid:#252f38;
+  --supply:#ff8d66; --supply2:#b8664b; --demand:#86a6ff; --good:#4fd1a8; --bad:#ff7b72; --hl:#c29af2; --hlbg:#2c2240; --slbg:#173029; --sl:#6fd6bf;
+  --tint:#1b2436; --focus:#86a6ff; --shade:rgba(255,141,102,.18); --shadeb:rgba(134,166,255,.18);}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:16px/1.6 var(--sans);margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:0 80px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ground);border-bottom:1px solid var(--rule)}
+.topin{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font:650 18px var(--serif);margin-right:auto}
+.brand span{font:600 12px var(--sans);color:var(--muted);margin-left:8px}
+nav.jump{display:flex;gap:2px;flex-wrap:wrap}
+nav.jump a{font:600 12.5px var(--sans);color:var(--muted);text-decoration:none;padding:6px 9px;border-radius:6px}
+nav.jump a:hover{background:var(--panel);color:var(--ink)}
+.lvl{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.lvl button{font:700 12px var(--sans);border:0;background:var(--panel);color:var(--muted);padding:6px 12px;cursor:pointer}
+.lvl button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:40px;line-height:1.1} h2{font-size:27px;line-height:1.2} h3{font-size:19px}
+p{margin:0} .muted{color:var(--muted)}
+.eyebrow{font:700 11.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--demand)}
+.badge{display:inline-block;font:700 10.5px var(--sans);letter-spacing:.06em;padding:2px 7px;border-radius:4px;vertical-align:3px}
+.b-hl{background:var(--hlbg);color:var(--hl)} .b-sl{background:var(--slbg);color:var(--sl)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+section.step{padding-top:56px;scroll-margin-top:70px}
+.shead{display:grid;gap:8px;max-width:72ch;margin-bottom:20px}
+.shead .num{font:600 13px var(--mono);color:var(--muted)}
+.hero{padding-top:44px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero p.lead{font-size:18px;margin-top:14px;max-width:56ch}
+.goals{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.goals ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.goals li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px}
+.goals input{width:18px;height:18px;accent-color:var(--good);margin-top:3px}
+.lab{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.lab2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+svg.g{width:100%;height:auto;display:block;border-radius:8px;background:var(--panel2);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+svg .axis{stroke:var(--ink);stroke-width:1.7;fill:none} svg .axl{fill:var(--ink);font:700 12.5px var(--sans)} svg .tick{fill:var(--muted);font:11.5px var(--mono)}
+svg .guide{stroke:var(--muted);stroke-dasharray:4 4;fill:none}
+svg .s{stroke:var(--supply);stroke-width:3;fill:none;stroke-linecap:round} svg .s2{stroke:var(--supply2);stroke-width:2.2;fill:none;stroke-dasharray:7 5}
+svg .sm{stroke:var(--ink);stroke-width:3;fill:none} svg .d{stroke:var(--demand);stroke-width:3;fill:none}
+svg .ghost{stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 4;fill:none}
+svg text.ls{fill:var(--supply);font:700 13px var(--sans)} svg text.ld{fill:var(--demand);font:700 13px var(--sans)} svg text.lm{fill:var(--ink);font:700 13px var(--sans)} svg text.lg{fill:var(--muted);font:700 12px var(--sans)}
+svg .dot{fill:var(--ink)} svg .dot2{fill:var(--panel);stroke:var(--ink);stroke-width:1.8}
+svg .arrow{stroke:var(--good);stroke-width:2.4;fill:none;marker-end:url(#ah)} svg .ahead{fill:var(--good)}
+svg .bar{fill:var(--demand);opacity:.7} svg .bar.dim{fill:var(--supply);opacity:.75}
+svg .note{fill:var(--muted);font:600 11.5px var(--sans)} svg .area{fill:var(--shade)}
+.ctl{display:grid;grid-template-columns:1fr 70px;gap:2px 10px;align-items:center;font-size:14px;margin-bottom:12px}
+.ctl span{grid-column:1/-1;font-weight:600;color:var(--muted)} .ctl input{width:100%;accent-color:var(--demand)} .ctl output{font:600 13px var(--mono);text-align:right}
+.read{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14.5px;margin:6px 0 0}
+.read dt{color:var(--muted)} .read dd{margin:0;font:600 13.5px var(--mono);text-align:right}
+.explain{margin-top:14px;padding:12px 14px;border-left:3px solid var(--demand);background:var(--tint);border-radius:0 8px 8px 0;font-size:14.5px}
+.btn{font:600 14px var(--sans);border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:9px 13px;border-radius:8px;cursor:pointer;text-align:left}
+.btn:hover{border-color:var(--demand)} .btn.pri{background:var(--ink);color:var(--ground);border-color:var(--ink)} .btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.flip{perspective:900px;height:170px;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;border:1px solid var(--rule);padding:16px;display:flex;flex-direction:column;gap:6px}
+.flip .f{background:var(--panel);justify-content:space-between} .flip .f b{font:650 19px var(--serif)}
+.flip .b{background:var(--tint);transform:rotateY(180deg);font-size:14.5px;overflow:auto}
+.flip .hint{font-size:12px;color:var(--muted)}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:14px 0}
+.ev{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start}
+.ev .l{font:700 14px var(--mono);color:var(--demand);background:var(--tint);border-radius:6px;text-align:center;padding:2px 0}
+.ev[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.predict{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.fb{font-weight:600} .fb.ok{color:var(--good)} .fb.no{color:var(--bad)}
+.sorter .card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px;display:grid;gap:10px}
+.sorter .card p{font-size:16.5px;font-family:var(--serif)}
+.score{font:600 14px var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums}
+th{font:700 11.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left} tr.cur td{background:var(--tint);font-weight:700} tr.dmr td:nth-child(3){color:var(--supply)}
+.tblwrap{overflow-x:auto}
+.case{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;display:grid;gap:10px}
+.case details{border-top:1px solid var(--grid);padding-top:10px}
+.case summary,.qa summary{cursor:pointer;font-weight:700;color:var(--demand)}
+.case ol{margin:8px 0 0;padding-left:20px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.mcq{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.mcq .opts{display:grid;gap:6px}
+.mcq .opt{font:500 14.5px var(--sans)} .mcq .opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--panel))} .mcq .opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.mcq .why{font-size:14px;color:var(--muted)}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.qa{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.qa details p{margin-top:6px;padding:8px 10px;background:var(--panel2);border-radius:6px}
+.mist{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.mist div{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font-size:14.5px}
+.mist b{display:block;color:var(--bad);font-size:13px;letter-spacing:.03em;margin-bottom:4px} .mist i{display:block;color:var(--good);font-style:normal;font-weight:600;margin-top:6px}
+.stepper{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.dots{display:flex;gap:5px} .dots i{width:9px;height:9px;border-radius:50%;background:var(--rule)} .dots i.on{background:var(--demand)}
+.pill{font:600 12.5px var(--mono);padding:3px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--rule)}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.hlonly[hidden]{display:none!important}
+@media (max-width:860px){.hero,.lab2{grid-template-columns:1fr} h1{font-size:32px} nav.jump{display:none}}
+@media (max-width:520px){.wrap,.topin{padding-inline:16px} .lab{padding:14px} h1{font-size:28px} h2{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+svg .d2{stroke:var(--demand);stroke-width:2.2;fill:none;stroke-dasharray:7 5} svg text.ld2{fill:var(--demand);font:700 12px var(--sans)} svg .spend{fill:var(--shadeb)}
+svg .dwl{fill:rgba(214,151,0,.38)} svg .gap{stroke:var(--supply);stroke-width:5;opacity:.45}
+.sorter .btn[aria-pressed="true"],.lab .btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.flip .f span:not(.hint){font-size:14.5px;color:var(--muted)}
+.ctl input[type=number]{font:15px var(--mono);padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px} @media (max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<style id="cg-css">
+.cg-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.cg-tools input{flex:1;min-width:220px;max-width:420px;font:15px var(--sans);padding:9px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink)}
+.cg-group{margin-top:22px} .cg-group h3{margin-bottom:10px}
+.cg-item{background:var(--panel);border:1px solid var(--rule);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.cg-item summary{cursor:pointer;list-style:none;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.cg-item summary::-webkit-details-marker{display:none}
+.cg-item summary b{font:650 18px var(--serif)} .cg-item summary .cg-def{grid-column:1/-1;color:var(--muted);font-size:14.5px}
+.cg-item[open] summary .cg-def{display:none}
+.cg-body{padding:0 18px 16px;display:grid;gap:10px}
+.cg-body .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.cg-body .defn{font-weight:600}
+.cg-ex{background:var(--tint);border-radius:8px;padding:10px 12px}
+.cg-tip{border-left:3px solid var(--good);padding:6px 12px;background:var(--panel2);border-radius:0 8px 8px 0}
+.cg-rel{display:flex;gap:6px;flex-wrap:wrap} .cg-rel button{font:600 12.5px var(--sans);border:1px solid var(--rule);background:var(--panel2);color:var(--ink);border-radius:99px;padding:3px 10px;cursor:pointer}
+.cg-empty{color:var(--muted)}
+</style>
+<style id="sb-css">
+aside.sb{position:fixed;top:0;left:0;bottom:0;width:250px;overflow:auto;background:var(--panel);border-right:1px solid var(--rule);padding:16px 12px 40px;z-index:15;font-size:13.5px}
+aside.sb .home{display:block;font:700 15px var(--serif);color:var(--ink);text-decoration:none}
+aside.sb .sub{color:var(--muted);font-size:12px;margin:2px 0 14px}
+aside.sb .lbl{font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 4px 6px}
+aside.sb a.it{display:grid;grid-template-columns:30px 1fr;gap:2px;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.3}
+aside.sb a.it span:first-child{font:600 11.5px var(--mono);color:var(--muted);padding-top:1px}
+aside.sb a.it:hover{background:var(--panel2)} aside.sb a.it.act{background:var(--tint);font-weight:700}
+aside.sb .links a{display:block;padding:4px 8px;color:var(--demand);font-weight:600;text-decoration:none}
+.sbbtn{display:none}
+@media (min-width:1100px){header.top,.wrap{margin-left:250px} nav.jump{display:none!important}}
+@media (max-width:1099px){aside.sb{transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.25);width:84%;max-width:300px}
+ aside.sb.open{transform:none} nav.jump{display:none!important}
+ .sbbtn{display:inline-block;font:700 13px var(--sans);padding:6px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;order:-1}}
+@media (prefers-reduced-motion:reduce){aside.sb{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand">Monopolistic Competition Lab <span>AP Microeconomics Topic 4.4 · Hoang Ch 13–14</span></div>
+  <nav class="jump" aria-label="Sections"><a href="#terms">Terms</a><a href="#guide">Guide</a><a href="#cases">Cases</a><a href="#quiz">Quiz</a><a href="#exam">Exam</a></nav>
+</div></header>
+<style>svg .pro{fill:rgba(40,140,90,.26)} svg .loss{fill:rgba(214,80,60,.30)} svg .gap{stroke:currentColor;stroke-width:3;fill:none}</style>
+
+<div class="wrap">
+<section class="hero">
+  <div><p class="eyebrow">Unit 4 · Imperfect Competition · Module 67</p><h1>Why do so many different salons end up with no economic profit?</h1>
+  <p class="lead">Many firms, each selling something a little different, and nothing to stop a new one from opening. Add salons to a town and watch profit disappear; see who gets the surplus in the long run, and how much is lost; and find out which rise in cost changes the price at once and which does not.</p>
+  <p class="muted" style="margin-top:12px;font-size:14px">Textbooks: Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), pp. 186–187 and 207–208, with Krugman, <i>Economics for AP</i>, Module 67, pp. 659–667. Ideas the AP course needs that Hoang does not teach are marked <span class="badge b-hl">Added for AP</span>.</p></div>
+  <div class="goals"><p class="eyebrow" style="color:var(--muted)">By the end I can…</p><ul id="goals"></ul></div>
+</section>
+
+<section class="step" id="terms"><div class="shead"><span class="num">01</span><h2>Key terms: flip the cards</h2><p class="muted">Say the definition out loud first, then click to check.</p></div><div class="cards" id="cards"></div></section>
+<section class="step" id="guide"><div class="shead"><span class="num">01b</span><h2>Concept guide: every term explained</h2><p>A fuller explanation of each term in this module, with a worked example and an exam tip. Open a term, read it, then close the page and explain it to a partner in your own words.</p></div>
+  <div class="cg-tools"><input id="cgq" type="search" placeholder="Search terms, examples…" aria-label="Search the concept guide"><button class="btn" id="cgopen">Open all</button><button class="btn" id="cgclose">Close all</button><span class="pill" id="cgcount"></span></div>
+  <div id="cgbox"></div></section>
+
+<!-- LAB SECTIONS -->
+<section class="step" id="entry"><div class="shead"><span class="num"></span><h2>Add a salon: from profit to loss</h2><p>Hoang's Figures 14.32–14.34 (p. 207) and Krugman's Figures 67.1–67.3 (pp. 660–663), with numbers. Snip &amp; Style (illustrative) has a fixed cost of $100 a day and MC = 2Q, so ATC = 100 ÷ Q + Q. With n salons in town its demand is P = a − 3Q, where a = 40 + 4(10 − n). Move the slider.</p></div>
+  <div class="lab lab2">
+    <div id="eng"></div>
+    <div>
+      <label class="ctl"><span>Salons in town</span><input type="range" id="enn" min="6" max="12" step="1" value="6"><output id="enno"></output></label>
+      <div class="row" role="group" aria-label="Preset numbers of salons"><button class="btn" data-enp="6">6: profit</button><button class="btn" data-enp="10">10: long run</button><button class="btn" data-enp="12">12: loss</button></div>
+      <dl class="read" id="enread"></dl>
+      <div class="explain" id="enx"></div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:13px;margin-top:8px">Green: economic profit. Red: economic loss. Dashed grey: demand with 10 salons. The cost curves never move.</p></section>
+
+<section class="step" id="longrun"><div class="shead"><span class="num"></span><h2>The long run: zero profit, but not efficient</h2><p>Ten salons, zero economic profit. Look at the same graph three ways. Neither book measures these areas; the exam asks you to.</p></div>
+  <div class="lab lab2">
+    <div id="lrg"></div>
+    <div>
+      <div class="row" role="group" aria-label="View"><button class="btn" data-lrv="s">Who gets the surplus?</button><button class="btn" data-lrv="e">Excess capacity</button><button class="btn" data-lrv="p">Perfect competition, same costs</button></div>
+      <dl class="read" id="lrread"></dl>
+      <div class="explain" id="lrx"></div>
+    </div>
+  </div></section>
+
+<section class="step" id="cost"><div class="shead"><span class="num"></span><h2>When costs change</h2><p>Krugman's Check Your Understanding 1 (p. 666) asks about a rise in fixed cost and a fall in marginal cost. Start from the ten-salon long run and change either cost. Look at the short run first, then let salons enter or leave.</p></div>
+  <div class="lab lab2">
+    <div id="cog"></div>
+    <div>
+      <label class="ctl"><span>Fixed cost ($ a day)</span><input type="range" id="cof" min="0" max="4" step="1" value="2"><output id="cofo"></output></label>
+      <div class="row" role="group" aria-label="Extra cost of each haircut"><button class="btn" data-cot="0">MC = 2Q</button><button class="btn" data-cot="4">MC + $4</button><button class="btn" data-cot="8">MC + $8</button></div>
+      <div class="row" role="group" aria-label="Short run or long run" style="margin-top:8px"><button class="btn" data-cor="s">Short run</button><button class="btn" data-cor="l">Long run</button></div>
+      <dl class="read" id="coread"></dl>
+      <div class="explain" id="cox"></div>
+    </div>
+  </div></section>
+
+<section class="step" id="sort"><div class="shead"><span class="num"></span><h2>What happens to the salon's demand curve?</h2><p>Each card is an event. Does the demand curve for Snip &amp; Style's haircuts shift left, stay where it is, or shift right? Ask first whether the event changes its customers or its costs.</p></div>
+  <div class="sorter"><div class="card"><span class="pill" id="son"></span><p id="soq"></p>
+    <div class="row"><button class="btn" data-so="left">Shifts left</button><button class="btn" data-so="same">Does not shift</button><button class="btn" data-so="right">Shifts right</button></div>
+    <p class="fb" id="sofb" aria-live="polite"></p><div class="row"><button class="btn pri" id="sonext" hidden>Next card</button><span class="score" id="sosc"></span></div></div></div></section>
+
+<section class="step" id="draw"><div class="shead"><span class="num"></span><h2>Draw the long-run equilibrium</h2><p>The released 2013 free-response question 1 (d) asks for this graph, with ATC tangent to a downward-sloping demand curve. Build it in the order you should draw it.</p></div>
+  <div class="lab lab2">
+    <div id="drg"></div>
+    <div><h3 id="drt"></h3><div id="drx" style="margin-top:8px"></div>
+      <div class="stepper"><button class="btn" id="drprev">← Back</button><button class="btn pri" id="drnext">Next →</button><div class="dots" id="drdots"></div></div></div>
+  </div></section>
+<!-- /LAB SECTIONS -->
+
+<section class="step" id="cases"><div class="shead"><span class="num"></span><h2>Real-world cases</h2><p>Answer in your notebook, sketch the diagram, then open the model answer.</p></div><div class="cases" id="casebox"></div></section>
+
+<section class="step" id="quiz"><div class="shead"><span class="num"></span><h2>Check yourself</h2><p>Auto-marked multiple choice in the AP format first, then quick-fire questions with model answers.</p><p class="score" id="mcqscore"></p></div><div class="quiz" id="mcqs"></div>
+  <h3 style="margin:30px 0 12px">Quick-fire checklist</h3><div class="quiz" id="qf"></div></section>
+
+<section class="step" id="mistakes"><div class="shead"><span class="num"></span><h2>Common mistakes to avoid</h2></div><div class="mist" id="mist"></div></section>
+
+<section class="step" id="exam"><div class="shead"><span class="num"></span><h2>Exam practice</h2><p>Plan each answer before opening the scoring guide.</p></div><div class="cases" id="exambox"></div></section>
+
+<footer>Monopolistic Competition Lab · based on the AP Microeconomics Course and Exam Description, Topic 4.4 Monopolistic Competition (<code>PRD-3.B</code>, CED p. 79), and Hoang, Wray &amp; Chakraborty, <i>Economics</i> (Hodder 2020), pp. 186–187 and 207–208; the course's other text is Krugman, <i>Economics for AP</i>, Module 67, pp. 659–667. Figures used: Hoang Figures 14.32–14.35; Krugman Figures 67.1–67.4. Snip &amp; Style, Night Owl and the numbers marked illustrative are invented for practice; the food-court and gas-station cases are the books' own.
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">For the teacher: where Hoang and Krugman need correcting or adding to</summary>
+<ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:4px">
+<li>Hoang p. 207 says entry "simply reduces the market price until AR = P = AC". Each firm sells its own version at its own price: entry shifts <b>each existing firm's demand curve to the left</b>, and the firm then chooses a new price. The 2015 free-response question 1 (d) scores the shift.</li>
+<li>Hoang p. 208 explains allocative inefficiency as firms "effectively gaining consumer surplus". A transfer moves surplus and does not destroy it, and in the long run the firm has no economic profit. The loss is the units worth more than they cost that are never made.</li>
+<li>Hoang p. 208 describes the lowest point on the AC curve as "where P = MC = AC". That is the perfectly competitive outcome. On this firm's own graph demand meets MC at 8 haircuts and MC meets ATC at 10: the deadweight loss runs to the first, excess capacity to the second.</li>
+<li>Krugman p. 665 calls the efficiency of monopolistic competition "a subtle one that does not have a clear answer". That is about the number of varieties. About one firm's output the exam has a clear answer: P &gt; MC, so it is allocatively inefficient (<code>PRD-3.B.10</code>; 2016 question 37).</li>
+<li>Krugman's answer to CYU 1(a) goes from a higher ATC straight to losses. Say the step between: a fixed cost moves neither MR nor MC, so price and quantity stay the same in the short run.</li>
+<li>Neither book uses <b>excess capacity</b> and <b>productive efficiency</b> together: Hoang never writes <i>excess capacity</i>, and Krugman never writes <i>productive efficiency</i> or <i>allocative</i>. Module 67 has no numbers; every number here is computed from Snip &amp; Style.</li>
+<li>Vocabulary: Hoang's <i>abnormal profit</i> is the exam's <b>economic profit</b>, his <i>welfare loss</i> <b>deadweight loss</b>; Krugman's <i>zero-profit equilibrium</i> is <b>long-run equilibrium</b> and his <i>minimum-cost output</i> the quantity that <b>minimizes average total cost</b>.</li>
+<li>Old layout for comparison: <a href="m67-student.html">Module 67 student guide</a>, <a href="m67-test.html">test</a> and <a href="m67-notes.html">teaching notes</a>.</li>
+</ul></details></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ============================ DATA ============================ */
+const NS='m67lab';
+/* number formatters for the data and CONFIG blocks (the core's f0-f2 are defined after them) */
+const n2=v=>(Math.round(v*100)/100).toLocaleString();
+const $m=v=>(v<-0.004?'−$':'$')+Math.abs(Math.round(v*100)/100).toLocaleString(undefined,{minimumFractionDigits:(Math.round(v*100)%100===0?0:2),maximumFractionDigits:2});
+/* one firm: demand P = a - 3Q, total cost F + Q^2 + tQ, so MC = 2Q + t */
+const B=3;
+function firm(a,F,t){
+ const q=(a-t)/(2*B+2),p=a-B*q,mc=2*q+t,atc=F/q+q+t,avc=q+t,pr=(p-atc)*q,qe=(a-t)/(B+2);
+ return{a,F,t,q,p,mc,atc,avc,pr,qe,pe:a-B*qe,cs:q*(a-p)/2,ps:p*q-q*q-t*q,dwl:(qe-q)*(p-mc)/2,qmin:Math.sqrt(F),amin:2*Math.sqrt(F)+t}}
+/* Snip & Style: F = $100; with n salons a = 40 + 4(10 - n) */
+const FC=100, aOf=n=>40+4*(10-n), salon=n=>firm(aOf(n),FC,0);
+const S6=salon(6), LR=salon(10), S12=salon(12);
+/* in the long run entry or exit makes demand tangent to ATC: a = t + 4 x root F */
+const aLR=(F,t)=>t+4*Math.sqrt(F);
+const FS=[64,81,100,121,144];
+const UPs=firm(40,144,0), UPl=firm(aLR(144,0),144,0), TXs=firm(40,100,8), TXl=firm(aLR(100,8),100,8);
+/* Night Owl (exam question 1): F = $400, MC = 2Q, demand P = a - 3Q */
+const NOs=firm(96,400,0), NO=firm(80,400,0);
+
+/* ============================ CONFIG ============================
+   GOALS [text]   TERMS [term, definition, addedForAP]
+   CASES [title, context, [questions], [model answers]]
+   MCQ   [question, [5 options], correctIndex, explanation]
+   QF    [question, answer]   MI [mistake, correction]
+   EX    [label, question, [scoring guide points]]
+================================================================== */
+const GOALS=[
+ ['Recognize a monopolistically competitive market by its three features'],
+ ['Find the firm\'s quantity, price and economic profit or loss in the short run'],
+ ['Explain how entry and exit shift each firm\'s demand curve until economic profit is zero'],
+ ['Draw the long-run equilibrium with demand tangent to average total cost'],
+ ['Explain with P, MC and ATC why the firm is allocatively and productively inefficient'],
+ ['Predict the short-run and long-run effects of a change in fixed or marginal cost']];
+const TERMS=[
+ ['Monopolistic competition','Many firms, differentiated products, free entry and exit.'],
+ ['Product differentiation','Each firm\'s product is a little different from its rivals\'.'],
+ ['Market power','Demand slopes down, so the firm can choose its price.'],
+ ['Short-run economic profit','P above ATC: (P − ATC) × Q.'],
+ ['Short-run loss','P below ATC. Keep producing while P is at least AVC.'],
+ ['Entry','Profit attracts firms: each firm\'s demand shifts left.'],
+ ['Exit','Losses drive firms out: demand for each that stays shifts right.'],
+ ['Tangency','In the long run demand just touches ATC above MR = MC.',1],
+ ['Normal profit','Zero economic profit: every cost, the owner\'s time included, is covered.'],
+ ['Allocative inefficiency','P above MC: too little is produced.'],
+ ['Deadweight loss','Triangle between demand and MC, from the firm\'s quantity to where they meet.',1],
+ ['Excess capacity','The quantity with minimum ATC minus the quantity produced.',1],
+ ['Productive inefficiency','ATC is above its minimum.',1],
+ ['Product variety','What buyers get in return for higher average cost.']];
+const CASES=[
+ ['A food court','Krugman p. 659 and Hoang p. 208 both visit one. Wonderful Wok, one of many stalls, sells egg rolls; the others sell burgers, sushi, pizza and salads to the same shoppers.',
+  ['Which features of monopolistic competition do you see?','Wonderful Wok raises its prices a little. What happens to its sales?','A mall owner says that two stalls would be cheaper to run than seven. Is that right, and what would shoppers lose?'],
+  ['Many sellers, products that differ, and stalls that can open and close easily.','It loses some customers to other stalls but not all, because some people want Chinese food: its demand curve slopes down.','Each of two busy stalls would have a lower average total cost, because each now has excess capacity. Shoppers would lose variety, which they value. Whether the gain is worth it is hard to say.']],
+ ['Two gas stations on one road','Krugman (p. 664): you need to fill up, and you can stop at Jamil\'s or at Katy\'s. A driver who stops does the owner a favor.',
+  ['Why is Jamil glad to have one more customer at the posted price?','Why would a wheat farmer not care about one more buyer?','A new station opens nearby. What happens to the demand curve for Jamil\'s gas?'],
+  ['His price is above his marginal cost, so each extra sale at that price adds more to revenue than to cost.','The farmer\'s price equals marginal cost and the farmer can already sell everything at the market price.','It shifts left, and it becomes more elastic, because drivers have one more close substitute.']],
+ ['A salon\'s rent goes up',`Snip & Style (illustrative) is in long-run equilibrium: ${LR.q} haircuts at $${LR.p}. Every salon's rent rises by $44 a day, so fixed cost goes from $100 to $144.`,
+  ['What happens to its price and quantity in the short run?','What is its economic profit now?','What happens in the long run?'],
+  ['Nothing: rent is a fixed cost, so MR and MC have not moved.',`${$m(UPs.pr)}: ATC is now 144 ÷ 5 + 5 = $33.80, against a price of $25.`,`Some salons leave. Demand for each that stays shifts right to P = ${UPl.a} − 3Q: ${UPl.q} haircuts at $${UPl.p}, equal to ATC, and economic profit is zero again.`]]];
+const MCQ=[
+ ['Which feature does monopolistic competition share with perfect competition but not with monopoly?',
+  ['A downward-sloping demand curve','Price above marginal cost','Free entry and exit','Marginal revenue below price','A deadweight loss'],2,
+  'Free entry is what brings long-run economic profit to zero in both. The other four are shared with monopoly.'],
+ [`With ${6} salons in town Snip & Style faces P = ${S6.a} − 3Q; MC = 2Q and fixed cost is $100. It maximizes profit with`,
+  [`${S6.q} haircuts at $${S6.p}`,`${S6.q} haircuts at $${S6.mc}`,`10 haircuts at $20`,`${n2(S6.qe)} haircuts at $${S6.pe.toFixed(2)}`,`${LR.q} haircuts at $${LR.p}`],0,
+  `MR = ${S6.a} − 6Q = 2Q at ${S6.q}, and the price on demand is ${S6.a} − ${B*S6.q} = $${S6.p}. $${S6.mc} is marginal cost.`],
+ ['A monopolistically competitive firm\'s price is $20, its ATC $29 and its AVC $4. In the short run it should',
+  ['shut down, because price is below ATC','raise its price to $29','lower its price to $4','leave the industry at once','keep producing, because price is above AVC'],4,
+  'Every unit covers its variable cost and helps to pay the fixed cost. It leaves only in the long run.'],
+ ['When new firms enter a monopolistically competitive market, the demand curve of an existing firm',
+  ['shifts right and becomes less elastic','shifts left and becomes more elastic','shifts left and becomes less elastic','becomes horizontal','does not move'],1,
+  'Customers are shared among more firms, and buyers have more close substitutes.'],
+ ['In long-run equilibrium a monopolistically competitive firm has',
+  ['P = MC = ATC','P > ATC and MR = MC','P = MR and MC = ATC','P = ATC, MR = MC and P > MC','P < ATC and MR = MC'],3,
+  'Zero economic profit gives P = ATC. MR = MC because it maximizes profit, and MR is below price, so P > MC.'],
+ ['A firm in long-run monopolistic competition has excess capacity because',
+  ['it produces less than the quantity that minimizes ATC','its price is above marginal cost','it earns zero economic profit','its marginal cost is falling','some firms have left the market'],0,
+  'Demand slopes down and is tangent to ATC, so ATC is still falling at the quantity produced.'],
+ [`In the long run Snip & Style gives ${LR.q} haircuts at $${LR.p}, where MC is $${LR.mc}. Demand meets MC at ${LR.qe} haircuts and $${LR.pe}. The deadweight loss is`,
+  ['$0','$37.50','$45',`$${LR.ps}`,`$${LR.dwl.toFixed(2)}`],4,
+  `½ × (${LR.qe} − ${LR.q}) × ($${LR.p} − $${LR.mc}) = $${LR.dwl.toFixed(2)}. $37.50 is consumer surplus, $100 producer surplus.`],
+ ['Every salon\'s rent rises. In the short run a salon in long-run equilibrium will',
+  ['raise its price and cut its quantity','raise its price and keep its quantity','keep its price and quantity and make a loss','cut its price to win customers','see its demand curve shift right'],2,
+  'Rent is a fixed cost: MR and MC do not move, only ATC does. Demand shifts right later, when other salons leave.'],
+ ['Why do monopolistically competitive firms advertise, while perfectly competitive firms do not?',
+  ['They must, to cover their fixed costs.','To make demand for their own product higher and less price elastic.','To lower their marginal cost.','To stop new firms from entering.','Because their price equals marginal cost.'],1,
+  'Advertising differentiates the product, and each extra customer pays more than marginal cost. A perfectly competitive firm sells all it wants at the market price.'],
+ ['Which statement is true of both a monopolistically competitive firm and a perfectly competitive firm in long-run equilibrium?',
+  ['It produces at minimum ATC.','Its price equals marginal cost.','Its marginal revenue equals its price.','Its price equals average total cost.','It produces the allocatively efficient quantity.'],3,
+  'Free entry gives both zero economic profit. The other four are true only of perfect competition.']];
+const QF=[
+ ['Name the three features of monopolistic competition.','Many firms, differentiated products, free entry and exit.'],
+ ['Why does the firm\'s demand curve slope down?','Rivals\' products are close but not perfect substitutes, so a higher price loses some buyers, not all.'],
+ [`Snip & Style with 6 salons: economic profit?`,`${S6.q} × $${S6.p} − ($100 + $${S6.q*S6.q}) = ${$m(S6.pr)}.`],
+ [`With 12 salons: loss, and does it shut down?`,`${S12.q} × ($${S12.atc} − $${S12.p}) = ${$m(-S12.pr)}. It keeps producing: price $${S12.p} is above AVC $${S12.avc}.`],
+ ['Profits: what happens to each firm\'s demand in the long run?','New firms enter; demand for each existing firm shifts left and becomes more elastic.'],
+ ['Losses: what happens?','Some firms leave; demand for each firm that stays shifts right.'],
+ ['Where does the long-run demand curve touch ATC?','At the quantity where MR = MC, on the falling part of ATC.'],
+ ['Why is the firm allocatively inefficient in the long run?','Its price is greater than its marginal cost.'],
+ ['Why is it productively inefficient?','It does not produce at minimum average total cost.'],
+ [`Snip & Style's excess capacity in the long run?`,`${LR.qmin} − ${LR.q} = ${LR.qmin-LR.q} haircuts a day.`],
+ ['Economic profit is zero. What is producer surplus?',`Equal to fixed cost: for Snip & Style $${LR.p*LR.q} − $${LR.q*LR.q} = ${$m(LR.ps)}.`],
+ ['Fixed cost rises: price and quantity in the short run?','Unchanged. The firm makes a loss until some rivals leave.'],
+ ['Marginal cost rises: price and quantity in the short run?','Price rises and quantity falls at once.']];
+const MI=[
+ ['In the long run P = MC, because profit is zero.','Zero economic profit means P = ATC. Price stays above marginal cost.'],
+ ['Entry pushes the market price down.','There is no single market price. Entry shifts each firm\'s demand curve left, and the firm then chooses a lower price.'],
+ ['Zero economic profit means that the owners should leave.','It is a normal profit: the owners earn as much as in their next best alternative.'],
+ ['Demand touches ATC at the lowest point of ATC.','Demand slopes down, so it can only touch ATC where ATC also slopes down: left of the minimum.'],
+ ['The deadweight loss triangle runs to the minimum of ATC.','It runs to where demand meets MC. Excess capacity runs to the minimum of ATC.'],
+ ['When the rent goes up, the firm raises its price.','Not in the short run: a fixed cost changes neither MR nor MC. Its price rises in the long run, after some rivals leave.']];
+const EX=[
+ ['Free response · 8 points',`Night Owl is one of many late-night study cafés in a city. Its fixed cost is $${NO.F} a day, its variable cost is Q² and its marginal cost is MC = 2Q, where Q is tables served. In the short run its demand is P = ${NOs.a} − 3Q. (a) Calculate its profit-maximizing quantity and price. (b) Calculate its economic profit. (c) What happens to the number of cafés and to the demand curve for Night Owl's tables in the long run? (d) In long-run equilibrium its demand is P = ${NO.a} − 3Q. Calculate its quantity and price, and show that economic profit is zero. (e) Calculate the deadweight loss in the long run. (f) Does Night Owl produce the productively efficient quantity in the long run? Explain.`,
+  [`(a) MR = ${NOs.a} − 6Q = 2Q at ${NOs.q} (1 point); P = ${NOs.a} − ${B*NOs.q} = $${NOs.p} (1 point).`,`(b) $${NOs.p*NOs.q} − ($400 + $${NOs.q*NOs.q}) = ${$m(NOs.pr)} (1 point).`,`(c) New cafés enter, attracted by economic profit (1 point); demand for Night Owl shifts left (1 point).`,`(d) ${NO.a} − 6Q = 2Q at ${NO.q}, P = $${NO.p}; ATC = 400 ÷ ${NO.q} + ${NO.q} = $${NO.atc}, equal to price (1 point).`,`(e) Demand meets MC at ${NO.qe} and $${NO.pe}: ½ × (${NO.qe} − ${NO.q}) × ($${NO.p} − $${NO.mc}) = $${NO.dwl} (1 point).`,`(f) No: it does not minimize ATC. Its ATC is $${NO.atc} at ${NO.q}; the minimum is $${NO.amin} at ${NO.qmin} (1 point).`]],
+ ['Free response · graph · 5 points','Draw a correctly labeled graph of a monopolistically competitive firm in long-run equilibrium. Show (i) the profit-maximizing quantity Q<sub>1</sub> and price P<sub>1</sub>, (ii) the average total cost curve, (iii) the allocatively efficient quantity Q<sub>2</sub>, and (iv) shade the deadweight loss.',
+  ['Downward-sloping demand with MR below it (1 point).','Q<sub>1</sub> where MR = MC, P<sub>1</sub> on demand above it (1 point).','ATC tangent to demand at Q<sub>1</sub>, with MC cutting ATC at its minimum to the right (1 point).','Q<sub>2</sub> where demand meets MC (1 point).','The triangle between demand and MC from Q<sub>1</sub> to Q<sub>2</sub> shaded (1 point).']],
+ ['Free response · 4 points',`Snip & Style is in long-run equilibrium: P = 40 − 3Q, MC = 2Q, fixed cost $100. (a) Fixed cost rises to $144. What are its price, quantity and economic profit in the short run? (b) Fixed cost is $100 again, but each haircut now costs $8 more. Find the short-run quantity and price. (c) In which case do some salons leave in the long run? (d) Explain why the price changes at once in one case only.`,
+  [`(a) Still ${UPs.q} haircuts at $${UPs.p}; a loss of ${$m(-UPs.pr)} (1 point).`,`(b) 40 − 6Q = 2Q + 8 at ${TXs.q} haircuts, $${TXs.p} (1 point).`,`(c) In both: each salon makes a loss, ${$m(-UPs.pr)} in (a) and ${$m(-TXs.pr)} in (b) (1 point).`,'(d) Only a change in marginal cost moves the point where MR = MC; a fixed cost does not (1 point).']],
+ ['Calculation set · 4 points',`Snip & Style in long-run equilibrium (P = 40 − 3Q, MC = 2Q, fixed cost $100, ${LR.q} haircuts at $${LR.p}). (a) Calculate consumer surplus. (b) Calculate producer surplus. (c) Calculate the deadweight loss. (d) Check that the three add up to the surplus at the allocatively efficient quantity.`,
+  [`(a) ½ × ${LR.q} × ($40 − $${LR.p}) = ${$m(LR.cs)}.`,`(b) $${LR.p*LR.q} − $${LR.q*LR.q} = ${$m(LR.ps)}, equal to the fixed cost.`,`(c) ½ × (${LR.qe} − ${LR.q}) × ($${LR.p} − $${LR.mc}) = ${$m(LR.dwl)}.`,`(d) ${$m(LR.cs)} + ${$m(LR.ps)} + ${$m(LR.dwl)} = ${$m(LR.cs+LR.ps+LR.dwl)} = ½ × ${LR.qe} × $40.`]]];
+
+/* ============================ CORE (from the IB lab template) ============================ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const st={get(k,d){try{const v=localStorage.getItem(NS+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+'.'+k,JSON.stringify(v))}catch(e){}}};
+const f0=v=>Math.round(v).toLocaleString(), f1=v=>(Math.round(v*10)/10).toLocaleString(), f2=v=>(Math.round(v*100)/100).toLocaleString(), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString();
+const LC={s:'ls',s2:'ls',d:'ld',d2:'ld2',sm:'lm'};
+function Plot(o){const W=o.w||540,H=o.h||380,L=o.L||54,R=26,T=24,B=44;const sx=x=>L+x/o.xmax*(W-L-R),sy=y=>H-B-y/o.ymax*(H-T-B);const out=[];
+ return{sx,sy,
+  fn(f,cls,label,lx){let d='',pen=false;for(let i=0;i<=160;i++){const x=o.xmax*i/160,y=f(x);if(!isFinite(y)||y<0||y>o.ymax){pen=false;continue}d+=(pen?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1)+' ';pen=true}if(d)out.push(`<path class="${cls}" d="${d}"/>`);if(label){const x=lx!=null?lx:o.xmax*.86,y=f(x);if(isFinite(y)&&y>=0&&y<=o.ymax)out.push(`<text class="${LC[cls]||'lg'}" x="${sx(x)+6}" y="${sy(y)-6}">${label}</text>`)}},
+  poly(p,cls){out.push(`<polygon class="${cls}" points="${p.map(q=>sx(q[0]).toFixed(1)+','+sy(q[1]).toFixed(1)).join(' ')}"/>`)},
+  bar(x,w,h,cls,lab){out.push(`<rect class="bar ${cls||''}" x="${sx(x-w/2)}" y="${sy(h)}" width="${sx(w)-sx(0)}" height="${sy(0)-sy(h)}"/>`);if(lab!=null)out.push(`<text class="note" x="${sx(x)}" y="${sy(h)-6}" text-anchor="middle">${lab}</text>`)},
+  seg(x0,y0,x1,y1,cls){out.push(`<path class="${cls}" d="M${sx(x0)} ${sy(y0)} L${sx(x1)} ${sy(y1)}"/>`)},
+  dot(x,y,c){out.push(`<circle class="${c||'dot'}" cx="${sx(x)}" cy="${sy(y)}" r="5"/>`)},
+  guide(x,y,xl,yl){out.push(`<path class="guide" d="M${sx(0)} ${sy(y)} L${sx(x)} ${sy(y)} L${sx(x)} ${sy(0)}"/>`);if(yl)out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${yl}</text>`);if(xl)out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${xl}</text>`)},
+  xt(x,t){out.push(`<text class="tick" x="${sx(x)}" y="${sy(0)+17}" text-anchor="middle">${t}</text>`)},
+  yt(y,t){out.push(`<text class="tick" x="${sx(0)-6}" y="${sy(y)+4}" text-anchor="end">${t}</text>`)},
+  text(x,y,t,c,a){out.push(`<text class="${c||'note'}" x="${sx(x)}" y="${sy(y)}" text-anchor="${a||'start'}">${t}</text>`)},
+  svg(aria){return `<svg class="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria||''}">${out.join('')}<path class="axis" d="M${sx(0)} ${sy(o.ymax)} L${sx(0)} ${sy(0)} L${sx(o.xmax)} ${sy(0)}"/><text class="axl" x="${sx(0)-8}" y="${T-8}">${o.yl}</text><text class="axl" x="${sx(o.xmax)}" y="${H-8}" text-anchor="end">${o.xl}</text><text class="tick" x="${sx(0)-6}" y="${sy(0)+17}" text-anchor="end">0</text></svg>`}}}
+function sorter(pre,cards,labels,attr){let i=st.get(pre+'i',0),sc=st.get(pre+'s',[0,0]);
+ const draw=()=>{i%=cards.length;$('#'+pre+'n').textContent=`Card ${i+1} of ${cards.length}`;$('#'+pre+'q').textContent=cards[i][0];$('#'+pre+'fb').textContent='';$('#'+pre+'next').hidden=true;$$(`[${attr}]`).forEach(b=>b.disabled=false);$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`};
+ $$(`[${attr}]`).forEach(b=>b.addEventListener('click',()=>{const c=cards[i],ok=b.getAttribute(attr)===c[1];sc[1]++;if(ok)sc[0]++;st.set(pre+'s',sc);const fb=$('#'+pre+'fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Correct. ':'✗ Answer: '+labels[c[1]]+'. ')+c[2];$$(`[${attr}]`).forEach(x=>x.disabled=true);$('#'+pre+'next').hidden=false;$('#'+pre+'sc').textContent=`Score ${sc[0]} / ${sc[1]}`}));
+ $('#'+pre+'next').addEventListener('click',()=>{i++;st.set(pre+'i',i);draw()});draw()}
+function stepper(pre,steps,draw){let k=0;const go=()=>{k=Math.max(0,Math.min(steps.length-1,k));draw(k);$('#'+pre+'t').textContent=`Step ${k+1}: ${steps[k][0]}`;$('#'+pre+'x').innerHTML=steps[k][1];$('#'+pre+'dots').innerHTML=steps.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('');$('#'+pre+'prev').disabled=k===0;$('#'+pre+'next').disabled=k===steps.length-1};
+ $('#'+pre+'next').addEventListener('click',()=>{k++;go()});$('#'+pre+'prev').addEventListener('click',()=>{k--;go()});go();return{reset(){k=0;go()}}}
+const ADDED='<span class="badge b-hl">Added for AP</span>';
+function renderGoals(){const d=st.get('goals',[]);$('#goals').innerHTML=GOALS.map((g,i)=>`<li><input type="checkbox" id="g${i}" ${d.includes(i)?'checked':''}><label for="g${i}">${g[0]}</label></li>`).join('');$$('#goals input').forEach(c=>c.addEventListener('change',()=>{const i=+c.id.slice(1);let v=st.get('goals',[]);v=c.checked?[...new Set([...v,i])]:v.filter(x=>x!==i);st.set('goals',v)}))}
+function renderCards(){$('#cards').innerHTML=TERMS.map(t=>`<button class="flip" aria-label="${t[0]}: show definition"><div class="in"><div class="f"><b>${t[0]}</b><span class="hint">${t[2]?ADDED+' ':''}Click to flip</span></div><div class="b">${t[1]}</div></div></button>`).join('');$$('#cards .flip').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')))}
+function renderMCQ(){const list=MCQ.map((q,i)=>[q,i]);
+ $('#mcqs').innerHTML=list.map(([q,i],k)=>`<div class="mcq" data-i="${i}"><p><b>${k+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="btn opt" data-j="${j}">(${String.fromCharCode(65+j)}) ${o}</button>`).join('')}</div><p class="why" hidden></p></div>`).join('');
+ const sc=()=>{const a=st.get('mcq',{});const done=list.filter(x=>a[x[1]]!=null);const ok=done.filter(x=>a[x[1]]===x[0][2]).length;$('#mcqscore').innerHTML=done.length?`Score: ${ok} / ${list.length} <button class="btn" id="mcqreset" style="margin-left:10px;padding:4px 10px">Try again</button>`:'';const r=$('#mcqreset');if(r)r.addEventListener('click',()=>{st.set('mcq',{});renderMCQ()})};
+ $$('.mcq').forEach(el=>{const i=+el.dataset.i,q=MCQ[i];const mark=j=>{el.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k===q[2])b.classList.add('ok');else if(k===j)b.classList.add('no')});const w=el.querySelector('.why');w.hidden=false;w.textContent=(j===q[2]?'✓ ':'✗ ')+q[3]};
+  const a=st.get('mcq',{});if(a[i]!=null)mark(a[i]);el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const a=st.get('mcq',{});a[i]=+b.dataset.j;st.set('mcq',a);mark(+b.dataset.j);sc()}))});sc()}
+function renderQF(){$('#qf').innerHTML=QF.map(q=>`<div class="qa"><p><b>${q[0]}</b></p><details><summary>Show answer</summary><p>${q[1]}</p></details></div>`).join('')}
+function renderStatic(){
+ $('#casebox').innerHTML=CASES.map(c=>`<article class="case"><h3>${c[0]}</h3><p>${c[1]}</p><ol>${c[2].map(q=>`<li>${q}</li>`).join('')}</ol><details><summary>Model answer</summary><ol>${c[3].map(a=>`<li>${a}</li>`).join('')}</ol></details></article>`).join('');
+ $('#mist').innerHTML=MI.map(m=>`<div><b>✗ ${m[0]}</b>${m[1]}</div>`).join('');
+ $('#exambox').innerHTML=EX.map(e=>`<article class="case"><span class="badge b-sl">${e[0]}</span><p style="font-family:var(--serif);font-size:17px">${e[1]}</p><details><summary>Scoring guide</summary><ol>${e[2].map(x=>`<li>${x}</li>`).join('')}</ol></details></article>`).join('')}
+
+/* ============================ LAB CODE ============================ */
+const dem=s=>(x=>s.a-B*x), mrf=s=>(x=>s.a-2*B*x), atcf=s=>(x=>x>=1?s.F/x+x+s.t:NaN), mcf=s=>(x=>2*x+s.t);
+const rect=(q,lo,hi)=>[[0,lo],[q,lo],[q,hi],[0,hi]];
+/* place a label on a line where it is at height y */
+const atY=(s,y,k)=>(s.a-y)/(k*B);
+
+/* --- entry and exit --- */
+const EN={n:st.get('enn',6)};
+function enDraw(){
+ const n=EN.n,s=salon(n);
+ $('#enn').value=n;$('#enno').textContent=n;
+ $$('[data-enp]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.enp===n));
+ const g=Plot({xmax:16,ymax:60,xl:'Haircuts a day',yl:'Price, cost ($)',h:360});
+ [0,5,10,15].slice(1).forEach(x=>g.xt(x,x));[10,20,30,40,50].forEach(y=>g.yt(y,'$'+y));
+ if(s.pr>0.5)g.poly(rect(s.q,s.atc,s.p),'pro');
+ if(s.pr<-0.5)g.poly(rect(s.q,s.p,s.atc),'loss');
+ if(n!==10)g.fn(dem(LR),'ghost','',null);
+ g.fn(dem(s),'d','D',atY(s,8,1));g.fn(mrf(s),'d2','MR',atY(s,5,2));
+ g.fn(mcf(s),'s','MC',14.6);g.fn(atcf(s),'sm','ATC',14.4);
+ g.guide(s.q,s.p,'','');g.dot(s.q,s.p);g.dot(s.q,s.mc,'dot2');
+ $('#eng').innerHTML=g.svg('Snip and Style with '+n+' salons in town');
+ $('#enread').innerHTML=`<dt>Demand</dt><dd>P = ${s.a} − 3Q</dd><dt>Haircuts</dt><dd>${n2(s.q)}</dd><dt>Price</dt><dd>${$m(s.p)}</dd><dt>MC there</dt><dd>${$m(s.mc)}</dd><dt>ATC there</dt><dd>${$m(s.atc)}</dd><dt>Economic profit</dt><dd>${$m(s.pr)}</dd>`;
+ let x;
+ if(n<10)x=`Price is above ATC, so each salon earns an <b>economic profit</b> of ${$m(s.pr)}. Nothing keeps new salons out, so more will open and this salon's demand curve will <b>shift left</b>.`;
+ else if(n===10)x=`The demand curve just <b>touches</b> ATC, straight above MR = MC. Price equals ATC, so economic profit is <b>zero</b> and nobody wants to enter or leave: <b>long-run equilibrium</b>. Price is still above MC.`;
+ else x=`ATC lies above demand everywhere. The smallest loss is ${$m(-s.pr)} at MR = MC. The salon keeps working in the short run, because its AVC is only ${$m(s.avc)}, but in the long run some salons leave and demand for the others <b>shifts right</b>.`;
+ $('#enx').innerHTML=x}
+$('#enn').addEventListener('input',e=>{EN.n=+e.target.value;st.set('enn',EN.n);enDraw()});
+$$('[data-enp]').forEach(b=>b.addEventListener('click',()=>{EN.n=+b.dataset.enp;st.set('enn',EN.n);enDraw()}));
+
+/* --- the long run, three ways --- */
+const LV={v:st.get('lrv','s')};
+function lrDraw(){
+ const v=LV.v,s=LR;
+ $$('[data-lrv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lrv===v));
+ const g=Plot({xmax:15,ymax:45,xl:'Haircuts a day',yl:'Price, cost ($)',h:360});
+ [5,8,10].forEach(x=>g.xt(x,x));[10,16,20,25,40].forEach(y=>g.yt(y,'$'+y));
+ if(v==='s'){
+  g.poly([[0,s.a],[0,s.p],[s.q,s.p]],'spend');
+  g.poly([[0,s.p],[s.q,s.p],[s.q,s.mc],[0,0]],'pro');
+  g.poly([[s.q,s.p],[s.q,s.mc],[s.qe,s.pe]],'dwl')}
+ if(v==='p'){g.poly([[0,s.amin],[s.qmin,s.amin],[0,0]],'pro');g.fn(()=>s.amin,'d','',null);g.text(1,s.amin+1.2,'D = MR = P','ld')}
+ else{g.fn(dem(s),'d','D',11.6);g.fn(mrf(s),'d2','MR',v==='e'?4.1:5.9)}
+ g.fn(mcf(s),'s','MC',13.6);g.fn(atcf(s),'sm','ATC',13.6);
+ if(v!=='p'){g.guide(s.q,s.p,'','');g.dot(s.q,s.p)}
+ if(v==='s'){g.seg(s.qe,0,s.qe,s.pe,'guide');g.dot(s.qe,s.pe,'dot2')}
+ if(v==='e'){g.seg(s.qmin,0,s.qmin,s.amin,'guide');g.dot(s.qmin,s.amin,'dot2');g.seg(s.q,1.6,s.qmin,1.6,'gap');g.text(6.7,3,'excess capacity','note')}
+ if(v==='p'){g.seg(s.qmin,0,s.qmin,s.amin,'guide');g.dot(s.qmin,s.amin)}
+ $('#lrg').innerHTML=g.svg('Snip and Style in long-run equilibrium');
+ $('#lrread').innerHTML=v==='s'?`<dt>Consumer surplus (blue)</dt><dd>${$m(s.cs)}</dd><dt>Producer surplus (green)</dt><dd>${$m(s.ps)}</dd><dt>Fixed cost</dt><dd>${$m(s.F)}</dd><dt>Economic profit</dt><dd>${$m(s.pr)}</dd><dt>Deadweight loss (gold)</dt><dd>${$m(s.dwl)}</dd>`
+  :v==='e'?`<dt>Quantity produced</dt><dd>${s.q}</dd><dt>ATC there</dt><dd>${$m(s.atc)}</dd><dt>Quantity with minimum ATC</dt><dd>${s.qmin}</dd><dt>Minimum ATC</dt><dd>${$m(s.amin)}</dd><dt>Excess capacity</dt><dd>${s.qmin-s.q} haircuts</dd>`
+  :`<dt>Quantity</dt><dd>${s.qmin}, not ${s.q}</dd><dt>Price</dt><dd>${$m(s.amin)}, not ${$m(s.p)}</dd><dt>MC there</dt><dd>${$m(s.amin)}</dd><dt>Economic profit</dt><dd>$0</dd><dt>Deadweight loss</dt><dd>$0</dd>`;
+ $('#lrx').innerHTML=v==='s'?`The salon stops at ${s.q}; the <b>allocatively efficient</b> quantity is ${s.qe}, where demand meets MC. The haircuts between are worth more than they cost, and nobody gets that surplus: ½ × 3 × $15 = ${$m(s.dwl)}. Producer surplus is $100, but it only just covers the fixed cost, so economic profit is zero.`
+  :v==='e'?`ATC is still falling at ${s.q} haircuts. Demand slopes down and touches ATC, so ATC must slope down there too. At ${s.qmin} each haircut would cost ${$m(s.amin)} instead of ${$m(s.atc)}. The salon is <b>not productively efficient</b>; what buyers get in return is a choice of salons.`
+  :`A perfectly competitive firm with the same costs has a horizontal demand curve. It gives ${s.qmin} haircuts at ${$m(s.amin)}, where <b>P = MC = minimum ATC</b>. Both firms earn zero economic profit, for the same reason: free entry. Only this one is efficient.`}
+$$('[data-lrv]').forEach(b=>b.addEventListener('click',()=>{LV.v=b.dataset.lrv;st.set('lrv',LV.v);lrDraw()}));
+
+/* --- a change in cost --- */
+const CO={f:st.get('cof',2),t:st.get('cot',0),r:st.get('cor','s')};
+function coDraw(){
+ const F=FS[CO.f],t=CO.t,sr=firm(40,F,t),lr=firm(aLR(F,t),F,t),s=CO.r==='s'?sr:lr;
+ $('#cof').value=CO.f;$('#cofo').textContent='$'+F;
+ $$('[data-cot]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.cot===t));
+ $$('[data-cor]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cor===CO.r));
+ const g=Plot({xmax:16,ymax:60,xl:'Haircuts a day',yl:'Price, cost ($)',h:360});
+ [5,10,15].forEach(x=>g.xt(x,x));[10,20,30,40,50].forEach(y=>g.yt(y,'$'+y));
+ if(s.pr>0.5)g.poly(rect(s.q,s.atc,s.p),'pro');
+ if(s.pr<-0.5)g.poly(rect(s.q,s.p,s.atc),'loss');
+ if(CO.r==='l'&&s.a!==40)g.fn(dem(LR),'ghost','',null);
+ if(F!==100||t)g.fn(atcf(LR),'ghost','',null);
+ if(t)g.fn(mcf(LR),'ghost','',null);
+ g.fn(dem(s),'d','D',atY(s,8,1));g.fn(mrf(s),'d2','MR',atY(s,5,2));
+ g.fn(mcf(s),'s','MC',14.4);g.fn(atcf(s),'sm','ATC',14.4);
+ g.guide(s.q,s.p,'','');g.dot(s.q,s.p);g.dot(s.q,s.mc,'dot2');
+ $('#cog').innerHTML=g.svg('Snip and Style after a change in cost');
+ $('#coread').innerHTML=`<dt>Demand</dt><dd>P = ${s.a} − 3Q</dd><dt>Haircuts</dt><dd>${n2(s.q)} (was 5)</dd><dt>Price</dt><dd>${$m(s.p)} (was $25)</dd><dt>ATC there</dt><dd>${$m(s.atc)}</dd><dt>Economic profit</dt><dd>${$m(s.pr)}</dd>`;
+ let x;
+ if(F===100&&!t)x=`This is the starting point: ${LR.q} haircuts at $${LR.p} and zero economic profit. Move the fixed cost, or add to the cost of each haircut.`;
+ else if(CO.r==='s'){
+  const only=!t;
+  x=only?`Only <b>ATC</b> has moved. MR and MC are the same, so the salon still gives <b>${n2(s.q)} haircuts at ${$m(s.p)}</b>. `:`Marginal cost has moved, so MR = MC at a new quantity: <b>${n2(s.q)} haircuts at ${$m(s.p)}</b>, fewer and dearer at once. `;
+  x+=s.pr<-0.5?`It loses ${$m(-s.pr)}, so in the long run some salons will leave.`:s.pr>0.5?`It earns ${$m(s.pr)}, so in the long run new salons will open.`:'Economic profit is zero.'}
+ else x=(lr.a>40?`Salons have <b>left</b>, and demand for each that stays has shifted right`:lr.a<40?`New salons have <b>opened</b>, and demand for each has shifted left`:'The number of salons has not changed, and demand stays where it was')+`, to P = ${s.a} − 3Q. It touches the new ATC curve at ${n2(s.q)} haircuts and ${$m(s.p)}: zero economic profit again. In the short run the salon ${sr.pr<-0.5?'lost':'made'} ${$m(Math.abs(sr.pr))}.`;
+ $('#cox').innerHTML=x}
+$('#cof').addEventListener('input',e=>{CO.f=+e.target.value;st.set('cof',CO.f);coDraw()});
+$$('[data-cot]').forEach(b=>b.addEventListener('click',()=>{CO.t=+b.dataset.cot;st.set('cot',CO.t);coDraw()}));
+$$('[data-cor]').forEach(b=>b.addEventListener('click',()=>{CO.r=b.dataset.cor;st.set('cor',CO.r);coDraw()}));
+
+/* --- sorter --- */
+const SORT=[
+ ['Economic profits attract new salons to the town.','left','The same customers are shared among more salons.'],
+ ['A rival opens next door.','left','Some customers now have a closer substitute.'],
+ ['A rival\'s advertising persuades people that its haircuts are the best.','left','The rival\'s gain is this salon\'s loss of customers.'],
+ ['Half the town\'s office workers start to work from home and move away.','left','Fewer buyers.'],
+ ['A rival cuts its prices.','left','The substitute is cheaper, so some customers switch.'],
+ ['Losses drive two salons out of business.','right','Their customers go to the salons that stay.'],
+ ['The salon next door closes when its owner retires.','right','Its customers need a new salon.'],
+ ['Snip & Style\'s own advertising works.','right','More people want its haircuts at every price, and demand is less elastic too.'],
+ ['A new university brings thousands of students to town.','right','More buyers.'],
+ ['A rival raises its prices.','right','The substitute is dearer, so some of its customers switch.'],
+ ['Snip & Style\'s rent goes up.','same','A fixed cost: only its ATC curve moves.'],
+ ['Shampoo becomes more expensive.','same','Marginal cost rises: MC and ATC move, not demand.'],
+ ['Snip & Style raises its own price.','same','A movement along its demand curve, not a shift.'],
+ ['Every salon must pay a higher licence fee. Look at the short run only.','same','A fixed cost. Demand moves later, when some salons leave.'],
+ ['Snip & Style buys faster hairdryers, so each haircut costs less.','same','Its costs fall; its customers have not changed.']];
+
+/* --- builder: the long-run graph --- */
+const DR=[
+ ['Axes, demand and MR','Price and cost on the vertical axis, quantity on the horizontal. Demand <b>slopes down</b>, because the product is differentiated. MR starts at the same point and falls twice as fast.'],
+ ['MC, and the quantity',`Draw MC rising. Where it crosses MR, go down to the axis: Q<sub>1</sub> = ${LR.q}.`],
+ ['The price',`Go <b>up</b> from MR = MC to the demand curve, then across: P<sub>1</sub> = $${LR.p}. Do not stop at MR.`],
+ ['ATC tangent to demand',`Draw ATC so that it <b>just touches</b> demand at that point and MC cuts it at its lowest point, farther right (${LR.qmin}, $${LR.amin}). Price = ATC, so economic profit is zero.`],
+ ['The allocatively efficient quantity',`Q<sub>2</sub> = ${LR.qe}, where demand meets MC. The deadweight loss is the gold triangle between demand and MC from Q<sub>1</sub> to Q<sub>2</sub>: ${$m(LR.dwl)}.`],
+ ['Excess capacity',`From Q<sub>1</sub> to the quantity with minimum ATC: ${LR.qmin} − ${LR.q} = ${LR.qmin-LR.q}. Checklist: D and MR · MC through the minimum of ATC · Q<sub>1</sub>, P<sub>1</sub> · one point of contact between D and ATC, straight above MR = MC · Q<sub>2</sub> · the deadweight loss · excess capacity.`]];
+function drDraw(k){
+ const s=LR,g=Plot({xmax:15,ymax:45,xl:'Quantity',yl:'Price, cost ($)',h:360});
+ const sb=(l,i)=>l+'<tspan dy="3" font-size="9">'+i+'</tspan>';
+ if(k===4)g.poly([[s.q,s.p],[s.q,s.mc],[s.qe,s.pe]],'dwl');
+ g.fn(dem(s),'d','D',11.6);g.fn(mrf(s),'d2','MR',4.1);
+ if(k>=1){g.fn(mcf(s),'s','MC',13.6);g.seg(s.q,0,s.q,s.mc,'guide');g.xt(s.q,sb('Q',1));g.dot(s.q,s.mc,'dot2')}
+ if(k>=2){g.guide(s.q,s.p,'',sb('P',1));g.dot(s.q,s.p)}
+ if(k>=3)g.fn(atcf(s),'sm','ATC',13.6);
+ if(k>=4){g.seg(s.qe,0,s.qe,s.pe,'guide');g.xt(s.qe,sb('Q',2));g.dot(s.qe,s.pe,'dot2')}
+ if(k>=5){g.seg(s.qmin,0,s.qmin,s.amin,'guide');g.xt(s.qmin,'min ATC');g.dot(s.qmin,s.amin,'dot2');g.seg(s.q,1.6,s.qmin,1.6,'gap')}
+ $('#drg').innerHTML=g.svg('Builder: long-run equilibrium in monopolistic competition')}
+
+/* ============================ INIT ============================ */
+$$('section.step').forEach(sec=>{const n=sec.querySelector('.num');const list=[...$$('section.step')].filter(x=>x.id!=='guide');if(n&&sec.id!=='guide'&&!n.dataset.fixed)n.textContent=String(list.indexOf(sec)+1).padStart(2,'0')});
+renderStatic();renderGoals();renderCards();renderMCQ();renderQF();
+enDraw();lrDraw();coDraw();
+sorter('so',SORT,{left:'Shifts left',same:'Does not shift',right:'Shifts right'},'data-so');
+stepper('dr',DR,drDraw);
+})();
+</script>
+<script id="cg-js">
+(function(){
+const CG={"title": "Module 67 · Introduction to Monopolistic Competition", "intro": "Every term you need to explain how a monopolistically competitive firm sets its price, why its profit disappears, and why the result is not efficient. Terms marked In Hoang are taught in Hoang, Wray and Chakraborty, pp. 186–187 and 207–208. Terms marked Added for AP are not taught there: Hoang never names excess capacity or puts a number on any area.", "groups": [{"name": "The market and the firm", "terms": [{"term": "Monopolistic competition", "level": "Hoang", "definition": "A market with many firms, differentiated products, and free entry and exit.", "explanation": "Like a monopolist, each firm is the only seller of its own version. Like a perfectly competitive firm, it has many rivals and cannot keep new ones out. Hoang pp. 186–187; Krugman p. 659.", "example": "Hair salons, restaurants and clothes shops in a city.", "exam_tip": "Name all three features. Many firms alone could be perfect competition.", "related": ["Product differentiation", "Free entry and exit", "Market power"]}, {"term": "Product differentiation", "level": "Hoang", "definition": "Making or presenting a product so that buyers see it as different from its rivals.", "explanation": "The difference can be in style, quality, service, place or just a brand name. It is what makes the demand curve slope down.", "example": "Hoang's hairdressers: each has its own name, stylists and location.", "exam_tip": "If a question asks why the firm has market power, this is the reason.", "related": ["Monopolistic competition", "Market power", "Advertising"]}, {"term": "Free entry and exit", "level": "Hoang", "definition": "Nothing stops a new firm from opening or an old one from leaving.", "explanation": "It is the feature shared with perfect competition, and the reason why long-run economic profit is zero.", "example": "A new salon can open whenever the ones in town look profitable.", "exam_tip": "Use the words 'low barriers to entry' to explain zero long-run profit.", "related": ["Entry shifts demand left", "Exit shifts demand right", "Long-run equilibrium"]}, {"term": "Market power", "level": "Hoang", "definition": "The ability to raise price without losing every customer.", "explanation": "The firm faces a downward-sloping demand curve, but many close substitutes make it fairly elastic. So it has some market power, less than a monopoly.", "example": "Snip & Style can charge $28 instead of $25 and still give 4 haircuts instead of 5.", "exam_tip": "Marginal revenue is below price for every firm with market power.", "related": ["Product differentiation", "Price above marginal cost"]}, {"term": "MR = MC, price from demand", "level": "Hoang", "definition": "The firm produces where marginal revenue equals marginal cost and charges the price on the demand curve above that quantity.", "explanation": "The rule is the same in the short run and in the long run; only the position of the demand curve changes.", "example": "Demand P = 40 − 3Q, MC = 2Q: 40 − 6Q = 2Q at 5 haircuts, price $25.", "exam_tip": "Never read the price where MR meets MC.", "related": ["Market power", "Short-run economic profit", "Short-run loss"]}]}, {"name": "The short run", "terms": [{"term": "Short-run economic profit", "level": "Hoang", "definition": "Price above average total cost at the MR = MC quantity: (P − ATC) × Q.", "explanation": "Hoang calls it abnormal profit (Figure 14.32). On the graph it is a rectangle between price and ATC.", "example": "With 6 salons: 7 haircuts at $35, total cost $149, profit $96.", "exam_tip": "Shade the rectangle down to ATC, not to MC.", "related": ["MR = MC, price from demand", "Entry shifts demand left"]}, {"term": "Short-run loss", "level": "Hoang", "definition": "Price below average total cost at every quantity, so the best the firm can do is the smallest loss.", "explanation": "MR = MC still gives the best quantity. The firm keeps producing in the short run while price is at least average variable cost.", "example": "With 12 salons: 4 haircuts at $20, ATC $29, loss $36, AVC $4.", "exam_tip": "To draw a loss, put the whole ATC curve above demand.", "related": ["MR = MC, price from demand", "Exit shifts demand right"]}, {"term": "Change in fixed cost", "level": "Added", "definition": "A change that moves average total cost but not marginal cost.", "explanation": "MR = MC is at the same quantity, so price and quantity stay the same in the short run and only profit changes. Later, entry or exit moves demand.", "example": "Rent takes fixed cost from $100 to $144: still 5 haircuts at $25, now at a loss of $44; in the long run 6 at $30.", "exam_tip": "Write: 'marginal cost has not changed, so quantity and price do not change'.", "related": ["Change in marginal cost", "Short-run loss", "Exit shifts demand right"]}, {"term": "Change in marginal cost", "level": "Added", "definition": "A change in the cost of each unit, which moves MC and ATC.", "explanation": "MR = MC is at a new quantity, so price and quantity change at once.", "example": "Each haircut costs $8 more: 4 at $28 instead of 5 at $25; in the long run 5 at $33.", "exam_tip": "Decide first whether a cost is fixed or marginal.", "related": ["Change in fixed cost", "MR = MC, price from demand"]}]}, {"name": "From the short run to the long run", "terms": [{"term": "Entry shifts demand left", "level": "Hoang", "definition": "Economic profit attracts new firms, and each existing firm's demand and MR curves shift left.", "explanation": "The same customers are shared among more firms. Hoang p. 207 speaks of the market price falling; what moves is each firm's own demand curve.", "example": "From 6 salons to 10: demand falls from P = 56 − 3Q to P = 40 − 3Q.", "exam_tip": "Say whose curve shifts: 'the demand curve of each existing firm'.", "related": ["Short-run economic profit", "More elastic demand", "Long-run equilibrium"]}, {"term": "More elastic demand", "level": "Hoang", "definition": "Entry gives buyers more close substitutes, so each firm's demand responds more to price.", "explanation": "Hoang p. 207 gives the reason: a greater substitution effect. The 2015 free-response question 1 (d) asks for it.", "example": "At a price of $25, demand for Snip & Style is more elastic with 10 salons than with 6.", "exam_tip": "Entry: more elastic. Successful advertising: less elastic.", "related": ["Entry shifts demand left", "Advertising"]}, {"term": "Exit shifts demand right", "level": "Hoang", "definition": "Losses make some firms leave, and the demand and MR curves of each firm that stays shift right.", "explanation": "The customers of the closed firms go elsewhere. Exit stops when losses are gone.", "example": "From 12 salons to 10: a loss of $36 becomes zero.", "exam_tip": "Fewer firms, but more demand for each one.", "related": ["Short-run loss", "Long-run equilibrium"]}, {"term": "Long-run equilibrium", "level": "Hoang", "definition": "The state with no entry or exit, because every firm earns zero economic profit: P = ATC.", "explanation": "It is also true that MR = MC, and that P is above MC. Hoang Figure 14.34; Krugman Figure 67.3.", "example": "10 salons: 5 haircuts at $25 = ATC, with MC $10.", "exam_tip": "Three statements to learn: P = ATC, MR = MC, P > MC.", "related": ["Tangency", "Normal profit", "Price above marginal cost"]}, {"term": "Tangency", "level": "Added", "definition": "The demand curve touches the ATC curve at exactly one point, straight above MR = MC.", "explanation": "If demand crossed ATC, some quantity would give a profit. If it lay below, every quantity would give a loss.", "example": "At 4 haircuts P = $28 but ATC = $29; at 6, P = $22 but ATC = $22.67; only at 5 are they equal.", "exam_tip": "The point of contact is on the falling part of ATC, never at its minimum.", "related": ["Long-run equilibrium", "Excess capacity"]}, {"term": "Normal profit", "level": "Hoang", "definition": "Zero economic profit: total revenue just covers all costs, opportunity costs included.", "explanation": "The owners earn what they could earn in their next best alternative, so they have no reason to leave.", "example": "Snip & Style in the long run: revenue $125, total cost $125.", "exam_tip": "Zero economic profit is not a failure and not a reason to exit.", "related": ["Long-run equilibrium"]}]}, {"name": "How efficient is it?", "terms": [{"term": "Price above marginal cost", "level": "Hoang", "definition": "The firm's price is higher than the cost of one more unit, in the short run and in the long run.", "explanation": "Demand slopes down, so price is above MR, and MR = MC. It is why the firm is glad of one more customer at its price.", "example": "Long run: price $25, MC $10.", "exam_tip": "This is the reason to give for allocative inefficiency.", "related": ["Allocative inefficiency", "Market power"]}, {"term": "Allocative inefficiency", "level": "Hoang", "definition": "Too little is produced, because price is greater than marginal cost.", "explanation": "The efficient quantity is where demand meets MC. Hoang p. 208 names it; Krugman never uses the word.", "example": "Efficient quantity 8 haircuts; the salon gives 5.", "exam_tip": "Write: 'allocatively inefficient, because price is greater than marginal cost'.", "related": ["Price above marginal cost", "Deadweight loss"]}, {"term": "Deadweight loss", "level": "Added", "definition": "The surplus no one gets because units worth more than they cost are not made.", "explanation": "It is the triangle between demand and MC, from the firm's quantity to the efficient quantity.", "example": "½ × (8 − 5) × ($25 − $10) = $22.50.", "exam_tip": "End the triangle where demand meets MC, not at minimum ATC.", "related": ["Allocative inefficiency", "Consumer and producer surplus"]}, {"term": "Consumer and producer surplus", "level": "Added", "definition": "Consumer surplus is the area between demand and price; producer surplus is revenue minus variable cost.", "explanation": "In the long run producer surplus exactly covers fixed cost, so it is positive although economic profit is zero.", "example": "Long run: consumer surplus $37.50, producer surplus $125 − $25 = $100, fixed cost $100.", "exam_tip": "Profit = producer surplus − fixed cost.", "related": ["Deadweight loss", "Normal profit"]}, {"term": "Excess capacity", "level": "Added", "definition": "The gap between the quantity with minimum average total cost and the quantity the firm produces.", "explanation": "Demand slopes down and touches ATC, so ATC is still falling there. Neither p. 207 nor p. 208 of Hoang names it.", "example": "10 − 5 = 5 haircuts a day.", "exam_tip": "Label it along the quantity axis.", "related": ["Tangency", "Productive inefficiency", "Product variety"]}, {"term": "Productive inefficiency", "level": "Added", "definition": "Producing at an average total cost above its minimum.", "explanation": "The long-run firm fails this test as well as the allocative one. A perfectly competitive firm passes both.", "example": "Snip & Style: ATC $25, minimum $20.", "exam_tip": "Productive: minimum ATC. Allocative: P = MC. Keep the two reasons apart.", "related": ["Excess capacity", "Allocative inefficiency"]}, {"term": "Product variety", "level": "Hoang", "definition": "The range of different versions that buyers can choose from.", "explanation": "Higher average cost buys more choice. How much variety is best has no clear answer.", "example": "Hoang's food court: many vendors, many kinds of lunch.", "exam_tip": "Do not say that variety makes the firm efficient: P is still above MC.", "related": ["Excess capacity", "Product differentiation"]}, {"term": "Advertising", "level": "Added", "definition": "Paying to tell or persuade buyers that a product is different or better.", "explanation": "It aims to shift the firm's demand right and make it less price elastic. It pays because price is above marginal cost. Hoang p. 208 mentions only its waste.", "example": "One more customer at $25 costs the salon $10 to serve.", "exam_tip": "The exam's phrase: firms use advertising to differentiate their product.", "related": ["Product differentiation", "More elastic demand"]}]}]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const box=document.getElementById('cgbox'),q=document.getElementById('cgq'),cnt=document.getElementById('cgcount');
+const id=t=>'cg-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const badge=l=>l==='Added'?'<span class="badge b-hl">Added for AP</span>':'<span class="badge b-sl">In Hoang</span>';
+box.innerHTML='<p style="max-width:72ch">'+esc(CG.intro)+'</p>'+CG.groups.map(g=>`<div class="cg-group"><h3>${esc(g.name)}</h3>`+g.terms.map(t=>`<details class="cg-item" id="${id(t.term)}" data-s="${esc((t.term+' '+t.definition+' '+t.explanation+' '+t.example).toLowerCase())}"><summary><b>${esc(t.term)}</b>${badge(t.level)}<span class="cg-def">${esc(t.definition)}</span></summary><div class="cg-body"><div><span class="lbl">Definition</span><p class="defn">${esc(t.definition)}</p></div><div><span class="lbl">Explanation</span><p>${esc(t.explanation)}</p></div><div class="cg-ex"><span class="lbl">Example</span><p>${esc(t.example)}</p></div><div class="cg-tip"><span class="lbl">Exam tip</span><p>${esc(t.exam_tip)}</p></div>${(t.related||[]).length?`<div><span class="lbl">Related terms</span><div class="cg-rel">${t.related.map(r=>`<button type="button" data-go="${id(r)}">${esc(r)}</button>`).join('')}</div></div>`:''}</div></details>`).join('')+'</div>').join('')+'<p class="cg-empty" id="cgnone" hidden>No terms match your search.</p>';
+function apply(){const s=(q.value||'').trim().toLowerCase();let n=0;
+ box.querySelectorAll('.cg-item').forEach(d=>{const show=!s||d.dataset.s.includes(s);d.hidden=!show;if(show)n++;if(s&&show)d.open=true});
+ box.querySelectorAll('.cg-group').forEach(g=>{g.hidden=![...g.querySelectorAll('.cg-item')].some(d=>!d.hidden)});
+ cnt.textContent=n+' term'+(n===1?'':'s');document.getElementById('cgnone').hidden=n>0}
+q.addEventListener('input',apply);
+document.getElementById('cgopen').addEventListener('click',()=>box.querySelectorAll('.cg-item:not([hidden])').forEach(d=>d.open=true));
+document.getElementById('cgclose').addEventListener('click',()=>box.querySelectorAll('.cg-item').forEach(d=>d.open=false));
+box.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=document.getElementById(b.dataset.go);if(t){q.value='';apply();t.open=true;t.scrollIntoView({block:'center'})}});
+apply();
+})();
+</script>
+<script id="sb-js">
+(function(){
+const secs=[...document.querySelectorAll('section.step[id]')];
+const sb=document.createElement('aside');sb.className='sb';sb.setAttribute('aria-label','Lesson contents');
+const title=document.querySelector('.brand').childNodes[0].textContent.trim(),sub=document.querySelector('.brand span').textContent;
+sb.innerHTML=`<a class="home" href="https://sevketgunduz.github.io/ap-microeconomics/">AP Microeconomics</a><div class="sub">${title} · ${sub}</div><p class="lbl">In this lab</p>`+
+ secs.map(s=>{const n=s.querySelector('.num'),h=s.querySelector('h2');const t=h?h.childNodes[0].textContent.replace(/[:·].*$/,'').trim():s.id;return `<a class="it" href="#${s.id}" data-id="${s.id}"><span>${n?n.textContent:''}</span><span>${t}</span></a>`}).join('')+
+ `<p class="lbl">Same module, old layout</p><div class="links"><a href="m67-student.html">Student guide</a><a href="m67-test.html">Test</a><a href="m67-notes.html">Teaching notes</a></div>`;
+document.body.appendChild(sb);
+const btn=document.createElement('button');btn.className='sbbtn';btn.type='button';btn.textContent='☰ Contents';btn.setAttribute('aria-expanded','false');
+const bar=document.querySelector('.topin');if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.addEventListener('click',()=>{sb.classList.toggle('open');btn.setAttribute('aria-expanded',sb.classList.contains('open'))});
+sb.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>sb.classList.remove('open')));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sb.querySelectorAll('a.it').forEach(a=>a.classList.toggle('act',a.dataset.id===e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>io.observe(s))}
+})();
+</script>
+</body>
+</html>

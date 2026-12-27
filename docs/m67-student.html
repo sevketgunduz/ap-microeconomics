@@ -591,6 +591,24 @@ td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-ali
 .tblscroll .tbl{margin:0}
 /* the inherited rule darkens the pressed chip's text in light mode too, unless data-theme is set */
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .chip[aria-pressed="true"]{color:#fff}}
+
+/* listen: read the page aloud with the device's own voices */
+.listen-row{margin:2px 0 10px}
+.listen-btn{font:600 13px var(--sans);color:var(--accent);background:var(--surface);border:1px solid var(--accent);border-radius:999px;padding:6px 14px;cursor:pointer}
+.listen-btn:hover,.listen-btn[aria-pressed="true"]{background:var(--accent-soft)}
+.listen-on{background:var(--accent-soft);box-shadow:0 0 0 5px var(--accent-soft);border-radius:2px}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface);border-top:1px solid var(--rule-strong);box-shadow:0 -4px 18px rgba(0,0,0,.12);padding:10px 16px}
+.player[hidden]{display:none}
+.player-in{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font:14px var(--sans);color:var(--ink)}
+.player-t{flex:1 1 180px;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player button,.player select{font:600 13px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--rule-strong);border-radius:8px;padding:7px 11px;min-height:36px}
+.player button{cursor:pointer}
+.player select{max-width:190px}
+.player button:hover{border-color:var(--accent);color:var(--accent)}
+.player-msg{flex-basis:100%;color:var(--ink-2);font-size:13px}
+.player-msg:empty{display:none}
+body.listening{padding-bottom:120px}
+@media print{.listen-row,.player,#listenAll{display:none!important}}
 </style>
 <style id="entry-toggle-css">
 /* collapsible term entries: build/collapsible.py */
@@ -876,12 +894,13 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <h2>The eighteen terms</h2>
 </section>
 
-<div class="entry-tools" id="entryTools"><button type="button" id="expandAll">Expand all</button><button type="button" id="collapseAll">Collapse all</button><span class="entry-count" id="entryCount"></span></div>
+<div class="entry-tools" id="entryTools"><button type="button" id="expandAll">Expand all</button><button type="button" id="collapseAll">Collapse all</button><button type="button" id="listenAll">&#128266; Listen to all terms</button><span class="entry-count" id="entryCount"></span></div>
 
 <article class="entry" id="e1">
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e1-body"><span class="entry-num">01</span><h2>Monopolistic competition</h2><span class="mark exam">&#9733; Exam</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A market with many firms selling differentiated products, with free entry and exit.</p>
   <div class="entry-body" id="e1-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e1" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p>A market with <b>many firms</b> selling <b>differentiated products</b>, with <b>free entry and exit</b>.</p></div>
   <p class="reading">Textbook page 659.</p>
 
@@ -917,6 +936,7 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e2-body"><span class="entry-num">02</span><h2>The firm's demand curve</h2><span class="mark exam">&#9733; Exam</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Each firm faces a downward-sloping demand curve for its own product, because rivals' products are close but not perfect substitutes.</p>
   <div class="entry-body" id="e2-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e2" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p>Each firm faces a <b>downward-sloping demand curve</b> for its own product, because rivals' products are close but not perfect substitutes. Its marginal revenue is below its price.</p></div>
   <p class="reading">Textbook pages 659&ndash;660, Figure 67.1.</p>
 
@@ -951,6 +971,7 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e3-body"><span class="entry-num">03</span><h2>The profit-maximizing quantity and price</h2><span class="mark exam">&#9733; Exam</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Produce the quantity where MR = MC, then read the price off the demand curve above that quantity.</p>
   <div class="entry-body" id="e3-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e3" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p>Produce the quantity where <b>MR = MC</b>, then read the <b>price off the demand curve</b> above that quantity.</p></div>
   <p class="reading">Textbook page 660, Figure 67.1.</p>
 
@@ -985,6 +1006,7 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e4-body"><span class="entry-num">04</span><h2>Short-run profit</h2><span class="mark exam">&#9733; Exam</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>In the short run the number of firms is fixed.</p>
   <div class="entry-body" id="e4-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e4" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p>In the short run the number of firms is fixed. A firm earns an <b>economic profit</b> if its price is above average total cost at the MR = MC quantity: <b>(P &minus; ATC) &times; Q</b>.</p></div>
   <p class="reading">Textbook page 660, Figure 67.1 (a).</p>
 
@@ -1019,6 +1041,7 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e5-body"><span class="entry-num">05</span><h2>Short-run loss</h2><span class="mark exam">&#9733; Exam</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>If average total cost is above demand at every quantity, the firm makes a loss.</p>
   <div class="entry-body" id="e5-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e5" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p>If average total cost is above demand at <b>every</b> quantity, the firm makes a loss. MR = MC then gives the <b>smallest</b> loss, and it keeps producing in the short run while price covers average variable cost.</p></div>
   <p class="reading">Textbook pages 660&ndash;661, Figure 67.1 (b).</p>
 
@@ -1053,6 +1076,7 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e6-body"><span class="entry-num">06</span><h2>Entry shifts demand left</h2><span class="mark exam">&#9733; Exam</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Economic profit attracts new firms.</p>
   <div class="entry-body" id="e6-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e6" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p>Economic profit attracts new firms. They take some of each existing firm's customers, so <b>each existing firm's demand and MR curves shift left</b> and become <b>more elastic</b>.</p></div>
   <p class="reading">Textbook page 661, Figure 67.2 (a).</p>
 
@@ -1086,6 +1110,7 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e7-body"><span class="entry-num">07</span><h2>Exit shifts demand right</h2><span class="mark exam">&#9733; Exam</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Losses drive some firms out.</p>
   <div class="entry-body" id="e7-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e7" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p>Losses drive some firms out. Their customers go to the firms that stay, so <b>each remaining firm's demand and MR curves shift right</b>.</p></div>
   <p class="reading">Textbook page 661, Figure 67.2 (b).</p>
 
@@ -1119,6 +1144,7 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e8-body"><span class="entry-num">08</span><h2>Long-run equilibrium</h2><span class="mark exam">&#9733; Exam</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Entry and exit stop when every firm makes zero economic profit: P = ATC, with the demand curve tangent to ATC at the quantity where MR = MC.</p>
   <div class="entry-body" id="e8-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e8" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p>Entry and exit stop when every firm makes <b>zero economic profit</b>: P = ATC, with the <b>demand curve tangent to ATC</b> at the quantity where MR = MC.</p></div>
   <p class="reading">Textbook pages 661&ndash;663, Figure 67.3.</p>
 
@@ -1153,6 +1179,7 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e9-body"><span class="entry-num">09</span><h2>A change in cost</h2><span class="mark exam">&#9733; Exam</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>A change in fixed cost moves only ATC: price and quantity stay the same in the short run.</p>
   <div class="entry-body" id="e9-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e9" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p>A change in <b>fixed cost</b> moves only ATC: price and quantity stay the same in the short run. A change in <b>marginal cost</b> moves MC too, so price and quantity change at once. Entry or exit then restores zero profit.</p></div>
   <p class="reading">Textbook page 666, Check Your Understanding 1.</p>
 
@@ -1187,6 +1214,7 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e10-body"><span class="entry-num">10</span><h2>Price above marginal cost</h2><span class="mark exam">&#9733; Exam</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The firm's price is above its marginal cost, in the short run and the long run, because it sets MR = MC and price is above MR.</p>
   <div class="entry-body" id="e10-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e10" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p>The firm's price is <b>above its marginal cost</b>, in the short run and the long run, because it sets MR = MC and price is above MR.</p></div>
   <p class="reading">Textbook page 664, Figure 67.4.</p>
 
@@ -1221,6 +1249,7 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e11-body"><span class="entry-num">11</span><h2>Allocative inefficiency</h2><span class="mark flag">&#9733; &#9873;</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Because price is above marginal cost, the firm produces less than the allocatively efficient quantity, where demand meets MC.</p>
   <div class="entry-body" id="e11-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e11" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p>Because <b>price is above marginal cost</b>, the firm produces less than the <b>allocatively efficient quantity</b>, where demand meets MC. This is true in the short run and in the long run.</p></div>
   <p class="reading">Not in Module 67 by name. Textbook page 665 describes the idea.</p>
 
@@ -1257,6 +1286,7 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e12-body"><span class="entry-num">12</span><h2>Deadweight loss</h2><span class="mark flag">&#9733; &#9873;</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The surplus no one gets because haircuts worth more than they cost are not given: the triangle between demand and MC, from the firm's quantity to the efficient quantity.</p>
   <div class="entry-body" id="e12-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e12" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p>The surplus <b>no one gets</b> because haircuts worth more than they cost are not given: the triangle between demand and MC, from the firm's quantity to the efficient quantity.</p></div>
   <p class="reading">Not in Module 67.</p>
 
@@ -1292,6 +1322,7 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e13-body"><span class="entry-num">13</span><h2>Consumer surplus and producer surplus</h2><span class="mark flag">&#9733; &#9873;</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Consumer surplus is the triangle between demand and the price, up to the quantity sold.</p>
   <div class="entry-body" id="e13-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e13" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p><b>Consumer surplus</b> is the triangle between demand and the price, up to the quantity sold. <b>Producer surplus</b> is revenue minus <b>variable</b> cost: the area between the price and MC.</p></div>
   <p class="reading">Not in Module 67.</p>
 
@@ -1329,6 +1360,7 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e14-body"><span class="entry-num">14</span><h2>Excess capacity</h2><span class="mark exam">&#9733; Exam</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>In the long run the firm produces less than the quantity that minimizes average total cost.</p>
   <div class="entry-body" id="e14-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e14" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p>In the long run the firm produces <b>less than the quantity that minimizes average total cost</b>. The gap between the two quantities is its excess capacity.</p></div>
   <p class="reading">Textbook page 665, Figure 67.4.</p>
 
@@ -1363,6 +1395,7 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e15-body"><span class="entry-num">15</span><h2>Productive inefficiency</h2><span class="mark flag">&#9733; &#9873;</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>The firm is not productively efficient, even in the long run, because it does not produce at minimum average total cost.</p>
   <div class="entry-body" id="e15-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e15" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p>The firm is <b>not productively efficient</b>, even in the long run, because it does not produce at <b>minimum average total cost</b>.</p></div>
   <p class="reading">Not in Module 67 by name. Textbook page 665 calls it excess capacity.</p>
 
@@ -1399,6 +1432,7 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e16-body"><span class="entry-num">16</span><h2>Monopolistic competition and perfect competition</h2><span class="mark exam">&#9733; Exam</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>In the long run both have many firms, free entry and zero economic profit (P = ATC).</p>
   <div class="entry-body" id="e16-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e16" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p>In the long run <b>both</b> have many firms, free entry and zero economic profit (P = ATC). Only perfect competition also has <b>P = MC</b> and <b>minimum ATC</b>.</p></div>
   <p class="reading">Textbook pages 663&ndash;665, Figure 67.4.</p>
 
@@ -1433,6 +1467,7 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e17-body"><span class="entry-num">17</span><h2>Advertising differentiates the product</h2><span class="mark flag">&#9733; &#9873;</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>Firms advertise to make their product seem different from rivals'.</p>
   <div class="entry-body" id="e17-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e17" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p>Firms advertise to make their product seem <b>different</b> from rivals'. Successful advertising <b>raises demand</b> for the firm's product and makes it <b>less price elastic</b>.</p></div>
   <p class="reading">Not in Module 67. Module 68 teaches it, pages 668&ndash;673.</p>
 
@@ -1469,6 +1504,7 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   <button type="button" class="entry-head entry-toggle" aria-expanded="true" aria-controls="e18-body"><span class="entry-num">18</span><h2>Variety against cost</h2><span class="mark bgm">&#9675; Background</span></button>
   <p class="entry-sum" hidden><span class="entry-sum-l">In short</span>More firms mean higher average total cost but more choice.</p>
   <div class="entry-body" id="e18-body">
+  <div class="listen-row"><button type="button" class="listen-btn" data-e="e18" aria-pressed="false">&#128266; Listen</button></div>
   <div class="defn"><span class="lbl">Definition</span><p>More firms mean <b>higher average total cost</b> but <b>more choice</b>. Whether a market has too many varieties or too few is hard to say.</p></div>
   <p class="reading">Textbook page 665.</p>
 
@@ -1838,6 +1874,171 @@ button.entry-toggle::after{content:"\25BE";margin-left:auto;align-self:center;fo
   var rb = document.getElementById("resetBtn");
   if (rb) rb.addEventListener("click", function(){ save({}); arts.forEach(function(a){ set(a, true); }); count(); });
   count();
+})();
+</script>
+<div class="player" id="player" role="region" aria-label="Listen controls" hidden><div class="player-in">
+  <span class="player-t" id="plTitle"></span>
+  <button type="button" id="plBack" aria-label="Back one paragraph">&#9664; Back</button>
+  <button type="button" id="plPause">Pause</button>
+  <button type="button" id="plNext" aria-label="Forward one paragraph">Next &#9654;</button>
+  <button type="button" id="plStop">Stop</button>
+  <label>Speed <select id="plRate"><option value="0.75">Slow</option><option value="0.9">Relaxed</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label>
+  <label>Voice <select id="plVoice"></select></label>
+  <span class="player-msg" id="plMsg" role="status"></span>
+</div></div>
+<script>
+(function(){
+  "use strict";
+  var synth = window.speechSynthesis, KEY = "ap-listen";
+  function $(id){ return document.getElementById(id); }
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+  function save(k, v){ try { var o = load(); o[k] = v; localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+
+  /* the page's symbols, in words */
+  var WORDS = { ATC: "average total cost", AVC: "average variable cost", MC: "marginal cost", MR: "marginal revenue",
+                CS: "consumer surplus", PS: "producer surplus" };
+  function speak(t){
+    return (" " + t + " ").replace(/\s+/g, " ")
+      .replace(/[\u2605\u2691\u25cb\u2713\u2717]/g, " ")
+      .replace(/\b(ATC|AVC|MC|MR|CS|PS)\b/g, function(m){ return WORDS[m]; })
+      .replace(/\u00bd\s*\u00d7/g, " one half times ").replace(/\u00bd/g, " one half ")
+      .replace(/\u00b2/g, " squared ")
+      .replace(/\u2212/g, " minus ").replace(/\u00d7/g, " times ").replace(/\u00f7/g, " divided by ")
+      .replace(/\+/g, " plus ").replace(/=/g, " equals ")
+      .replace(/\u2265/g, " is at least ").replace(/>/g, " is greater than ").replace(/</g, " is less than ")
+      .replace(/(\d)([Qa])\b/g, "$1 $2").replace(/\bQ\b/g, "Q")
+      .replace(/&/g, " and ").replace(/\u2192/g, " to ")
+      .replace(/(\d)\u2013(\d)/g, "$1 to $2").replace(/\s\u2014\s/g, ", ")
+      .replace(/[\u201c\u201d]/g, "")
+      .replace(/\s+([,.;:?!)])/g, "$1").replace(/\(\s+/g, "(").replace(/\s+/g, " ").trim();
+  }
+  /* short pieces: some browsers stop a long utterance after about fifteen seconds */
+  function pieces(t){
+    var out = [], parts = speak(t).split(/([.?!:;])\s+/), i, s;
+    for (i = 0; i < parts.length; i += 2){
+      s = (parts[i] + (parts[i + 1] || "")).trim();
+      while (s.length > 220){
+        var cut = s.lastIndexOf(", ", 220); if (cut < 60) cut = s.lastIndexOf(" ", 220); if (cut < 1) cut = 220;
+        out.push(s.slice(0, cut + 1).trim()); s = s.slice(cut + 1).trim();
+      }
+      if (/[A-Za-z0-9]/.test(s)) out.push(s);
+    }
+    return out;
+  }
+
+  var arts = [].slice.call(document.querySelectorAll("article.entry"));
+  function blocks(art){
+    var out = [], h = art.querySelector("h2"), k = art.id.slice(1);
+    out.push({ el: h, text: "Term " + k + ". " + h.textContent + "." });
+    var body = art.querySelector(".entry-body");
+    [].forEach.call(body.querySelectorAll("p"), function(p){
+      if (p.closest(".reading, .connects, .tblscroll, svg")) return;
+      var d = p.closest("details"); if (d && !d.open) return;
+      var pre = "";
+      if (d) pre = "Answer. ";
+      else if (p.closest(".defn")) pre = "Definition. ";
+      else if (p.closest(".q")) pre = "Question. ";
+      else if (p.closest(".ex")) pre = "Example " + p.parentNode.querySelector(".ex-n").textContent + ". ";
+      var c = p.cloneNode(true), n = c.querySelector(".qn"); if (n) n.remove();
+      out.push({ el: p, text: pre + c.textContent });
+    });
+    return out;
+  }
+
+  var list = [], at = 0, sub = 0, run = 0, playing = false, live = null;
+  function mark(el){
+    var o = document.querySelector(".listen-on"); if (o) o.classList.remove("listen-on");
+    if (!el) return;
+    el.classList.add("listen-on");
+    var r = el.getBoundingClientRect();
+    if (r.top < 70 || r.bottom > window.innerHeight - 130){
+      var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+    }
+  }
+  function buttons(id){
+    [].forEach.call(document.querySelectorAll(".listen-btn[data-e]"), function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-e") === id ? "true" : "false");
+    });
+  }
+  function english(){ return synth.getVoices().filter(function(v){ return /^en\b/i.test(v.lang.replace("_", "-")); }); }
+  function voice(){
+    var en = english(), want = $("plVoice").value, i;
+    for (i = 0; i < en.length; i++) if (en[i].voiceURI === want) return en[i];
+    return en[0] || null;
+  }
+  function voices(){
+    var sel = $("plVoice"), en = english(), want = load().voice || sel.value;
+    /* American English first, the natural-sounding voices before the others */
+    function rank(v){ return (/US/i.test(v.lang) ? 0 : 2) + (/natural|google|premium|enhanced/i.test(v.name) ? 0 : 1); }
+    en.sort(function(a, b){ return rank(a) - rank(b) || a.name.localeCompare(b.name); });
+    sel.textContent = "";
+    en.forEach(function(v){ var o = document.createElement("option"); o.value = v.voiceURI; o.textContent = v.name; sel.appendChild(o); });
+    if (en.some(function(v){ return v.voiceURI === want; })) sel.value = want;
+    $("plMsg").textContent = en.length ? "" : "This device has no English voice, so the words may sound wrong. Try Microsoft Edge, or add an English voice in the device's settings.";
+  }
+  function say(){
+    var mine = ++run; synth.cancel();
+    if (at >= list.length){ stop(); return; }
+    var b = list[at], ps = pieces(b.text);
+    openEntry(b.el); mark(b.el);
+    var art = b.el.closest("article"); buttons(art.id);
+    $("plTitle").textContent = art.querySelector("h2").textContent;
+    function next(){
+      if (mine !== run) return;
+      if (sub >= ps.length){ at++; sub = 0; say(); return; }
+      var u = new SpeechSynthesisUtterance(ps[sub]), v = voice();
+      if (v){ u.voice = v; u.lang = v.lang; } else u.lang = "en-US";
+      u.rate = parseFloat($("plRate").value) || 1;
+      u.onend = function(){ if (mine === run){ sub++; next(); } };
+      u.onerror = function(e){
+        if (mine !== run || e.error === "canceled" || e.error === "interrupted") return;
+        pause(); $("plMsg").textContent = "The voice stopped working. Choose another voice, then press Resume.";
+      };
+      live = u;                       /* kept, or some browsers lose the end event */
+      synth.speak(u);
+    }
+    setTimeout(next, 60);             /* some browsers drop speech asked for straight after cancel() */
+  }
+  function openEntry(el){
+    var t = el.closest("article").querySelector(".entry-toggle");
+    if (t && t.getAttribute("aria-expanded") === "false") t.click();
+  }
+  function start(l){
+    list = l; at = 0; sub = 0; playing = true; voices();
+    $("player").hidden = false; document.body.classList.add("listening"); $("plPause").textContent = "Pause"; say();
+  }
+  function pause(){ playing = false; run++; synth.cancel(); $("plPause").textContent = "Resume"; }
+  function resume(){ playing = true; $("plPause").textContent = "Pause"; $("plMsg").textContent = ""; say(); }
+  function stop(){
+    playing = false; run++; synth.cancel(); mark(null); buttons("");
+    $("player").hidden = true; document.body.classList.remove("listening");
+  }
+  function jump(d){ at = Math.max(0, Math.min(list.length - 1, at + d)); sub = 0; if (playing) say(); else resume(); }
+
+  var row = document.querySelectorAll(".listen-row"), all = $("listenAll"), i;
+  if (!synth || !window.SpeechSynthesisUtterance){
+    for (i = 0; i < row.length; i++) row[i].hidden = true;
+    all.disabled = true; all.textContent = "This browser cannot read aloud";
+    return;
+  }
+  [].forEach.call(document.querySelectorAll(".listen-btn[data-e]"), function(b){
+    b.addEventListener("click", function(){
+      if (b.getAttribute("aria-pressed") === "true"){ stop(); return; }
+      start(blocks($(b.getAttribute("data-e"))));
+    });
+  });
+  all.addEventListener("click", function(){ start([].concat.apply([], arts.map(blocks))); });
+  $("plPause").addEventListener("click", function(){ if (playing) pause(); else resume(); });
+  $("plStop").addEventListener("click", stop);
+  $("plBack").addEventListener("click", function(){ jump(-1); });
+  $("plNext").addEventListener("click", function(){ jump(1); });
+  $("plRate").value = String(load().rate || 1); if (!$("plRate").value) $("plRate").value = "1";
+  $("plRate").addEventListener("change", function(){ save("rate", this.value); if (playing) say(); });
+  $("plVoice").addEventListener("change", function(){ save("voice", this.value); if (playing) say(); });
+  if (synth.addEventListener) synth.addEventListener("voiceschanged", voices);
+  window.addEventListener("pagehide", function(){ run++; synth.cancel(); });
+  synth.cancel(); voices();
 })();
 </script>
 </main>

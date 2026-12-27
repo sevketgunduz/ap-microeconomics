@@ -246,7 +246,7 @@ aside.sb .links a{display:block;padding:4px 8px;color:var(--demand);font-weight:
 /* ============================ DATA ============================ */
 const NS='m47lab';
 /* number formatters for the data and CONFIG blocks (the core's f0-f2 are defined after them) */
-const n0=v=>Math.round(v).toLocaleString(), n1=v=>(Math.round(v*10)/10).toLocaleString(), n2=v=>(Math.round(v*100)/100).toLocaleString();
+const n0=v=>Math.round(v).toLocaleString('en-US'), n1=v=>(Math.round(v*10)/10).toLocaleString('en-US'), n2=v=>(Math.round(v*100)/100).toLocaleString('en-US');
 /* Krugman Figure 47.4: Q = 10 - P */
 const kQ=P=>10-P, kTR=P=>P*(10-P);
 const mid=(a0,a1,b0,b1)=>((a1-a0)/((a0+a1)/2))/((b1-b0)/((b0+b1)/2));   /* midpoint elasticity of a with respect to b */
@@ -261,7 +261,7 @@ const JUKE={P:4,Q:200,E:2,rise:0.2};                /* p. 101, Q 7.8 */
 const Q77={P:20,Q:200,E:3,P1:22};                   /* p. 100, Q 7.7 */
 const MATCH={dP:0.5,dQ:0.1};                         /* p. 99, Figure 7.11 */
 const pct=(o,n)=>(n-o)/o;
-const $m=v=>(v<0?'−$':'$')+Math.abs(Math.round(v*100)/100).toLocaleString(undefined,{minimumFractionDigits:(Math.round(v*100)%100===0?0:2),maximumFractionDigits:2});
+const $m=v=>(v<0?'−$':'$')+Math.abs(Math.round(v*100)/100).toLocaleString('en-US',{minimumFractionDigits:(Math.round(v*100)%100===0?0:2),maximumFractionDigits:2});
 const pc=v=>(v>0?'+':v<0?'−':'')+n1(Math.abs(v*100))+'%';
 const kind=e=>Math.abs(e-1)<1e-6?'unit elastic':e>1?'elastic':'inelastic';
 const thE=Math.abs(pct(THEATRE.Q0,THEATRE.Q1)/pct(THEATRE.P0,THEATRE.P1));
@@ -374,7 +374,7 @@ const EX=[
 /* ============================ CORE (from the IB lab template) ============================ */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const st={get(k,d){try{const v=localStorage.getItem(NS+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+'.'+k,JSON.stringify(v))}catch(e){}}};
-const f0=v=>Math.round(v).toLocaleString(), f1=v=>(Math.round(v*10)/10).toLocaleString(), f2=v=>(Math.round(v*100)/100).toLocaleString(), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString();
+const f0=v=>Math.round(v).toLocaleString('en-US'), f1=v=>(Math.round(v*10)/10).toLocaleString('en-US'), f2=v=>(Math.round(v*100)/100).toLocaleString('en-US'), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString('en-US');
 const LC={s:'ls',s2:'ls',d:'ld',d2:'ld2',sm:'lm'};
 function Plot(o){const W=o.w||540,H=o.h||380,L=o.L||54,R=26,T=24,B=44;const sx=x=>L+x/o.xmax*(W-L-R),sy=y=>H-B-y/o.ymax*(H-T-B);const out=[];
  return{sx,sy,

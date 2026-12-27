@@ -267,7 +267,7 @@ const E1APMAX=Math.max(...E1AP.slice(1)),E1APAT=E1AP.map((a,i)=>a===E1APMAX?i:nu
 /* MCQ 10 data */
 const Q10=[0,10,25,45,60,70],Q10SET=setIn(Q10);
 const ord=k=>k+(k%100>=11&&k%100<=13?'th':['th','st','nd','rd'][k%10]||'th');
-const n2=v=>(Math.round(v*100)/100).toLocaleString();
+const n2=v=>(Math.round(v*100)/100).toLocaleString('en-US');
 
 /* ============================ CONFIG ============================ */
 const GOALS=[
@@ -372,7 +372,7 @@ const EX=[
 /* ============================ CORE (from the IB lab template) ============================ */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const st={get(k,d){try{const v=localStorage.getItem(NS+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+'.'+k,JSON.stringify(v))}catch(e){}}};
-const f0=v=>Math.round(v).toLocaleString(), f1=v=>(Math.round(v*10)/10).toLocaleString(), f2=v=>(Math.round(v*100)/100).toLocaleString(), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString();
+const f0=v=>Math.round(v).toLocaleString('en-US'), f1=v=>(Math.round(v*10)/10).toLocaleString('en-US'), f2=v=>(Math.round(v*100)/100).toLocaleString('en-US'), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString('en-US');
 const LC={s:'ls',s2:'ls',d:'ld',d2:'ld2',sm:'lm'};
 function Plot(o){const W=o.w||540,H=o.h||380,L=o.L||54,R=26,T=24,B=44;const sx=x=>L+x/o.xmax*(W-L-R),sy=y=>H-B-y/o.ymax*(H-T-B);const out=[];
  return{sx,sy,

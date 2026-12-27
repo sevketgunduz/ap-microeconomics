@@ -260,7 +260,7 @@ aside.sb .links a{display:block;padding:4px 8px;color:var(--demand);font-weight:
 'use strict';
 /* ============================ DATA ============================ */
 const NS='m55lab';
-const n2=v=>(Math.round(v*100)/100).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2}), d2=v=>'$'+(Math.round(v*100)/100).toFixed(2);
+const n2=v=>(Math.round(v*100)/100).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2}), d2=v=>'$'+(Math.round(v*100)/100).toFixed(2);
 const ord=k=>k+(k%100>=11&&k%100<=13?'th':['th','st','nd','rd'][k%10]||'th');
 /* Crispian's Candies (Hoang Q14.9, p. 211) */
 const CC={FC:4800,AVC:1.5,P:4,D:4000};CC.BE=CC.FC/(CC.P-CC.AVC);CC.ATC=(CC.FC+CC.AVC*CC.D)/CC.D;CC.PR=CC.P*CC.D-(CC.FC+CC.AVC*CC.D);
@@ -310,7 +310,7 @@ const CASES=[
   ['Mostly variable: more batches use more energy. A standing charge on the bill is fixed.','MC, AVC and ATC shift up. AFC moves only by any rise in the fixed standing charge.','Higher marginal cost means a higher price is needed to make each loaf worth baking; across the market, supply shifts left and the price rises. This case goes beyond Hoang: check the figures in current reporting.']],
  ['Crispian\'s Candies breaks even','Crispian\'s Candies has fixed costs of $4,800 a month, an average variable cost of $1.50 and sells at $4 (Hoang Question 14.9, p. 211). Monthly demand is 4,000 candies.',
   ['Calculate average total cost at 4,000 candies.','Calculate the break-even output.','Why is the break-even output lower than 4,000?'],
-  [`ATC = ($4,800 + $1.50 × 4,000) ÷ 4,000 = ${d2(CC.ATC)}.`,`Each candy earns $4 − $1.50 = $2.50 towards fixed cost, so break-even = $4,800 ÷ $2.50 = ${CC.BE.toLocaleString()} candies.`,`At 4,000 candies ATC (${d2(CC.ATC)}) is below the $4 price, so the firm makes a profit of ${'$'+CC.PR.toLocaleString()}; it covers its costs well before it sells 4,000.`]],
+  [`ATC = ($4,800 + $1.50 × 4,000) ÷ 4,000 = ${d2(CC.ATC)}.`,`Each candy earns $4 − $1.50 = $2.50 towards fixed cost, so break-even = $4,800 ÷ $2.50 = ${CC.BE.toLocaleString('en-US')} candies.`,`At 4,000 candies ATC (${d2(CC.ATC)}) is below the $4 price, so the firm makes a profit of ${'$'+CC.PR.toLocaleString('en-US')}; it covers its costs well before it sells 4,000.`]],
  ['Self-scan checkouts','Many supermarkets have replaced staffed tills with self-scan checkouts, where one worker supervises several machines. Hoang\'s supermarket (p. 57) has a fixed number of checkouts and adds staff.',
   ['Is installing self-scan checkouts a short-run or a long-run change?','After the change, what happens to the labor cost of serving one more customer?','Which cost curves shift, and which way?'],
   ['A long-run change: the checkouts are capital, fixed in the short run.','It falls, because each worker now serves more customers an hour: productivity has risen.','MC, AVC and ATC for serving customers shift down. The machines add to fixed cost, so AFC rises; whether ATC ends up lower depends on how busy the store is. This case goes beyond Hoang.']]];
@@ -318,9 +318,9 @@ const MCQ=[
  ['Which of the following is a fixed cost for a bakery in the short run?',
   ['The rent on its shop','Flour','The wages of extra bakers hired for busy days','Electricity used by the ovens for each batch','Packaging for each loaf'],0,
   'Rent is paid whatever the output. Flour, extra bakers, oven energy per batch and packaging all rise with the number of loaves.'],
- [`Total cost is $${Q2.tc1.toLocaleString()} at ${Q2.q1} units and $${Q2.tc2.toLocaleString()} at ${Q2.q2} units, and variable cost at ${Q2.q1} units is $${Q2.vc1.toLocaleString()}. What is fixed cost?`,
-  [`$${Q2.vc1.toLocaleString()}`,`$${Q2.fc.toLocaleString()}`,`$${(Q2.tc2-Q2.tc1).toLocaleString()}`,`$${Q2.mc}`,`$${(Q2.tc1/Q2.q1).toLocaleString()}`],1,
-  `FC = TC − VC = $${Q2.tc1.toLocaleString()} − $${Q2.vc1.toLocaleString()} = $${Q2.fc.toLocaleString()} (Hoang Question 14.2). $${(Q2.tc2-Q2.tc1).toLocaleString()} is the change in total cost, $${Q2.mc} is marginal cost and $${(Q2.tc1/Q2.q1).toLocaleString()} is ATC at ${Q2.q1} units.`],
+ [`Total cost is $${Q2.tc1.toLocaleString('en-US')} at ${Q2.q1} units and $${Q2.tc2.toLocaleString('en-US')} at ${Q2.q2} units, and variable cost at ${Q2.q1} units is $${Q2.vc1.toLocaleString('en-US')}. What is fixed cost?`,
+  [`$${Q2.vc1.toLocaleString('en-US')}`,`$${Q2.fc.toLocaleString('en-US')}`,`$${(Q2.tc2-Q2.tc1).toLocaleString('en-US')}`,`$${Q2.mc}`,`$${(Q2.tc1/Q2.q1).toLocaleString('en-US')}`],1,
+  `FC = TC − VC = $${Q2.tc1.toLocaleString('en-US')} − $${Q2.vc1.toLocaleString('en-US')} = $${Q2.fc.toLocaleString('en-US')} (Hoang Question 14.2). $${(Q2.tc2-Q2.tc1).toLocaleString('en-US')} is the change in total cost, $${Q2.mc} is marginal cost and $${(Q2.tc1/Q2.q1).toLocaleString('en-US')} is ATC at ${Q2.q1} units.`],
  ['Using the same data, what is marginal cost per unit between 10 and 15 units?',
   ['$850','$5,395','$170','$359.67','$254.50'],2,
   `MC = ΔTC ÷ ΔQ = $850 ÷ 5 = $${Q2.mc}. $850 is the change in total cost, not per unit; $359.67 is ATC at 15 units; $254.50 is AFC at 10 units.`],
@@ -372,13 +372,13 @@ const EX=[
   ['Axes labeled cost (or price) and quantity (1 point).','A U-shaped AVC below a U-shaped ATC, getting closer as output rises (1 point).','MC passing through the minimum of AVC and the minimum of ATC (1 point).','AFC shown as the vertical distance between ATC and AVC at the chosen output (1 point).']],
  ['Free response · 3 points','A firm produces with labor as its only variable input. (a) Explain why its marginal cost eventually rises. (b) The wage rises. Which cost curves shift, and in which direction? (c) The firm introduces software that lets each worker produce more. Which cost curves shift, and in which direction?',
   ['(a) Diminishing marginal returns: with the fixed input unchanged, each extra worker adds less output, so at the same wage each extra unit costs more (1 point).','(b) MC, AVC and ATC shift up (1 point).','(c) MC, AVC and ATC shift down (1 point).']],
- ['Calculation set · 4 points',`Crispian's Candies has fixed costs of $${CC.FC.toLocaleString()} a month, an average variable cost of $${CC.AVC} and sells ${CC.D.toLocaleString()} candies at $${CC.P} (Hoang Question 14.9). Calculate (a) average fixed cost, (b) average total cost, (c) the break-even output, (d) profit.`,
-  [`(a) AFC = $${CC.FC.toLocaleString()} ÷ ${CC.D.toLocaleString()} = ${d2(CC.FC/CC.D)}.`,`(b) ATC = ${d2(CC.FC/CC.D)} + $${CC.AVC.toFixed(2)} = ${d2(CC.ATC)}.`,`(c) $${CC.FC.toLocaleString()} ÷ ($${CC.P} − $${CC.AVC}) = ${CC.BE.toLocaleString()} candies.`,`(d) $${CC.P} × ${CC.D.toLocaleString()} − ($${CC.FC.toLocaleString()} + $${CC.AVC} × ${CC.D.toLocaleString()}) = $${CC.PR.toLocaleString()}.`]]];
+ ['Calculation set · 4 points',`Crispian's Candies has fixed costs of $${CC.FC.toLocaleString('en-US')} a month, an average variable cost of $${CC.AVC} and sells ${CC.D.toLocaleString('en-US')} candies at $${CC.P} (Hoang Question 14.9). Calculate (a) average fixed cost, (b) average total cost, (c) the break-even output, (d) profit.`,
+  [`(a) AFC = $${CC.FC.toLocaleString('en-US')} ÷ ${CC.D.toLocaleString('en-US')} = ${d2(CC.FC/CC.D)}.`,`(b) ATC = ${d2(CC.FC/CC.D)} + $${CC.AVC.toFixed(2)} = ${d2(CC.ATC)}.`,`(c) $${CC.FC.toLocaleString('en-US')} ÷ ($${CC.P} − $${CC.AVC}) = ${CC.BE.toLocaleString('en-US')} candies.`,`(d) $${CC.P} × ${CC.D.toLocaleString('en-US')} − ($${CC.FC.toLocaleString('en-US')} + $${CC.AVC} × ${CC.D.toLocaleString('en-US')}) = $${CC.PR.toLocaleString('en-US')}.`]]];
 
 /* ============================ CORE (from the IB lab template) ============================ */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const st={get(k,d){try{const v=localStorage.getItem(NS+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+'.'+k,JSON.stringify(v))}catch(e){}}};
-const f0=v=>Math.round(v).toLocaleString(), f1=v=>(Math.round(v*10)/10).toLocaleString(), f2=v=>(Math.round(v*100)/100).toLocaleString(), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString();
+const f0=v=>Math.round(v).toLocaleString('en-US'), f1=v=>(Math.round(v*10)/10).toLocaleString('en-US'), f2=v=>(Math.round(v*100)/100).toLocaleString('en-US'), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString('en-US');
 const LC={s:'ls',s2:'ls',d:'ld',d2:'ld2',sm:'lm'};
 function Plot(o){const W=o.w||540,H=o.h||380,L=o.L||54,R=26,T=24,B=44;const sx=x=>L+x/o.xmax*(W-L-R),sy=y=>H-B-y/o.ymax*(H-T-B);const out=[];
  return{sx,sy,
@@ -415,16 +415,16 @@ function renderStatic(){
 /* ============================ LAB CODE ============================ */
 /* --- Spreading the fixed cost --- */
 function spDraw(){
- const q=+$('#spq').value;$('#spqo').textContent=q.toLocaleString();
+ const q=+$('#spq').value;$('#spqo').textContent=q.toLocaleString('en-US');
  const afc=CC.FC/q,atc=afc+CC.AVC;
  const p=Plot({xmax:8000,ymax:10.5,xl:'Candies a month',yl:'$ per candy',h:340});
  p.fn(x=>CC.FC/x,'s2','AFC',7000);p.fn(x=>CC.AVC,'d','AVC',7000);p.fn(x=>CC.FC/x+CC.AVC,'sm','ATC',6400);p.fn(x=>CC.P,'ghost','price $4',300);
- p.seg(CC.BE,0,CC.BE,CC.P,'guide');p.dot(CC.BE,CC.P,'dot2');p.text(CC.BE+80,CC.P+.6,'break-even '+CC.BE.toLocaleString(),'note');
+ p.seg(CC.BE,0,CC.BE,CC.P,'guide');p.dot(CC.BE,CC.P,'dot2');p.text(CC.BE+80,CC.P+.6,'break-even '+CC.BE.toLocaleString('en-US'),'note');
  p.guide(q,atc,'','');p.dot(q,atc);p.dot(q,CC.AVC,'dot2');
- [2000,4000,6000,8000].forEach(x=>p.xt(x,x.toLocaleString()));[2,4,6,8,10].forEach(y=>p.yt(y,'$'+y));
+ [2000,4000,6000,8000].forEach(x=>p.xt(x,x.toLocaleString('en-US')));[2,4,6,8,10].forEach(y=>p.yt(y,'$'+y));
  $('#spg').innerHTML=p.svg('Average costs of Crispian\'s Candies');
- $('#spread_r').innerHTML=`<dt>Fixed cost</dt><dd>$${CC.FC.toLocaleString()}</dd><dt>Variable cost</dt><dd>$${(CC.AVC*q).toLocaleString()}</dd><dt>Total cost</dt><dd>$${(CC.FC+CC.AVC*q).toLocaleString()}</dd><dt>AFC</dt><dd>${d2(afc)}</dd><dt>AVC</dt><dd>${d2(CC.AVC)}</dd><dt>ATC = AFC + AVC</dt><dd>${d2(atc)}</dd><dt>Profit at $4</dt><dd>${(CC.P*q-CC.FC-CC.AVC*q<0?'−$':'$')+Math.abs(CC.P*q-CC.FC-CC.AVC*q).toLocaleString()}</dd>`;
- $('#spx').innerHTML=`The fixed $${CC.FC.toLocaleString()} is shared among ${q.toLocaleString()} candies, so AFC is ${d2(afc)}. Doubling output halves AFC, which is why ATC keeps falling here: this firm's AVC is constant, so the gap between ATC and AVC <b>is</b> AFC. ${q<CC.BE?`Below ${CC.BE.toLocaleString()} candies ATC is above the $4 price and the firm makes a loss.`:q>CC.BE?`Above ${CC.BE.toLocaleString()} candies ATC is below the $4 price and the firm makes a profit.`:'At this output ATC equals the price: the firm breaks even.'}`}
+ $('#spread_r').innerHTML=`<dt>Fixed cost</dt><dd>$${CC.FC.toLocaleString('en-US')}</dd><dt>Variable cost</dt><dd>$${(CC.AVC*q).toLocaleString('en-US')}</dd><dt>Total cost</dt><dd>$${(CC.FC+CC.AVC*q).toLocaleString('en-US')}</dd><dt>AFC</dt><dd>${d2(afc)}</dd><dt>AVC</dt><dd>${d2(CC.AVC)}</dd><dt>ATC = AFC + AVC</dt><dd>${d2(atc)}</dd><dt>Profit at $4</dt><dd>${(CC.P*q-CC.FC-CC.AVC*q<0?'−$':'$')+Math.abs(CC.P*q-CC.FC-CC.AVC*q).toLocaleString('en-US')}</dd>`;
+ $('#spx').innerHTML=`The fixed $${CC.FC.toLocaleString('en-US')} is shared among ${q.toLocaleString('en-US')} candies, so AFC is ${d2(afc)}. Doubling output halves AFC, which is why ATC keeps falling here: this firm's AVC is constant, so the gap between ATC and AVC <b>is</b> AFC. ${q<CC.BE?`Below ${CC.BE.toLocaleString('en-US')} candies ATC is above the $4 price and the firm makes a loss.`:q>CC.BE?`Above ${CC.BE.toLocaleString('en-US')} candies ATC is below the $4 price and the firm makes a profit.`:'At this output ATC equals the price: the firm breaks even.'}`}
 $('#spq').addEventListener('input',spDraw);
 
 /* --- Family of curves --- */

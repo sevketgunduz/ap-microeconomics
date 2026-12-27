@@ -251,7 +251,7 @@ aside.sb .links a{display:block;padding:4px 8px;color:var(--demand);font-weight:
 'use strict';
 /* ============================ DATA ============================ */
 const NS='m56lab';
-const n2=v=>(Math.round(v*100)/100).toLocaleString(undefined,{maximumFractionDigits:2}), d2=v=>'$'+(Math.round(v*100)/100).toFixed(2);
+const n2=v=>(Math.round(v*100)/100).toLocaleString('en-US',{maximumFractionDigits:2}), d2=v=>'$'+(Math.round(v*100)/100).toFixed(2);
 /* Plants: short-run ATC of plant k; LRATC is the lower envelope over k */
 const mk=k=>.7+.15*(k-3)*(k-3);
 const SR=(k,Q)=>.8*mk(k)*(40*k/Q+4+10*Q/k);
@@ -354,9 +354,9 @@ const MI=[
  ['Money already spent should be recovered before stopping a project.','Sunk costs cannot be recovered whatever you do, so they are irrelevant to the decision.'],
  ['Minimum efficient scale is where the firm makes most profit.','MES is a cost idea: the smallest output with the lowest possible long-run ATC. Profit also depends on price.']];
 const EX=[
- ['Free response · 5 points',`A firm can choose one of three plants. Plant A has fixed cost $${PC[0][1].toLocaleString()} and average variable cost $${PC[0][2].toFixed(2)}; plant B $${PC[1][1].toLocaleString()} and $${PC[1][2].toFixed(2)}; plant C $${PC[2][1].toLocaleString()} and $${PC[2][2].toFixed(2)}. (a) Calculate ATC for each plant at ${PQ.map(q=>q.toLocaleString()).join(', ')} units. (b) Which plant should the firm build for each output? (c) Is the firm experiencing economies or diseconomies of scale over this range? Explain.`,
+ ['Free response · 5 points',`A firm can choose one of three plants. Plant A has fixed cost $${PC[0][1].toLocaleString('en-US')} and average variable cost $${PC[0][2].toFixed(2)}; plant B $${PC[1][1].toLocaleString('en-US')} and $${PC[1][2].toFixed(2)}; plant C $${PC[2][1].toLocaleString('en-US')} and $${PC[2][2].toFixed(2)}. (a) Calculate ATC for each plant at ${PQ.map(q=>q.toLocaleString('en-US')).join(', ')} units. (b) Which plant should the firm build for each output? (c) Is the firm experiencing economies or diseconomies of scale over this range? Explain.`,
   [`(a) ${PC.map(c=>`Plant ${c[0]}: `+PQ.map(q=>d2(pcATC(c,q))).join(', ')).join('; ')} (2 points).`,
-   `(b) ${PQ.map(q=>`${q.toLocaleString()} units: plant ${pcBest(q)[0]} (${d2(pcATC(pcBest(q),q))})`).join('; ')} (2 points).`,
+   `(b) ${PQ.map(q=>`${q.toLocaleString('en-US')} units: plant ${pcBest(q)[0]} (${d2(pcATC(pcBest(q),q))})`).join('; ')} (2 points).`,
    `(c) Economies of scale: the lowest available ATC falls from ${d2(pcATC(pcBest(PQ[0]),PQ[0]))} to ${d2(pcATC(pcBest(PQ[2]),PQ[2]))} as output rises (1 point).`]],
  ['Free response · graph · 4 points','Draw a correctly labeled long-run average total cost curve with three short-run ATC curves. Label the regions of economies of scale and diseconomies of scale, and the minimum efficient scale.',
   ['Axes labeled cost per unit and quantity; a U-shaped curve labeled LRATC (1 point).','Three U-shaped short-run ATC curves, each touching LRATC at one point and lying above it elsewhere (1 point).','Economies of scale where LRATC falls and diseconomies where it rises (1 point).','MES marked at the output where LRATC first reaches its minimum (1 point).']],
@@ -368,7 +368,7 @@ const EX=[
 /* ============================ CORE (from the IB lab template) ============================ */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const st={get(k,d){try{const v=localStorage.getItem(NS+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+'.'+k,JSON.stringify(v))}catch(e){}}};
-const f0=v=>Math.round(v).toLocaleString(), f1=v=>(Math.round(v*10)/10).toLocaleString(), f2=v=>(Math.round(v*100)/100).toLocaleString(), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString();
+const f0=v=>Math.round(v).toLocaleString('en-US'), f1=v=>(Math.round(v*10)/10).toLocaleString('en-US'), f2=v=>(Math.round(v*100)/100).toLocaleString('en-US'), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString('en-US');
 const LC={s:'ls',s2:'ls',d:'ld',d2:'ld2',sm:'lm'};
 function Plot(o){const W=o.w||540,H=o.h||380,L=o.L||54,R=26,T=24,B=44;const sx=x=>L+x/o.xmax*(W-L-R),sy=y=>H-B-y/o.ymax*(H-T-B);const out=[];
  return{sx,sy,

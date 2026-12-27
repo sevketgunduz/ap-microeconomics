@@ -268,7 +268,7 @@ const E1={P:12,TC:[10,18,24,32,42,54,68],P2:9};
 function e1(P){const r=E1.TC.map((tc,q)=>({q,tc,tr:P*q,pr:P*q-tc,mc:q?tc-E1.TC[q-1]:null,avc:q?(tc-E1.TC[0])/q:null}));let b=r[0];r.forEach(x=>{if(x.pr>=b.pr)b=x});return{r,b}}
 const E1a=e1(E1.P), E1b=e1(E1.P2);
 const tt20=ttBest(ttRows(20));
-const $m=v=>(v<0?'−$':'$')+Math.abs(Math.round(v*100)/100).toLocaleString();
+const $m=v=>(v<0?'−$':'$')+Math.abs(Math.round(v*100)/100).toLocaleString('en-US');
 
 /* ============================ CONFIG ============================
    GOALS [text]   TERMS [term, definition, addedForAP]
@@ -373,13 +373,13 @@ const EX=[
   ['Axes labeled price (or price and cost) and quantity; a horizontal line labeled MR (or D = MR = P) (1 point).','An upward-sloping MC curve and a U-shaped ATC curve with MC passing through the minimum of ATC (1 point).','Q* where MR = MC on the rising part of MC (1 point).','Profit shaded as the rectangle between price and ATC, from 0 to Q*, with price above ATC at Q* (1 point).']],
  ['Free response · 3 points','A firm with a downward-sloping demand curve produces where marginal revenue equals marginal cost. (a) Explain why its marginal revenue is less than its price. (b) At that output, is price greater than, less than or equal to marginal cost? (c) Explain why the firm does not produce where price equals marginal cost.',
   ['(a) To sell one more unit it must lower the price on all units, so the extra revenue is less than the price of the last unit (1 point).','(b) Greater than: P > MR = MC (1 point).','(c) Beyond the MR = MC output the extra units have MC > MR, so producing them up to P = MC would reduce profit (1 point).']],
- ['Calculation set · 5 points',`Using Hoang Question 14.2: at 10 units variable cost is $${Q2.vc1.toLocaleString()} and total cost $${Q2.tc1.toLocaleString()}; at 15 units variable cost is $${Q2.vc2.toLocaleString()} and total cost $${Q2.tc2.toLocaleString()}. Calculate (a) fixed cost, (b) average fixed cost at 15 units, (c) average variable cost at 15 units, (d) average total cost at 15 units, (e) marginal cost between 10 and 15 units.`,
-  [`(a) FC = TC − VC = ${$m(Q2.fc)}.`,`(b) AFC = ${$m(Q2.fc)} ÷ 15 = ${$m(Q2.fc/15)}.`,`(c) AVC = $${Q2.vc2.toLocaleString()} ÷ 15 = ${$m(Q2.vc2/15)}.`,`(d) ATC = $${Q2.tc2.toLocaleString()} ÷ 15 = ${$m(Q2.tc2/15)}, which equals AFC + AVC.`,`(e) MC = ΔTC ÷ ΔQ = ${$m(Q2.tc2-Q2.tc1)} ÷ 5 = ${$m(Q2.mc)}.`]]];
+ ['Calculation set · 5 points',`Using Hoang Question 14.2: at 10 units variable cost is $${Q2.vc1.toLocaleString('en-US')} and total cost $${Q2.tc1.toLocaleString('en-US')}; at 15 units variable cost is $${Q2.vc2.toLocaleString('en-US')} and total cost $${Q2.tc2.toLocaleString('en-US')}. Calculate (a) fixed cost, (b) average fixed cost at 15 units, (c) average variable cost at 15 units, (d) average total cost at 15 units, (e) marginal cost between 10 and 15 units.`,
+  [`(a) FC = TC − VC = ${$m(Q2.fc)}.`,`(b) AFC = ${$m(Q2.fc)} ÷ 15 = ${$m(Q2.fc/15)}.`,`(c) AVC = $${Q2.vc2.toLocaleString('en-US')} ÷ 15 = ${$m(Q2.vc2/15)}.`,`(d) ATC = $${Q2.tc2.toLocaleString('en-US')} ÷ 15 = ${$m(Q2.tc2/15)}, which equals AFC + AVC.`,`(e) MC = ΔTC ÷ ΔQ = ${$m(Q2.tc2-Q2.tc1)} ÷ 5 = ${$m(Q2.mc)}.`]]];
 
 /* ============================ CORE (from the IB lab template) ============================ */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const st={get(k,d){try{const v=localStorage.getItem(NS+'.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+'.'+k,JSON.stringify(v))}catch(e){}}};
-const f0=v=>Math.round(v).toLocaleString(), f1=v=>(Math.round(v*10)/10).toLocaleString(), f2=v=>(Math.round(v*100)/100).toLocaleString(), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString();
+const f0=v=>Math.round(v).toLocaleString('en-US'), f1=v=>(Math.round(v*10)/10).toLocaleString('en-US'), f2=v=>(Math.round(v*100)/100).toLocaleString('en-US'), money=v=>(v<0?'−$':'$')+Math.round(Math.abs(v)).toLocaleString('en-US');
 const LC={s:'ls',s2:'ls',d:'ld',d2:'ld2',sm:'lm'};
 function Plot(o){const W=o.w||540,H=o.h||380,L=o.L||54,R=26,T=24,B=44;const sx=x=>L+x/o.xmax*(W-L-R),sy=y=>H-B-y/o.ymax*(H-T-B);const out=[];
  return{sx,sy,

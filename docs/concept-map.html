@@ -80,6 +80,13 @@ footer{max-width:1240px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
 @media(max-width:420px){.whole{gap:18px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{header,nav.side,.ctl,.pn,.btns,footer{display:none}.shell{display:block}}
+/* arrows to other maps */
+.key .k2{display:none}.field a.go,.field a.port{cursor:pointer}.grab{stroke:transparent;stroke-width:18;fill:none}
+.field a.go:hover .edge{stroke:#fff;stroke-width:3}
+.port .pl2{stroke:#ffd76a;stroke-width:2;fill:none}.ahp{fill:#ffd76a}.port rect{fill:#0000004d;stroke:#ffd76a;stroke-width:1.3}.port text{fill:#fff;font-size:13px;font-weight:600}
+.port:hover rect,.port:focus-visible rect{fill:#ffd76a}.port:hover text,.port:focus-visible text{fill:#17222e}
+.field a.here ellipse{fill:#ffe9a8;stroke:#ffd76a;stroke-width:6}.sent a.here{background:#ffe08a;box-shadow:0 0 0 3px #ffd76a}
+@media(max-width:640px){.key .k1{display:none}.key .k2{display:inline}}
 </style></head><body>
 <a class="skip" href="#main" onclick="document.getElementById('main').focus();return false">Skip to content</a>
 <header><a class="home" href="#/">Microeconomics concept map</a>
@@ -463,7 +470,34 @@ const NOVIS=['scarcity','systems','oppcost','compadv','terms','incsub','othere',
 const LABS=[[47,'Elasticity and revenue'],[48,'Other elasticities'],[49,'Consumer and producer surplus'],[50,'Taxes, subsidies and deadweight loss'],['t29','International trade'],[52,'Types of profit'],[53,'Profit maximization'],[54,'Production function'],[55,'Firm costs'],[56,'Economies of scale'],[57,'Market structure'],[58,'Perfect competition'],[59,'Shut-down decision'],[60,'Long-run competition'],[61,'Monopoly'],[62,'Monopoly policy'],[63,'Price discrimination'],[64,'Oligopoly'],[65,'Game theory'],[66,'Oligopoly in practice'],[67,'Monopolistic competition'],[68,'Advertising']];
 const VISUALS={'visual-perfect-competition':'Perfect competition, in pictures','visual-monopoly':'Monopoly, in pictures','visual-monopolistic-competition':'Monopolistic competition, in pictures','visual-oligopoly':'Oligopoly, in pictures','t41':'Topic 4.1 interactive textbook'};
 
-</script><script>{
+</script><script>/* Connections that leave a map: which ones exist, and where their arrows fit on the drawing.
+   A port is {id: concept on this map, o: concept on the other map, out: arrow direction, t: linking words}. */
+function portsOf(m){const P=[],seen=new Set();
+ for(const k of MAPS)if(k!==m)for(const[a,t,b]of k.e){if(m.e.some(q=>(q[0]===a&&q[2]===b)||(q[0]===b&&q[2]===a)))continue;
+  for(const[id,o,out]of[[a,b,true],[b,a,false]])if(N[id].map===m.id&&N[o].map!==m.id&&!seen.has(id+out+o)){seen.add(id+out+o);P.push({id,o,out,t})}}
+ return P}
+/* nodes: {id:[x,y]}, segs: [[x1,y1,x2,y2]], labels: [[x,y,w,h]] by center. Returns each port with a box and an arrow. */
+/* Tries a few orders and keeps the clearest drawing. */
+function placePorts(P,...a){const cost=D=>D.reduce((s,d)=>s+d.z,0);return P.map((_,i)=>placeOnce([...P.slice(i),...P.slice(0,i)],...a)).sort((x,y)=>cost(x)-cost(y))[0]||[]}
+function placeOnce(P,nodes,segs,labels,rx,ry,W){
+ const rect=(a,b,g)=>Math.max(0,Math.min(a[0]+a[2]/2,b[0]+b[2]/2)-Math.max(a[0]-a[2]/2,b[0]-b[2]/2)+g)*Math.max(0,Math.min(a[1]+a[3]/2,b[1]+b[3]/2)-Math.max(a[1]-a[3]/2,b[1]-b[3]/2)+g);
+ const inside=(s,b,g)=>{let n=0;for(let i=0;i<=24;i++){const x=s[0]+(s[2]-s[0])*i/24,y=s[1]+(s[3]-s[1])*i/24;if(Math.abs(x-b[0])<b[2]/2+g&&Math.abs(y-b[1])<b[3]/2+g)n++}return n};
+ const side=(a,b,x,y)=>(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);
+ const cross=(s,t)=>side(s,[s[2],s[3]],t[0],t[1])*side(s,[s[2],s[3]],t[2],t[3])<0&&side(t,[t[2],t[3]],s[0],s[1])*side(t,[t[2],t[3]],s[2],s[3])<0;
+ const done=[],boxes=Object.values(nodes).map(p=>[p[0],p[1],2*rx,2*ry]),own=Object.keys(nodes);
+ for(const p of P){const c=nodes[p.id],w=p.w,h=p.h;let best=null;
+  for(let dy=-104;dy<=104;dy+=8)for(let dx=-232;dx<=232;dx+=8){const b=[c[0]+dx,c[1]+dy,w,h];if(b[0]-w/2<4||b[0]+w/2>W-4)continue;
+   const u=Math.atan2(dy/ry,dx/rx),s0=[c[0]+rx*Math.cos(u),c[1]+ry*Math.sin(u)];
+   const ex=Math.max(b[0]-w/2,Math.min(b[0]+w/2,s0[0])),ey=Math.max(b[1]-h/2,Math.min(b[1]+h/2,s0[1])),len=Math.hypot(ex-s0[0],ey-s0[1]);if(len<20)continue;
+   const s=[s0[0],s0[1],ex,ey];let z=len*1.2+Math.abs(dx)*.05;
+   for(let i=0;i<boxes.length;i++){z+=rect(b,boxes[i],8)*3;if(own[i]!==p.id)z+=inside(s,boxes[i],2)*200}
+   for(const l of labels)z+=rect(b,l,6)*3+inside(s,l,2)*60;
+   for(const g of segs)z+=inside(g,b,5)*120+(cross(s,g)?150:0);
+   for(const d of done)z+=(rect(b,d.b,8)>0?600:0)+inside(s,d.b,4)*200+inside(d.s,b,4)*200+(cross(s,d.s)?400:0);
+   if(!best||z<best.z)best={z,b,s}}
+  done.push({...p,...best})}
+ return done}
+{
 const $=q=>document.querySelector(q),ids=Object.keys(N),M=Object.fromEntries(MAPS.map(m=>[m.id,m])),short=i=>N[i].s||N[i].n;
 const order=MAPS.flatMap(m=>Object.keys(m.at).filter(i=>N[i].map===m.id));
 const tex=(s,d=true)=>{try{return katex.renderToString(s,{displayMode:d,throwOnError:false})}catch(e){return esc(s)}};
@@ -477,16 +511,27 @@ const oval=(href,x,y,rx,ry,t,u,c='')=>{const L=wrap(t,Math.floor(rx/4.9)),h=L.le
 function centre(tall){const W=tall?380:980,H=tall?620:560,c=[W/2,H/2],ra=tall?[128,46]:[172,62],rb=tall?[86,44]:[128,45];
  const P=tall?[[95,70],[285,70],[285,185],[285,435],[285,550],[95,550],[95,435],[95,185]]:[[490,58],[800,112],[838,280],[800,448],[490,502],[180,448],[142,280],[180,112]];
  return `<svg class="${tall?'tall':'wide'}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Center map of microeconomics">${P.map(p=>{const l=lineTo(c,p,ra,rb);return `<path class="edge" d="M${l[0]} ${l[1]}L${l[2]} ${l[3]}"/>`}).join('')}<g class="core"><ellipse cx="${c[0]}" cy="${c[1]}" rx="${ra[0]}" ry="${ra[1]}"/><text x="${c[0]}" y="${c[1]-2}" text-anchor="middle" font-size="${tall?22:29}" font-weight="700">Microeconomics</text><text x="${c[0]}" y="${c[1]+(tall?20:24)}" text-anchor="middle" font-size="${tall?13.5:16}">choosing with scarce resources</text></g>${MAPS.map((m,i)=>oval('#/map/'+m.id,P[i][0],P[i][1],rb[0],rb[1],m.n,m.u)).join('')}</svg>`}
-function topic(m){const rx=100,ry=35,W=960,rows=Math.max(...Object.values(m.at).map(p=>p[1])),H=80+rows*132+10,at=i=>[108+m.at[i][0]*240,44+m.at[i][1]*132];let e='',l='';
- for(const[a,t,b]of m.e){const p=at(a),q=at(b),k=lineTo(p,q,[rx,ry],[rx+4,ry+4]),flat=Math.abs(p[1]-q[1])<20;e+=`<path class="edge" d="M${k[0].toFixed(1)} ${k[1].toFixed(1)}L${k[2].toFixed(1)} ${k[3].toFixed(1)}" marker-end="url(#aw)"/>`;
-  const x=(k[0]+k[2])/2,y=(k[1]+k[3])/2,room=Math.abs(k[2]-k[0]);if(flat){const L=wrap(t,Math.max(10,Math.floor(room/6.6)));l+=L.map((s,i)=>`<text class="el" x="${x}" y="${y-9-(L.length-1-i)*16}" text-anchor="middle">${esc(s)}</text>`).join('')}else{const L=wrap(t,16);l+=L.map((s,i)=>`<text class="el" x="${x}" y="${y+5+(i-(L.length-1)/2)*16}" text-anchor="middle">${esc(s)}</text>`).join('')}}
- return `<svg class="wide" viewBox="0 0 ${W} ${H}" role="group" aria-label="Topic map: ${esc(m.n)}"><defs><marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahw" d="M0 0L10 5L0 10z"/></marker></defs>${e}${l}${Object.keys(m.at).map(i=>oval('#/c/'+i,...at(i),rx,ry,short(i),'',N[i].map===m.id?'':'ext')).join('')}</svg>`}
-const pill=(i,m)=>`<a href="#/c/${i}" class="${N[i].map===m.id?'':'ext'}">${esc(short(i))}</a>`;
+const there=i=>`#/map/${N[i].map}/${i}`;
+const layout={};
+function topic(m,on){const rx=100,ry=35,W=960,P=portsOf(m),step=!P.length?132:P.some(p=>P.filter(q=>q.id===p.id).length>2)?184:146,at=Object.fromEntries(Object.keys(m.at).map(i=>[i,[108+m.at[i][0]*240,44+m.at[i][1]*step]]));let e='',l='';const segs=[],labs=[];
+ for(const[a,t,b]of m.e){const p=at[a],q=at[b],k=lineTo(p,q,[rx,ry],[rx+4,ry+4]).map(v=>+v.toFixed(1)),flat=Math.abs(p[1]-q[1])<20,out=[a,b].find(i=>N[i].map!==m.id);segs.push(k);
+  const x=(k[0]+k[2])/2,y=(k[1]+k[3])/2,L=flat?wrap(t,Math.max(10,Math.floor(Math.abs(k[2]-k[0])/6.6))):wrap(t,16),y0=flat?y-9-(L.length-1)*16:y+5-(L.length-1)*8;
+  labs.push([x,y0-4+(L.length-1)*8,Math.max(...L.map(z=>z.length))*6.9,L.length*16]);
+  const d=`M${k[0]} ${k[1]}L${k[2]} ${k[3]}`,line=`<path class="edge" d="${d}" marker-end="url(#aw)"/>`;
+  e+=out?`<a class="go" href="${there(out)}" tabindex="-1" aria-hidden="true"><path class="grab" d="${d}"/>${line}</a>`:line;
+  l+=L.map((z,i)=>`<text class="el" x="${x}" y="${y0+i*16}" text-anchor="middle">${esc(z)}</text>`).join('')}
+ const Q=layout[m.id]=layout[m.id]||placePorts(P.map(p=>{const L=wrap(short(p.o),18);return{...p,L,w:Math.max(...L.map(z=>z.length))*7+22,h:L.length*16+10}}),at,segs,labs,rx,ry,W);
+ const top=Math.min(0,...Q.map(p=>p.b[1]-p.b[3]/2-6)),bot=Math.max(...Object.values(at).map(p=>p[1]+ry+11),...Q.map(p=>p.b[1]+p.b[3]/2+6));
+ const ports=Q.map(p=>{const s=p.out?p.s:[p.s[2],p.s[3],p.s[0],p.s[1]],d='M'+s.slice(0,2).map(v=>v.toFixed(1)).join(' ')+'L'+s.slice(2).map(v=>v.toFixed(1)).join(' '),say=p.out?`${short(p.id)} ${p.t} ${short(p.o)}`:`${short(p.o)} ${p.t} ${short(p.id)}`;
+  return `<a class="port" href="${there(p.o)}" aria-label="${esc(say)}. Opens the map ${esc(M[N[p.o].map].n)}"><title>${esc(say)} (opens ${esc(M[N[p.o].map].n)})</title><path class="grab" d="${d}"/><path class="pl2" d="${d}" marker-end="url(#ap)"/><rect x="${p.b[0]-p.b[2]/2}" y="${p.b[1]-p.b[3]/2}" width="${p.b[2]}" height="${p.b[3]}" rx="8"/>${p.L.map((z,i)=>`<text x="${p.b[0]}" y="${p.b[1]+4.5+(i-(p.L.length-1)/2)*16}" text-anchor="middle">${esc(z)}</text>`).join('')}</a>`}).join('');
+ const mk=(i,c)=>`<marker id="${i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="${c}" d="M0 0L10 5L0 10z"/></marker>`;
+ return `<svg class="wide" viewBox="0 ${top} ${W} ${bot-top}" role="group" aria-label="Topic map: ${esc(m.n)}"><defs>${mk('aw','ahw')}${mk('ap','ahp')}</defs>${e}${l}${Object.keys(at).map(i=>{const mine=N[i].map===m.id;return oval(mine?'#/c/'+i:there(i),...at[i],rx,ry,short(i),'',(mine?'':'ext')+(i===on?' here':''))}).join('')}${ports}</svg>`}
+const pill=(i,m,on)=>N[i].map===m.id?`<a href="#/c/${i}" class="${i===on?'here':''}">${esc(short(i))}</a>`:`<a href="${there(i)}" class="ext">${esc(short(i))} ↗</a>`;
 const li=i=>`<li><a href="#/c/${i}">${esc(short(i))}</a></li>`;
 /* ---- pages ---- */
 const pages={
  home(){return `<h1>All of microeconomics on one page</h1><p class="sub">Pick a branch to open its map. Every bubble in a map opens a short card with a picture you can change.</p><div class="field">${centre()}${centre(1)}</div><h2>Every concept, branch by branch</h2><div class="whole">${MAPS.map(m=>`<section style="--c:${m.col}"><h3><a href="#/map/${m.id}">${esc(m.n)}</a></h3><ul>${order.filter(i=>N[i].map===m.id).map(li).join('')}</ul></section>`).join('')}</div>`},
- map(id){const m=M[id],k=MAPS.indexOf(m),a=MAPS[(k+7)%8],b=MAPS[(k+1)%8];return `<p class="crumb"><a href="#/">Microeconomics</a> › ${esc(m.n)}</p><h1>${esc(m.n)}</h1><p class="sub">${esc(m.line)}. AP ${m.u}.</p><div class="field" style="--fc:${m.col}">${topic(m)}<ul class="sent">${m.e.map(([x,t,y])=>`<li>${pill(x,m)} ${esc(t)} ${pill(y,m)}</li>`).join('')}</ul></div><p class="key">Read along the arrows, like a sentence. A dashed bubble belongs to another map.</p><div class="pn"><a href="#/map/${a.id}">← ${esc(a.n)}</a><a href="#/map/${b.id}">${esc(b.n)} →</a></div>`},
+ map(id,on){const m=M[id],P=portsOf(m),k=MAPS.indexOf(m),a=MAPS[(k+7)%8],b=MAPS[(k+1)%8];return `<p class="crumb"><a href="#/">Microeconomics</a> › ${esc(m.n)}</p><h1>${esc(m.n)}</h1><p class="sub">${esc(m.line)}. AP ${m.u}.</p><div class="field" style="--fc:${m.col}">${topic(m,on)}<ul class="sent">${m.e.concat(P.map(p=>p.out?[p.id,p.t,p.o]:[p.o,p.t,p.id])).map(([x,t,y])=>`<li>${pill(x,m,on)} ${esc(t)} ${pill(y,m,on)}</li>`).join('')}</ul></div><p class="key"><span class="k1">Read along the arrows, like a sentence. Click a white bubble to open its card. Dashed bubbles${P.length?' and yellow arrows':''} lead to another map: click one to go there.</span><span class="k2">White names open a card. Names with ↗ lead to another map.</span></p><div class="pn"><a href="#/map/${a.id}">← ${esc(a.n)}</a><a href="#/map/${b.id}">${esc(b.n)} →</a></div>`},
  c(id){const c=N[id],m=M[c.map],k=order.indexOf(id),pr=order[k-1],nx=order[k+1],seen={},rel=(f,g)=>MAPS.flatMap(z=>z.e).filter(e=>e[f]===id&&!seen[f+e[g]+e[1]]&&(seen[f+e[g]+e[1]]=1));
   const from=rel(2,0),to=rel(0,2),gs=c.g.filter(written),no=c.g.filter(g=>!written(g)),lb=g=>g==='t29'?'Topic 2.9':'Module '+g;
   return `<p class="crumb"><a href="#/">Microeconomics</a> › <a href="#/map/${m.id}">${esc(m.n)}</a> › ${esc(short(id))}</p><h1>${esc(c.n)}</h1><p class="sub">AP Topic${c.m.includes(',')?'s':''} ${c.m}</p><div class="top"><div><p class="idea">${esc(c.idea)}</p><p class="ex"><b>For example:</b> ${esc(c.ex)}</p><div class="pic" id="pic"></div></div><div>
@@ -510,10 +555,11 @@ function mount(id){const v=V[id],s=start(id),el=$('#pic');
  if(!v.d(start(id)).t&&!v.c.some(c=>v.d({...start(id),[c.k]:c.o?1:c.max}).t))$('#lv').remove(),$('#pic').insertAdjacentHTML('beforeend','<div id="lv" hidden></div>');
  draw()}
 /* ---- router, search, theme ---- */
-function go(first){const h=location.hash.replace(/^#\/?/,'').split('/');let[p,a]=h;if(!pages[p]||(p==='map'&&!M[a])||(p==='c'&&!N[a]))p='home';
- const el=$('#main');el.innerHTML=pages[p](a);if(p==='c')mount(a);fit();document.fonts&&document.fonts.ready.then(fit);const t=el.querySelector('h1');document.title=(p==='home'?'Microeconomics concept map':t.textContent+' · Microeconomics concept map');
+function go(first){const h=location.hash.replace(/^#\/?/,'').split('/');let[p,a,on]=h;if(!pages[p]||(p==='map'&&!M[a])||(p==='c'&&!N[a]))p='home';
+ const el=$('#main');el.innerHTML=pages[p](a,on);if(p==='c')mount(a);fit();document.fonts&&document.fonts.ready.then(fit);const t=el.querySelector('h1');document.title=(p==='home'?'Microeconomics concept map':t.textContent+' · Microeconomics concept map');
  document.querySelectorAll('nav.side a').forEach(x=>x.getAttribute('href')==='#/'+(p==='home'?'':p)?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
- $('#hits').hidden=true;$('#q').value='';if(first!==true){scrollTo({top:0,behavior:'instant'});t.tabIndex=-1;t.style.outline='none';t.focus({preventScroll:true})}}
+ $('#hits').hidden=true;$('#q').value='';if(first!==true){scrollTo({top:0,behavior:'instant'});t.tabIndex=-1;t.style.outline='none';t.focus({preventScroll:true})}
+ const hit=[...el.querySelectorAll('.here')].find(x=>x.getClientRects().length);if(hit){hit.focus({preventScroll:true});hit.scrollIntoView({block:'center',behavior:'instant'})}}
 addEventListener('hashchange',go);addEventListener('resize',fit);
 const hay=i=>(N[i].n+' '+short(i)+' '+N[i].idea+' '+N[i].eq.map(q=>q[1]).join(' ')+' '+N[i].m).toLowerCase();
 $('#q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),H=$('#hits');if(!q){H.hidden=true;return}const r=ids.filter(i=>q.split(/\s+/).every(w=>hay(i).includes(w))).sort((a,b)=>N[b].n.toLowerCase().includes(q)-N[a].n.toLowerCase().includes(q)).slice(0,7);H.innerHTML=r.length?r.map(i=>`<a href="#/c/${i}">${esc(N[i].n)}</a>`).join(''):'<p>No concept matches. Try a shorter word.</p>';H.hidden=false});
